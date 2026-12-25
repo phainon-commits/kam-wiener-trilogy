@@ -1,0 +1,58 @@
+name: Lean proofs
+
+on:
+  push:
+    branches: [main, lean-verification]
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kernel:
+    name: Build, audit and replay Lean proofs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      LEAN_NUM_THREADS: '2'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Confirm the source inventory
+        run: python3 tools/check.py inventory
+      - name: Set up Lean
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: lean
+          auto-config: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+      - name: Fetch only the imported Mathlib dependencies
+        run: |
+          lean --version
+          read -ra modules <<< "$(python3 tools/check.py dependencies)"
+          lake exe cache get "${modules[@]}"
+          git diff --exit-code -- lakefile.toml lake-manifest.json lean-toolchain
+      - name: Build all modules
+        run: lake build KAM
+      - name: Exercise the rejection cases
+        run: lake env python3 tools/check.py test
+      - name: Audit transitive axiom dependencies
+        run: lake env python3 tools/check.py audit
+      - name: Replay each project module with the Lean kernel
+        run: lake env leanchecker -v KAM

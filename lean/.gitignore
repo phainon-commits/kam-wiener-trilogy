@@ -1,0 +1,12 @@
+.lake/
+_tmp/
+evidence/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.trace
+*.ir
+tools/local.py
+tools/more.py
+tools/stage.py
