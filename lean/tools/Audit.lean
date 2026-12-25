@@ -1,4 +1,5 @@
 import KAM
+import Lean
 import Lean.Util.CollectAxioms
 
 /-! Check the dependencies of declarations by their defining module.
