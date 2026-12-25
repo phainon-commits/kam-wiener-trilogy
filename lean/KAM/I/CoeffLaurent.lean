@@ -7,11 +7,11 @@ namespace KAM.I.Coeff
 namespace Laurent
 variable {K : Type*} [CommRing K]
 
-abbrev Modes (K : Type*) := AddMonoidAlgebra K ℤ
+abbrev Modes (K : Type*) [CommRing K] := AddMonoidAlgebra K ℤ
 
 /-- A Fourier multiplier maps every finite sequence to another finite
 sequence with the same support bound. -/
-def multiplier (m : ℤ → K) : Modes K →ₗ[K] Modes K where
+noncomputable def multiplier (m : ℤ → K) : Modes K →ₗ[K] Modes K where
   toFun f := AddMonoidAlgebra.ofCoeff
     (Finsupp.onFinset f.coeff.support (fun k => m k*f.coeff k) (by
       intro k hk
@@ -45,7 +45,7 @@ theorem mode_induction (f : Modes K) {P : Modes K → Prop} (zero : P 0)
   exact AddMonoidAlgebra.induction_linear f zero add single
 
 /-- Actual Laurent-product differentiation in the Fourier ring. -/
-def derivative (a : K) : Modes K →ₗ[K] Modes K :=
+noncomputable def derivative (a : K) : Modes K →ₗ[K] Modes K :=
   multiplier (fun k => a*(k : K))
 
 theorem derivative_product (a : K) (f g : Modes K) :

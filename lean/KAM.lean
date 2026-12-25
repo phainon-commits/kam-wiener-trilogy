@@ -34,6 +34,7 @@ import KAM.I.GridExtract
 import KAM.I.GridLower
 import KAM.I.GridRadius
 import KAM.I.GridRay
+import KAM.I.GridStar
 import KAM.I.GridSteps
 import KAM.I.GridTail
 import KAM.I.GridWeight
@@ -42,4 +43,14 @@ import KAM.I.LiftInverse
 import KAM.I.LiftLimit
 import KAM.I.LiftUnique
 import KAM.I.Rates
+import KAM.I.StripAlgebra
+import KAM.I.StripConvolution
+import KAM.I.StripEval
+import KAM.I.StripInverse
+import KAM.I.StripLoss
+import KAM.I.StripPower
+import KAM.I.StripSeries
+import KAM.I.StripWeight
 import KAM.I.Vanishing
+import KAM.I.Wiener
+import KAM.II.Recovery

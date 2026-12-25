@@ -15,8 +15,9 @@ theorem ray_eval (n : ℕ) (A : (d : ℕ) → ContinuousMultilinearMap ℝ (fun 
     ∑ d ∈ Finset.range (n+1), A d (fun _ => z • f) = row (n+1) (diag A f) z := by
   apply Finset.sum_congr rfl
   intro d _
-  simpa only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, diag] using
-    (A d).toMultilinearMap.map_smul_univ (fun _ => z) (fun _ => f)
+  have he := (A d).toMultilinearMap.map_smul_univ (fun _ => z) (fun _ => f)
+  simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] at he
+  exact he
 
 variable {n : ℕ} {T P : X → Y} {t B : ℝ}
 

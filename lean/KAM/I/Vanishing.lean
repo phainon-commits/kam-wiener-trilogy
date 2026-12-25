@@ -55,7 +55,10 @@ theorem Weight.vanishing_iff (h : Weight K) (hb : BddAbove (Set.range (H n K)))
 
 theorem Weight.D_zero_iff (h : Weight K) (hb : BddAbove (Set.range (H n K))) :
     Tendsto (D n K) (𝓝[>] 0) (𝓝 0) ↔ Tendsto (H n K) atTop (𝓝 0) := by
-  simpa [rate, Z] using h.vanishing_iff hb (le_refl (0:ℝ)) zero_lt_one
+  have h₁ : rate n K 0 = D n K := by funext t; simp [rate]
+  have h₂ : Z n K 0 = H n K := by funext q; simp [Z]
+  rw [← h₁, ← h₂]
+  exact h.vanishing_iff hb (le_refl (0:ℝ)) zero_lt_one
 
 theorem Weight.endpoint (h : Weight K) (hb : BddAbove (Set.range (H n K)))
     (hk : 0 < K 1) : ¬ Tendsto (rate n K 1) (𝓝[>] 0) (𝓝 0) := by

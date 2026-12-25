@@ -10,7 +10,10 @@ The three papers and their original reproducibility suite have separate checks.
 * [CoeffPositive](KAM/I/CoeffPositive.lean) proves common phase and a star lower bound for finite sums of valid trees with positive labels, and restrictions on signed labels. The identification of the full response with the tree sum is a separate obligation.
 * [Diff](KAM/I/Diff.lean), [DiffPolynomial](KAM/I/DiffPolynomial.lean), [DiffSeries](KAM/I/DiffSeries.lean) and [GridSteps](KAM/I/GridSteps.lean) give the finite difference identities, cancellation of arbitrary polynomial candidates, a series remainder estimate and grid choices.
 
-The nonlinear construction, the full all-order estimates and the two-sided response and recovery theorems remain open in Lean. No completion of a paper is claimed.
+* [Envelope](KAM/I/Envelope.lean) proves the exact maximum formula at each radius. [Rates](KAM/I/Rates.lean) proves the big-O and little-o criteria under a two-sided comparison hypothesis, including the obstruction at the endpoint. [GridRadius](KAM/I/GridRadius.lean) gives a conditional assembly theorem. The hypotheses on analytic tests and coefficient estimates must still be supplied.
+* [Wiener](KAM/I/Wiener.lean) models a positive weighted coefficient space by a chart on complex ℓ¹ and defines the real zero-mean subspace.
+
+The nonlinear construction, the full all-order kernel estimates and the two-sided response and recovery theorems remain open in Lean. No completion of a paper is claimed.
 
 The [proof notes](proofmap/) record parts of the analytic and algebraic arguments and remaining hypotheses. The verification branch holds candidates during development. A successful run always refers to the exact revision printed by GitHub Actions.
 

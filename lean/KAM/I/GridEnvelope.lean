@@ -51,7 +51,6 @@ theorem tail_lower (ht : 0 < t) (ha : 0 < a)
   unfold tail
   apply scaled_sup_le (by positivity)
   intro q
-  change a*t^(n+1)*(if 1 < t*q then H n K q else 0) ≤ _
   split_ifs with hq
   · obtain ⟨f,hf,hf'⟩ := hl q hq
     rw [mul_comm a, mul_assoc]
@@ -62,7 +61,7 @@ theorem tail_lower (ht : 0 < t) (ha : 0 < a)
 
 theorem radius_compare {R B C E U W : ℝ} (ht : 0 < t)
     (h : Weight K) (hb : BddAbove (Set.range (H n K)))
-    (hE : 0 < E) (hU : 0 < U) (hW : 0 < W) (hC : 0 < C)
+    (hE : 0 < E) (hU : 0 < U) (_hW : 0 < W) (hC : 0 < C)
     (hlo : E*max (t*M (n+1) K t) B ≤ R)
     (hhi : R ≤ C*max (t*M (n+1) K t) B)
     (hbl : U*(t^(n+1)*tail n K t) ≤ B)

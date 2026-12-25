@@ -82,7 +82,9 @@ theorem pow_eq_zero_of_constantPart_zero {R : Type*} [CommRing R]
     (n : ℕ) (x : Jet R n) (h : constantPart n x = 0) :
     x^(2^n : ℕ) = 0 := by
   induction n with
-  | zero => simpa [constantPart] using h
+  | zero =>
+    change (x : R)^1 = 0
+    exact (pow_one (x : R)).trans h
   | succ n ih =>
     let y : TrivSqZeroExt (Jet R n) (Jet R n) := x
     change constantPart n y.fst = 0 at h

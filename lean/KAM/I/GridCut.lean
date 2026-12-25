@@ -11,7 +11,7 @@ noncomputable def beyond (j : ℕ) (K : ℕ → ℝ) (L : ℕ) :=
 
 theorem tail_nonneg (h : Weight K) (hb : BddAbove (Set.range (H n K))) (t : ℝ) :
     0 ≤ tail n K t := by
-  simpa [tail] using le_ciSup (h.bddTail hb t) 0
+  simpa [tail, not_lt_of_ge (zero_le_one : (0:ℝ) ≤ 1)] using le_ciSup (h.bddTail hb t) 0
 
 theorem mode_lift (ht : 0 < t) (h : Weight K) (hj : j ≤ n) (hl : 0 < l)
     (hV : 0 < V) {q : ℕ} (he : K q ≤ V*K (l*q)) (hc : 1 < t*↑(l*q)) :
@@ -35,7 +35,6 @@ theorem beyond_le (ht : 0 < t) (h : Weight K) (hb : BddAbove (Set.range (H n K))
   unfold beyond
   apply scaled_sup_le (by positivity)
   intro q
-  change t^(j+1)*(if L < q then H j K q else 0) ≤ _
   split_ifs with hq
   · have hlt : 1 < t*↑(l*q) := by
       apply lt_of_le_of_lt hc
