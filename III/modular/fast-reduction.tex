@@ -1,0 +1,472 @@
+\section{The fast component of the lift and two corrections}
+\label{sec:paper-fast}
+
+The proof of Lemma~\ref{lem:paper-central} occupies this section
+and the next five. A direct replacement of the lift by its fast
+projection would lose a factor of $L$ in the phase. We retain two
+corrections. One varies slowly across neighboring cells. The other
+is controlled only when both endpoints are moved along a short
+piece of the rotation orbit.
+
+Split the truncated force at \(H=P^{.49999}\) as \(F_0=F_s+F_h,\ F_s=\Pi_{\lfloor H\rfloor}F_0\), with
+\(\operatorname{supp}\widehat F_0\subset[-M,M]\), \(M=\lfloor P^{.71}\rfloor\).
+In this section take any \(t\in(0,t_0]\) with
+\(\|F_0\|_{A^r}\le t\). In Lemma~\ref{lem:paper-central}
+one may always set \(t=t_0\).
+Here \(F_h\) denotes the high part of the force.
+Let \(h_s\) and \(h\) be the normalized lifts for \(F_s\) and \(F_0\).
+We use the relative coordinate
+\[
+ h(x)=h_s(x+\xi(x)),\qquad A=h_s',\qquad b=A'/A .
+\]
+Let \(\mathcal P_U\) be the Fourier projection onto \(U\mathbb Z\), including the
+mean, and write \(v=\mathcal P_U\xi\), \(\eta_\perp=(1-\mathcal P_U)\xi\).
+The projection is averaging over the translations by \(j/U\).
+Thus \(v(x+1/U)=v(x)\), even when the mean of the relative displacement is
+nonzero. All derivatives without a subscript are in the physical
+coordinate. We write \(D=U^{-1}\partial_x\) and use
+\(\|g\|_{C_D^j}=\max_{0\le i\le j}\|D^ig\|_\infty\).
+The scaled derivative \(D\) is local to this section. The notation
+\(\|\cdot\|_{\mathcal A}\) denotes the unweighted
+Wiener norm, on the physical circle or on the specified auxiliary
+torus. The radius is \(0<t\le t_0\),
+where \(t_0>0\) is a sufficiently small fixed constant.
+All estimates are uniform in \(t\) and the frozen force.
+We work for \(P^{1.505-b_0}\le L\le L_*\),
+where \(k_*=P^\alpha\) and \(L_*=k_*P^{.0008}\).
+
+\subsection{Slow derivatives and a relative flux}
+
+The shell estimates \eqref{eq:shell} give
+\begin{equation}
+ \|A-1\|_{\mathcal A}\lesssim t,\qquad
+ \|A'\|_{\mathcal A}\lesssim P^{.0484},\qquad
+ \|A''\|_{\mathcal A}\lesssim P^{.14},\qquad
+ \|A'''\|_\infty\lesssim P^{.496}.
+ \label{eq:paper-fast-slow}
+\end{equation}
+The Wiener estimates hold also on a strip of width \(c/H\).
+The constants are independent of \(L\).
+For the numerical bounds, use
+\[
+ \mathcal D_j=\max\left(1,\max_{q_i<U}
+                         q_i^{j-r}q_{i+1}^{\,2}\right),
+ \qquad 1\le j\le4 ,
+\]
+where \(q_i\) are the convergent denominators. For \(B<U\),
+separation and best approximation bound the inverse square
+prefix by \(C\mathcal D_j B^{r-j}\). Uniformly for slow shell
+scales \(S\le 2H\) and all \(B\ge1\), we can use
+\[
+ \sum_{0<|i|\le B} d_i^{-2}
+ \lesssim \mathcal D_j S^{r-j}(1+B/S)^{160000}.
+\]
+Indeed for \(B\ge U\) the global bound \(CB^4\) suffices since
+\(S^{4+j-r}(S/U)^{159996}=O(1)\) even for \(j=4\).
+The large fixed power is allowed by the quadratic iteration
+in Section~\ref{sec:paper-analytic}, including at arbitrarily
+small relative strip losses. Two strip inversions and \(j\)
+derivatives therefore cost \(C\mathcal D_j\) per unit of mass.
+For \(j=1\) use \(q_i^{1-r}q_{i+1}^2\lesssim q_i^{5-r}\lesssim1\).
+For \(2\le j\le4\) at a jump in an earlier pair the exponents in \(\mathcal D_j\)
+are bounded by
+\[
+ \frac{101}{602}\frac{j-r+4}{2(43/25)}
+ \quad\text{and}\quad
+ \frac{101}{602}\frac{j-r+2(43/25)}{43/25}.
+\]
+Here \(Q_-\) is the terminal denominator of the last completed
+pair. The delay condition \(U^{4-r}\lesssim Q_-^{2-r}\)
+and \(P\asymp U^2\) give \(Q_-\lesssim P^{101/602}\).
+Earlier pairs are no larger. The first displayed exponent
+comes from the jump whose outgoing denominator is quadratic
+in its predecessor. The second comes from the next jump,
+whose power is \(43/25\). Both are expressed in terms of
+the terminal denominator of that earlier pair. At a bounded partial quotient the
+weight is \(O(1+U^{j+2-r})\).
+For \(j=1,2,3\) the resulting exponents for \(\mathcal D_j\) are
+at most \(0,.048284,.139487\). For \(j=4\) the weight is
+\(O(P^{.495})\). Multiplication by the available mass \(t\le t_0\)
+gives \eqref{eq:paper-fast-slow}.
+
+For each high shell, of scale \(S\) and weighted mass \(m_S\), the
+true displacement increment has Wiener norm at most
+\(CP^2m_SS^{-r}\) on a spare \(c/S\) strip. The cohomological cost
+at these scales is \(O(P)\) per inverse. Indeed prefixes of length
+\(B<P\) cost \(O(P^2)\) in inverse square, while for \(B\ge P\) and
+\(S\le 2M\) the global bound \(B^4\) is at most \(P^2(B/S)^8\). Cauchy's estimate and the
+actual mass sum thus give, with \(\Gamma=tH^{-r}\le t_0P^{-2.5049499}\),
+\begin{equation}
+ \|h-h_s\|_{\mathcal A_{c/M}}\lesssim P^2\Gamma,\qquad
+ \|h-h_s\|_{C_D^5}
+ \lesssim P^2\sum_{S\ge H}m_SS^{-r}\bigl(1+(S/U)^5\bigr)
+ \lesssim P^2\Gamma .
+ \label{eq:paper-fast-shell}
+\end{equation}
+The second sum uses \(r>5\). In passing to \(\xi\), the slow inverse
+has bounded derivative on a smaller spare strip because \(A=1+O(t)\)
+there. The formula
+\[
+ \xi=(h-h_s)\int_0^1
+           (h_s^{-1})'\bigl(h_s+\lambda(h-h_s)\bigr)\,d\lambda
+\]
+then gives the same \(C_D^5\) bound: the nonzero scaled derivatives
+of the arguments are \(O(U^{-1})\), and the \(j\)-th unscaled inverse
+slope derivative costs \(O(H^j)\). The relative Wiener estimate on
+the common strip follows directly by solving
+\(\xi=(h-h_s)-[h_s(\mathrm{Id}+\xi)-h_s-\xi]\) in a ball of
+radius \(C P^2\Gamma\). The nonlinear term is Lipschitz with
+constant \(O(t)\) there, by composing \(A-1\) on its slow strip and
+using \(H P^2\Gamma=o(1)\). The solution agrees with the relative
+coordinate by pointwise uniqueness on the real circle.
+
+An additional useful bound follows from the projection itself.
+The relative increment in a true shell compares the two
+consecutive lifts through the same analytic slow inverse, so
+its strip supremum is also at most \(CP^2m_SS^{-r}\).
+For \(j=2,3\), sum its analytic Fourier bound at \(nU\ne0\) using
+\[
+ \sum_{n\ne0}|nU|^j e^{-c|n|U/S}
+     \lesssim S^j(1+S/U)e^{-c' U/S}.
+\]
+The exponential controls shells below \(U\). Above \(U\) the
+power \(j-r+1\) is negative. Summing the shell masses gives
+\begin{equation}
+ \|v''\|_\infty\lesssim tP^2U^{2-r}\lesssim P^{.495},\qquad
+ \|v'''\|_\infty\lesssim tP^2U^{3-r}\lesssim P^{.995}.
+ \label{eq:paper-fast-basic-jets}
+\end{equation}
+
+Write \(y=x+\xi(x)\), \(D_+=T_\omega-1\), \(D_-=1-T_{-\omega}\),
+and introduce the edge variable and its flux
+\[
+ E=D_+\xi,\qquad C(x)=A(y(x))A(y(x+\omega)),\qquad Z=CE.
+\]
+Subtract the slow equation at \(y(x)\) from the full equation at
+\(x\). In the forward term the extra increment is \(E(x)\).
+In the backward term it is \(-E(x-\omega)\). Expand each edge
+difference about its shifted endpoint and multiply by \(A(y(x))\).
+This gives the exact equation
+\begin{equation}
+ D_-Z=S+\mathcal R,\qquad S=A(y)F_h(h),\qquad
+ |\mathcal R(x)|\lesssim P^{.0484}
+                         \bigl(|E(x)|^2+|E(x-\omega)|^2\bigr).
+ \label{eq:paper-fast-flux}
+\end{equation}
+The Taylor coefficients in \(\mathcal R\) are integrals of \(A'\)
+at the intermediate arguments. The positivity and boundedness of
+\(A\) give \(C\asymp1\). Testing \eqref{eq:paper-fast-flux} with
+\(\xi\) and using that \(D_-^*=-D_+\) gives
+\[
+ \|E\|_2^2\lesssim
+          \|\xi\|_\infty\bigl(\Gamma+P^{.0484}\|E\|_2^2\bigr).
+\]
+Since \(\|\xi\|_\infty\lesssim P^2\Gamma\), this implies
+\(\|E\|_2+\|Z\|_2\lesssim P\Gamma\).
+
+We will discard analytic tails at \(J=CM(\log P)^2<P/2\), with
+\(C\) sufficiently large for the fixed powers required below.
+The common strips and the polynomial divisor bound make these
+tails negligible after the derivatives, inverses and products
+used here. When a comparison composition uses \(x+v(x)\), one
+can shrink to \(c/(M\log P)\): the three-lines inequality between
+the bounded real slope and its polynomial strip bound gives
+a bounded slope there. Reality controls the imaginary excursion. Increasing
+\(C\) again gives arbitrary fixed inverse powers for the tails.
+For fields carrying the high source we retain the factor
+\(\Gamma\) in every tail bound. Indeed \(\xi,E,Z\) have strip
+size \(O(P^2\Gamma)\) by the relative Wiener bound and bounded
+slow slopes. The high force on the lift has supremum
+\(O(\Gamma)\) by reality, the strip slope bound and its
+physical budget. The flux identity gives polynomial bounds
+times \(\Gamma\) also for \(S,\mathcal R\). Products containing such
+a factor, fixed derivatives and inversions still have bounds
+\(O(P^{C_1}\Gamma)\) on smaller strips, so their discarded tails
+are \(O(P^{-A_0}\Gamma)\) for each prescribed \(A_0\).
+
+On retained lattice indices \(nU\ne0\), one inverse costs
+\(O(P/|n|)\). For off-lattice indices the square sum of the
+inverse weights in any \(U\)-block is \(O(U^2)\). In fact
+writing \(j=nU+kV\), where \(V\) is the predecessor of \(U\)
+and \(|k|\le U/2\), gives \(d_j\gtrsim |k|/U\) for \(k\ne0\).
+The rational approximation error on this range is
+\(O(J/(UP))=o(1/U)\). Thus the full \(L^2\)-to-Wiener inverse
+cost is \(O(P)\), and for its off-lattice part we have the
+more precise bound on the retained frequencies
+\begin{equation}
+ \|\Pi_J D_\pm^{-1}(1-\mathcal P_U)g\|_{\mathcal A_D^j}
+       \lesssim U\|g\|_{C_D^{j+1}} .
+ \label{eq:paper-fast-off-inverse}
+\end{equation}
+Here \(\mathcal A_D^j\) uses the weights \((1+|\ell|/U)^j\)
+at physical frequency \(\ell\).
+Cauchy--Schwarz inserts \((1+|\ell|/U)^{-1}\) on the inverse
+side. The square sum over the blocks is then \(O(U^2)\),
+and Parseval bounds the other factor by \(C\|g\|_{C_D^{j+1}}\).
+For the actual analytic inputs the discarded terms have size
+\(O(P^{-A_0})\) for any prescribed fixed \(A_0\), taking the
+constant in \(J\) sufficiently large.
+Without a derivative on the input the off-lattice
+\(L^2\)-to-Wiener cost through \(J\) is \(O(U\sqrt{1+J/U})\).
+
+An initial \(L^\infty\) bound for \(E\) from its
+\(L^2\) bound and \(J\) is \(O(\sqrt J\,P\Gamma)\), which
+is \(P^{-1.1499+o(1)}\) or smaller. Consequently
+\[
+ \|\mathcal R\|_2
+ \lesssim P^{.0484}\sqrt J\,P^2\Gamma^2
+ \lesssim \Gamma P^{-.1015+o(1)}.
+\]
+In particular the comparison is uniform as \(t\) decreases.
+The full inverse gives \(\|Z\|_{\mathcal A}\lesssim P\Gamma\),
+with the mean controlled by \(\|Z\|_2\).
+Also \(C^{-1}\) is bounded in Wiener norm by the slow strip
+and the relative Wiener smallness. This proves
+\(\|E\|_{\mathcal A}+\|Z\|_{\mathcal A}\lesssim P\Gamma\).
+
+\subsection{Scaled derivatives and the phase decomposition}
+
+The Taylor coefficients of \(\mathcal R\) have \(C_D^5\)
+norm \(O(P^{.0484})\), by the slow strip and the \(C_D^5\)
+estimate on \(\xi\). The scaled product inequality gives
+\(\|\mathcal R\|_{C_D^5}\lesssim
+P^{.0484}\|E\|_\infty\|E\|_{C_D^5}\).
+For example, the product estimate follows by interpolation between
+the zeroth and fifth derivatives on the real line in the variable
+\(Ux\), applied to the periodic extensions. Its constants are
+independent of the rescaled period.
+For a unit force coefficient at \(\ell\), the composition
+with \(h\) costs \(C(1+|\ell|/U)^5\) in this norm, so
+\(\|S\|_{C_D^5}\lesssim\Gamma\) by the high force budget.
+Bernstein's inequality at the common Fourier cutoff for \(\xi\) bounds its
+sixth scaled derivative by
+\(P^2\Gamma(J/U)\lesssim P^{-.2949499+o(1)}\).
+In differentiating \(C^{-1}\) this sixth derivative comes
+with a factor \(A'\), and all lower nonzero derivatives
+of the arguments are \(O(U^{-1})\). Therefore
+\(\|C^{-1}\|_{C_D^6}\lesssim1\).
+Apply the full inverse in \eqref{eq:paper-fast-flux} through
+five scaled derivatives and use \(E=C^{-1}Z\).
+The coefficient \(CP^{1+.0484}\|E\|_\infty=o(1)\) absorbs,
+proving
+\[
+ \|S+\mathcal R\|_{C_D^5}\lesssim\Gamma,\qquad
+ \|Z\|_{C_D^5}+\|E\|_{C_D^5}\lesssim P\Gamma .
+\]
+To take a sixth derivative of the lattice part of \(Z\),
+write \(\delta_U=U\omega-p_U\), so \(|\delta_U|\asymp P^{-1}\).
+The multiplier of \(D D_-^{-1}\) on \(nU\ne0\) is
+\(\delta_U^{-1}+O(|n|)\) on the retained range.
+For the constant multiplier first take the full lattice average
+of \(D^5(S+\mathcal R)\) and then subtract its negligible tail.
+Its operator cost on this input is \(O(P)\) in supremum norm.
+The remainder on the retained frequencies costs
+\(O((J/U)^{3/2})=o(P)\) by Cauchy--Schwarz. The same use of the
+full lattice average applies to \(D^6 E\) below.
+For the off-lattice sixth derivative the truncated inverse
+and an extra \(J/U\) cost \(P^{.815+o(1)}=o(P)\).
+In this step the sixth derivative is placed on the inverse
+symbol rather than on \(S+\mathcal R\), whose controlled
+source norm has only five scaled derivatives. In particular
+it is not necessary to charge the high force a sixth
+weighted moment.
+This extends the \(Z,E\) bound to \(C_D^6\).
+Apply the same lattice multiplier calculation to
+\(D D_+^{-1}\) in \(D_+v=\mathcal P_U E\).
+The mean of \(v\) is bounded by \(\|\xi\|_\infty\).
+We obtain the seven-derivative bound
+\begin{equation}
+                 \|v\|_{C_D^7}\lesssim P^2\Gamma
+                                \lesssim P^{-.5049499}.
+ \label{eq:paper-fast-jet}
+\end{equation}
+
+\begin{proposition}
+There are real functions \(I_t(X,z)\), periodic in both
+arguments, and \(I_d(x)\), periodic on the physical
+circle, such that
+\begin{equation}
+ h(x)=h_s(x+v(x))+I_t(x,Ux)+I_d(x)+O_\infty(P^{-2.18}).
+ \label{eq:paper-fast-transfer}
+\end{equation}
+The derivatives needed for the transmitted contribution
+satisfy
+\begin{equation}
+ \begin{aligned}
+ \|\partial_X I_t\|_{\mathcal A}&\lesssim P^{-1.28},&
+ \|\partial_z I_t\|_{\mathcal A}&\lesssim P^{-1.30},\\
+ \|(I_t(x,Ux))'\|_\infty&\lesssim P^{-.8},&
+ \|(I_t(x,Ux))''\|_\infty&\lesssim1.
+ \end{aligned}
+ \label{eq:paper-fast-it}
+\end{equation}
+The physical contribution satisfies
+\begin{equation}
+ \|I_d\|_{C_D^3}\lesssim U^2\Gamma,\qquad
+ \|I_d'\|_\infty\lesssim U^3\Gamma .
+ \label{eq:paper-fast-id}
+\end{equation}
+If \(\theta\in U^{-1}\mathbb Z\) obeys
+\(|\theta|\lesssim P^{-.1205}\),
+\(|\ell|\lesssim P^{.26}\) and
+\(\|\theta-\ell\omega\|_{\mathbb R/\mathbb Z}
+ \lesssim P^{.26-1.5}\) for an integer \(\ell\), then
+\begin{equation}
+              L\|I_d(\cdot+\theta)-I_d\|_\infty
+                               \lesssim P^{-.06}
+ \label{eq:paper-fast-id-orbit}
+\end{equation}
+throughout the active carrier window.
+\end{proposition}
+
+\begin{proof}
+Write \(Z_\parallel=\mathcal P_U Z\) and \(Z_\perp=Z-Z_\parallel\).
+Define the physical off-lattice contribution exactly by
+\[
+ E_d=D_+^{-1}(1-\mathcal P_U)[C^{-1} Z_\perp],
+ \qquad I_d=A(x+v)E_d.
+\]
+There is no approximate replacement of the source or of
+\(C^{-1}\) here. From \eqref{eq:paper-fast-off-inverse}
+with four scaled derivatives and
+\(\|S+\mathcal R\|_{C_D^5}\lesssim\Gamma\), we have
+\(\|Z_\perp\|_{C_D^4}\lesssim U\Gamma\).
+The exact identity \(D_+E_d=(1-\mathcal P_U)[C^{-1}Z_\perp]\)
+then has \(C_D^4\) norm \(O(U\Gamma)\).
+A second application of \eqref{eq:paper-fast-off-inverse}
+gives \(E_d=O(U^2\Gamma)\) in \(C_D^3\).
+The scaled derivatives of the prefactor \(A(x+v)\) are
+bounded, which proves \eqref{eq:paper-fast-id}.
+For \eqref{eq:paper-fast-id-orbit}, telescope the increments
+of \(E_d\) along \(\ell\omega\) using
+\(\|D_+E_d\|_\infty\lesssim U\Gamma\).
+The discrepancy in \(\theta\) costs
+\(O(P^{.26-1.5}U^3\Gamma)\).
+The prefactor changes by \(O(P^{.0484}|\theta|)\)
+because \(v(x+\theta)=v(x)\).
+For clarity, after multiplication by \(L\le L_*\) the
+three exponents, for telescoping, the angle discrepancy,
+and the prefactor variation, respectively, are bounded by
+\[
+ \begin{aligned}
+ \alpha+.0008+.26-2.0049499&<-.2295,\\
+ \alpha+.0008+.26-1.5-1.0049499&<-.7295,\\
+ \alpha+.0008+.0484-.1205-1.5049499&<-.0616 .
+ \end{aligned}
+\]
+This bound applies at either end of a
+physical chord. Hence the contribution of \(I_d\) to the
+difference of that chord and its translate is bounded
+by twice the same quantity in phase units. This proves
+the claim without an angular expansion of \(I_d\).
+
+It remains to transfer the lattice flux through the low
+coefficient. Set \(a=(A T_\omega A)^{-1}\).
+For retained slow shifts \(0<|s|<U/4\) and \(|nU|\le J\),
+\(d_{s+nU}\asymp d_s\): the shift of the divisor is at most
+\(|n|d_U=P^{-.79+o(1)}=o(U^{-1})\), while \(d_s\gtrsim U^{-1}\).
+The final bounded-type stretch also gives \(d_s^{-1}\lesssim
+Q_-+|s|\). Hence
+\[
+ \sum_{s\ne0}\frac{|a_s|}{d_s}\lesssim
+       Q_-\|a-1\|_{\mathcal A}+\|a'\|_{\mathcal A}
+       \lesssim P^{.168},\qquad
+ \sum_{s\ne0}\frac{|s a_s|}{d_s}\lesssim
+       Q_-\|a'\|_{\mathcal A}+\|a''\|_{\mathcal A}
+       \lesssim P^{.217}.
+\]
+Here the sums are over \(|s|<U/4\). The other coefficients
+are negligible on the slow strip. These bounds use
+\eqref{eq:paper-fast-slow} and \(Q_-\lesssim P^{101/602}\).
+
+First compare \(\eta_\perp-E_d\) to
+\(D_+^{-1}(1-\mathcal P_U)(a Z_\parallel)\).
+The latter costs \(P^{.168}\|Z_\parallel\|_{\mathcal A}\),
+because each fixed nonzero slow shift uses only its own
+divisor and the zero shift is projected out.
+For the error use
+\(\|C^{-1}-a\|_\infty\lesssim P^{.0484}\|\xi\|_\infty\),
+then \(\|Z_\parallel\|_2\lesssim P\Gamma\) and the
+off-lattice \(L^2\)-to-Wiener inverse through \(J\).
+This error costs at most
+\(P^{.605+.0484-.5049499-1.5049499+o(1)}
+ =P^{-1.3564998+o(1)}\).
+The low coefficient term costs \(O(P^{.168}P\Gamma)\)
+and \(E_d\) costs \(O(U^2\Gamma)\). This proves the
+preliminary bound \(\|\eta_\perp\|_\infty\lesssim P^{-1.336}\).
+Now compare the edge endpoints instead with those
+of \(a(x+v(x))\). Their argument discrepancies are
+bounded by \(\|\eta_\perp\|_\infty+\|D_+v\|_\infty\).
+The improved coefficient difference is at most
+\(C P^{.0484}(P^{-1.336}+P\Gamma)\).
+The same product and inverse give an error bounded
+by \(P^{.605+.0484-1.336-1.5049499+o(1)}
+=P^{-2.1875499+o(1)}\). In particular, with
+\[
+ T=D_+^{-1}(1-\mathcal P_U)[a(x+v(x))Z_\parallel(x)]
+\]
+we have \(\eta_\perp=T+E_d+O_\infty(P^{-2.18})\).
+The flux mean is retained in \(Z_\parallel\) throughout.
+
+To lift \(T\), let \(v_*(z)=v(z/U)\) and
+\(Z_*(z)=Z_\parallel(z/U)\). For each nonzero retained
+\(s\), expand \(e_s(v_*(z))Z_*(z)\) in \(z\).
+For \(|nU|\le J\) multiply the coefficient at \(n\) by the inverse forward symbol
+at the physical index \(s+nU\), and multiply the
+result by \(a_s e_s(X)\). Summing gives a two-variable
+function \(T_*(X,z)\) whose physical evaluation agrees
+with \(T\) up to arbitrarily small fixed powers.
+Here the sum is restricted to \(0<|s|<U/4\). The zeroth
+coefficient was removed by \(1-\mathcal P_U\). The remaining
+slow coefficient tail is negligible even after composition since
+\(H\|v\|_{\mathcal A}=o(1)\).
+The fast tail is negligible on the common smaller
+strip. For each retained \(s\), the first several
+\(z\)-derivatives of \(e_s(v_*)\) are bounded by
+\eqref{eq:paper-fast-jet} and \(|s|\lesssim U\).
+For \(j\le2\) the sum of the absolute Fourier
+coefficients with \(j\) fast derivative weights is
+bounded by its \(C^{j+1}\) norm, times a fixed
+Cauchy--Schwarz constant. Consequently
+\(\partial_z^j T_*\) costs at most \(P^{.168}P\Gamma\).
+With one \(X\)-derivative the bound is \(P^{.217}P\Gamma\),
+still with up to two \(z\)-derivatives, since the two
+weights act on the independent indices. A second
+\(X\)-derivative can simply pay \(O(U)\) for one extra
+slow weight. In physical coordinates, the largest term
+in the first derivative is \(U P^{.168}P\Gamma\). In
+the second derivative it is \(U^2P^{.168}P\Gamma\).
+Both bounds hold before restricting the carrier output. Multiply by \(A(X+v_*(z))\)
+to define \(I_t\). The same strip and lattice composition
+bounds apply to this factor, and its real derivatives
+are controlled by \eqref{eq:paper-fast-slow}.
+These estimates yield \eqref{eq:paper-fast-it},
+using \(\partial_X+U\partial_z\) on physical evaluation.
+The construction preserves reality by conjugation.
+
+Finally expand \(h_s(x+v+\eta_\perp)\) at \(x+v\).
+Its quadratic error is bounded by
+\(C P^{.0484}\|\eta_\perp\|_\infty^2\) and is smaller than
+\(P^{-2.18}\). This proves \eqref{eq:paper-fast-transfer}.
+All model terms are analytic and polynomially bounded on
+a common smaller strip, so the displayed remainder also
+has negligible tails past \(J'=C'M(\log P)^2\), choosing \(C'\)
+after the truncations in the construction of \(T_*\). For the central band we estimate
+the remainder directly. There are \(O(L/P)\) rows, and each Fourier coefficient
+of the phase error is at most \(C L P^{-2.18}\).
+Their sum is \(O(P^{-.14})\), uniformly in the carrier window.
+\end{proof}
+
+
+By \eqref{eq:paper-fast-transfer} and the common-strip cutoff,
+the phase remainder has physical \(j\)-th derivative of size at
+most \(P^{-2.18+o(1)}(J')^j\) for \(j=1,2\), by Bernstein.
+In particular the true lift and \(h_s(\mathrm{Id}+v)\) have slopes
+differing by \(O(P^{-.8})\) and curvatures differing by \(O(1)\).
+The lattice term \(v''\) determines the sign and size of the high
+curvature on buffered arcs, since
+\[
+ (h_s(\mathrm{Id}+v))''
+     =A(x+v)v''+A'(x+v)(1+v')^2
+\]
+and the last term is \(O(P^{.0484})\).\par

@@ -1,0 +1,262 @@
+{
+  "scope": "Static TeX structure and fixed-radius interfaces, with selected exact rational checks.",
+  "entry": "fixed-radius/paired-recovery.tex",
+  "script_sha256": "3ddc8be6807712410278b2642138433c80d3069ef69a33eff4de5e573997b6e1",
+  "structure_auditor_sha256": "1d321e287fd4c3e391053796a6d93e3a6005e44f4d0fdf74cda2241fdf1d628a",
+  "passed": true,
+  "assembled_sources_sha256": "ae0756cc3cb0e7f00f1e9c672d98e10336b6d3449a83d479dc6291a7fbeefc97",
+  "source_order": [
+    "paired-recovery.tex",
+    "analytic-columns.tex",
+    "fast-reduction.tex",
+    "cell-correlations.tex",
+    "rational-selection.tex",
+    "rotation-and-variation.tex",
+    "signed-cells.tex",
+    "exponent-ledger.tex"
+  ],
+  "sources": {
+    "paired-recovery.tex": {
+      "sha256": "748443493c344a0c8f4ab569b951223e7d4c6871fb531cf4c47ecdb836b4c8b7",
+      "bytes": 7113
+    },
+    "analytic-columns.tex": {
+      "sha256": "892ab08acd8285525b1a2be8da633f3786a270852d1aaad8439ac4fc4852245d",
+      "bytes": 25759
+    },
+    "fast-reduction.tex": {
+      "sha256": "bcc478dece6e5ed060f9d95ed38f9bf003f1e82502533c43210c3f8c64be0402",
+      "bytes": 19987
+    },
+    "cell-correlations.tex": {
+      "sha256": "ce48c9b61ee7636dd7a4cb5f1707e9ea3332bcc740379baf8ee91a0bcfd00ec4",
+      "bytes": 8442
+    },
+    "rational-selection.tex": {
+      "sha256": "b81e518ade0a1d1c70a4c6249163ee7c393b996897b4c2a7f989abd3e9d53152",
+      "bytes": 10890
+    },
+    "rotation-and-variation.tex": {
+      "sha256": "be0dd83090d07c33cc42372d3e13415ba08a6344fea3266e893d9fd95e5cdad6",
+      "bytes": 4622
+    },
+    "signed-cells.tex": {
+      "sha256": "d8cec6f774d727d395f3ca719c5b5e1d765abf06478dd88ac93f0651f252bde8",
+      "bytes": 11891
+    },
+    "exponent-ledger.tex": {
+      "sha256": "7369603b5f61b6f2ccdc34a39510533ccb142e03c4a83a3ddb0ea5cff50f00ba",
+      "bytes": 2896
+    }
+  },
+  "input_edges": [
+    {
+      "from": "paired-recovery.tex:157",
+      "to": "analytic-columns.tex"
+    },
+    {
+      "from": "paired-recovery.tex:158",
+      "to": "fast-reduction.tex"
+    },
+    {
+      "from": "paired-recovery.tex:159",
+      "to": "cell-correlations.tex"
+    },
+    {
+      "from": "paired-recovery.tex:160",
+      "to": "rational-selection.tex"
+    },
+    {
+      "from": "paired-recovery.tex:161",
+      "to": "rotation-and-variation.tex"
+    },
+    {
+      "from": "paired-recovery.tex:162",
+      "to": "signed-cells.tex"
+    },
+    {
+      "from": "paired-recovery.tex:163",
+      "to": "exponent-ledger.tex"
+    }
+  ],
+  "local_assets": {},
+  "packages": [
+    "amsmath",
+    "amssymb",
+    "amsthm",
+    "geometry",
+    "hyperref"
+  ],
+  "label_count": 51,
+  "reference_count": 85,
+  "declaration_count": 8,
+  "checks": {
+    "chapter_order": {
+      "passed": true,
+      "direct": [
+        "analytic-columns.tex",
+        "fast-reduction.tex",
+        "cell-correlations.tex",
+        "rational-selection.tex",
+        "rotation-and-variation.tex",
+        "signed-cells.tex",
+        "exponent-ledger.tex"
+      ],
+      "expected": [
+        "analytic-columns.tex",
+        "fast-reduction.tex",
+        "cell-correlations.tex",
+        "rational-selection.tex",
+        "rotation-and-variation.tex",
+        "signed-cells.tex",
+        "exponent-ledger.tex"
+      ]
+    },
+    "interface_labels": {
+      "passed": true,
+      "mismatches": []
+    },
+    "model_and_order": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "observation_and_minimax": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "fixed_rotation": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "balance_and_window": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "analytic_range_and_divisors": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "analytic_frozen_window": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "upper_and_lower_recovery": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "fast_projection_interface": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "carrier_dependent_lag_scale": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "class_boundaries": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "lag_powers": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "variable_domain": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "fast_beta": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "allowance": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "mask_rate": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "near_return_branches": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "distance_saving": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "cutoff_and_fixed_radius": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "minimax_rate_and_tail_weights": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "physical_estimator_and_residual": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "frozen_force_and_window": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "central_zero_residue_column": {
+      "passed": true,
+      "missing_anchors": []
+    },
+    "crossing_exponent": {
+      "passed": true,
+      "value": "26543/2500",
+      "expected": "26543/2500"
+    },
+    "balance_scale": {
+      "passed": true,
+      "value": "-12943/2500",
+      "expected": "-12943/2500"
+    },
+    "historical_radius_example": {
+      "passed": true,
+      "value": "-12953/2500",
+      "expected": "-12953/2500"
+    },
+    "past_denominator_bound": {
+      "passed": true,
+      "value": "101/602",
+      "expected": "101/602"
+    },
+    "fast_source_scale": {
+      "passed": true,
+      "value": "25049499/10000000",
+      "expected": "25049499/10000000"
+    },
+    "prefix_inverse_bound": {
+      "passed": true,
+      "value": "-15571/10000",
+      "expected": "-15571/10000"
+    },
+    "lag_enlargement": {
+      "passed": true,
+      "margin": "29/35050000"
+    },
+    "exterior_window": {
+      "passed": true,
+      "margin": "73327/175250000"
+    },
+    "freezing_error": {
+      "passed": true,
+      "margin": "73/3505000"
+    },
+    "freezing_residue_error": {
+      "passed": true,
+      "margin": "219/7010000"
+    },
+    "mixed_residue_error": {
+      "passed": true,
+      "margin": "219/7010000"
+    }
+  },
+  "issues": [],
+  "start_utc": "2026-12-25T09:18:23.799060+00:00",
+  "end_utc": "2026-12-25T09:18:23.882896+00:00",
+  "elapsed_seconds": 0.08359129997552373
+}

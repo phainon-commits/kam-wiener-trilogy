@@ -1,0 +1,302 @@
+\section{Cancellation for a fixed reduced fraction}
+\label{sec:paper-signed}
+
+We now exploit the sign of the correlation. The first average left
+the sum over cell indices intact inside each absolute value. A
+second average will allow us to estimate that sum using a monotone
+quantity, even when the phase derivative itself is not monotone.
+
+Fix the fast position $z$, a group $\gamma,\sigma$, a reduced
+fraction $r_0=j_0/q$ and one allowed multiple $\nu$ of $q$.
+Take an interval $I$ in \eqref{eq:paper-allowance} after its possible
+shortening. Use the original length in $H_I=\ell_I+P^{-v_c}$. In the following
+sums the chosen block is kept fixed. In particular any cuts at a
+class endpoint are made before taking the second average.
+The shift $s$ is determined. If $u+s$ is off the arc the term
+vanishes. Otherwise let $a_n$ be the fine cutoff times the remaining
+phase
+\[
+ e\big(f_n+L[I_d(X+u+\tau+s)-I_d(X+u)]\big),
+\]
+extended by zero off $I$. The omitted arc factors are bounded
+and independent of $n$. Our target is
+\begin{equation}\label{eq:paper-one}
+        U^{-1}\left|\sum_n a_n\right|\lesssim H_I P^{-s_0},
+        \qquad s_0=w-\gamma+.00020 .
+\end{equation}
+A larger denominator requires less cancellation in this estimate.
+
+\subsection{A second average along near returns}
+Use the exponents
+\begin{align*}
+ m_0&=2s_0+.0001,\\
+ v_0&=\max\{v_c,\ l_++\sigma-\beta+2s_0+.00035,
+                      \ l_++3\sigma-.5+4s_0+.00035\},\\
+ q_1&=\max(.2654-v_0,v_0+m_0),\qquad p=(\beta+q_1)/2.01 .
+\end{align*}
+Section~\ref{sec:paper-powers} verifies in particular
+\begin{equation}\label{eq:paper-key}
+ \begin{split}
+ 3\sigma-v_0+\beta-p-m_0&>.0026,\qquad
+ l+3\sigma-v_0-m_0-p>.110,\\
+ .36-\mu+2\sigma-v_0-m_0&>.032,\qquad
+                   .5-r_\chi-4s_0>.0075 .
+ \end{split}
+\end{equation}
+
+Put $R_0=\lfloor P^{m_0}\rfloor$ and $S=P^{v_0+m_0}$. For
+$0\le i<R_0$, choose integers $l_i$, take $J_i$ to be the
+centered representative of $l_i p_U\bmod U$, and set
+$\theta_i=J_i/U$. We will use the following properties
+\begin{equation}\label{eq:paper-return}
+ \begin{split}
+ &|l_i|\lesssim P^{q_1},\qquad |\theta_i|\lesssim P^{-v_0},
+ \qquad \|\theta_i-l_i\omega\|\lesssim P^{q_1-1.5},\\
+ &|\theta_i-\theta_j|\asymp |i-j|/S\qquad(i\ne j).
+ \end{split}
+\end{equation}
+Take consecutive convergent denominators $d'<S\le d''$.
+If $d''>2S$, the step must be an earlier jump, since
+$S\ll U$ by a fixed power and every ordinary step has ratio at
+most two. Thus $d'd''\lesssim P^{.2654}$. Take
+$l_i=i\lceil d''/S\rceil d'$. The orbit points have a common
+signed spacing of size $\asymp 1/S$ modulo one, and
+$|l_i|\lesssim P^{.2654-v_0}$.
+If $S\le d''\le2S$, let $p''$ be the corresponding numerator
+and choose $0\le l_i<d''$ by $l_i p''\equiv4i\bmod d''$.
+Then $l_i\omega$ is within $1/d''$ of $4i/d''$ modulo one.
+In both cases the points stay within $O(P^{-v_0})$ of zero and
+the spacing comparisons hold for their centered representatives.
+Passing to $\theta_i$ costs $O(P^{q_1-1.5})=o(1/S)$ by
+$|\omega-p_U/U|<1/(UP)$ and $q_1<.237$.
+This proves \eqref{eq:paper-return}.
+
+Average the sum in \eqref{eq:paper-one} over the translates
+$a_{n+J_i}$ on the entire integer line. Their union of supports
+has at most $CUH_I$ points. Cauchy--Schwarz and expansion give
+\[
+ \left|U^{-1}\sum_n a_n\right|^2
+ \lesssim H_I\left(\frac{H_I}{R_0}
+       +\frac1{R_0^2}\sum_{i\ne j}U^{-1}
+           \left|\sum_n a_{n+J_i-J_j}\overline{a_n}\right|\right).
+\]
+For an off-diagonal pair put $\theta=\theta_i-\theta_j$.
+Both ends of the chord shift by the same $\theta$.
+By \eqref{eq:paper-fast-id-orbit}, removing the two $I_d$
+increments costs $O(H_I P^{-.06})$ after division by $U$.
+
+Group the pairs dyadically by $|i-j|\asymp P^{m_0-\zeta}$,
+with $0\le\zeta\le m_0$. Their fraction among the $R_0^2$
+ordered pairs is $O(P^{-\zeta})$ and
+$|\theta|\asymp P^{-v_0-\zeta}$. It suffices to bound the
+normalized pure phase sum of each such pair by
+\begin{equation}\label{eq:paper-by-distance}
+                 O(H_I P^{-m_0+\zeta+o(1)}).
+\end{equation}
+This retains the distribution of distances. Using the shortest
+distance for every pair would lose a power in the next step.
+
+\subsection{Counting places of rapid change}
+Work on the overlap $X,X+\theta\in I$ in physical coordinates,
+putting $\Delta=T_\theta-1$. The arguments $x=X+\psi(u)$ and
+$x+\theta$ have the same fixed chord length $\delta$.
+On the joint support of the fine weights,
+$|\Delta\overline b|\lesssim\eta$. We first restrict the derivative
+of this difference, preserving local counts on short intervals.
+
+Take the true input truncation $R=P^p(\log P)^2$.
+For $k_1=0,1$, Lemma~\ref{lem:paper-rotation}, followed by the
+chord average, bounds the contribution to
+$\partial^{k_1}\Delta\overline b$ of the high shells with rotation
+shift $(l_i-l_j)\omega$ by
+\[
+ CP^{q_1}R^{k_1+3-r}\log^2 P\lesssim P^{k_1p-\beta}.
+\]
+The logarithmic factor in $R$ suffices even at $k_1=1$,
+since $4-r=-1.01$.
+Changing that shift to $\theta$ costs at most $CP^{q_1-1.5}$
+times $P^{.14}$ or $P^{.496}$ respectively. Here we use
+\eqref{eq:paper-fast-slow} for both lifts, hence also for
+$b'$ and $b''$. These errors are smaller.
+Truncate the low part $\Delta\overline b_R$ to degree
+$O(R\log^2 P)$ by the strip, with negligible error. The local
+Taylor construction of Section~\ref{sec:paper-regularity}
+gives ordinary polynomials $T$ on a partition with
+\[
+ O((1+\ell_I P^p)P^{o(1)})\ \text{pieces},\qquad
+ |\Delta\overline b-T|\lesssim\eta,\quad
+ |(\Delta\overline b)'-T'|\lesssim P^p\eta .
+\]
+
+First drop $|T|>C_0\eta$ where the joint weight vanishes for a
+sufficiently large fixed $C_0$. Within the remaining range discard
+$|T'|>P^\lambda$ with
+\[
+                 \lambda=-\beta+p+m_0-\zeta .
+\]
+Fixed-threshold tests and monotonicity cuts on these polynomials
+preserve the piece count up to logarithms. Each discarded piece
+has length $O(P^{-\beta-\lambda})$ and grid error $O(U^{-1})$.
+As $\beta+\lambda=p+m_0-\zeta$, $p>v_c$ and $p+m_0<.5$,
+the total normalized cost is $O(H_I P^{-m_0+\zeta+o(1)})$.
+Throughout each remaining component,
+\begin{equation}\label{eq:paper-pair}
+ |\Delta\overline b|\lesssim\eta,\qquad
+ |(\Delta\overline b)'|\lesssim P^\lambda=o(|B|^3|\theta|).
+\end{equation}
+Indeed $\lambda\ge p-\beta$ and
+$3\sigma-v_0-\zeta-\lambda=3\sigma-v_0+\beta-p-m_0>.0026$.
+This is where the fraction of close pairs offsets the smaller
+drift at shorter separations.
+
+\subsection{A monotone proxy for the phase increment}
+Introduce the logarithmic mean and its logarithmic derivative
+\[
+ C(x)=\int_0^1 A(x)^{1-t_1}A(x+\delta)^{t_1}\,dt_1,
+ \qquad c=C'/C .
+\]
+The exact identity $A(x+\delta)-A(x)=\delta C\overline b$
+holds even at coincidence of the endpoint slopes.
+Use the real interpolation of the cell index, with $\Phi(n)=
+f_{n+J_i-J_j}-f_n$, and let $\Lambda=L\delta/U\asymp\Lambda_0$.
+Then
+\begin{align}
+ G(x)&=\Lambda[B\Delta C+(T_\theta C)\Delta\overline b],
+       \nonumber\\
+ \Phi'(n)&=G(x)+\Lambda\Delta C(\overline b(x)-B).
+                                      \label{eq:paper-proxy}
+\end{align}
+The derivative on the left is in the cell index. Below, $G'$ is
+in the physical coordinate.
+
+By differentiation of the geometric interpolation,
+$c=\overline b+O(P^{.14}\delta)$. On the entire segment joining
+the compared points, the coarse interval in
+\eqref{eq:paper-allowance} and its collar give
+$c=B+o(|B|)$. Thus $\Delta C$ has sign $B\theta$ and size
+$\asymp |B\theta|$, since $C\asymp1$. Moreover, on a remaining
+component,
+\[
+ |\Delta c|\lesssim \eta+P^{.14}\delta=o(|B|^2|\theta|)
+\]
+by \eqref{eq:paper-key} and $\beta+2\sigma-v_0-m_0>0$.
+Using $\Delta C'=c\Delta C+(T_\theta C)\Delta c$ gives
+\[
+ \frac{G'}{\Lambda}
+  =Bc\Delta C+(T_\theta C)
+    \left[B\Delta c+(T_\theta c)\Delta\overline b+
+                (\Delta\overline b)'\right]
+  =(1+o(1))B^2\Delta C
+\]
+by \eqref{eq:paper-pair}. Consequently $G$ is monotone and
+\begin{equation}\label{eq:paper-speed}
+ |G'|\asymp V_1=\Lambda |B|^3|\theta|,\qquad
+ P^{p+.110}\lesssim V_1\lesssim U P^{-4s_0-.00035}.
+\end{equation}
+On the enlarged joint support where
+$|\overline b(x)-B|\lesssim\eta$, \eqref{eq:paper-proxy} gives
+\begin{equation}\label{eq:paper-accuracy}
+ |\Phi'(n)-G(x)|\lesssim \Lambda |B\theta|\eta
+                       \lesssim P^{-2s_0-.00035}.
+\end{equation}
+The upper bounds in these two displays are exactly the two
+extra constraints in the definition of $v_0$. The speed bound
+holds on a whole component even when the individual weights vanish.
+The accuracy bound is used only near their support.
+
+\subsection{The grid and both square roots}
+Set $\varepsilon=P^{-m_0}$. On the remaining components delete
+the points where $\|G\|_{\mathbb R/\mathbb Z}<2\varepsilon$.
+The number of possible integer neighborhoods is at most
+\[
+ O((1+\ell_I P^p)P^{o(1)}+\ell_I V_1).
+\]
+The normalized grid count for each neighborhood is bounded by
+$C(\varepsilon/V_1+1/U)$. Summing and applying
+\eqref{eq:paper-speed} gives a bound of $O(H_I P^{-m_0+o(1)})$,
+including rounding at each cut.
+All deletions are made on the real intervals before sampling.
+We split the sum between successive grid points in different
+remaining components, even if the deleted interval contains no
+grid point. Each cut costs at most two extra endpoints.
+
+Write $a(X)$ for the product of the two fine cutoffs on the
+overlap. By Lemma~\ref{lem:paper-variation} its total variation is
+$O((1+\ell_I P^{r_\chi})P^{o(1)})$. The same bound holds for
+a smooth weight equal to one on its support and vanishing outside
+a fixed enlargement of that support in the two cutoff variables.
+If a grid step starting in the support leaves the enlargement at
+any intermediate point, it uses at least unit continuous variation
+of this last weight. Split the sum there, charging one endpoint
+per side. For all other interior steps starting at $a(X)\ne0$,
+integration of \eqref{eq:paper-accuracy} and \eqref{eq:paper-speed}
+gives
+\[
+ e(\Phi(n+1))=e(\Phi(n))
+                  \{e(G(x))+O(P^{-2s_0-.00035})\}.
+\]
+This uses the true cell increment, even if the fine cutoff
+varies substantially within a cell.
+
+Sum by parts with weight $a(X)/(1-e(G(x)))$.
+The reciprocal has supremum $O(1/\varepsilon)$ and variation
+$O(1/\varepsilon)$ per period between deleted neighborhoods,
+by monotonicity and integration of the inverse square distance
+to an integer. Thus the normalized endpoint and variation costs are
+\[
+ \frac{CP^{o(1)}}{\varepsilon U}
+       (1+\ell_I P^{r_\chi}+\ell_I P^p+\ell_I V_1)
+                 \lesssim H_I P^{-m_0+o(1)}.
+\]
+Indeed $V_1/U\lesssim P^{-4s_0-.00035}$ and $2m_0=4s_0+.0002$,
+while $.5-r_\chi>4s_0+.0075$ and $v_c<p<r_\chi$.
+
+For the phase error use the mean size of the reciprocal.
+Let $K_I=O((1+\ell_I P^p)P^{o(1)})$ bound the number of
+components before deleting the integer neighborhoods.
+On each dyadic range $h_1\le\|G\|\le2h_1$, $h_1\gtrsim\varepsilon$,
+normalized grid count is at most
+$C(K_I+\ell_I V_1)(h_1/V_1+1/U)$ by the speed estimate.
+Consequently, over the retained points,
+\[
+ \frac1U\sum_n \frac1{|1-e(G(x))|}
+ \lesssim (K_I+\ell_I V_1)
+             \left(\frac{\log P}{V_1}+\frac1{\varepsilon U}\right)
+ \lesssim H_I\log P .
+\]
+Here $K_I/V_1\lesssim H_I$ by $V_1\gtrsim P^{p+.110}$,
+and $V_1/U\lesssim\varepsilon$. Thus the step errors contribute
+$O(H_I P^{-2s_0-.00035}\log P)$, which fits
+\eqref{eq:paper-by-distance}. This avoids applying the largest
+reciprocal at every point.
+
+Together with the deleted parts this proves
+\eqref{eq:paper-by-distance}. Weighting by the fraction
+$O(P^{-\zeta})$ and summing the $O(\log P)$ groups gives
+$O(H_I P^{-m_0+o(1)})$ for the averaged off-diagonal.
+As $m_0>2s_0$, taking the first square root proves
+\eqref{eq:paper-one}.
+
+At fixed $z,\gamma,\sigma$ each fraction permits at most $D/q$
+lags. Restoring the sums over the intervals and taking the lag
+average now costs at most
+\[
+ C P^{-s_0}\sum_{r_0}\frac{\mathcal H(r_0)}{q}
+       \lesssim P^{-s_0-\gamma}=P^{-w-.00020}.
+\]
+Here $s_0$ and the allowances in \eqref{eq:paper-allowance}
+are independent of the multiple, even though the fine cutoff and
+the choice of the second average can depend on it. At each $z$
+there is only one initial arc up to endpoints.
+Integrate over $z$, sum the logarithmically many dyadic groups
+and restore the discarded lags, labels and insertion errors.
+This proves \eqref{eq:paper-goal}. The diagonal $D^{-1}$ is
+smaller. Taking the second square root in \eqref{eq:paper-rows}
+gives $O(\sqrt y\,P^{-.00004})$ per layer plus the excluded-row
+error. Summing the layers gives a contribution at most
+$C\sqrt y\,P^{-.00004}\log P+O(P^{-.49})$. Since $\sqrt y\le 1+y$,
+this is absorbed in the error term of \eqref{eq:paper-central}.
+The low part and the two lift replacements were estimated in
+Sections~\ref{sec:paper-analytic} and \ref{sec:paper-cells}.
+Subject to the exponent checks below, this proves
+Lemma~\ref{lem:paper-central} and Theorem~\ref{thm:paper-main}.\par

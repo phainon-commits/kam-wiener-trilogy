@@ -1,0 +1,193 @@
+\section{The recovery problem}\label{sec:intro}
+
+Consider the exact twist map on $\T\times\R$, $\T=\R/\Z$, given by
+\[
+ y'=y+F(x),\qquad x'=x+y'\pmod 1.
+\]
+Its invariant circle of rotation number $\omega$ has a convenient
+parameterization $(h(x),h(x)-h(x-\omega))$. Here $h=\id+u$ and
+\begin{equation}\label{eq:eq}
+ \D u=F\circ h,\qquad \av u=0,\qquad
+ \D=T_\omega+T_{-\omega}-2I,\qquad T_a f(x)=f(x+a).
+\end{equation}
+Brackets denote integration over $\T$ with mass one.
+Our target is the periodic displacement $u(F)$ of the normalized lift.
+Recovering it recovers the vertical coordinate by a bounded difference.
+We ask for a worst case error when the observations consist of exact
+low Fourier coefficients of $F$. Both the number of coefficients
+and the size of the force will vary.
+
+Set $e(x)=\exp(2\pi\ii x)$, $e_j(x)=e(jx)$ and $d_j=|e(j\omega)-1|$.
+Write $A^v$ for the complex Wiener space with norm
+\[
+ \nm f_v=\sum_{j\in\Z}\max(1,|j|)^v|\widehat f(j)|,\qquad
+ \widehat f(j)=\av{f e_{-j}},
+\]
+and $X^v$ for its real subspace of mean zero. Throughout, we assume
+\begin{equation}\label{eq:ass}
+ \begin{gathered}
+ d_j\ge\gamma |j|^{-\tau}\quad (j\ne0),\qquad \tau\ge1,\quad \gamma>0,\\
+ r\ge2\tau+1,\qquad 0\le s\le r-2\tau,\qquad A=r-s .
+ \end{gathered}
+\end{equation}
+In particular $\omega$ is irrational. Unless otherwise stated,
+comparison constants and
+the small radius $t_0>0$ may depend on $\gamma,\tau,r,s$.
+We write $\lesssim$ for an inequality up to such a constant and
+$\asymp$ for two such inequalities. For $F$ in
+$\scrB(t)=\{F\in X^r:\nm F_r\le t\}$, $0<t\le t_0$,
+there is a unique normalized increasing lift, with $u(F)\in X^s$.
+We include a proof with estimates in Section~\ref{sec:lifts}.
+
+For an integer $N\ge0$ let $\Pi_N$ retain $|j|\le N$ and put $k=N+1$.
+Define the minimax error and the error of solving the truncated problem by
+\begin{equation}\label{eq:loss}
+ \begin{split}
+ J_N(t)&=\inf_{\mathcal A}\sup_{F\in\scrB(t)}
+               \nm{u(F)-\mathcal A(\Pi_NF)}_s,\\
+ B_N(t)&=\sup_{F\in\scrB(t)}
+               \nm{u(F)-u(\Pi_NF)}_s .
+ \end{split}
+\end{equation}
+The infimum allows all maps of the observed data into $X^s$.
+If $u$ were replaced by its linear approximation $\D^{-1}F$,
+both errors would be exactly $t\rho$, where
+\begin{equation}\label{eq:rho}
+ \rho=\rho_N=\sup_{j\ge k} j^{-A}d_j^{-2}.
+\end{equation}
+This follows by truncation and by testing the two signs of a single
+hidden cosine. For the nonlinear problem even uniform differentiability
+at zero would give only an additive $o(t)$ error. This may be much
+larger than $t\rho$.
+
+For a trigonometric polynomial $G=\Pi_NG$ in the ball, let
+$h_G=\id+u(G)$ and denote the variation at $G$ in a polynomial
+direction $H\in X^r$ by $\col_{h_G}H$. It is the unique mean-zero
+solution $v$ of
+\begin{equation}\label{eq:lin}
+    (\D-G'(h_G))v=H(h_G).
+\end{equation}
+Only finite-dimensional variations are used. The real pair
+\[
+             H_{L,\theta}(x)=L^{-r}\cos(2\pi Lx+\theta)
+\]
+has unit input norm. Define
+\begin{align}
+ b_t(G)&=1-\nm G_r/t,\nonumber\\
+ \Lambda_N(t)&=\sup_{G,L,\theta}
+      b_t(G)\nm{\col_{h_G}H_{L,\theta}}_s,\label{eq:lambda}
+\end{align}
+where $G=\Pi_NG\in\scrB(t)$, $L\ge k$ is an integer and
+$\theta\in\R$. In particular $\Lambda_N(t)\ge\rho$ by $G=0$.
+Let $P$ be the last convergent denominator of $\omega$ with $P\le8k$
+and $Q$ its successor. In listing denominators we keep only the
+last occurrence of $1$.
+
+\begin{theorem}[Uniform leading term]\label{th:uniform}
+Under \eqref{eq:ass}, uniformly in $N\ge0$ and $0<t\le t_0$,
+\begin{equation}\label{eq:main}
+ t\Lambda_N(t)-Ct^2\rho\ \le\ J_N(t)\ \le\ B_N(t)\
+                  \le\ t\Lambda_N(t)+Ct^2\rho .
+\end{equation}
+In these inequalities, with a possible change in $C$, one may replace
+$\Lambda_N(t)$ by the maximum of $\rho$ and the same
+supremum restricted to
+\[
+ k\le L\le C_*X t^{-1/(2A)},\qquad
+ X=\max\{k,(Q^2/\rho)^{1/A}\}.
+\]
+All statements remain valid if the allowed observations are restricted
+to any subset containing zero, with the same restriction on $G$ in
+\eqref{eq:lambda}.
+\end{theorem}
+
+Thus the truncation rule has relative excess $O(t)$ uniformly
+over all cutoffs. The two opposite perturbations of a common $G$
+in one hidden frequency suffice for the lower bound. Many observed
+frequencies may cooperate in $G$. The number of hidden frequencies is
+unrestricted in the upper bound. A difficulty peculiar to this direction
+is that an error $\epsilon$ in a lift can cause an order-one change
+in the phase $e(Lh)$ once $L\epsilon$ is large. The proof in
+Section~\ref{sec:uniform} isolates a single output frequency whenever
+a very high column improves on the linear tail. Proximity to a unit
+character then gives a quadratic saving at that frequency.
+
+Here is a second description that involves no variation of the lift.
+Set
+\begin{equation}\label{eq:projdef}
+ \begin{split}
+ G_A(L)&=(PQ)^2L^{-A-2},\\
+ S_L(G)&=\sum_{\substack{|i-L|\le L/10\\P\mid i}}
+                     |\widehat{e(Lh_G)}(i)|,\\
+ \pp_m&=\max\left\{\rho,\ 
+ \sup_{G,L} b_t(G)G_A(L)S_L(G)\right\}.
+ \end{split}
+\end{equation}
+Here $L$ is an integer in $[k,Q]$ and $G$ is as above, with at most $m$ nonzero
+positive Fourier indices. Use subscripts $\le m$ in \eqref{eq:loss}
+for the same restriction on the observations. We include $m=\infty$.
+
+\begin{theorem}[One residue class]\label{th:proj}
+Uniformly for $1\le m\le\infty$,
+\begin{equation}\label{eq:proj}
+             J_{\le m}(t)\asymp B_{\le m}(t)\asymp t\pp_m .
+\end{equation}
+\end{theorem}
+
+The remaining Fourier sum samples a single residue class modulo $P$.
+Its size depends on the earlier denominators of $\omega$.
+For $1\le q\le N$ use $J(q),B(q)$ when the only allowed observed
+frequency pair is $\pm q$. Put
+\begin{equation}\label{eq:HC}
+ \begin{gathered}
+ W_q=q^{-r}d_q^{-2},\qquad g_q=\gcd(q,P),\qquad
+ \gain(C)=\max\{\rho,G_A(k)\sqrt{tk C}/P\},\\
+ C_1=\max_{1\le q\le N} g_q^2 W_q,\qquad
+ C_2=\max_{1\le q\le P} q^2 W_q ,
+ \end{gathered}
+\end{equation}
+where an empty maximum is zero.
+
+\begin{theorem}[Arithmetic bounds]\label{th:gcd}
+For a prescribed observed frequency, for at most one observed frequency
+and for all observations, respectively, one has
+\begin{align}
+ J(q)&\asymp B(q)\asymp t\gain(g_q^2 W_q),\label{eq:singleton}\\
+ J_{\le1}(t)&\asymp B_{\le1}(t)\asymp t\gain(C_1),\label{eq:sparse}\\
+ t\gain(C_1)&\lesssim J_N(t)\le B_N(t)\lesssim t\gain(C_2).
+                                                        \label{eq:bounds}
+\end{align}
+Inside $\gain$ the two maxima may be restricted to convergent
+denominators $q$, with $d_q^{-2}$ replaced by $(q^+)^2$, where
+$q^+$ denotes the next denominator. This incurs at most constant factors.
+In particular for $r\ge2\tau+2$,
+\begin{equation}\label{eq:smooth}
+                 J_N(t)\asymp B_N(t)\asymp t\gain(1).
+\end{equation}
+\end{theorem}
+
+For example, there is a single rotation with isolated jumps
+$Q\asymp P^5$ for which, with $r=A=30$ and $k\asymp P^{5/2}$,
+the ratio $J_N(t)/(t\rho)$ has order $P^{1/8}$ at $t=P^{-1/4}$
+and tends to one at $t=P^{-70}$. We give details in
+Section~\ref{sec:tests}. Both regimes occur at the same cutoffs.
+
+\begin{theorem}[The linear law on a class]\label{th:class}
+Fix $\tau,r,s$ as in \eqref{eq:ass} and let
+$\eta=\min\{1,r-2\tau-1\}$. Every rotation satisfying
+\eqref{eq:ass} for some $\gamma>0$ obeys
+$J_N(t)\asymp t\rho_N$ uniformly in $N,t$ if and only if
+\begin{equation}\label{eq:class}
+                  (\tau-1-\eta)A\le2\eta .
+\end{equation}
+If the inequality fails, a single fixed rotation admits $N\to\infty$
+and $t\to0$ along which $J_N(t)/(t\rho_N)\to\infty$.
+\end{theorem}
+
+For $\tau=2$ and $s=0$ the threshold in this theorem is
+$r=2+\sqrt{14}$. The condition concerns the error of recovery
+at a varying cutoff. The existence range of the invariant circle
+in \eqref{eq:ass} already starts at $r=5$ for this class.
+Section~\ref{sec:tests} also gives tests for an individual rotation.
+Section~\ref{sec:effective} treats finite evaluation of the leading
+term and the role of the scalar tail at $A=2\tau$.\par

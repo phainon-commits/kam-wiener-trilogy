@@ -1,0 +1,182 @@
+\section{Why one hidden pair suffices}\label{sec:uniform}
+
+We prove Theorem~\ref{th:uniform}. A bound for the change of the
+lift gives a useful comparison up to a certain frequency. Beyond that
+frequency we compare absolute values at one Fourier index only.
+
+\subsection{The scale of the unknown displacement}
+For convergents $a/q$ we shall use the elementary inequalities
+\[
+ (q+q^+)^{-1}<\dist(q\omega,\Z)<(q^+)^{-1},\qquad
+ \dist(j\omega,\Z)\ge\dist(q\omega,\Z)\quad (1\le j<q^+)
+\]
+from best approximation \cite{khinchin}. In particular $q^+\lesssim q^\tau$.
+Recall $P\le8k<Q$. By \eqref{eq:spacing} and \eqref{eq:rho},
+\begin{equation}\label{eq:bud}
+ D(B)\lesssim\min\{B^{2\tau},Q^2+\rho B^A\},\qquad
+ \rho\gtrsim\max\{G_A(k),Q^{2-A}\}.
+\end{equation}
+For the first bound use $d_j^{-1}\lesssim Q$ below $k$.
+For the second use $Q$ and the first multiple $nP\ge k$,
+since $nP\le k+P\le9k$ and $d_{nP}\le n d_P$.
+Put
+\[
+ I_L^2=\min\{L^{2\tau},Q^2+\rho L^A\},\qquad
+ \epsilon=Q^2 k^{-r}+\rho k^{-s}.
+\]
+Thus \eqref{eq:prefix} holds with $M_L=I_L$, $b=A$.
+The scale $X$ of Theorem~\ref{th:uniform} satisfies
+\begin{equation}\label{eq:low}
+ X\lesssim Q,\qquad X\epsilon\lesssim1,\qquad
+                  Q^2 k^{1-A}\epsilon\lesssim\rho.
+\end{equation}
+Indeed $X\lesssim k(k/P)^{2/A}$ and $Q\lesssim P^\tau$, so
+$XQ^2k^{-r}\lesssim k^{1+2\tau-r}(P/k)^{2\tau-2/A}$.
+Both $\rho k^{1-s}$ and $Q^{2/A}\rho^{1-1/A}k^{-s}$ are
+$O(k^{1+2\tau-r})$, since $\rho\lesssim k^{2\tau-A}$.
+In the last inequality of \eqref{eq:low}, after division by $\rho$
+the two terms cost $C(Q/P)^2 k^{3-r}$ and $Q^2 k^{1-r}$
+using \eqref{eq:bud}. Both are bounded.
+
+Fix a sufficiently small $c>0$. For lifts of real polynomials of
+degree at most $L$ and norm at most $t$ we have
+\begin{align}
+ \nm{\col_h H_{L,\theta}}_{c/L,0}
+                    &\lesssim L^{-r}I_L^2,\label{eq:each}\\
+ \nm{(\col_h-\col_{\tilde h}) H_{L,\theta}}_s
+     &\lesssim L^{-A}I_L^2 L\nm{h-\tilde h}_{c/L,0}.\label{eq:cmp}
+\end{align}
+For \eqref{eq:each} start from \eqref{eq:slope}. The imaginary
+part of $h$ is $O(1/L)$, so $h'H_{L,\theta}(h)$ costs $C L^{-r}$
+in strip supremum norm. Use \eqref{eq:inv} twice in \eqref{eq:jac}.
+For \eqref{eq:cmp} the difference of the slopes and of the
+reciprocal multipliers costs $O(L\nm{h-\tilde h}_{c/L,0})$
+in the Wiener norm on a smaller strip. The difference of the sources
+costs this factor times $C L^{-r}$ in supremum norm by interpolation
+on the real segment of lifts. Subtract \eqref{eq:jac}, including
+both scalar terms, and use the last strip loss for the weight $s$.
+The undifferenced column has $A^s$ norm at most $C L^{-A}I_L^2$.
+
+\subsection{The lower inequality}
+For $G=\Pi_NG$ vary the force along $G+bH_{L,\theta}$,
+$|b|\le b_*=t-\nm G_r$. Integrating \eqref{eq:each} bounds the lift
+difference from $h_G$ by $C|b| L^{-r}I_L^2$ on width $c/L$.
+By \eqref{eq:cmp} the derivative then differs from its value at
+zero parameter by at most
+\begin{equation}\label{eq:single}
+                 C|b|L^{1-r-A} I_L^4\lesssim |b|\rho .
+\end{equation}
+If $\rho L^A\ge Q^2$, use $I_L^4\le2L^{2\tau}\rho L^A$.
+Otherwise use $4Q^4$ and \eqref{eq:low}. The two signs of $b_*$
+produce identical data. Any reconstruction makes an error at least
+half the distance between the two outputs, which is bounded below by
+\[
+       b_*\nm{\col_{h_G}H_{L,\theta}}_s-C b_*^2\rho .
+\]
+This proves the lower inequality after taking suprema.
+
+\subsection{Comparing columns along the unknown tail}
+Given $F$, keep $G=\Pi_NF$ fixed and add the remaining real pairs
+one at a time in increasing order of frequency. At any point of
+the segment adding the pair at $L$, write $h$ for the current lift.
+Then
+\begin{equation}\label{eq:distance}
+               \nm{h-h_G}_{c/L,0}\lesssim t\epsilon .
+\end{equation}
+Indeed on the earlier segment at $j\le L$, \eqref{eq:each} costs at
+most $C(Q^2j^{-r}+\rho j^{-s})$ per unit mass on width $c/j$.
+The sum of the segment lengths is at most $t-\nm G_r$.
+This use of the actual masses includes $s=0$. For $L\le C_2'X$
+with any fixed $C_2'$, \eqref{eq:cmp}, \eqref{eq:low} and
+\eqref{eq:distance} bound the change of the column by $Ct\rho$.
+
+Now let $L>C_2'X$, taking $C_2'$ sufficiently large. In this range
+$I_L^2\lesssim\rho L^A$. For $f=e(Lh)$ set
+\[
+       V(h)= L^{-A}\sum_{|i-L|\le L/2}
+                       (i/L)^s d_i^{-2}|\widehat f(i)|.
+\]
+Uniformly in $\theta$ we have
+\begin{equation}\label{eq:diag}
+          \left|\nm{\col_h H_{L,\theta}}_s-V(h)\right|\lesssim t\rho .
+\end{equation}
+Indeed replacing the source slope, the middle multiplier and the outer
+slope in \eqref{eq:jac} by one costs $Ct L^{-A}I_L^2$. The same
+estimate applies to the two scalar corrections since $z,w_0$ have
+zero mean. The remaining multiplier equals $-d_i^{-2}$ off zero.
+For the positive exponential the Fourier identity
+$(i-L)\widehat f(i)=L\widehat{(h'-1)f}(i)$ gives
+\begin{equation}\label{eq:parts}
+          |i-L|\,|\widehat f(i)|\lesssim tL\exp(-c'|i|/L).
+\end{equation}
+Use \eqref{eq:bud} and sum exponentially outside the indicated band.
+The negative exponential contributes the conjugate disjoint band.
+The two half weights add to one, proving \eqref{eq:diag}.
+
+\subsection{A dominant Fourier index}
+If $V(h)\le\rho$, no comparison is necessary. Otherwise there is
+an $i_0$ with
+\begin{equation}\label{eq:anchor}
+            |i_0-L|\le C_0tL,\qquad d_{i_0}^{-2}\ge c_1\rho L^A .
+\end{equation}
+The weights in $V$ sum to $O(\rho)$ by \eqref{eq:bud}. Outside
+the first interval in \eqref{eq:anchor} their contribution to $V$
+is at most $C\rho/C_0$ by \eqref{eq:parts}. Fix $C_0$ large.
+If all remaining weights were smaller than $C c_1\rho$, their
+$\ell^2$ norm would be at most $C'\sqrt{c_1}\rho$, contradicting
+$V(h)>\rho$ by $\nm f_{L^2}=1$ and sufficiently small $c_1$.
+
+Put $U=\max(X,2C_0tL)$ and $\xi=(X/L)^A$, so $U<L/2$ by our
+choices. For $U\le u\le L/2$,
+\begin{equation}\label{eq:others}
+          \sum_{\substack{|i-L|\le u\\i\ne i_0}}d_i^{-2}\lesssim\rho u^A .
+\end{equation}
+For $u\le c_2 L$ we have $D(2u)\lesssim\rho u^A$ since
+$Q^2\le\rho X^A$. Choose $c_2$ small enough that
+$d_{i_0}\le d_j/2$ for $0<|j|\le2u$ by \eqref{eq:anchor}.
+Then $d_i\ge d_{i-i_0}/2$ in the sum. For larger $u$ use
+$D(2L)$. The dyadic annuli between $U$ and $L/2$ therefore
+contribute at most $Ct\rho$ by \eqref{eq:parts} and $A>1$.
+This remains true for any other admissible lift at the same $L$.
+
+Except at $i_0$ the weights within $U$ sum to $O(\rho(\xi+t^A))$.
+The exceptional weight is at most $\rho(i_0/L)^r\le\rho(1+Ct)$,
+since $i_0\ge k$. With $p_0=|\widehat f(i_0)|$ this gives
+\begin{equation}\label{eq:mass}
+ 1<V(h)/\rho\le p_0+C\xi\sqrt{1-p_0^2}+Ct,\qquad
+                         1-p_0\lesssim \xi^2+t .
+\end{equation}
+For $\xi\le\sqrt t$ this already gives $V(h)\le\rho+Ct\rho$.
+
+For $\xi>\sqrt t$, put $f_0=e(Lh_G)$ and $\delta=\nm{f-f_0}_{L^2}$.
+Equations \eqref{eq:distance} and \eqref{eq:low} show
+\[
+        \delta\lesssim t L\epsilon,\qquad \xi\delta\lesssim t,
+                         \qquad\delta^2\lesssim t .
+\]
+Choose a unit character $v$ of frequency $i_0$ with phase such that
+$(f,v)_{L^2}=p_0$. Then
+\begin{align}
+ p_0-|\widehat f_0(i_0)|
+   &\le\Re(f-f_0,v)_{L^2}\nonumber\\
+   &\le \tfrac12\delta^2+\delta\sqrt{2-2p_0}\lesssim t .\label{eq:unit}
+\end{align}
+Here $\Re(f-f_0,f)_{L^2}=\delta^2/2$ since both functions have
+unit norm, and $\nm{v-f}_{L^2}^2=2-2p_0$. This one-sided estimate
+is essential when $L\epsilon$ is large. On the other indices within
+$U$, the change is at most $C\rho(\xi+t^A)\delta\lesssim t\rho$.
+Including the outer annuli gives $V(h)\le V(h_G)+Ct\rho$.
+
+Combining the cases, at every point of every segment we have
+\begin{equation}\label{eq:path}
+ \nm{\col_h H_{L,\theta}}_s
+     \le\max\{\rho,\nm{\col_{h_G} H_{L,\theta}}_s\}+Ct\rho .
+\end{equation}
+For $L>C_*Xt^{-1/(2A)}$ the bound is $\rho+Ct\rho$, including
+at $h=h_G$. Integrate \eqref{eq:path} with the same $G$ on every
+segment, use their total length $t\,b_t(G)$ as an upper bound, then
+pass to the limit by Proposition~\ref{prop:prefix}. The option $G=0$
+absorbs the term $\rho$. This proves Theorem~\ref{th:uniform},
+including the cutoff assertion. The maximum with $\rho$ is retained
+in \eqref{eq:path}. We make no claim of relative optimality on each
+individual fiber of the information map.

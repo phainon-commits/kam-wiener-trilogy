@@ -1,0 +1,145 @@
+\section{The response at a fixed rotation number}\label{sec:intro}
+
+An invariant circle of an integrable twist map persists under
+suitable small perturbations. How well does its formal expansion
+predict its position when the perturbation is allowed to range over
+a whole ball of finite regularity? A Taylor expansion along every
+trigonometric polynomial does not settle the question. At small
+radii a force with a frequency growing as the radius decreases can
+give a larger error than any fixed smooth direction. We compute
+this error for the horizontal parameterization, keeping the rotation
+number fixed. The arithmetic of the rotation enters through the
+full sequence of small divisors.
+
+\subsection{The equation and the norms}
+On $\T=\R/\Z$ consider the generalized standard map
+\[
+ y'=y+F(x),\qquad x'=x+y'\pmod{1}.
+\]
+The kick $F$ is real and of mean zero. Fix $\omega\in\R\setminus\mathbb Q$.
+An increasing degree-one lift $h=\id+u$ gives the parameterization
+$(h(x),h(x)-h(x-\omega))$ of an invariant graph carrying translation
+by $\omega$ if
+\begin{equation}\label{eq:invariance}
+ \D u=F\circ h,\qquad \av u=0,\qquad
+ \D=T_\omega+T_{-\omega}-2I .
+\end{equation}
+Here $T_a v(x)=v(x+a)$ and $\av v=\int_{\T}v(x)\dd x$ for a
+periodic function. The mean fixes the origin of the parameter.
+We study $F\mapsto u(F)$. We measure regularity in the force, so
+that passing to a periodic potential with derivative $F$ would
+increase the input index by one.
+
+Write $e_k(x)=\exp(2\pi\ii kx)$ and let $A^s$, $s\ge0$, denote the
+complex Wiener space with norm
+\[
+ \nm{v}_s=\sum_{k\in\Z}\max(1,|k|)^s|\widehat v(k)|.
+\]
+Its real subspace of mean zero is $X^s$. Let $\Pi_N$ retain
+$|k|\le N$. Put
+\begin{equation}\label{eq:arithmetic}
+ d_q=|\exp(2\pi\ii q\omega)-1|,\qquad
+ A=r-s,\qquad K_q=q^{-A}d_q^{-2},\qquad H_{n,q}=q^{n-1}K_q
+\end{equation}
+for $q\ge1$. We use $d_{-q}=d_q$. Unless uniformity is specified,
+constants may depend on the rotation number, the regularity indices
+and the fixed degrees. The comparison $\asymp$ is uniform in the
+small radius, the Fourier cutoff and the input in the indicated ball.
+The coefficient $P_j(f)$ is defined initially for trigonometric
+polynomials by substituting $F=\lambda f$ and
+$u=\sum_{j\ge1}\lambda^j P_j(f)$ into \eqref{eq:invariance}.
+Thus $P_1=\D^{-1}$ on mean-zero functions. There is no factorial
+in our definition of the coefficient.
+
+\subsection{Three results}
+A continuous homogeneous polynomial is the diagonal of a continuous
+symmetric multilinear map. Its norm $\nm{\cdot}_{\poly}$ is the
+supremum of the target norm on the unit ball. Compactness means
+relative compactness of the image of that ball.
+
+\begin{theorem}[Coefficients]\label{thm:coeff}
+For $r,s\ge0$ and every integer $n\ge1$, the polynomial $P_n$ has
+a bounded extension $X^r\to X^s$ if and only if
+\begin{equation}\label{eq:H}
+ \sup_{q\ge1}H_{n,q}<\infty .
+\end{equation}
+In that case
+\begin{equation}\label{eq:tails}
+ \nm{P_n-P_n\circ\Pi_N}_{\poly}
+ \asymp \sup_{q>N} H_{n,q}
+ \asymp \nm{(I-\Pi_N)P_n}_{\poly},\qquad N\ge1 .
+\end{equation}
+In particular, compactness is equivalent to $H_{n,q}\to0$.
+With $\tau=(A-n+1)/2$ and $\gamma=\inf_{q\ge1} q^\tau d_q>0$ one has
+$\tau\ge1$ and
+$\nm{P_n}_{\poly}\le C_{n,s,\tau}\gamma^{-2n}$.
+The exponent $2n$ is sharp for uniform estimates over rotations.
+\end{theorem}
+
+For bounded coefficients through order $n$, define
+\[
+ T_n(F)=\sum_{j=1}^n P_j(F),\qquad
+ R_n(t)=\sup_{F\in X^r,\ \nm F_r\le t}\nm{u(F)-T_n(F)}_s .
+\]
+To include first-order response and approximation of arbitrary prescribed
+degree we use a separate existence assumption when necessary,
+\begin{equation}\label{eq:exist}
+ d_q\ge\gamma_0 q^{-\tau_0}\quad(q\ge1),\quad
+ \tau_0\ge1,\quad \gamma_0>0,\quad r\ge 2\tau_0+1.
+\end{equation}
+For $n\ge2$, \eqref{eq:H} implies \eqref{eq:exist} with $\tau_0=\tau$.
+No additional arithmetic condition is then needed.
+
+\begin{theorem}[Taylor error at each radius]\label{thm:radius}
+Suppose \eqref{eq:H} holds for $n\ge1$, and assume \eqref{eq:exist}
+also when $n=1$. On a sufficiently small ball of $X^r$ there is a
+unique continuous normalized increasing solution of \eqref{eq:invariance}.
+It has $u\in X^s\cap C^1(\T)$ and $\inf h'>0$.
+For every sufficiently small $t>0$,
+\begin{equation}\label{eq:radius}
+ R_n(t)\asymp t^n D_n(t),\qquad
+ D_n(t)=\sup_{q\ge1}H_{n,q}\min\{1,tq\}.
+\end{equation}
+For each compact set $\mathcal C\subset X^r$,
+\begin{equation}\label{eq:rays}
+ \sup_{f\in\mathcal C}\nm{u(tf)-T_n(tf)}_s=o(t^n).
+\end{equation}
+The corresponding uniform Peano expansion on the unit ball holds
+if and only if $H_{n,q}\to0$.
+\end{theorem}
+
+This distinguishes two endpoint questions. For a rotation of bounded
+type, $n\ge2$ and $r=s+n+1$, the coefficient is bounded and the
+expansion holds in each fixed direction. The worst error on the
+whole ball is of order $t^n$. For instance the threshold for the
+cubic coefficient is $r=s+4$, with strict inequality required for
+a uniform cubic Peano expansion. These statements concern the
+integrable point. They imply no differentiability in a neighborhood
+of that point.
+
+A different question allows the approximating polynomial itself
+to depend on $t$. Let $\mathfrak P_m$ consist of all continuous
+real polynomials $X^r\to X^s$ of total degree at most $m$, including
+constant terms. Set
+\[
+ E_m(t)=\inf_{P\in\mathfrak P_m}
+ \sup_{F\in X^r,\ \nm F_r\le t}\nm{u(F)-P(F)}_s.
+\]
+
+\begin{theorem}[Best polynomial error]\label{thm:best}
+Assume \eqref{eq:exist}, $\sup_q K_q<\infty$, and
+let $m\ge1$ be any fixed integer. For all sufficiently small $t>0$,
+\begin{equation}\label{eq:best}
+ E_m(t)\asymp t M_m(t),\qquad
+ M_m(t)=\sup_{q\ge1} K_q\min\{1,(tq)^m\}.
+\end{equation}
+A polynomial attaining this order is $F\mapsto T_m(\Pi_LF)$ for
+a suitable dyadic $L\asymp 1/t$. The untruncated formal coefficients through degree $m$ need not
+all extend continuously to the full input space.
+\end{theorem}
+
+The two suprema in \eqref{eq:radius} and \eqref{eq:best} have
+different weights beyond $1/t$. They can give different powers of
+$t$ even when $n=m$ and the Taylor polynomial is bounded.
+Section~\ref{sec:examples} gives an example and a continued-fraction
+formula for every fixed $m$.

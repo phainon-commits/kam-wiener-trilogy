@@ -1,0 +1,284 @@
+\section{A real branch with estimates on shrinking complex disks}
+\label{sec:iteration}
+
+In this section assume \eqref{eq:exist} and write $p_0=2\tau_0+1$.
+We use the same iteration for several different estimates.
+The bound in \eqref{eq:exist} controls convergence. A second
+bound, chosen after the real radius is fixed, controls the size
+of the displacement.
+
+\subsection{Two estimates for a difference inverse}
+For a periodic analytic function on $|\im x|<\rho$, put
+\[
+ |v|_\rho=\sup_{|\im x|<\rho}|v(x)|,\qquad
+ \nm{v}_{\rho,s}=\sum_{k\in\Z}\max(1,|k|)^s
+                    e^{2\pi\rho |k|}|\widehat v(k)|.
+\]
+In particular $\nm{v}_{0,s}=\nm v_s$. The norm $\nm{\cdot}_{\rho,0}$
+is an algebra norm. Decreasing the strip width by $\sigma\le1$
+permits a weight increase by $a\ge0$ at cost $C_a\sigma^{-a}$.
+The same rule for an integer number of derivatives holds in the
+supremum norm by Cauchy's estimate.
+
+\begin{lemma}\label{lem:strip}
+For $0<\sigma<\rho\le1$ either inverse $I_\pm$ maps the strip
+supremum norm at $\rho$ to the Wiener norm $\nm{\cdot}_{\rho-\sigma,0}$
+at cost $C\sigma^{-\tau_0}$. The same is true from the Wiener norm.
+More generally, let $a\ge b\ge0$, $0<t\le1$, and suppose
+\begin{equation}\label{eq:maj}
+ d_k^{-2}\le V\big(k^a+t^{-b}k^{a-b}\big)\qquad(k\ge1).
+\end{equation}
+For both mappings the cost is at most
+\begin{equation}\label{eq:refined}
+ C_{a,b}V^{1/2}\sigma^{-a/2}
+                 \big(1+(\sigma/t)^b\big)^{1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $B(X)=V(X^a+t^{-b}X^{a-b})$. The points $k\omega$ modulo
+one for $0\le k\le L$ have mutual distances at least
+$(2\pi\sqrt{B(L)})^{-1}$, by applying \eqref{eq:maj} to differences.
+Ordering the positive indices on either semicircle by distance from
+zero, the $i$th distance on each is at least $i/(2\pi\sqrt{B(L)})$.
+Since $d_k\ge4\dist(k\omega,\Z)$, summing $i^{-2}$ gives
+$\sum_{0<|k|\le L}d_k^{-2}\le C B(L)$.
+Take $L=\lceil\sigma^{-1}\rceil$, keep the whole prefix through $L$
+and sum on the exterior dyadic annuli. This gives
+\[
+ \sum_{k\ne0} d_k^{-2}e^{-4\pi\sigma |k|}\le C_{a,b} B(1/\sigma),
+\]
+including $a=b$. Parseval on the two horizontal lines approaching
+the edges of the strip yields
+$\sum_k e^{4\pi\rho|k|}|\widehat v(k)|^2\le2|v|_\rho^2$.
+Cauchy--Schwarz proves the first bound. The second follows also
+from the individual multipliers. Set $a=2\tau_0$, $b=0$ to obtain
+the coarse estimates.
+\end{proof}
+
+\subsection{An inverse change of the parameter}
+We give the step for a trigonometric polynomial $F$ of mean zero,
+possibly complex. This is the only class needed at finite stages.
+Let $h=\id+u$ be an approximate lift with $\av u=0$,
+$\nm{u'}_{\rho,0}\le\eta$ for a small absolute $\eta$, and put
+\[
+ E=\D u-F\circ h,\qquad e=|E|_\rho .
+\]
+The identity $\av{h'E}=0$ holds exactly. Indeed $h'F(h)$ has a
+periodic primitive and $\av{u'\D u}=0$ by integration by parts
+and symmetry of $\D$ in the bilinear integral.
+
+\begin{lemma}[One correction]\label{lem:step}
+For $0<\sigma<\rho\le1$ and $e\sigma^{-p_0}$ sufficiently small,
+there is a normalized lift $H$ on width $\rho-\sigma$ with
+\begin{align}
+ \nm{H-h}_{\rho-\sigma,0}
+     +\sigma\nm{H'-h'}_{\rho-\sigma,0}
+       &\le C e\sigma^{-2\tau_0},\label{eq:step-size}\\
+ |\D(H-\id)-F(H)|_{\rho-\sigma}
+       &\le C e^2\sigma^{-p_0}.\label{eq:step-defect}
+\end{align}
+Under \eqref{eq:maj}, the displacement on the left of
+\eqref{eq:step-size} also satisfies
+\begin{equation}\label{eq:improved-step}
+ \nm{H-h}_{\rho-\sigma,0}\le
+ C_{a,b}e V\sigma^{-a}\big(1+(\sigma/t)^b\big).
+\end{equation}
+The operations preserve reality and holomorphic dependence on
+finite-dimensional parameters wherever the hypotheses hold uniformly.
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:inverse} with $g=-E$ and write $w=w_0-\av{h'w_0}$.
+For $A_h=h'h'_+$ this solves
+\[
+ \bm(A_h\bp w)=-h'E,\qquad \av{h'w}=0 .
+\]
+Since $A_h^{-1}$ is uniformly bounded in the Wiener algebra and
+$\av{A_h^{-1}}$ is bounded away from zero, the scalar corrections
+have bounded cost. We divide the available width $\sigma$ into a
+fixed number of equal parts, using a fresh part at each inversion,
+differentiation and composition. For definiteness the first two
+inversions use $\sigma/16$ each. On width $\rho-\sigma/4$,
+writing $B_\pm=T_{\pm\omega}-I$, we have
+\begin{align*}
+ \nm{B_\pm w}_{\rho-\sigma/4,0}
+ +\sigma\nm{B_\pm w'}_{\rho-\sigma/4,0}
+ &\le C e\sigma^{-\tau_0},\\
+ \sum_{j=0}^2\sigma^j\nm{w^{(j)}}_{\rho-\sigma/4,0}
+ &\le C e\sigma^{-2\tau_0}.
+\end{align*}
+The first line uses $\bp w=A_h^{-1}(z+c)$ and
+$B_-w=-T_{-\omega}\bp w$. The refined bound for
+$\nm w_{\rho-\sigma/4,0}$ is the right side of
+\eqref{eq:improved-step}, by two applications of Lemma~\ref{lem:strip}.
+
+Let $\phi=(\id-w)^{-1}$ and set $\widetilde h=h\circ\phi$.
+For any periodic $G$ the Fourier series gives
+\[
+ \nm{G\circ(\id+v)}_{\rho',0}\le
+        \nm G_{\rho'+\nm v_{\rho',0},0}.
+\]
+The difference estimate follows by integrating $G'$ on a segment.
+Thus $v=w\circ(\id+v)$ is a contraction on the ball of radius
+$\sigma/16$ on width $\rho-\sigma/2$, after reducing the smallness
+constant. Its solution $\phi-\id$ has norm at most
+$\nm w_{\rho-\sigma/4,0}$. This implies
+\begin{equation}\label{eq:cost}
+ \nm{\widetilde h-h}_{\rho-\sigma/2,0}
+      \le C\nm w_{\rho-\sigma/4,0}.
+\end{equation}
+
+Set $y=\phi(x)$ and $\delta_\pm=\phi(x\pm\omega)-y\mp\omega$.
+By the inverse equation
+\[
+ \delta_\pm=w(y\pm\omega+\delta_\pm)-w(y).
+\]
+Subtracting $w(y\pm\omega)$ and using smallness of $w'$ shows
+$|\delta_\pm|\le Ce\sigma^{-\tau_0}$. Taylor expansion at
+$y\pm\omega$ gives, with the same factor on the left for both signs,
+\[
+ (1-w'(y))\delta_\pm
+ =B_\pm w(y)+(B_\pm w')(y)\delta_\pm
+             +O(e\sigma^{-2\tau_0-2}|\delta_\pm|^2).
+\]
+The last two terms have size
+$O(e^2\sigma^{-p_0}+e^3\sigma^{-2p_0})=O(e^2\sigma^{-p_0})$.
+Expanding the flux equation gives
+$\sum_\pm h'(y\pm\omega)B_\pm w(y)=-E(y)$.
+Since $F(\widetilde h(x))=F(h(y))$, the new defect before
+normalization is exactly
+\[
+ E(y)+\sum_\pm\big(h(y\pm\omega+\delta_\pm)-h(y\pm\omega)\big).
+\]
+The linear terms in the sum give $-E(y)/(1-w'(y))$ up to
+$O(e^2\sigma^{-p_0})$. The remaining terms cost at most
+$C\sigma^{-1}\max_\pm|\delta_\pm|^2$ since $h'$ is bounded.
+Finally $e|w'|\le Ce^2\sigma^{-p_0}$. No derivative of the force
+enters this estimate.
+
+Translate the argument by setting $m_0=\av{\widetilde h-\id}$
+and $H(x)=\widetilde h(x-m_0)$. The mean of $H-\id$ vanishes by
+periodicity, also for a complex shift. Its defect is the translate
+of the preceding defect. Equation \eqref{eq:cost} gives
+$|m_0|\le C\nm w_{\rho-\sigma/4,0}\le\sigma/16$.
+On width $\rho-3\sigma/4$ the cost of translation, including
+the linear part of the lift, is at most $C|m_0|$ by the derivative
+bound and \eqref{eq:cost}. This retains the refined estimate for
+the full increment. The remaining width pays for differentiation.
+The contraction for the inverse and the bounded algebra operations
+give the asserted parameter dependence.
+\end{proof}
+
+\subsection{Summing the corrections}
+Fix $0<\beta_0<1/8$. Suppose $L\ge1$, the initial width is
+$2\beta_0/L$, the initial slope deviation has Wiener norm at most
+$\eta/2$ and $L^{p_0}e_0$ is sufficiently small, where $e_0$ denotes
+the initial strip defect. Take losses
+$\sigma_i=\beta_0 2^{-i-1}/L$, $i\ge0$. If $X_i=L^{p_0}e_i$,
+Lemma~\ref{lem:step} gives
+\[
+ X_{i+1}\le C_0 2^{p_0 i} X_i^2 .
+\]
+Thus $Y_i=C_0 2^{p_0(i+1)}X_i$ satisfies $Y_{i+1}\le Y_i^2$.
+Taking $Y_0\le1/2$ gives $Y_i\le Y_0\,2^{1-2^i}$, whence
+\begin{equation}\label{eq:sumdef}
+ \sum_{i\ge0}2^{v i}e_i\le C_v e_0\qquad(v\ge0).
+\end{equation}
+The same estimate for partial sums and \eqref{eq:step-size}
+bound the increase of the slope norm by $C e_0 L^{p_0}$. Choosing
+the smallness constant accordingly justifies all the steps by induction.
+The limit solves the equation and the total displacement $W$ from the
+initial lift obeys
+\begin{align}
+ \nm W_{\beta_0/L,0}+L^{-1}\nm{W'}_{\beta_0/L,0}
+       &\le C e_0 L^{2\tau_0},\label{eq:sumcoarse}\\
+ \nm W_s &\le C e_0 L^{s+a}V\big(1+(tL)^{-b}\big)
+                  \quad\text{under \eqref{eq:maj}}.\label{eq:sumref}
+\end{align}
+The second estimate uses \eqref{eq:sumdef} with $v=a$ and the
+remaining strip for the weight $s$. In particular the factor
+$2^{ai}$ from shrinking the strip is summable against the defects.
+The convergence is uniform on closed parameter sets with a common
+smallness margin, so the limit is holomorphic on the interior
+for holomorphic data.
+
+\subsection{Dyadic continuation and uniqueness}\label{sec:dyadic}
+For $f\in X^r$ with $\nm f_r\le1$, let $L$ run through
+$1,2,4,\ldots$. Set $f_L=\Pi_L f$, $f_{1/2}=0$,
+$g_L=f_L-f_{L/2}$ and $a_L=\nm{g_L}_r$.
+The choice of the Wiener norm gives $\sum_L a_L\le1$.
+We construct normalized solutions $u_L(\lambda)$ for $\lambda f_L$
+and put $u_{1/2}=0$ and $W_L(\lambda)=u_L(\lambda)-u_{L/2}(\lambda)$.
+
+\begin{proposition}\label{prop:shells}
+There exist $t_0,c_0>0$ independent of $f,L$ such that the
+construction works for all real $|\lambda|\le t_0$ and extends at
+level $L$ to the complex disk $|\lambda|<2c_0/L$. The following
+estimates hold on the real interval and on $|\lambda|\le c_0/L$,
+\begin{align}
+ \nm{W_L}_{\beta_0/L,0}+L^{-1}\nm{W_L'}_{\beta_0/L,0}
+       &\le C|\lambda|a_L L^{2\tau_0-r},\label{eq:wl}\\
+ \nm{W_L}_s &\le C|\lambda|a_L L^{s+a-r}
+                 V\big(1+(tL)^{-b}\big)
+                 \quad\text{under \eqref{eq:maj}}.\label{eq:wlref}
+\end{align}
+They hold also when the last band is multiplied by
+$\theta\in[0,1]$, uniformly in $\theta$. For real $\lambda$
+the solutions converge in $A^{r-2\tau_0}$ to a normalized
+increasing solution. If $\sup K_q<\infty$ there is also convergence
+in $A^s$.
+\end{proposition}
+
+\begin{proof}
+Start a shell from the preceding exact lift on width $2\beta_0/L$.
+The defect is $-\lambda g_L\circ h_{L/2}$. On width $B/L$,
+$|g_L|_{B/L}\le C_B a_L L^{-r}$. Choose $B>4\beta_0+1$ first.
+For a real parameter the reality and slope bounds imply
+$|\im h_{L/2}(x)|\le(1+\eta)|\im x|$.
+For a complex parameter we use
+$\nm{u_{L/2}}_{2\beta_0/L,0}\le C_*|\lambda|$ and choose
+$2C_*c_0<1$. Thus the starting defect is bounded by
+$C_B|\lambda| a_L L^{-r}$.
+The scaled smallness required for \eqref{eq:sumcoarse} follows from
+$r\ge p_0$. Estimates \eqref{eq:sumcoarse} and \eqref{eq:sumref}
+give \eqref{eq:wl} and \eqref{eq:wlref}.
+The resulting displacement and derivative norms, summed up to
+any shell, are at most
+$C|\lambda|\sum_{J\le L}a_J J^{p_0-r}\le C|\lambda|$.
+The constant here depends on the already fixed $B$. Choose $C_*$
+larger than this constant, then choose $t_0,c_0$ small enough to
+close the induction including the slope margin. The disks are
+nested. For real $\lambda$ and for complex $\lambda$ on its disk,
+the last shell alone also allows complex $|\theta|<2$ by the same
+argument, as the initial lift is independent of $\theta$.
+
+The remaining width in \eqref{eq:wl} permits the weight
+$r-2\tau_0$, which is at least one. Hence the real series converges
+in this space, in particular in $C^1$, and the limiting lift has
+strictly positive derivative. Passing to the equation uses only
+uniform convergence of the lifts and of the forces. If $\sup K_q$
+is finite, use \eqref{eq:wlref} with $a=A,b=0,V=\sup K_q$ to get
+absolute convergence in $A^s$.
+
+For uniqueness let $H$ be any other continuous normalized
+degree-one lift solving the same equation. Take
+$c=\max_x(h^{-1}(H(x))-x)$. Then $H(x)\le h(x+c)$ with
+equality at a contact point. At that point the two forces agree,
+so the sum of the two neighboring nonnegative gaps is zero.
+Equality propagates along the entire orbit. Irrationality and
+continuity imply $H(x)=h(x+c)$ everywhere. Taking means of the
+periodic parts gives $c=0$. This also identifies real solutions
+constructed from different finite starting lifts.
+\end{proof}
+
+\begin{remark}\label{rem:disks}
+The disk is attached to the finite prefix. Its radius tends to
+zero with $L$. The argument gives no holomorphic map on a complex
+ball of unrestricted forces. For a fixed polynomial, on the other
+hand, the last nonzero shell yields a genuine holomorphic germ,
+and uniqueness of the recurrence gives
+\begin{equation}\label{eq:telescope}
+ [\lambda^j]W_L=P_j(f_L)-P_j(f_{L/2}).
+\end{equation}
+\end{remark}

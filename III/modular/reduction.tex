@@ -1,0 +1,244 @@
+\section{Reduction to a Fourier sum}\label{sec:paper-analytic}
+
+\subsection{Analytic estimates from the recovery problem}
+We record the precise inputs from the companion paper \cite{second}.
+All are used with $\tau=2$, $s=0$ in its notation. In the present
+paper $s=r+2$ is reserved for the auxiliary phase in
+\eqref{eq:transition-profile}. For $S\ge1$ call
+$M_S$ an admissible bound for one inverse if for some fixed $b$
+\begin{equation}\label{eq:prefix}
+ \sum_{0<|i|\le B}d_i^{-2}\lesssim M_S^2(1+B/S)^b\qquad (B\ge1).
+\end{equation}
+For each fixed $b$ the constants may depend on it. Separation of
+the first $B$ orbit points bounds this sum by a constant times
+$\max_{1\le i\le B}d_i^{-2}$. Indeed the points on either side
+of zero have distances bounded below by their ranks times the
+minimal separation, up to an absolute factor. Thus $M_S=S^2$
+is always available.
+
+A force $F\in\mathcal B(t)$ of degree at most $L$ has a real analytic
+lift with $\nm{h_F'-1}_{A^0_{c/L}}\lesssim t$. If a dyadic shell of
+upper scale $S$ and mass $m_S$ in $A^r$ is added, the true increment
+$u_S$ satisfies
+\begin{equation}\label{eq:shell}
+       \nm{u_S}_{A^j_{c/S}}\lesssim_j m_S S^{j-r} M_S^2,\qquad j\ge0.
+\end{equation}
+One may use a partial shell, multiply that shell by a parameter
+in $[0,1]$, or start the doubling at an intermediate cutoff.
+For the latter statement the preceding lift is available on a
+strip of fixed width times the reciprocal cutoff. Reduce the
+starting width by a fixed factor and apply the same iteration.
+With the global bound $M_S=S^2$, the increments sum in $A^{r-4}$,
+so the real slopes on the whole ball are bounded in $C^{.01}$.
+These assertions follow from \cite[Section~2]{second}.
+
+On a real polynomial path through the lift $h$ the variation
+in a zero-mean direction $H$ is given by
+\begin{equation}\label{eq:paper-Jacobi}
+ \begin{split}
+ D_+&=T_\omega-I,\qquad D_-=I-T_{-\omega},\qquad
+             c_h=(h'T_\omega h')^{-1},\\
+ z&=I_-(h'H(h)),\quad c_1=-\av{c_h z}/\av{c_h},
+             \quad w_0=I_+(c_h(z+c_1)),\\
+ w&=w_0-\av{h'w_0},\qquad \col_h H=h'w .
+ \end{split}
+\end{equation}
+Here $I_\pm$ invert $D_\pm$ on nonconstant Fourier modes and delete
+the constant. Under \eqref{eq:prefix}, each inverse has norm
+$O(M_S)$ from strip supremum to strip Wiener norm at a loss of
+a fixed positive multiple of $1/S$. This follows from Parseval and
+Cauchy--Schwarz with exponential damping. The slope and $c_h$ differ
+from one by $O(t)$ in strip Wiener norm. For reference, if $h$
+has input degree at most $L$ and $v=\col_h(L^{-r}e_L)$, then
+\begin{equation}\label{eq:column-size}
+   \nm v_{\calA}\lesssim L^{-r}M_L^2 .
+\end{equation}
+For a real unit cosine pair use the corresponding real part.
+These formulas apply without assuming differentiability on an
+infinite-dimensional neighborhood.
+
+\subsection{Denominators at the cutoff}
+For this paragraph let $R\le8k<R^+$ be successive denominators
+at the cutoff, which need not be $P,Q$. Define
+\[
+\begin{gathered}
+   D_R=R^{2-r}(R^+)^2,\qquad
+   C_R=\max_{q\le R,\ q\ {\rm convergent}} q^{2-r}(q^+)^2,\\
+   \mathcal H_R(C)=\max\{\rho_N,G_R(k)\sqrt{tk C}/R\}.
+\end{gathered}
+\]
+The bounds in \cite[Theorems~1.2--1.3 and Section~5]{second}
+give the following estimates.
+\begin{align}
+ \rho_N&\asymp\calE(k,0),\nonumber\\
+ t\mathcal H_R(D_R)&\lesssim J_{\le1}(t)\le J_N(t)\le B_N(t)
+                         \lesssim t\mathcal H_R(C_R),\label{eq:arith}\\
+ J_N(t)&\asymp t\max\{\rho_N,\ \sup_{G,L}(1-\nm G_{A^r}/t)
+                            G_R(L)S_{R,L}(h_G)\},\label{eq:proj}
+\end{align}
+where $G=\Pi_NG\in\mathcal B(t)$, $k\le L\le R^+$ is an integer,
+and
+\[
+   S_{R,L}(h)=\sum_{\substack{|i-L|\le L/10\\R\mid i}}
+                                 |\widehat{e(Lh)}(i)|.
+\]
+The lower bound in \eqref{eq:arith} uses the observed wave at $R$
+when $R<k$. Otherwise the extra factor is bounded since
+$D_R\lesssim R^{.99}$. The upper bound in \eqref{eq:proj} holds
+for $B_N$ as well. To estimate single observations we also use
+\begin{equation}\label{eq:single}
+            J_{\le1}(t)\lesssim t\mathcal H_R(\max(D_R,R^{.33})).
+\end{equation}
+Indeed for $q<k$, $R\nmid q$, put $g=\gcd(q,R)$.
+The nonzero residue of $q p_R$ modulo $R$ is a multiple of $g$,
+where $p_R/R$ is the convergent. As $q<R^+/8$, this implies
+$d_q\gtrsim g/R$. Hence
+$g^2 q^{-r}d_q^{-2}\lesssim\min(q^{6-r},R^2q^{-r})\le R^{.33}$
+by splitting at $q=R^{1/3}$. Multiples of $R$ give $O(D_R)$
+by best approximation. Now apply the single-frequency formula
+of \cite[Theorem~1.3]{second}.
+
+We spell out the arithmetic in Theorem~\ref{thm:paper-main}.
+For $q\ge k$ one has $tqW_q\lesssim t$. For $q<k$ with $q^+\le k$,
+the possibly amplified term in \eqref{eq:all-envelope} is bounded
+by a constant times $G_d(k)$ for $d\le k<d^+$ the pair at $k$.
+Indeed $q^+\le d$ and
+\[
+           \frac{(q q^+)^2}{(d d^+)^2}\sqrt{tk W_q}
+               \lesssim (q/d^+)^2\sqrt{k/q}\lesssim1 .
+\]
+Thus only $q=d$ can add a larger term. In the first interval the
+future maximum starting at $P$ has order $P^{-r}Q^2$, and
+$W_U\asymp U^{4-r}$. In the second, the future maximum starting
+at $Q$ has order $Q^{2-r}$ by the ordinary steps and \eqref{eq:delay}.
+The factor $\sqrt{tkW_P}$ is bounded for $k\le k_*$, since
+$W_P\asymp P^{-1.57}$ and $\alpha<1.57$. Beyond $k_*$ the product
+$G_P(k)\sqrt k$ decreases. In the last interval the ordinary steps
+give order $k^{2-r}$ locally and the next initial denominator gives
+$(U')^{4-r}$. These observations prove \eqref{eq:all-three},
+including its shared endpoints.
+
+For $U\le k<P/8$, $R=U$ and $C_U\asymp D_U\asymp U^{.99}$.
+Equation \eqref{eq:arith} gives the desired estimate there.
+For $P/8\le k<Q/8$, $R=P$ and
+\begin{equation}\label{eq:curv-weights}
+                  D_P\asymp P^{.43},\qquad C_P\asymp P^{.495}.
+\end{equation}
+The latter follows since all weights at $q\le U$ are $O(q^{.99})$
+and $U$ attains this order. When $k\le P$, \eqref{eq:arith}
+now suffices since $\sqrt{tk C_P}/P\lesssim1$. For
+$Q/8\le k\le U'$ the active $R$ lies between $Q$ and $U'$
+for late pairs, since the successor of $U'$ is larger than $8U'$.
+The bound $C_R\lesssim R^{.99}$ and $k\lesssim R$ again suffice.
+The finitely many early cutoffs are covered by changing the constants.
+
+Only $P\le k<Q/8$ remains. The lower bound $ct\rho_N$ uses zero
+observation. For the upper bound we turn to \eqref{eq:proj}.
+
+\subsection{A narrow window}
+Write $Q_-$ for the last terminal denominator before $U$. Then
+\begin{equation}\label{eq:past}
+  Q_-\lesssim P^{101/602},\qquad
+  q q^+\lesssim P^{.2654}\quad
+   \text{at every exceptional step ending at or before }Q_- .
+\end{equation}
+The first estimate follows from \eqref{eq:delay} and $P\asymp U^2$.
+The last product at the preceding pair is of order
+$Q_-^{1+25/43}$, which gives the second. For $B\ge Q$ the ordinary
+steps up to $U'$ and the bound $i^{4-r}$ thereafter give
+\begin{equation}\label{eq:future}
+ \sum_{0<|i|\le B}d_i^{-2}\lesssim Q^{2-r}B^r .
+\end{equation}
+In fact each individual term is so bounded by best approximation
+and \eqref{eq:delay}, and separation gives the sum.
+For any polynomial input through $L\le Q$ the analytic estimates
+imply
+\begin{equation}\label{eq:two-lift}
+ \nm{h''}_{A^0_{c/L}}\lesssim P^{.495},\qquad
+ \nm{h'''}_{A^0_{c/L}}\lesssim P^{1.43} .
+\end{equation}
+For $B<Q$ the prefix in \eqref{eq:prefix} is bounded by
+$C B^{r-j}\max_{q\le P}q^{j-r}(q^+)^2$ for $j=2,3$ by best
+approximation. Here and below maxima involving $q^+$ run over
+denominators. At $j=2$ use \eqref{eq:curv-weights}. At $j=3$ use
+$q^{7-r}\lesssim P^{.995}$ through $U$ and $P^{3-r}Q^2\asymp P^{1.43}$
+at $P$. For every shell scale $S\le2L$ the resulting bound
+$C S^{r-j}\max_{q\le P}q^{j-r}(q^+)^2(1+B/S)^r$ also covers $B\ge Q$
+by \eqref{eq:future} and $Q^{2-r}S^j\lesssim1$. Now sum \eqref{eq:shell}.
+
+For any such lift the estimate for an arithmetic progression in
+\cite[Lemma~4.1]{second} gives
+\begin{equation}\label{eq:paper-packet}
+ \max_{b\bmod P}\sum_{i\equiv b\bmod P}|\widehat{e(Lh)}(i)|
+       \lesssim 1+\sqrt{L\nm{h''}_\infty}/P
+       \lesssim 1+\sqrt{L/P^{1.505}} .
+\end{equation}
+One proof partitions into intervals of length
+$\ell\asymp1/\max(P,\sqrt{L\nm{h''}_\infty})$, removes a linear
+phase in the given residue nearest to the central slope, then
+periodizes at length $1/P$. Parseval for a piece and its derivative,
+followed by Cauchy--Schwarz, gives a mass of at most $C/P$ per piece.
+For $L\le P^{1.505}$ this suffices in \eqref{eq:proj}.
+When $L\ge L_*$ the extra contribution is bounded by
+\[
+   G_P(L)\sqrt{L/P^{1.505}}
+      \lesssim Q^{2-r}P^{e_*}(L/k_*)^{-r-3/2}=o(Q^{2-r}),
+\]
+since $e_*-.0008(r+3/2)<0$.
+
+For the remaining frequencies we prove a sharper statement including
+a quantitative error. Put
+\[
+           b_0=4\cdot10^{-7},\qquad c_0=b_0/2 .
+\]
+\begin{lemma}[Central projection]\label{lem:paper-central}
+For $P\le L\le L_*$ and any real force in $\mathcal B(t_0)$ of
+degree at most $L$,
+\begin{equation}\label{eq:paper-central}
+       \sum_{\substack{|i-L|\le L/4\\P\mid i}}|\widehat{e(Lh)}(i)|
+                  \le 1+C(1+L/k_*)P^{-c_0}.
+\end{equation}
+\end{lemma}
+The weight $1+L/k_*$ is relevant in the enlarged window.
+For $L\ge k$ its product with $G_P(L)$ is
+$O(\max(G_P(k),Q^{2-r}))$. Thus the lemma and \eqref{eq:proj}
+complete the proof of Theorem~\ref{thm:paper-main}.
+One also obtains the pointwise bound
+\begin{equation}\label{eq:actual-tail}
+      \nm{u(F)-u(\Pi_N F)}_{\calA}
+                \lesssim\nm{F-\Pi_N F}_{A^r}\calE(k,t).
+\end{equation}
+Indeed at radius $2t$ the column supremum of
+\cite[Theorem~1.1]{second} is bounded by $C\calE(k,2t)\lesssim\calE(k,t)$,
+and the observed fraction remaining on that larger ball is at least
+one half. Equation (3.13) of that paper, the comparison along the
+unknown tail, then bounds every derivative on the path by
+$C\calE(k,t)$. Integrate against the actual mass. Here one first
+establishes the theorem on the larger ball and then reduces $t_0$.
+
+\subsection{Removing the upper part of the force}
+For later use put
+\[
+ \chi_H=\sup_{j\ne0}d_j^{-2}\max(H,|j|)^{-r}.
+\]
+By separation we have \eqref{eq:prefix} with $M_S^2=\chi_H S^r$
+and $b=r$ for $S\ge H$. Integrating \eqref{eq:column-size}
+in order of increasing frequency therefore gives
+\begin{equation}\label{eq:truncate}
+       \nm{h_F-h_{\Pi_H F}}_{\calA}
+                         \lesssim\chi_H \nm{F-\Pi_HF}_{A^r}.
+\end{equation}
+Set $M=\lfloor P^{.71}\rfloor$ and $F_0=\Pi_M F$.
+Best approximation before $P$, before $Q$, and \eqref{eq:future} give
+\[
+      \chi_M\lesssim\max\{P^2 M^{-r},Q^2P^{-r},Q^{2-r}\}
+                \lesssim P^{-1.5571}.
+\]
+The quotient of $e(Lh_F)$ by $e(Lh_{F_0})$ differs from one in
+$\calA$ by $O(L_*\chi_M)=O(P^{-.0417})$. Convolution with the
+difference costs at most this norm times the maximum full residue
+mass of $e(Lh_{F_0})$, which is $O(P^{e_*+.0004})$ by
+\eqref{eq:paper-packet} when $M\le L\le L_*$. Hence replacing the
+lift by the one for $F_0$ changes the sum in \eqref{eq:paper-central}
+by $O(P^{-.0365})$. The restriction to the central band is made
+after this convolution estimate.\par

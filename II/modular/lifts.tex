@@ -1,0 +1,210 @@
+\section{Normalized lifts and finite variations}\label{sec:lifts}
+
+We give the analytic estimates used in the proof. They also specify
+the branch of the solution on which the reconstruction rule acts.
+The constants in this section are uniform over all finite prefixes.
+
+\subsection{Inverse differences and the linearized equation}
+On a strip $|\im x|<a$ let $|v|_a$ be the supremum norm and set
+\[
+ \nm v_{a,b}=\sum_j \max(1,|j|)^b e^{2\pi a|j|}|\widehat v(j)|.
+\]
+In particular $\nm v_{0,b}=\nm v_b$. We use the algebra property
+at $b=0$. A decrease of width by $\sigma\le1$ pays for $b$ extra
+powers of the frequency at cost $C_b\sigma^{-b}$.
+Write $\bp=T_\omega-I$, $\bm=I-T_{-\omega}$, so $\D=\bm\bp$,
+and let $\invp,\invm$ be their inverses on nonconstant modes,
+extended by zero on constants.
+
+Put $D(B)=\sum_{0<|i|\le B}d_i^{-2}$. We use two elementary rules.
+First,
+\begin{equation}\label{eq:spacing}
+ D(B)\lesssim\max_{1\le i\le B}d_i^{-2}\lesssim B^{2\tau}
+                                      \quad(B\ge1).
+\end{equation}
+The points $i\omega$, $0\le i\le B$, have circular separation at least $(2\pi)^{-1}\min_{1\le i\le B} d_i$.
+Order points on either semicircle by distance from zero and sum
+the squares of the reciprocal ranks. Second, if
+\begin{equation}\label{eq:prefix}
+    D(B)\le C M_S^2(1+B/S)^b\qquad(B\ge1)
+\end{equation}
+for some $S\ge1$, then, for $\sigma=c\,2^{-j}/S<a$,
+\begin{equation}\label{eq:inv}
+      \nm{I_\pm v}_{a-\sigma,0}\le C_{b,c}2^{bj/2} M_S |v|_a
+          \qquad(j\ge0).
+\end{equation}
+To see this, use Parseval near the two edges of the strip, then
+Cauchy--Schwarz with the sum of $d_i^{-2}\exp(-4\pi\sigma|i|)$.
+A dyadic decomposition at $1/\sigma$ bounds this sum by
+$C_{b,c}2^{bj}M_S^2$. In particular the coarse cost is
+$C\sigma^{-\tau}$.
+
+For a polynomial $F$ and a lift $h=\id+u$ put $E=\D u-F(h)$.
+The identity
+\begin{equation}\label{eq:flux}
+ h'(\D-F'(h))(h'w)=\bm\big(h'(T_\omega h')\bp w\big)+h'E'w
+\end{equation}
+follows by expansion. When $\av{h'g}=0$, set
+\begin{equation}\label{eq:jac}
+ \begin{split}
+ c&=(h'T_\omega h')^{-1},\qquad z=\invm(h'g),
+                       \qquad c_1=-\av{cz}/\av c,\\
+ w_0&=\invp(c(z+c_1)),\qquad w=w_0-\av{h'w_0},
+                       \qquad \Jac_h g=h'w .
+ \end{split}
+\end{equation}
+Then $\bm(c^{-1}\bp w)=h'g$ and $\av{h'w}=0$. All scalar divisions
+are safe when $\nm{h'-1}_{a,0}$ is small. If $E=0$ and $g=H(h)$,
+the required mean vanishes by the existence of a periodic primitive
+of $H$. In that case $\col_h H=\Jac_h(H(h))$ solves \eqref{eq:lin}.
+The homogeneous version has only the zero solution after normalization.
+Indeed $\bp w$ would be a constant times $c$ and have mean zero,
+so $w$ would be constant and then zero.
+
+\subsection{A correction without differentiating the force}
+For $g=-E$ the same mean vanishes, since $\av{u'\D u}=0$
+by integration by parts and symmetry of $\D$.
+Write $p=2\tau+1$.
+
+\begin{lemma}\label{lem:newton}
+Suppose $\av u=0$, $\nm{u'}_{a,0}\le\epsilon_*$ for a sufficiently
+small fixed $\epsilon_*$ and $\delta=|E|_a$. If
+$0<\sigma<a\le1$ and $\delta\sigma^{-p}$ is sufficiently small, use
+\eqref{eq:jac} with $g=-E$ and set $H=h\circ(\id-w)^{-1}$. Then
+$\av{H-\id}=0$ and
+\begin{align}
+ \nm{H-h}_{a-\sigma,0}+\sigma\nm{H'-h'}_{a-\sigma,0}
+                      &\lesssim \delta\sigma^{-2\tau},\label{eq:n1}\\
+ |\D(H-\id)-F(H)|_{a-\sigma}
+                      &\lesssim\delta^2\sigma^{-p}.\label{eq:n2}
+\end{align}
+Under \eqref{eq:prefix}, for $\sigma=c_*2^{-j}/S$ the right side
+of \eqref{eq:n1} can also be taken to be $C\delta 2^{bj}M_S^2$.
+Moreover on the reduced strip, for $|\zeta|\le2$,
+\begin{equation}\label{eq:lagrange}
+ h\circ(\id-\zeta w)^{-1}-h
+     =\sum_{n\ge1}\frac{\zeta^n}{n!}
+                \partial_x^{n-1}(h'w^n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Divide the loss into a fixed number of parts. Two applications of
+\eqref{eq:inv} and Cauchy's estimate give on width $a-\sigma/4$,
+with norms $\nm{\cdot}_{a-\sigma/4,0}$ and $B_\pm=T_{\pm\omega}-I$,
+\[
+ \sum_{j=0}^2\sigma^j\nm{w^{(j)}}\lesssim\delta\sigma^{-2\tau},
+ \qquad
+ \nm{B_\pm w}+\sigma\nm{B_\pm w'}\lesssim\delta\sigma^{-\tau}.
+\]
+In the second inequality use $\bp w=c(z+c_1)$ and
+$B_-w=-T_{-\omega}\bp w$. The first also holds with the refined
+cost by using \eqref{eq:prefix} at both inversions.
+
+The equation $v=\zeta w\circ(\id+v)$ is a contraction on the ball
+of radius $\sigma/16$ at width $a-\sigma/2$. This follows from
+$\nm{f\circ(\id+v)}_{a',0}\le\nm f_{a'+\nm v_{a',0},0}$
+and its derivative version. Thus $\phi_\zeta=\id+v$ is analytic in
+$\zeta$ on a neighborhood of $|\zeta|\le2$ and the displacement of
+$h\circ\phi_\zeta$ from $h$ costs at most $C\nm w_{a-\sigma/4,0}$.
+To compute its coefficients, differentiate in $\zeta$, then change
+variables $x=y-\zeta w(y)$ in the $i$th Fourier integral. The derivative
+of the inverse supplies a factor $(1-\zeta w'(y))^{-1}$ which cancels
+the Jacobian. The result is
+\[
+          \int_\T h'(y)w(y)e(-iy)e(i\zeta w(y))\dd y ,
+\]
+where $i$ is an integer frequency. For complex data the image contour
+is shifted back by periodicity and analyticity. Expansion and integration
+in $\zeta$ give \eqref{eq:lagrange}. At frequency zero the displacement
+is exactly $\zeta\av{h'w}=0$. Differentiation on a smaller strip
+proves \eqref{eq:n1}.
+
+Let $y=\phi_1(x)$ and
+$\delta_\pm=\phi_1(x\pm\omega)-y\mp\omega$. The equation
+$\delta_\pm=w(y\pm\omega+\delta_\pm)-w(y)$ first gives
+$|\delta_\pm|\lesssim\delta\sigma^{-\tau}$ by the small slope.
+Expand it once more, with a common coefficient for the two signs,
+\[
+ (1-w'(y))\delta_\pm=B_\pm w(y)+(B_\pm w')(y)\delta_\pm
+           +O(\delta\sigma^{-2\tau-2}|\delta_\pm|^2).
+\]
+The last two terms are $O(\delta^2\sigma^{-p})$.
+The new defect is exactly
+\[
+       E(y)+\sum_\pm[h(y\pm\omega+\delta_\pm)-h(y\pm\omega)] .
+\]
+The linear sum gives $-E(y)/(1-w'(y))+O(\delta^2\sigma^{-p})$
+by the equation $\sum_\pm h'(y\pm\omega)B_\pm w(y)=-E(y)$.
+The Taylor remainders are $O(\sigma^{-1}\max|\delta_\pm|^2)$.
+Since $\delta|w'(y)|\lesssim\delta^2\sigma^{-p}$, this proves
+\eqref{eq:n2}.
+\end{proof}
+
+\subsection{Real prefixes}
+Start with width $2\beta/S$ for a small fixed $\beta>0$ and take
+losses $\sigma_j=\beta 2^{-j-1}/S$. If the starting slope deviation
+is at most $\epsilon_*/2$ and $S^p\delta_0$ is small, then
+$Y_j=C 2^{p(j+1)}S^p\delta_j$ satisfies $Y_{j+1}\le Y_j^2$, where
+$\delta_j$ denotes the defect before step $j$ and $C$ is chosen large.
+Take $Y_0\le1/2$. In particular $\sum_j 2^{v j}\delta_j\lesssim_v\delta_0$
+for every fixed $v\ge0$. By \eqref{eq:n1} the slope change is at most
+$C S^p\delta_0$, so the induction closes. The total displacement $U$
+to the exact solution satisfies
+\begin{equation}\label{eq:total}
+ \nm U_{\beta/S,0}+S^{-1}\nm{U'}_{\beta/S,0}
+               \lesssim\delta_0 M_S^2
+\end{equation}
+for any prefix estimate \eqref{eq:prefix}, in particular with
+$M_S=S^\tau$. The construction preserves reality and is holomorphic
+in finite-dimensional parameters under locally uniform bounds.
+
+\begin{proposition}\label{prop:prefix}
+Every $F\in\scrB(t)$ has a unique normalized continuous solution of
+\eqref{eq:eq}. Its lift is increasing, with $\nm{u(F)}_{r-2\tau}\lesssim t$.
+For a force of degree at most $L$, $L\ge1$, one has
+\begin{equation}\label{eq:slope}
+             \nm{h_F'-1}_{c_0/L,0}\lesssim t.
+\end{equation}
+For trigonometric polynomials $F,H$ the derivative at $F$ in
+direction $H$ is \eqref{eq:jac} with $g=H(h_F)$. It is defined locally even at the boundary of the ball.
+\end{proposition}
+
+\begin{proof}
+At the dyadic stages $S=1,2,4,\ldots$ add the shell
+$F_S=(\Pi_S-\Pi_{S/2})F$, of mass $a_S=\nm{F_S}_r$.
+The previous exact lift is available on width $2\beta/S$.
+On that strip its imaginary part has magnitude at most
+$(1+\epsilon_*)2\beta/S$, by reality and the slope bound.
+Hence the defect from adding $F_S$ costs $C a_S S^{-r}$ in
+supremum norm. Since $r\ge p$ the scaled smallness follows from
+$\sum a_S\le t$. On a slightly smaller strip the increment $U_S$
+satisfies
+\begin{equation}\label{eq:shell}
+ \nm{U_S}_{\beta/(2S),v}\lesssim_v a_S S^{v-r} M_S^2,\qquad v\ge0.
+\end{equation}
+Using \eqref{eq:total} at full remaining width for the slope, then
+summing, keeps its deviation below $Ct$ at every stage. These estimates
+allow partial last shells, so the last dyadic endpoint can be taken
+less than $2L$. Equation \eqref{eq:shell} at $v=r-2\tau\ge1$ gives
+convergence in $A^{r-2\tau}$ and hence in $C^1$. Uniform convergence
+allows passage to the equation.
+
+For another normalized continuous solution $H$ in lift form, put $\alpha=\max_x(h_F^{-1}(H(x))-x)$. There is contact in the
+inequality $H(x)\le h_F(x+\alpha)$. At a point of equality the
+two neighboring nonnegative gaps sum to zero by the equation.
+Equality propagates along a dense orbit, so normalization gives
+$\alpha=0$ and $H=h_F$. In particular continuation by a different
+sequence of finite real steps gives the same solution. Starting from
+the analytic lift of a fixed real trigonometric polynomial force on a
+smaller strip, a sufficiently
+small complex variation of the finitely many coefficients has small
+initial defect. The locally uniform convergence gives a holomorphic
+variation. Differentiating identifies it by \eqref{eq:flux}--\eqref{eq:jac}.
+\end{proof}
+
+The truncations $\Pi_M F$ converge to $F$ in the input norm, and
+$u(\Pi_M F)\to u(F)$ in $A^{r-2\tau}$ by the last partial shell
+estimate and the summability of the remaining masses.
+This argument also gives continuity at each individual $F$ by first
+fixing a finite prefix and controlling the tail in a neighborhood of $F$.

@@ -1,0 +1,167 @@
+{
+  "passed": true,
+  "scope": "Finite exact exponent and integer arithmetic; no nonlinear force, uniform bound over rotations, or physical recovery error was calculated.",
+  "budget_under_corrected_V_cap": {
+    "finite_exponent_cases": 1308,
+    "realized_slow_budget_equality": {
+      "tau": "12",
+      "r": "25999/1000",
+      "V_log_U": "13999/24999",
+      "P_log_U": "12"
+    },
+    "strict_slack_minima": {
+      "fast_V_3_over_2": {
+        "exact": "12639/106600",
+        "decimal": 0.11856472795497186
+      },
+      "K0_lower_power": {
+        "exact": "45729687/104669687",
+        "decimal": 0.4368952302303149
+      },
+      "d_power_slack": {
+        "exact": "1456869/54657800",
+        "decimal": 0.02665436589105306
+      },
+      "d_force_slack": {
+        "exact": "11023/10000",
+        "decimal": 1.1023
+      }
+    },
+    "positive_K0_universal_test_lower_power": {
+      "exact": "121/507",
+      "decimal": 0.23865877712031558
+    },
+    "P_below_U2_exact_tau_squared_cap": "4 tau^2<=17",
+    "type_tau_d_upper_power": {
+      "exact": "95841/523700",
+      "decimal": 0.1830074470116479
+    },
+    "old_tau3_counterexample": {
+      "tau": "3",
+      "r": "7",
+      "V_power": "2/3",
+      "P_power": "3",
+      "old_slow_LHS_power": "22/3",
+      "budget_power": "7",
+      "corrected_slow_LHS_power": "7"
+    },
+    "new_nu_cap_needed_at_tau4": {
+      "old_V_power": "14/19",
+      "revised_V_power": "5/8"
+    }
+  },
+  "integerization": {
+    "exact_identity_tests": 2500,
+    "positive_d_instances": 25,
+    "negative_d_instances": 25,
+    "exact_lock_d0_instances": 0,
+    "positive_example": {
+      "V": 13,
+      "U": 177,
+      "P": 26386,
+      "K0": "221/20",
+      "a": 5,
+      "K": 15,
+      "d": 6,
+      "small_remainder": 1,
+      "rational_type_check_dist": "30479/79335"
+    },
+    "negative_example": {
+      "V": 21,
+      "U": 454,
+      "P": 167093,
+      "K0": "357/20",
+      "a": 8,
+      "K": 24,
+      "d": -6,
+      "small_remainder": -1,
+      "rational_type_check_dist": "191189/501733"
+    },
+    "exact_lock_example": {
+      "V": 144,
+      "U": 20825,
+      "K": 144,
+      "d": 0,
+      "explicit_integer_lock": true
+    },
+    "max_abs_d_times_K0_over_V": {
+      "exact": "57/10",
+      "decimal": 5.7
+    },
+    "detected_mutations": {
+      "omit_fractional_square": 1930,
+      "omit_block_offset": 1880,
+      "omit_step_offset": 1040,
+      "replace_H_by_K": 2379,
+      "use_truncation_with_true_fraction": 945,
+      "truncation_gives_non_fractional_tail": 955
+    },
+    "pigeonhole_without_type_bound": {
+      "V": 1000000,
+      "U": 1000000000001,
+      "P": 385662042117385663042117,
+      "K0": "420000",
+      "a_choices": [
+        1,
+        2
+      ],
+      "d": -160000,
+      "abs_d_times_K0_over_V": "67200",
+      "type_issue": "This family uses previous denominator 1 and an unbounded first jump to V."
+    }
+  },
+  "section44_envelopes": {
+    "unrestricted_arithmetic_samples": 11520,
+    "active_branch_examples": {
+      "d_U": {
+        "tau": "383/200",
+        "r": "483/100",
+        "A": "483/100",
+        "v": "0",
+        "lambda": "566/383",
+        "gain": {
+          "exact": "16287/209339374",
+          "decimal": 7.7801895022386e-05
+        }
+      },
+      "e_cap": {
+        "tau": "3",
+        "r": "7",
+        "A": "6",
+        "v": "0",
+        "lambda": "7/4",
+        "gain": {
+          "exact": "1/16",
+          "decimal": 0.0625
+        }
+      },
+      "tie": {
+        "tau": "3",
+        "r": "7",
+        "A": "7",
+        "v": "1/13",
+        "lambda": "7/4",
+        "gain": {
+          "exact": "3/52",
+          "decimal": 0.057692307692307696
+        }
+      }
+    },
+    "original_paired_gain_log_P": {
+      "exact": "3911/1402000",
+      "decimal": 0.002789586305278174
+    },
+    "optimized_v0_log_k": {
+      "exact": "9199/1164004",
+      "decimal": 0.007902893804488645
+    }
+  },
+  "source_sha256": {
+    "verify_repeat_range.py": "731f96e25ae007dd6df616e7ecfc379880a836c20381e09a8cfdac44827000a8",
+    "verify_repeat_cell.py": "e56e1da346d988daa1be343cb2b44f083ec350dce9f182fd23725bd6bd5f0a5e",
+    "verify_envelope_gap.py": "4b719a9d16540134a46db8005491895ec28de0ce3035b129d7370cc87065ef6a"
+  },
+  "started_utc": "2026-12-25T09:18:48.612604+00:00",
+  "ended_utc": "2026-12-25T09:18:49.103853+00:00",
+  "elapsed_seconds": 0.4905274999910034
+}

@@ -1,0 +1,199 @@
+{
+  "scope": "Static TeX structure and fixed-radius interfaces, with selected exact rational checks.",
+  "entry": "fixed-radius/paired-recovery.tex",
+  "script_sha256": "3ddc8be6807712410278b2642138433c80d3069ef69a33eff4de5e573997b6e1",
+  "structure_auditor_sha256": "1d321e287fd4c3e391053796a6d93e3a6005e44f4d0fdf74cda2241fdf1d628a",
+  "passed": true,
+  "self_tests": {
+    "reference_from_include": {
+      "passed": true,
+      "expected": [],
+      "observed": []
+    },
+    "missing_input": {
+      "passed": true,
+      "expected": [
+        "missing_input"
+      ],
+      "observed": [
+        "missing_input"
+      ]
+    },
+    "escaping_input": {
+      "passed": true,
+      "expected": [
+        "unsafe_path"
+      ],
+      "observed": [
+        "unsafe_path"
+      ]
+    },
+    "cycles": {
+      "passed": true,
+      "expected": [
+        "include_cycle"
+      ],
+      "observed": [
+        "include_cycle"
+      ]
+    },
+    "duplicate_input": {
+      "passed": true,
+      "expected": [
+        "duplicate_input"
+      ],
+      "observed": [
+        "duplicate_input"
+      ]
+    },
+    "bad_reference": {
+      "passed": true,
+      "expected": [
+        "undefined_reference"
+      ],
+      "observed": [
+        "undefined_reference"
+      ]
+    },
+    "duplicate_label": {
+      "passed": true,
+      "expected": [
+        "duplicate_label"
+      ],
+      "observed": [
+        "duplicate_label"
+      ]
+    },
+    "duplicate_macro": {
+      "passed": true,
+      "expected": [
+        "duplicate_definition"
+      ],
+      "observed": [
+        "duplicate_definition"
+      ]
+    },
+    "bad_macro": {
+      "passed": true,
+      "expected": [
+        "unknown_macro"
+      ],
+      "observed": [
+        "unknown_macro"
+      ]
+    },
+    "bad_brace": {
+      "passed": true,
+      "expected": [
+        "group_balance"
+      ],
+      "observed": [
+        "group_balance"
+      ]
+    },
+    "bad_math": {
+      "passed": true,
+      "expected": [
+        "math_balance"
+      ],
+      "observed": [
+        "math_balance"
+      ]
+    },
+    "bad_environment": {
+      "passed": true,
+      "expected": [
+        "environment_balance"
+      ],
+      "observed": [
+        "environment_balance",
+        "math_balance"
+      ]
+    },
+    "missing_graphic": {
+      "passed": true,
+      "expected": [
+        "missing_asset"
+      ],
+      "observed": [
+        "missing_asset"
+      ]
+    },
+    "comment_and_verb": {
+      "passed": true,
+      "expected": [],
+      "observed": []
+    },
+    "fixed_claim_accepts_full_range": {
+      "passed": true,
+      "expected": [],
+      "observed": []
+    },
+    "fixed_claim_rejects_shrinking_radius": {
+      "passed": true,
+      "expected": [
+        "cutoff_and_fixed_radius"
+      ],
+      "observed": [
+        "cutoff_and_fixed_radius"
+      ]
+    },
+    "fixed_claim_rejects_restricted_cutoff": {
+      "passed": true,
+      "expected": [
+        "cutoff_and_fixed_radius"
+      ],
+      "observed": [
+        "cutoff_and_fixed_radius"
+      ]
+    },
+    "fixed_claim_rejects_changed_upper_radius": {
+      "passed": true,
+      "expected": [
+        "cutoff_and_fixed_radius"
+      ],
+      "observed": [
+        "cutoff_and_fixed_radius"
+      ]
+    },
+    "rate_mention_outside_claim_does_not_pass": {
+      "passed": true,
+      "expected": [
+        "minimax_rate_and_tail_weights"
+      ],
+      "observed": [
+        "minimax_rate_and_tail_weights"
+      ]
+    },
+    "sixth_lag_regression": {
+      "passed": true,
+      "expected": [
+        "lag_powers"
+      ],
+      "observed": [
+        "lag_powers"
+      ]
+    },
+    "missing_distance_gain": {
+      "passed": true,
+      "expected": [
+        "distance_saving"
+      ],
+      "observed": [
+        "distance_saving"
+      ]
+    },
+    "old_window": {
+      "passed": true,
+      "expected": [
+        "fast_beta"
+      ],
+      "observed": [
+        "fast_beta"
+      ]
+    }
+  },
+  "start_utc": "2026-12-25T09:18:24.026348+00:00",
+  "end_utc": "2026-12-25T09:18:24.263978+00:00",
+  "elapsed_seconds": 0.2385309999808669
+}

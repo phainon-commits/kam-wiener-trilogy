@@ -1,0 +1,71 @@
+\section{Verification of the exponents}
+\label{sec:paper-powers}
+
+We give a finite rational calculation for the choices of
+\eqref{eq:paper-lags}, \eqref{eq:paper-domain},
+\eqref{eq:paper-beta} and Section~\ref{sec:paper-signed}.
+We have $a=\alpha-3/2+b_0<.01458$ and $2e_*+b_0<.00958$.
+Both $\epsilon_L$ and $w$ may therefore be bounded by $.00958$
+for all sufficiently late pairs. The small positive margin is
+needed to absorb fixed multiplicative constants in the dyadic
+scales.
+In particular $\mu=\bar\mu+\epsilon_L$ and $.00622\le\mu\le.15558$.
+With $g_*=(\beta+\sigma+.00965-w)/5$, the bounds are
+\begin{gather*}
+ .00005\le s_0\le .00978,\quad .1205\le v_0,\quad
+ q_1\le .23616,\quad .27<p<.346,\\
+ .416<\beta<.549,\qquad .441<r_\chi<.456,\qquad
+ .091<g_*<.109.
+\end{gather*}
+The five strict inequalities used for the drift and variation
+follow from these exact minima on the enlarged domains.
+\[
+ \begin{array}{c|r|c}
+ \text{quantity}&\text{minimum}&\text{class attaining it}\\ \hline
+ 3\sigma-v_0+\beta-p-m_0&316177/120600000&5\\
+ l+3\sigma-v_0-m_0-p&185463/1675000&7\\
+ .36-\mu+2\sigma-v_0-m_0&817/25000&1\\
+ .5-r_\chi-4s_0&75419/10050000&8\\
+ \beta+2\sigma-v_0-m_0&171097/600000&8
+ \end{array}
+\]
+For example the first minimum is realized at
+$(w,\gamma,\sigma,\bar\mu)=(.00958,0,.02005,.060)$
+with $v_0=l_++3\sigma-.5+4s_0+.00035$ and $q_1=v_0+m_0$.
+
+Here is one way to reproduce the calculation using only
+three-dimensional vertices. For each of the eight classes put
+$A=s_--.00005$, $B=s_++ .00005$ and $c_{\rm v}=.00015$.
+Form the following lists successively, ignoring entries outside
+the domain \eqref{eq:paper-domain}.
+\begin{align*}
+ w&\in\{0,.00958\}\cup
+   \{ .01459+x,-.01459-2c_{\rm v}-x:\ x=A,B\},\\
+ \gamma&\in\{0,w+c_{\rm v},(w-.01459-A)/2,(w-.01459-B)/2\},\\
+ \sigma&\in\{A,B,-.01459+w-2\gamma\},\\
+ \bar\mu&\in\{d_0-w-.00020,d_0\},\qquad
+ \epsilon_L\in\{0,.00958\}.
+\end{align*}
+Substitute the definitions and take the minima in the table.
+The first three lines include all vertices of the prism over
+$0\le w\le.00958$, $0\le\gamma\le w+c_{\rm v}$, cut by the plane
+$\sigma=-.01459+w-2\gamma$. Indeed new vertices are intersections
+of that plane with old edges. The last two coordinates may be
+interpolated from their affine endpoints.
+
+To see why these tests suffice, $v_0$ is a maximum of affine
+functions. Furthermore
+\[
+ v_0+p=\frac{\beta+\max\{.2654+1.01v_0,3.01v_0+m_0\}}{2.01}
+\]
+is convex, so each of the five quantities is concave.
+For the separate upper bounds on $q_1,p$, the branch
+$q_1=v_0+m_0$ is convex and the other branch uses
+$v_0\ge.1205$ and $\beta<.549$. For the lower bound on $p$ use
+$q_1\ge.1327$ and $\beta>.416$. All other comparisons are affine.
+An equivalent enumeration obtains the three-dimensional vertices
+by intersecting triples of boundary planes. For the eight classes
+this gives $4,10,10,8,8,8,8,8$ vertices respectively, or $256$
+tests after inclusion of the two remaining endpoints in each
+coordinate. The accompanying file \textit{check\_cells.py} gives
+an exact rational implementation.\par

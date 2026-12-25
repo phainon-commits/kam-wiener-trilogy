@@ -1,0 +1,300 @@
+\section{Cells, reachable rows and signed correlations}
+\label{sec:paper-cells}
+
+We now prove the estimate on a progression. For the upper part
+$P^{1.505-b_0}\le L\le L_*$ use the truncated force $F_0$ of
+Section~\ref{sec:paper-analytic}.
+Use \eqref{eq:paper-fast-transfer} once for the whole column before
+localizing. Set
+\[
+ H_0(x)=h_s(x+v(x)),\qquad
+ \widetilde h(x)=H_0(x)+I_t(x,Ux)+I_d(x).
+\]
+The change in the central sum is $O(L^2P^{-1-2.18})=O(P^{-.14})$.
+Put
+\[
+ a=\alpha-3/2+b_0,\quad \kappa=P^{2-b_0}/k_*=P^{.5-a},\quad
+ y=L/k_*,\quad \epsilon_L=\max(0,\log_P(k_*/L)).
+\]
+Thus $0\le\epsilon_L\le2e_*+b_0$ and
+$\log_P L+\epsilon_L\in[\alpha,\alpha+.0008]$.
+We will increase the allowed cell lags by $P^{\epsilon_L}$.
+This keeps the derivative parameter at the same scale as the
+carrier passes below the balance point.
+
+\subsection{A common partition in the fast variable}
+Use the fast coordinate $z=Ux\bmod1$ and let $g(z)=v''(z/U)$.
+Then $\|g\|_\infty\lesssim P^{.495}$ and
+$\|g\|_{C^5}\lesssim P^{.4950501}$ by
+\eqref{eq:paper-fast-basic-jets} and \eqref{eq:paper-fast-jet}.
+Choose dyadic $W\ge1$ up to a sufficiently large constant times
+$P^{2e_*+b_0}$. Write $W=P^w$. Because $2e_*+b_0<.00958$,
+we have $0\le w\le.00958$ on every layer for late pairs. For each $W$ use a real polynomial $g_W$
+of degree $O(B_W)$ satisfying
+\[
+ \|g_W-g\|_\infty\le .01\kappa W,\qquad
+ B_W=\lceil C_0(P^{2e_*+b_0+.0000501}/W)^{1/5}\rceil
+                                           \lesssim P^{.00193}.
+\]
+Here and below a polynomial on the circle is trigonometric.
+
+
+For example take a real, even, smooth compactly supported multiplier
+that equals one near frequency zero.
+The corresponding kernel on the line, rescaled to $B_W$ and
+periodized, has unit mass and vanishing moments of positive order
+before periodization. Taylor's formula applied to the periodic
+extension costs $O(B_W^{-5}\|g^{(5)}\|_\infty)$.
+
+For an even smooth cutoff zero on $[-2,2]$ and one outside
+$[-3,3]$, nondecreasing on the positive half-line, let $\chi_W$
+be its value at $g_W/(\kappa W)$. At the top it vanishes identically.
+Use $1-\chi_1$ and the differences $\chi_W-\chi_{2W}$.
+We first bound the low part. The leading coefficient in
+\eqref{eq:paper-central} comes from the positivity and normalization
+of the averaging window.
+
+\begin{lemma}[A positive window at low curvature]\label{lem:positive-low-window}
+Let $H$ be a real $C^2$ lift of degree one and $a_0$ a real
+$C^1$ periodic function with $|a_0|\le1$. Put
+$b_0=4\cdot10^{-7}$, $T=P^{b_0/4}$ and $\ell=T/P$.
+Let $K$ bound $|H''|$ on the closed $2\ell$-neighborhood of
+$\operatorname{supp}a_0$. For every integer $L\ge1$,
+\begin{equation}\label{eq:positive-low-window}
+ \sum_{m\in\mathbb Z}|\widehat{a_0 e(LH)}(mP)|
+ \le \int_0^1 |a_0(x)|\,dx+
+ C\left(T^{-2}+\ell\|a_0'\|_\infty+L\ell^2 K\right).
+\end{equation}
+In particular, writing $y=L/k_*$ and $\kappa=P^{2-b_0}/k_*$,
+the left side is at most
+\[
+                 1+C(1+y)P^{-2\cdot10^{-7}}
+\]
+in both of the following cases for $0<t\le t_0$.
+\begin{enumerate}
+\item $P\le L<P^{1.505-b_0}$, $a_0=1$ and $H=h$
+is the true lift for a force in $\mathcal B(t)$ of degree at
+most $L$, with $\|h''\|_\infty\lesssim P^{.495}$.
+\item $P^{1.505-b_0}\le L\le L_*$, $H=\widetilde h$
+and $a_0(x)=1-\chi_1(Ux)$, with the smooth cutoff and model
+estimates above.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first give a sampling estimate. For $r_0\in H^1(\mathbb R)$
+supported in $[-1,1]$ and $\beta\in\mathbb R$,
+\begin{equation}\label{eq:positive-window-sampling}
+ \sum_{m\in\mathbb Z}|\widehat r_0(T(m-\beta))|
+                         \le C\|r_0\|_{H^1(\mathbb R)},\qquad T\ge1 .
+\end{equation}
+The transform on the line has kernel $e(-\xi z)$.
+For $f=r_0$ and $f=r_0'$ separately, periodize $e(T\beta z)f(z)$
+with period $1/T$. The normalized Fourier coefficients are
+$T\widehat f(T(m-\beta))$. At most $2T+2$ translates overlap,
+so Parseval gives
+\[
+ \sum_m |\widehat f(T(m-\beta))|^2
+       \le T^{-1}(2T+2)\|f\|_2^2 .
+\]
+Using $r_0'$ before modulation supplies the factor $2\pi\ii T(m-\beta)$.
+Cauchy--Schwarz proves \eqref{eq:positive-window-sampling},
+since $\sum_m(1+T^2(m-\beta)^2)^{-1}$ is uniformly bounded.
+
+Fix a nonnegative $\varrho\in C_c^\infty((-1,1))$ of integral one.
+By translation invariance evaluate each Fourier integral at $x+\ell z$
+and average against $\varrho(z)\,dz$. Set $\beta_x=LH'(x)/P$ and
+\[
+ R_x(z)=L\big(H(x+\ell z)-H(x)-\ell zH'(x)\big),\qquad
+ r_x(z)=\varrho(z)\big(a_0(x+\ell z)e(R_x(z))-a_0(x)\big).
+\]
+The coefficient at $mP$ is exactly
+\[
+ \int_0^1 e(LH(x)-mPx)
+ \left[a_0(x)\widehat\varrho(T(m-\beta_x))
+                 +\widehat r_x(T(m-\beta_x))\right]dx .
+\]
+If the interval $[x-\ell,x+\ell]$ misses the support then $r_x=0$.
+Otherwise that entire interval lies in the specified neighborhood.
+Hence $|R_x|+|\partial_z R_x|\le C L\ell^2K$ for $|z|\le1$.
+Subtracting the frozen amplitude and differentiating once gives
+\[
+        \|r_x\|_{H^1}\le C(\ell\|a_0'\|_\infty+L\ell^2K).
+\]
+Apply \eqref{eq:positive-window-sampling} at each center.
+For the main term choose one integer nearest to $\beta_x$.
+Its sample of $\widehat\varrho$ has modulus at most one by
+positivity and normalization. The other samples sum in modulus
+to $O(T^{-2})$ by two integrations by parts, since their distances
+from $\beta_x$ are at least $j-1/2$ at integer displacement
+$j\ge1$ from the chosen integer. This also covers ties.
+Integrating the absolute sums proves \eqref{eq:positive-low-window}.
+
+In the first case $L\ell^2K\lesssim P^{-b_0/2}$.
+In the second, the polynomial approximation to $g$ implies
+$|g(Ux)|\le4\kappa$ on the support of $a_0$.
+Bernstein's inequality for $g_1$ and the cutoff definition give
+\[
+ \|a_0'\|_\infty\lesssim U P^{.00193}\frac{P^{.495}}{\kappa}
+                      \lesssim P^{.5+.00193+.00958}.
+\]
+There $|H_0''|\lesssim \kappa+P^{.0484}$.
+Since $\|H_0'''\|_\infty\lesssim P^{.995}$ and
+$\|(\widetilde h-H_0)''\|_\infty\lesssim1$, we can take
+\[
+ K=C(\kappa+P^{.0484}+1+T P^{-.005})\lesssim\kappa .
+\]
+Thus $L\ell^2 K\lesssim y T^2 P^{-b_0}=y P^{-b_0/2}$
+and $\ell\|a_0'\|_\infty=O(P^{-.48})$. In both cases
+$T^{-2}=P^{-b_0/2}$, as required.
+\end{proof}
+
+\subsection{The contributions of the higher curvature levels}
+
+For a difference cutoff, partition $[0,1]$ at the monotonicity
+and threshold boundaries of the two polynomials. There are $O(B_W)$
+subintervals, up to trivial constant cases. Keep the intervals
+where the cutoff can be nonzero. On each, its variation and
+supremum are bounded, and $g$ has one sign and magnitude
+$\asymp\kappa W$. The same is true of $H_0''$ and
+$\widetilde h''$, since $A=1+O(t_0)$ and
+$\|A'\|_\infty\lesssim P^{.0484}$.
+We use the word arc for each of these intervals in the fast coordinate. In physical coordinates write
+$I_i\subset[0,1/U]$ for the scaled arcs and $a_i$ for the
+corresponding cutoff restricted to an arc. In particular
+$\sum_i |I_i|\le 1/U$.
+
+
+\subsection{Differencing on the cell grid}
+Let $X=n/U$, $0\le n<U$. As explained below we split the cell
+labels into eight classes by polynomial tests at $X$.
+Treat the classes separately and use zero entries outside the
+chosen class. Partition the cells into blocks $J$ of length
+comparable to $T=\lfloor P^{.43}\rfloor$. For a selected cell define
+the vector with \emph{all} integer rows $m$ by
+\[
+ b_{i,n,m}=\int_{I_i}a_i(u)
+                 e\big(L\widetilde h(X+u)-mP(X+u)\big)\,du .
+\]
+At a common fast point the slopes on a block vary by at most
+$C(P^{.0484} T/U+P^{-.8})\lesssim P^{-.021}$.
+The number $R_{Ji}$ of rows within distance $P$ of a phase
+slope on that block and arc is bounded by
+\[
+ R_{Ji}\lesssim 1+\frac LP(\kappa W|I_i|+P^{-.021}),
+ \qquad \sum_i R_{Ji}\lesssim yWU .
+\]
+In the last bound use $y\ge P^{-2e_*-b_0}$,
+$U\asymp P^{1/2}$ and $.00193+a<.021$.
+Excluded central rows cost $O(UB_W\log P/P)$ in total by
+the first derivative bound on each monotone-slope arc
+and harmonic summation. This bound follows directly by
+substitution of the phase as variable or integration by parts.
+
+Let $D=\lfloor P^d\rfloor$ be the lag window in this class,
+with $.016\le d\le .156$. Cauchy--Schwarz for the reachable
+rows bounds the square of the remaining mass by
+\begin{equation}
+ \left(\sum_{J,i} |J| R_{Ji}\right)
+ \left(\sum_{J,i}|J|^{-1}\left\|\sum_{n\in J}b_{i,n}\right\|_2^2\right),
+ \qquad \sum_{J,i}|J| R_{Ji}\lesssim yW U^2 .
+ \label{eq:paper-rows}
+\end{equation}
+
+
+Write
+\[
+ C_\nu=\sum_{J,i}\left|
+  \sum_{n,n+\nu\in J}\langle b_{i,n+\nu},b_{i,n}\rangle\right|,
+\]
+always retaining only pairs in the chosen class. The absolute
+value is taken after the sum over $n$ in each block and arc.
+We will need this order when we estimate the correlations.
+The second factor of \eqref{eq:paper-rows} is at most
+$C D^{-1}\sum_{0\le\nu<D} C_\nu$. Indeed zero extend inside each
+block, average the sum over $D$ translates and use Cauchy--Schwarz
+on a set of at most $|J|+D$ cells before expanding the square.
+For $\tau=\nu/U$ the inner product is exactly
+\begin{equation}
+ \frac1P\sum_{s\in P^{-1}\mathbb Z-\tau}
+ \int_{I_i\cap(I_i-s)}
+ a_i(u+s)\overline{a_i(u)}
+ e\big(L[\widetilde h(X+u+\tau+s)-\widetilde h(X+u)]\big)\,du .
+ \label{eq:paper-poisson}
+\end{equation}
+To see the factor $1/P$, periodize each physical integrand
+at period $1/P$ and use Parseval. Matching arguments differ by
+an integral multiple of $1/P$. The two cell origins already
+differ by $\tau$.
+
+\subsection{Slow classes and far shifts}
+A single real polynomial $b_c$ of degree at most $P^{.120}$ satisfies
+\begin{equation}\label{eq:paper-coarse}
+           \|b-b_c\|_\infty\lesssim P^{-.0255},\qquad b=A'/A .
+\end{equation}
+Indeed cut the true slow input at $R=P^{.120}/(\log P)^2$.
+For scales $R\lesssim S\lesssim H$ one first-order inverse costs
+$O(Q_-+S)$ on a spare strip by the prefix bound below $U$
+and the power separation from $U$. The logarithmic curvature
+increment costs $O(m_S S^{2-r}(Q_-+S)^2)$ by the true shell
+bound and $\|A'\|_\infty\lesssim P^{.0484}\ll S$.
+
+
+Thus the tail costs $O(t_0(Q_-^2R^{2-r}+R^{4-r}))$, whose
+larger exponent before logarithms is below $-.0256$.
+Truncating the lower logarithmic curvature on its spare strip
+contributes an arbitrarily small inverse power.
+Partition by $b_*=\log_P|b_c(X)|$, placing zeros in the
+first class. The endpoints in the first row separate the classes,
+and a shared boundary belongs to the class on its left.
+Use $d=d_0+\epsilon_L$ with
+\begin{equation}\label{eq:paper-lags}
+\begin{array}{c|rrrrrrrr}
+ \text{upper endpoint of } b_*&-.016&-.009&0&.01&.02&.03&.04&+\infty\\
+ d_0&.146&.115&.086&.072&.060&.045&.030&.016
+\end{array}
+\end{equation}
+There are $O(P^{.120})$ class boundaries, allowing constant cases.
+The longer windows at small curvature compensate for a weaker
+drift in the eventual signed sum. The choice is made before
+any lag is used.
+
+For a positive lag, keep only
+\begin{equation}
+           |s|\le C/P+C\tau P^{.0484}/(\kappa W) .
+ \label{eq:paper-near}
+\end{equation}
+For a zero lag keep only $s=0$. In both cases the other shifts,
+after removing the factor $1/P$ in \eqref{eq:paper-poisson},
+cost $O(P^{-.47})$ in total for that lag.
+In fact the slope difference of $H_0$ within an arc has size
+at least $c\kappa W |s|$, the cell translation adds a term of
+size at most $C\tau P^{.0484}$, and the other slopes cost $O(P^{-.8})$.
+At a zero lag or outside \eqref{eq:paper-near}, $|s|\gtrsim1/P$,
+and the lower bound persists. The derivative of the slope difference
+is bounded by
+\[
+ C(P^{.995}|s|+\tau(P^{.14}+P^{.0484+.495})+1)
+                    \lesssim P^{.995}|s|+1 .
+\]
+The last step uses the far condition and $\kappa W\lesssim P^{.495}$.
+The sum of the endpoint and variation terms in integration by
+parts uses $O(UB_W)$ intervals, while the differentiated denominators
+use total length at most one for each $s$.
+
+
+Summing $|s|^{-1}$ and $|s|^{-2}$ on the grid gives at most
+\[
+ C\left(\frac{UB_W P\log P}{L\kappa W}
+      +\frac{P^{1.995}\log P+P^2}{L(\kappa W)^2}\right)
+ \lesssim P^{-.47}.
+\]
+In particular $C_0\lesssim1/P$ by disjointness in the diagonal
+term. By \eqref{eq:paper-rows} and $U^2\asymp P$, it remains to prove
+\begin{equation}
+        D^{-1}\sum_{1\le\nu<D} P C_\nu\lesssim P^{-w-.00008}
+ \label{eq:paper-goal}
+\end{equation}
+for each class. This will bound the high layers by
+$O(\sqrt y\,P^{-.00004})$ each, apart from the summable
+excluded-row errors.\par

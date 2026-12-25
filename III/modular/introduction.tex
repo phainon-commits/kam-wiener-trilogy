@@ -1,0 +1,239 @@
+\section{Introduction}\label{sec:main}
+
+A Fourier mode of a force need not produce a single Fourier mode of
+an invariant circle. On the circle the force is evaluated at a
+nonlinear change of angle. This can move mass onto many small
+divisors, even in a perturbative regime. We study the resulting
+uncertainty when only a low frequency part of the force is known.
+The question here is whether several observed frequencies together
+can produce an error of larger order than every observed frequency
+separately. We exhibit both behaviors at the same scales of the last
+two jumps in the continued fraction.
+
+Let $\T=\R/\Z$, $e(x)=\exp(2\pi\ii x)$, $e_j(x)=e(jx)$ and
+$T_\omega f(x)=f(x+\omega)$. Fix an irrational $\omega$ and write
+$d_j=|e(j\omega)-1|$. For the generalized standard map
+$y'=y+F(x)$, $x'=x+y'\pmod1$ consider the normalized lift $h_F=\id+u(F)$
+of its invariant circle of rotation number $\omega$. Thus
+\begin{equation}\label{eq:circle}
+    \D u=F\circ h_F,\qquad \av u=0,\qquad
+    \D=T_\omega+T_{-\omega}-2I .
+\end{equation}
+Here $\av{\cdot}$ denotes the integral on $\T$ of mass one.
+The vertical coordinate is $h_F(x)-h_F(x-\omega)$.
+Let $A^s_\delta$ have norm
+\[
+ \|f\|_{A^s_\delta}
+ =\sum_{j\in\Z}\max(1,|j|)^s e^{2\pi\delta|j|}|\widehat f(j)|,\qquad
+ \widehat f(j)=\av{f e_{-j}},\qquad A^s=A^s_0 .
+\]
+Write $\mathcal A=A^0$, and put $r=501/100$ throughout.
+The forces are real and of mean zero, with $\nm F_{A^r}\le t$.
+They form the ball $\mathcal B(t)$. Our rotations satisfy
+$d_j\gtrsim |j|^{-2}$ for $j\ne0$, so for small $t$ the normalized
+increasing lift exists and is unique by \cite[Proposition~2.2]{second}.
+We state the estimates needed from that result in
+Section~\ref{sec:paper-analytic}.
+
+For an integer $N\ge0$ let $\Pi_N$ retain the indices $|j|\le N$.
+The data are the exact coefficients of $\Pi_N F$. Write $k=N+1$ and
+\begin{equation}\label{eq:risks}
+ \begin{split}
+    J_N(t)&=\inf_{\mathcal R}\sup_{F\in\mathcal B(t)}
+                       \nm{u(F)-\mathcal R(\Pi_N F)}_{\calA},\\
+    B_N(t)&=\sup_{F\in\mathcal B(t)}
+                       \nm{u(F)-u(\Pi_N F)}_{\calA},\qquad
+    \rho_N=\sup_{j\ge k}j^{-r}d_j^{-2}.
+ \end{split}
+\end{equation}
+The infimum allows arbitrary reconstructions of the displacement
+from these data. For the linearized problem both errors equal $t\rho_N$.
+Use $J_{\le1}(t)$ for the minimax error when the observed polynomial
+may have at most one nonzero pair of conjugate coefficients.
+Its position and phase are free, and all unobserved coefficients
+are allowed subject to the norm constraint. In particular an increase
+from $J_{\le1}$ to $J_N$ refers to enlarging the force class at
+fixed information.
+
+\subsection{Sparse pairs of jumps}
+Use $q^+$ for the successor of a convergent denominator $q$.
+Drop an initial repetition of $1$. We consider a fixed rotation with
+all partial quotients equal to one except for sparse pairs.
+At a pair, denote four consecutive denominators by $V,U,P,Q$ and set
+\begin{equation}\label{eq:pair}
+        P=U^2+V,\qquad Q=\lfloor P^{18/25}\rfloor P+U .
+\end{equation}
+Thus the exceptional partial quotients are $U$ and
+$\lfloor P^{18/25}\rfloor$. Take the intervening strings of ones
+long enough that the first denominator $U'$ of the next pair
+satisfies
+\begin{equation}\label{eq:delay}
+                         (U')^{4-r}\le Q^{2-r}.
+\end{equation}
+The construction can be iterated indefinitely. It gives $q^+\lesssim q^2$
+at every step, as required. All decimal exponents in this paper are
+exact rationals. Constants in $\lesssim$ and $\asymp$ are independent
+of the chosen pair, cutoff and radius. The notation $\sim$ means that
+the ratio tends to one as the pairs tend to infinity.
+
+For $x_q=\max(k,q)$ and $W_q=q^{-r}(q^+)^2$ define the arithmetic function
+\begin{equation}\label{eq:all-envelope}
+ \calE(k,t)=\sup_{q\ {\rm convergent}}
+       W_q(q/x_q)^{r+2}\max\{1,\sqrt{t\,x_q W_q}\}.
+\end{equation}
+Write $G_q(x)=(q q^+)^2 x^{-r-2}$.
+
+\begin{theorem}[All cutoffs for the sparse pairs]\label{thm:paper-main}
+For the fixed rotation \eqref{eq:pair}--\eqref{eq:delay} there exists
+$t_0>0$ such that for all $N\ge0$ and $0<t\le t_0$,
+\[
+ \rho_N\asymp\calE(k,0),\qquad
+ J_{\le1}(t)\asymp J_N(t)\asymp B_N(t)\asymp t\calE(k,t).
+\]
+More explicitly, on all sufficiently late pairs,
+\begin{equation}\label{eq:all-three}
+\calE(k,t)\asymp
+\begin{cases}
+ \max\{P^{-r}Q^2,\ G_U(k)\max(1,\sqrt{t k/U^{1.01}})\},&U\le k\le P,\\
+ \max\{Q^{2-r},G_P(k)\},&P\le k\le Q,\\
+ \max\{k^{2-r},(U')^{4-r}\},&Q\le k\le U'.
+\end{cases}
+\end{equation}
+\end{theorem}
+
+The first interval allows a large amplification even with one observed
+frequency. The two linear entries there balance at $k\asymp U^{914/701}$.
+For fixed small $t$ the relative gain at that cutoff is of order
+$\sqrt{t U^{914/701-1.01}}$. In the entire second interval the best
+possible gain is bounded, even with no restriction on the number
+of observed modes.
+
+\subsection{A leading constant at the second jump}
+Put
+\begin{equation}\label{eq:window}
+ \alpha=\frac{2+1.72r}{r+2}=\frac{26543}{17525},\qquad
+ k_*=P^\alpha,\quad L_*=k_*P^{.0008},\quad
+ e_*=(\alpha-1.505)/2 .
+\end{equation}
+Then $G_P(k_*)\sim Q^{2-r}\sim P^{-5.1772}$.
+For $\varphi=(1+\sqrt5)/2$ and $\tau_g=1/\varphi$, define
+\begin{equation}\label{eq:cluster-K}
+ \mathcal K=\sup_{\nm g_\infty\le1}
+    \sum_{\ell\in\Z}\frac{|\widehat g(\ell)|}{(\ell-\tau_g)^2},
+\end{equation}
+where $g$ is complex measurable and the norm is the essential
+supremum. For the transition use phases in radians. Put
+\[
+ s=r+2,\quad w_\ell=(\ell-\tau_g)^{-2},\quad W=w_1=\varphi^4,
+ \qquad T=tQ^3/P^r .
+\]
+For real mean-zero $\psi\in A^s$, $b\in\Z$, set $z=\nm\psi_{A^s}$ and
+\begin{equation}\label{eq:transition-profile}
+ \begin{split}
+ B_b(\psi)&=\sum_{\ell\in\Z} w_\ell
+                   |\widehat{\exp(\ii\psi)}(\ell-b)|,\\
+ C(T)&=\sup_{b,\psi}(1-2\pi z/T)_+\, B_b(\psi),\\
+ \Lambda(C)&=\max\{G_P(k),C Q^{2-r}\}.
+ \end{split}
+\end{equation}
+Here $x_+=\max(x,0)$, $C(0)=W$ and $C(\infty)=\mathcal K$.
+
+\begin{theorem}[Leading constant and its transition]\label{thm:cluster}
+For the sparse pairs, uniformly for $P\le k\le Q$ and $0<t\le t_0$,
+after a fixed reduction of $t_0$,
+\begin{align}
+ \frac{4\pi^2\rho_N}{\Lambda(W)}
+       &=1+O(P^{-.01}+P/k),\label{eq:cluster-linear}\\
+ \frac{4\pi^2 J_N(t)}{t\Lambda(C(T))},\
+ \frac{4\pi^2 B_N(t)}{t\Lambda(C(T))}
+       &=1+O(P^{-c_0}+P/k),\qquad c_0=2\cdot10^{-7}.
+                                      \label{eq:cluster-main}
+\end{align}
+The second estimate applies to each of the two ratios.
+The function $C$ is continuous and nondecreasing on $[0,\infty]$,
+and
+\begin{equation}\label{eq:transition-trigger}
+ C(T)=W\quad\Longleftrightarrow\quad
+             0\le T\le T_c=\frac{4\pi W}{w_0+w_2}.
+\end{equation}
+In particular for $k$ nearest to $k_*$ and $t=P^{-1/250}$,
+\begin{equation}\label{eq:cluster-original}
+ J_N(t)\sim\frac{\mathcal K}{4\pi^2}P^{-12953/2500},\qquad
+ 1.05627<\lim\frac{J_N(t)}{t\rho_N}=\frac{\mathcal K}{\varphi^4}<1.05639 .
+\end{equation}
+\end{theorem}
+
+When $P=o(k)$ the formulas are asymptotic equivalents. Near the
+left endpoint the rounding of $k$ to a multiple of $P$ can matter.
+The radius transition occurs in the entry from $Q$. At some cutoffs
+the larger entry from $G_P(k)$ masks it. At $k\sim k_*$ the limit
+of the ratio to $t\rho_N$ is $C(T_1)/W$ whenever $T\to T_1$,
+including $T_1=0,\infty$. We obtain the numerical enclosure by
+rational inequalities. The excess over one comes from rows near
+$Q$, although the most delicate upper estimate concerns smaller
+carriers near $k_*$. The exponent $c_0$ records a uniform error
+estimate. We make no optimality claim for it.
+
+\subsection{Dependence on earlier partial quotients}
+The preceding result uses the history of the rotation before $U$.
+For comparison we give a single rotation with two different
+subsequences. On each subsequence use
+\begin{equation}\label{eq:cubic-setting}
+      P=U^2+V,\quad Q=\lfloor P^{.72}\rfloor P+U,\qquad
+      k=\lfloor P^\alpha+1/2\rfloor,\quad t=P^{-.004}.
+\end{equation}
+
+\begin{theorem}[Two histories]\label{thm:cubic}
+There is an irrational satisfying $d_j\gtrsim |j|^{-2}$ and having
+two infinite sequences of blocks as in \eqref{eq:cubic-setting}.
+On both sequences $V/U\to1/\varphi$ and the last
+$\lfloor c\log U\rfloor$ partial quotients through $U$ are all one,
+for some absolute $c>0$. On both,
+\[
+                J_{\le1}(t)\asymp t\rho_N\asymp P^{-5.1812}.
+\]
+On the first sequence $J_N(t)\asymp B_N(t)\asymp t\rho_N$.
+On the second,
+\begin{equation}\label{eq:cubic-loud}
+ J_N(t)\asymp B_N(t)\asymp t\rho_N P^{\delta_*},\qquad
+       \delta_*=\frac{\alpha-1.505-.004}{2}
+                    =\frac{3911}{1402000}>0 .
+\end{equation}
+\end{theorem}
+
+The last exponent is small but strict. In the second construction
+the error has order $P^{-36300657/7010000}$. The distinction persists
+when the information contains arbitrarily many modes, even though
+on both subsequences the single-mode class has only bounded
+amplification.
+
+\subsection{The obstacle and the proof}
+For a carrier $L$ near $k_*$ the output rows with especially small
+divisors are the multiples of $P$. If $h$ is the observed lift, the
+quantity to be bounded is essentially the mass of $e(Lh)$ on these
+rows. A curvature estimate gives a factor
+$1+\sqrt{L P^{.495}}/P$, since the resonance at $U$ allows curvature
+of order $U^{2-r}P^2\asymp P^{.495}$ at a fixed radius. At $L=k_*$
+this loses $P^{e_*}$. For a single force wave at $U$ the possible
+rows are $L+U\Z$. As $U$ and $P$ are coprime the loss disappears
+by sparsity. For more general forces this support argument does
+not apply.
+
+We split the lift into a slow change of coordinate, a fast component
+of period $1/U$, and two corrections of different origins.
+A first differencing over intervals of length $1/U$ assigns rational
+labels to the possible large correlations. Large denominators have
+small total multiplicity. The remaining labels are treated by a
+second differencing, along returns approximating the original
+rotation. A difference of logarithmic derivatives has better tail
+regularity along those returns. It allows a monotone approximation
+to the phase increment on the relevant subsets of the sampling grid.
+The numerical powers in this argument are verified by rational
+inequalities in Section~\ref{sec:paper-powers}.
+
+Sections~\ref{sec:cluster}--\ref{sec:cluster-bounds} determine
+the constant. Sections~\ref{sec:history}--\ref{sec:alignment} use
+earlier denominators to construct physical forces with a different
+behavior. The construction aligns the phases on a positive fraction
+of the intervals. Both corrections to the edge differences are needed
+to keep the force small. One of them also changes the cubic phase.\par

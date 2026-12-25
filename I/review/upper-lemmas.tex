@@ -1,0 +1,235 @@
+% Optional material for Paper I. Requires amsmath, amssymb, amsthm
+% and a lemma environment. Uses the notation of the accompanying audit.
+\subsection{A step on shrinking strips}
+
+Write $T_\pm v(x)=v(x\pm\omega)$, $D^+=T_+-I$,
+$D^-=I-T_-$ and $\Delta=D^-D^+$. Let $|v|_\rho$ denote
+the supremum on $|\Im x|<\rho$, and let
+$\|v\|_\rho=\sum_k e^{2\pi\rho|k|}|\widehat v(k)|$.
+The brackets denote the constant Fourier coefficient.
+Use $d_k=|e^{2\pi i k\omega}-1|$.
+Suppose $d_k\ge\gamma |k|^{-\tau_0}$ for $k\ne0$ with
+$\tau_0\ge1$. Set $p=2\tau_0+1$. For a second exponent
+$\tau\ge1$ suppose $H_k=k^{-2\tau}d_k^{-2}$ is bounded
+for $k>0$, and put
+\[
+ D(t)=\sup_{k>0}H_k\min(1,tk),\qquad
+ B_t(\sigma)=D(t)^{1/2}\sigma^{-\tau}(1+\sigma/t)^{1/2}.
+\]
+The two exponents can coincide. The first controls convergence
+and the second measures the displacement.
+
+\begin{lemma}
+Let $F$ be a mean-zero trigonometric polynomial, possibly complex,
+and $h=x+u$ with $\langle u\rangle=0$ and
+$\|u'\|_\rho\le\eta$ for a sufficiently small absolute $\eta$.
+Set $E=\Delta u-F(h)$ and $e=|E|_\rho$.
+If $0<\sigma<\rho\le1$ and $e\sigma^{-p}$ is sufficiently
+small, there is a normalized update $H=x+U$ satisfying
+\[
+ \begin{split}
+ |\,\Delta U-F(H)\,|_{\rho-\sigma}&\le C e^2\sigma^{-p},\\
+ \|H-h\|_{\rho-\sigma}+\sigma\|H'-h'\|_{\rho-\sigma}
+  &\le Ce\min\{\sigma^{-2\tau_0},B_t(\sigma)^2\}.
+ \end{split}
+\]
+The same update works for every $t>0$. It preserves reality
+and holomorphic dependence on parameters under uniform bounds.
+\end{lemma}
+
+\begin{proof}
+The multipliers $I_\pm$ inverting $D^\pm$ off zero and
+deleting the constant cost at most
+$C\min\{\sigma^{-\tau_0},B_t(\sigma)\}$ from strip supremum
+to Wiener norm on losing width $\sigma$.
+Indeed for $1\le k\le K$ both the distance of $k\omega$
+from zero modulo one and the spacing of the points are at least
+$c/\max_{1\le j\le K}d_j^{-1}$. Ordering on each half-circle gives
+\[
+ \sum_{0<|k|\le K}d_k^{-2}\le C\max_{1\le j\le K}d_j^{-2}
+ \le C\min\{K^{2\tau_0}, D(t)(K^{2\tau}+K^{2\tau-1}/t)\}.
+\]
+Sum with the exponential weight $e^{-4\pi\sigma|k|}$ on dyadic
+blocks and use Cauchy--Schwarz and Parseval on both boundary
+lines by limits from inside. This estimate also applies from
+Wiener norm to Wiener norm. All bounds allow replacing $\sigma$
+by any fixed positive fraction.
+
+Put $A=h'$, $a=A\,T_+A$ and
+$\mathcal L_h w=\sum_{\pm}(T_\pm A)(T_\pm-I)w$.
+Direct multiplication gives $A\mathcal L_h w=D^-(aD^+w)$.
+Also $\langle AE\rangle=0$, since $A F(h)$ is a periodic
+derivative and $\langle u'\Delta u\rangle=0$ by integration by
+parts and symmetry for the bilinear integral. Take
+\[
+ z=I_-(-AE),\quad
+ c=-\frac{\langle a^{-1}z\rangle}{\langle a^{-1}\rangle},
+ \quad w_0=I_+(a^{-1}(z+c)),\quad w=w_0-\langle A w_0\rangle .
+\]
+The small slope ensures uniform invertibility of the denominators.
+Then $\mathcal L_h w=-E$ and $\langle Aw\rangle=0$.
+In particular, at an exact lift the Jacobi operator
+$J=\Delta-F'(h)$ satisfies $J(Aw)=\mathcal L_h w$.
+Replacing $-E$ by any source $g$ in this formula solves
+$J(Aw)=g-\langle Ag\rangle/A$. For compatible $g$ the
+normalized solution is unique, since the flux of a homogeneous
+solution is constant, its quotient by $a$ has mean zero,
+and irrationality leaves only a constant in $w$.
+
+On losing $\sigma/4$ the two inverses give
+\[
+ \|w\|\le C e\min\{\sigma^{-2\tau_0},B_t(\sigma)^2\}=:M,\qquad
+ \|(T_\pm-I)w\|\le C e\sigma^{-\tau_0}.
+\]
+The latter uses $D^+w=a^{-1}(z+c)$.
+A further $\sigma/8$ allows derivatives of orders one and two
+at cost $C_j\sigma^{-j}$. Since $M\ll\sigma$, the equation
+$v=w(x+v)$ is a contraction on the Wiener ball of radius $2M$
+at width $\rho-\sigma/2$. This follows by expanding Fourier
+exponentials, which gives $\|G(x+v)\|_\nu\le
+\|G\|_{\nu+\|v\|_\nu}$, and applying the same estimate to $G'$.
+Write $\phi=x+v$ and $H_0=h\circ\phi$. We have
+$\|H_0-h\|_{\rho-\sigma/2}\le C M$ by the derivative bound.
+For $m=\langle H_0-x\rangle$ take $H=H_0(x-m)$.
+This restores the normalization and shifts the defect by the
+same amount. Since $|m|\le C M$, the shift costs at most
+$\sigma/8$ of width and $CM$ in displacement on the narrower
+strip. Cauchy gives the derivative estimate. In particular
+both improved inverse factors survive the shift.
+
+For $y=\phi(x)$ let $b_\pm=\phi(x\pm\omega)-y\mp\omega$.
+The inverse equation implies
+$b_\pm=w(y\pm\omega+b_\pm)-w(y)$.
+The small derivative and the one-difference bound give
+$|b_\pm|\le Ce\sigma^{-\tau_0}$. Taylor expansion yields
+\[
+ (1-w'(y))b_\pm=((T_\pm-I)w)(y)
+   +O(e^2\sigma^{-2\tau_0-1}+e^3\sigma^{-4\tau_0-2}).
+\]
+The first error uses the differentiated one-difference bound.
+The cubic error is absorbed by smallness.
+The defect of $H_0$ equals
+$E(y)+\sum_\pm(h(y\pm\omega+b_\pm)-h(y\pm\omega))$.
+The linear terms sum to $-E(y)/(1-w'(y))$ up to
+$O(e^2\sigma^{-p})$, and the quadratic error is bounded by
+$C\sigma^{-1}\max|b_\pm|^2$. This proves the desired estimate
+since $\|w'\|\le Ce\sigma^{-p}$. All steps converge locally
+uniformly for holomorphic families on the indicated smaller strips.
+\end{proof}
+
+\subsection{Real limits and finite-dimensional parameter disks}
+
+Assume $r\ge p$. Normalize a real mean-zero direction by
+$\|f\|_{A^r}\le1$. For $L=1,2,4,\ldots$ let $f_L$ be its
+prefix through $L$, $f_{1/2}=0$ and
+$a_L=\|f_L-f_{L/2}\|_{A^r}$. Fix $0<\beta<1/4$.
+At scale $L$ solve for $\lambda f_L$ from the previous exact
+lift on width $2\beta/L$, losing $\sigma_j=\beta 2^{-j-1}/L$
+at step $j$. The initial defect is at most
+$C|\lambda|a_LL^{-r}$ on a fixed small real interval and on
+$|\lambda|\le c/L$ complex. Indeed, for real parameters the
+imaginary part of the lift is at most $(1+\eta)|\Im x|$.
+On the disk we use the inductive bound
+$\|u_{L/2}\|_{2\beta/L}\le C_*|\lambda|$.
+Fix the evaluation width $(4\beta+1)/L$ first and choose
+$c$ after $C_*$ so that $C_*c<1$. The preceding disk contains
+the current one.
+
+For defects $e_j$ set $X_j=L^pe_j$. We have
+$X_{j+1}\le C_\beta 2^{pj}X_j^2$.
+Thus $Z_j=C_\beta 2^{p(j+1)}X_j$ satisfies $Z_{j+1}\le Z_j^2$.
+Choose $Z_0$ small enough for the step throughout and
+$Z_0\le1/2$. Then $Z_j\le Z_0\,2^{1-2^j}$, which retains the
+initial shell mass in every sum. Writing $W_L=u_L-u_{L/2}$,
+we obtain
+\[
+ \|W_L\|_{\beta/L}+L^{-1}\|W_L'\|_{\beta/L}
+ \le C|\lambda|a_LL^{-r}
+ \min\{L^{2\tau_0}, D(t)L^{2\tau}(1+1/(tL))\}.
+\]
+The same estimates bound partial sums of absolute correction
+norms. The coarse terms sum to $O(|\lambda|)$ for both
+displacement and derivative, also at $r=p$, since $\sum a_L\le1$.
+This fixes $C_*$ and closes the induction by decreasing the real
+interval and $c$. The complex branch agrees with the real one
+on the overlap by identical iterations.
+
+For real parameters the increments converge absolutely in
+$A^{r-2\tau_0}$ by passing from positive strip width to a power
+weight. In particular they converge in $C^1$.
+The equation passes to the limit by uniform convergence of both
+the prefixes and the lifts. The lift is strictly increasing.
+For uniqueness, slide this lift in its argument until it lies
+above a second continuous degree-one solution and touches it.
+Such a shift exists by monotonicity, continuity and periodicity
+of their difference. At contact the two forcing values agree,
+so both neighboring differences vanish. Irrationality and
+continuity give equality everywhere, and taking means makes
+the shift zero.
+
+Let $n\ge1$, $s\ge0$ and $2\tau=r-s-n+1$. For fixed $t$
+the refined increment estimate yields on the above two domains
+\[
+ \|W_L(\lambda)\|_{A^s}\le C|\lambda|a_LL^{1-n}
+ D(t)(1+1/(tL)).
+\]
+With the ordinary exponent $\tau$ in both inverses the same
+bound holds without $D(t)(1+1/(tL))$, using $\tau_0$ for
+convergence. On each disk Cauchy's estimate for $W_L/\lambda$
+bounds the coefficient of order $m$ by $C_m a_LL^{m-n}$
+in this last estimate. For $m\le n$ these are summable.
+The coefficients telescope to $P_m(f)$ by the equation on
+polynomial prefixes and continuity of $P_m$. No disk for
+the infinite sum is required.
+
+Take $\lambda=t>0$. On $tL\le c/4$ the Cauchy tail in the
+refined bound costs at most $C a_L t^n D(t)(1+tL)$.
+On $tL>c/4$ bound the increment and all its Taylor terms
+separately, at cost at most
+\[
+ C a_L t^n D(t)(1+(tL)^{-1})
+ \left((tL)^{1-n}+\sum_{m=1}^n(tL)^{m-n}\right).
+\]
+Summing proves the upper bound. Without the refinement each
+normalized shell remainder divided by $t^n$ is at most $C a_L$
+and tends to zero for each fixed $L$. Dominated convergence
+gives the Peano remainder along every fixed real direction.
+
+\subsection{An optional first-order extension}
+
+For $n=1$ assume both $H_*<\infty$ with $2\tau=r-s$
+and $d_k\ge\gamma |k|^{-\tau_0}$ with $2\tau_0+1\le r$.
+The second condition follows from the first if $s\ge1$.
+Then the same two-sided modulus holds at order one.
+
+Indeed choose $q$ with $H_q\min(tq,1)\ge D(t)/2$.
+For $q\le2$ use a fixed cosine and its nonzero quadratic
+coefficient at frequency two. For $q>2$ let
+$\ell=\cos(2\pi x)$, $g=q^{-r}\cos(2\pi(q-1)x)$ and
+$S(a,b)=u(a\ell+bg)$. Start at the exact lift for $a\ell$.
+On the complex polydisk $|a|\le c/q$, $|b|\le c$ the initial
+defect on width $2\beta/q$ is at most $C |b|q^{-r}$.
+Indeed only the low lift occurs in this initial evaluation.
+The scaled defect is small since $r\ge2\tau_0+1$, and subsequent
+steps use no force derivative. Thus on this polydisk the
+holomorphic branch satisfies
+\[
+ \|S(a,b)-S(a,0)\|_{A^s}
+ \le C|b|D(t)(1+(tq)^{-1})\le C'|b|H_q .
+\]
+Uniqueness identifies real values with the real solution.
+At frequency $q$ the two quadratic terms have the same phase.
+In particular the term $\Delta^{-1}(g'\Delta^{-1}\ell)$ gives
+\[
+ q^s\big|[ab]\,\widehat S(q)\big|\ge c_1 q H_q.
+\]
+Take $a=\kappa\min(t,1/q)$ and $b=\kappa t$.
+The rectangular difference at $(0,0),(a,0),(0,b),(a,b)$
+annihilates any linear polynomial. Cauchy estimates on the
+polydisk applied to $(S(a,b)-S(a,0))/b$ show that the terms
+of bidegree $(i,j)$ with $i,j\ge1$, $i+j\ge3$ cost at most
+$C H_q (qa)b(qa+b)$. For fixed sufficiently small $\kappa$
+this is less than half the mixed term. All four kicks have
+norm at most $t$, so the supremum of the error is at least
+$c_2 H_q(qa)b\ge c_3 tD(t)$. The upper bound was proved above.
+

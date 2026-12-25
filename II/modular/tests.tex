@@ -1,0 +1,220 @@
+\section{Tests for the linear law}\label{sec:tests}
+
+In this section $P,Q=P^+$ run through successive denominators.
+Set
+\begin{equation}\label{eq:crossing}
+     S_P^*=\sup_{q\ge Q,\ q\ {\rm convergent}} q^{-A}(q^+)^2,
+                 \qquad X_P=(P^2 Q^2/S_P^*)^{1/(A+2)} .
+\end{equation}
+This $X_P$ is the crossing of $G_A$ and $S_P^*$, and differs
+from the column cutoff $X$ of Theorem~\ref{th:uniform}. Whenever
+$P\le8k<Q$, \eqref{eq:lin-tail} gives
+\begin{equation}\label{eq:block}
+       \rho\asymp\max\{G_A(k),S_P^*\},\qquad
+       X_P\le (P^2 Q^A)^{1/(A+2)} .
+\end{equation}
+Indeed the denominators up to $P$ cost at most $G_A(k)$ and the
+term at $P$ gives the reverse comparison up to a constant since
+$P\le8k$. Also $S_P^*\ge Q^{2-A}$. For any fixed positive weight
+$C$ in this block, the extra term $G_A(k)\sqrt{tkC}/P$ divided by
+$\max(G_A(k),S_P^*)$ increases up to $X_P$ and decreases afterwards.
+In particular its maximum over positive real $k$ is $\sqrt{tX_PC}/P$.
+
+\subsection{A class of rotations}
+\begin{proof}[Proof of Theorem~\ref{th:class}]
+The bound $q^2W_q\lesssim q^{2+2\tau-r}$ gives $C_2\lesssim P^{1-\eta}$.
+Using $Q\lesssim P^\tau$, the upper bound \eqref{eq:bounds}
+relative to $t\rho$ is therefore at most a constant times
+\[
+       1+\sqrt{t X_P/P^{1+\eta}},\qquad
+       X_P\lesssim P^{(2+\tau A)/(A+2)} .
+\]
+Condition \eqref{eq:class} is precisely
+$(2+\tau A)/(A+2)\le1+\eta$. This proves sufficiency, including equality.
+
+For strict failure choose $1<\tau'<\tau$ close enough that
+$\eta'=\min(1,r-2\tau'-1)$ still gives
+$\alpha=(2+\tau'A)/(A+2)>1+\eta'$. Construct a single continued
+fraction with isolated jumps $Q\sim P^{\tau'}$, using the partial
+quotient $\lfloor P^{\tau'-1}\rfloor$ at each jump and ones
+between them. Postpone the next jump at $H$ until
+$H^{2\tau'-A}\le Q^{2-A}$, possible since $A>2\tau'$.
+All successors obey $q^+\lesssim q^{\tau'}$. Thus the denominators
+from $Q$ to just before $H$ have linear weights $O(Q^{2-A})$ and
+those from $H$ onward cost at most $C H^{2\tau'-A}$.
+We get $S_P^*\asymp Q^{2-A}$, $X_P\asymp P^\alpha$ at every jump.
+Take $k$ nearest $X_P$. Since $1<\alpha<\tau'$, this lies inside
+the block and $P$ is observed. The weight $T_P$ from the end of
+Section~\ref{sec:arith} has order $P^{1-\eta'}$. Take
+$t=P^{-\epsilon}$ with $0<\epsilon<\alpha-1-\eta'$.
+Using $q=1$ or $P$ gives a lower bound for $J_N(t)/(t\rho)$ of order
+at least $P^{(\alpha-1-\eta'-\epsilon)/2}$. The rotation satisfies
+\eqref{eq:ass} for a fixed $\gamma>0$, as required.
+\end{proof}
+
+For $\tau=2$, $A=r$, $5\le r<6$, the inequality becomes
+$(6-r)r\le2(r-5)$, or $r\ge2+\sqrt{14}$. For $r\ge6$ it is
+automatic. More generally for $r\ge2\tau+2$ the class condition
+reduces to $(\tau-2)A\le2$.
+
+\begin{remark}[The same cutoff at two radii]\label{rem:example}
+Use the preceding isolated jumps with exponent $5$,
+$r=A=30$ and $k$ nearest $P^{5/2}$. The same delay is possible
+since $A>10$. We have $G_A(k)\asymp P^{-68}$ and
+$S_P^*\asymp P^{-140}$, whence $\rho\asymp P^{-68}$.
+Formula \eqref{eq:smooth} at $t=P^{-1/4}$ gives a gain
+$\sqrt{tk}/P\asymp P^{1/8}$. For $t=P^{-70}$ use \eqref{eq:cmp}
+with $\tilde h=\id$. Its right side is $O(t L^{1+2\tau-A})=O(t)$
+by normalization and \eqref{eq:slope}. Thus
+$\rho\le\Lambda_N(t)\le\rho+O(t)$, which gives
+$J_N(t)/(t\rho)\to1$ and $B_N(t)/(t\rho)\to1$ by \eqref{eq:main}.
+\end{remark}
+
+\subsection{A fixed rotation}
+In the next theorem the constants in the linear law may also
+depend on the individual rotation number.
+\begin{theorem}\label{th:fixed}
+For any fixed rotation satisfying \eqref{eq:ass}, a necessary
+condition for $J_N(t)\asymp t\rho_N$ uniformly in $N,t$ is
+\begin{equation}\label{eq:fixed}
+                        \sup_P X_P T_P/P^2<\infty .
+\end{equation}
+The condition is also sufficient if either $\tau\le2$ or
+$r\ge2\tau+2$. The same statements hold for $B_N(t)$.
+For $r\ge2\tau+2$ the test reduces to
+$\sup_P Q^2/(P^{2A+2}S_P^*)<\infty$.
+\end{theorem}
+
+\begin{proof}
+Let $C_P=\max_{q\le P,\ q\ {\rm convergent}} D_q$,
+where $D_q=q^{2-r}(q^+)^2$. Thus $1\le T_P\le C_P\lesssim P$.
+By the arithmetic bounds,
+\begin{equation}\label{eq:fix-sandwich}
+          \gain(T_P)\lesssim J_N(t)/t
+              \le B_N(t)/t\lesssim\gain(C_P).
+\end{equation}
+If $Z_P=X_P T_P/P^2\to\infty$ on a subsequence then $X_P/P\to\infty$.
+Since $X_P/Q\le(P/Q)^{2/(A+2)}$, we also have $Q/P\to\infty$ and
+$X_P/Q\to0$. Take $k$ nearest $X_P$ in these blocks and
+$t=Z_P^{-1/2}$. The gain relative to $\rho$ is at least $c Z_P^{1/4}$.
+This proves necessity even if some denominator blocks contain no
+integer cutoffs. If $r\ge2\tau+2$ then $C_P\lesssim1$, so
+\eqref{eq:block} proves sufficiency. The alternative test follows
+by taking the $(A+2)$nd power of $X_P/P^2$.
+
+For the rest of the proof suppose $\tau\le2$,
+$r<2\tau+2$ and \eqref{eq:fixed} holds. We show that
+$X_PC_P/P^2$ is bounded. If it were unbounded, pass to a subsequence
+on which it tends to infinity. Then $T_P=o(C_P)$.
+Use $\lambda=(r-2)/\tau<2$ in \eqref{eq:old}. As $C_P\asymp C_2$
+we obtain
+\[
+      C_P\lesssim P^{2-\lambda},\qquad
+      Q^2\le C_P P^{r-2}\lesssim P^{r-\lambda}.
+\]
+It follows from \eqref{eq:block} that
+$(A+2)\lambda<2+A(r-\lambda)/2$, equivalently
+\begin{equation}\label{eq:thin}
+              A((\tau-3)r+6)>4(r-\tau-2).
+\end{equation}
+This forces $9/2<r<41/8$ and $s<1$. For $r\le5$ use
+$\tau\le(r-1)/2$ in \eqref{eq:thin}, giving
+$A(r-3)(r-4)>4(r-3)$. Hence $r>9/2$, and $s\ge1$ would give
+$(r-1)(r-4)>4$. For $r\ge5$ use $\tau\le2$ to get
+$A(6-r)>4(r-4)$, which gives $r<1+\sqrt{17}<41/8$ and $s<1$.
+
+Choose $q<P$ with $C=C_P=D_q$, and set $R=q^+\le P$.
+The assumption $X_PT_P\lesssim P^2$ ensures $T_P=o(C)$.
+The inequality $X_P\ge P^2/C$ implies
+\[
+  S_P^*\le Q^2 C^{A+2}P^{-2A-2}
+       \le C^{A+3}P^{r-2A-4}\lesssim C P^{s-2},
+\]
+since $Q^2\le C P^{r-2}$ and $C\lesssim P$.
+Every earlier term of $S_q^*$ from $R$ through $P$ has the form
+$D_d d^{s-2}\le C R^{s-2}$. Thus $S_q^*\lesssim C R^{s-2}$.
+Using \eqref{eq:fixed} at $q$ itself yields
+\[
+ C^{A+3}\lesssim q^{2A+4-r} S_q^*,\qquad
+ C^{A+3-s/2}\lesssim q^{6+(r/2-3)s},
+\]
+where $R^2=C q^{r-2}$. It follows that $C\lesssim q^{7/8}$,
+because $27-7r+(4r-27/2)s\le 27/2-3r\le0$. Also $C\le P^2 q^{2-r}$,
+so
+\[
+ C\lesssim P^{2b/(r-2+b)}
+       \le P^{2-\lambda_*},\qquad
+ b=7/8,\qquad \lambda_*=\frac{Ar+4}{3A+4}.
+\]
+Indeed the exponent comparison is equivalent to
+$b\le (r-2)((6-r)A+4)/(Ar+4)$. The right side decreases with
+$A$, and at $A=r$ this reduces to
+$-8r^3+57r^2-64r-92\ge0$. The cubic decreases on
+$[9/2,41/8]$ and its right endpoint value is $1/4$.
+Finally $Q^2\le C P^{r-2}\lesssim P^{r-\lambda_*}$, so
+\[
+ X_P^{A+2}\le P^2 Q^A
+      \lesssim P^{2+A(r-\lambda_*)/2}=P^{(A+2)\lambda_*}.
+\]
+This contradicts $X_P C/P^2\to\infty$ and proves sufficiency.
+\end{proof}
+
+The dependence on the rotation in Theorem~\ref{th:fixed} matters.
+For $\tau=2$, $r=A=5$, use only ones except for a single partial
+quotient $P$ after denominator $P$. Each rotation passes the test,
+and they share a common Diophantine bound. Yet at $k$ nearest
+$P^{3/2}$ one has $G_A(k)\asymp P^{-9/2}$, $S_P^*\asymp P^{-6}$
+and $D_P\asymp P$. At $t=P^{-1/4}$ the lower bound from the
+observed frequency $P$ gives $J_N(t)/(t\rho)\gtrsim P^{1/8}$.
+
+\subsection{A counterexample at higher type}\label{sec:counter}
+For $\tau=3$, $r=A=7$, $s=0$, the condition
+$\sup_P X_PT_P/P^2<\infty$ need not suffice.
+At a large denominator $q$ choose the next three partial
+quotients to be
+\[
+ \lfloor q^{11/7}\rfloor,\qquad q,\qquad
+ \lfloor P^{32/25}\rfloor,
+\]
+where $P$ is known after the second choice. This gives consecutive
+denominators
+\[
+ q,\quad R\sim q^{18/7},\quad P=q(R+1),\quad Q\sim P^{57/25}.
+\]
+Continue by ones until a denominator $q_{\rm new}\ge P^{20}$
+and repeat from there. All successive denominators $d,d^+$
+satisfy $d^+\lesssim d^3$, as required for one fixed irrational
+with $d_i\gtrsim i^{-3}$. We use the type as an upper bound.
+
+In powers of $P$ one has $q\asymp P^{7/25}$, $R\asymp P^{18/25}$,
+$D_q\asymp P^{1/25}$ and $S_q^*\ge P^{-7}Q^2\asymp P^{-61/25}$.
+Consequently
+\[
+ X_q\lesssim P^{37/75},\qquad X_qT_q/q^2\lesssim P^{-2/75}.
+\]
+At $R$ the successor $P$ is $O(R^2)$, so $T_R$ is bounded and
+$X_R\le P\lesssim R^2$. The same argument applies to every
+step with quotient one. At $P$ one has $D_P\asymp P^{-11/25}$
+and $S_P^*\ge Q^{-5}$. Hence
+\[
+ X_P\le (P^2 Q^7)^{1/9}\lesssim P^{449/225},\qquad
+ X_PT_P/P^2\lesssim P^{-1/225}.
+\]
+Thus the criterion holds over the entire sequence of denominators.
+
+Take $k$ nearest $P^{199/100}$ and $t=P^{-1/100}$.
+Then $P\le8k<Q$ eventually. From $Q$ up to but excluding
+$q_{\rm new}$ the linear weights of the denominators are
+$O(Q^{-5})$, and from $q_{\rm new}$ onward they are
+$O(q_{\rm new}^{-1})$ by the type bound. Thus
+$S_P^*\asymp P^{-57/5}$ whereas
+$G_A(k)\asymp P^{-227/20}$, so $\rho\asymp G_A(k)$.
+The earlier denominator $q$ divides $P$ and is observed.
+By the lower bound for a single observed pair at $q$,
+\[
+ \frac{J_N(t)}{t\rho}
+   \gtrsim \frac{\sqrt{tkD_q}}{P}
+   \asymp P^{1/100}\longrightarrow\infty .
+\]
+This uses a single observed force harmonic and does not require
+a lower bound for simultaneous observed harmonics.

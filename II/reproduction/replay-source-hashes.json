@@ -1,0 +1,102 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "30898B1A8F6571981791155520FD27195D2BC3EFAB7F4E9E3AD0F1B8DF4A1C8B",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\critical-example.tex"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "841C4718DEC1B4DEECD048787EE30796E924F4341166FABEB3E6911FEE608EB3",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\general-class-and-gap.tex"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "4AD96AA7B8810AC6D92550D30085F6AC712726294382E84AFB6250E613A40290",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\historical-divisors.tex"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "0A9FB4220832A1670E45BC6763987CB788474A5FE78F47DD08B6332424F2930D",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\joint-fourier-recovery.tex"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "4F4AB7FE3665EE2A02B0B9EE1B4BDC706DE61AC040B8821CBB05CE8681421695",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\linear-tail-criterion.tex"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "BDC4B45C79804AD0D2319FCDD866C8EA64114566D909DB087282EBBC1E7E4377",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\quadratic-growth.tex"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "343B74EDA282C719298819FB9884596D57B196FC275FF381F47CAFBD80A01A32",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\regularity-extension.tex"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "0F65CAA522D33FFD8C28906DD60C2A03D4263AC06CAF02D58D979CB489E4D83D",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\type-two-active-gap.tex"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "BB3F9FA48D2891C641FC0BE8E5221BD2518973367CE3C09A6B5B4CB5D5D5D9D4",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\type-two-threshold.tex"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "F52048634FA90AFE0E77D8CBBA4AE18BE9F79B1BBE51F8B349D00B851904AC33",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\check_arithmetic.py"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "36A01204AE1734241AAFF0882F75D70F62C15E62025303F6BBC59B0A9BC9057C",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\check_exponents.py"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "FCFA4FFF725AF88C5BA6BBA4494AB314F1CA0AAB5973A8EF6E667181C4F4F5BE",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\check_nonlinear_pair.py"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "9219CCB0FFACB4F340B8145F4D2B1A4BD3027CBC6FB6A8E5490533DC25C6F9D8",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\check_sidebands.py"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "ADA2316F62ABF7327323F7F950FB2412C06DFC15964AD83670211FC1658F6444",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\paired-mode-followup\\verify_uniform_columns.py"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "A8252F51C40B2D2EC029C226C624B360982EA5AAC8E5433229D9C93FFAFEBA87",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\paired-mode-followup\\verify_projected_packet.py"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "78440BFEE9C2692FABEEE7C2B2B1B6E6703DAAE86439250A7C9860E4AF49FECB",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\paired-mode-followup\\verify_shell_compression.py"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "84AE8D6FAA35A6F81363B0D59CF45FBFCAE10B38C0AE7052FF91FF5F04474E8B",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\paired-mode-followup\\verify_virtual_taylor.py"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "151BEE7590C145C524E7079BB8D2F4A49B4B55989D12C6FC7452287843457530",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\paired-mode-followup\\verify_first_gap.py"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "E32B97DE27B710FC7DCD6FC1D97A15DF50C714DEA141A70C4E72FF25404EE0B0",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\paired-mode-followup\\full\\metric.tex"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "183D566516AE603C35CFF3BB0F421018A7B87A3CF01CA9B5A20292B402ECC67F",
+    "Path": "E:\\Codex\\2026-12-12\\kam-wiener\\work\\joint-fourier-recovery\\paired-mode-followup\\full\\gcd.tex"
+  }
+]

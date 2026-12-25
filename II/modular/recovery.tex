@@ -1,0 +1,89 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[paper=a4paper,textwidth=153mm,textheight=231.5mm,centering]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  bookmarksnumbered=true,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Optimal recovery of invariant circles from finitely many Fourier coefficients of the force},
+  pdfsubject={Joint asymptotics in the data cutoff and the force radius}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\D}{\Delta_\omega}
+\newcommand{\bp}{D_+}
+\newcommand{\bm}{D_-}
+\newcommand{\invp}{I_+}
+\newcommand{\invm}{I_-}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\scrM}{\mathcal M}
+\newcommand{\scrB}{\mathcal B}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\poly}{\mathrm{pol}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\Jac}{\mathcal J}
+\newcommand{\col}{\mathcal L}
+\newcommand{\gain}{\mathcal H}
+\newcommand{\eL}{e_L}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\bk}{\mathfrak b}
+\newcommand{\tail}{\mathcal R}
+\newcommand{\zz}{\mathcal Z}
+\title[Optimal recovery of invariant circles]{Optimal recovery of invariant circles from\\ finitely many Fourier coefficients of the force}
+\date{}
+\subjclass[2020]{Primary 37J40, 41A65. Secondary 37E40, 11J70, 42A16}
+\keywords{Optimal recovery, invariant circles, small divisors, Fourier information, Wiener algebra}
+\begin{document}
+\begin{abstract}
+An observer knows the first $N$ Fourier modes of a small force
+in the generalized standard map. How accurately can the observer
+recover the invariant circle of a prescribed rotation number?
+For weighted Wiener balls of radius $t$ we prove a joint asymptotic
+formula for the minimax error, with relative error $O(t)$ uniform
+in $N$. It suffices to solve the equation with the observed force.
+The leading term is determined by one hidden real Fourier pair
+linearized at a feasible observed force. It can exceed the tail
+of the linearization at zero by an unbounded factor.
+We reduce the order of the error to the sum of absolute Fourier
+coefficients in one residue class. For a single observed frequency
+the answer involves its greatest common divisor with a convergent
+denominator. We give a sharp criterion for the linear tail to suffice
+throughout a Diophantine class and, in two ranges of exponents, a
+criterion for a fixed rotation number.
+\end{abstract}
+\maketitle
+
+\input{introduction}
+
+\input{context}
+
+\input{lifts}
+
+\input{uniform}
+
+\input{packets}
+
+\input{arithmetic}
+
+\input{tests}
+
+\input{effective}
+
+\input{references}
+\end{document}

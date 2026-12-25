@@ -1,0 +1,175 @@
+\section{Arithmetic consequences and examples}\label{sec:examples}
+\subsection{Reading the suprema}
+Let $\mathcal Q$ be the increasing sequence of convergent denominators,
+including $1$. Formula \eqref{eq:cf} shows that the suprema in
+\eqref{eq:H} and \eqref{eq:radius} can be taken over $\mathcal Q$
+under the boundedness hypothesis. Indeed the weights outside the
+divisor are nonincreasing on $[1,\infty)$ since $A-n+1\ge2$.
+For $\sigma=A-n+1$ this gives
+\begin{equation}\label{eq:two-sides}
+ D_n(t)\asymp
+ \max\left\{
+    t \max_{\substack{q\in\mathcal Q\\q\le 1/t}}
+                   \frac{(q^+)^2}{q^{\sigma-1}},
+    \ \sup_{\substack{q\in\mathcal Q\\q>1/t}}
+                   \frac{(q^+)^2}{q^\sigma}
+ \right\}.
+\end{equation}
+The two terms involve different parts of the continued fraction.
+The situation for best approximation is slightly different.
+
+\begin{proposition}\label{prop:saturation}
+Put $W_q=q^{-A}(q^+)^2$ for $q\in\mathcal Q$.
+For $A\ge2$ and every fixed integer $m\ge1$,
+\begin{align}
+ \Phi(x)&\asymp \sup_{q\in\mathcal Q}
+             W_q\min(1,q/x)^{A+2}\qquad (x\ge1),\label{eq:phi-cf}\\
+ M_m(t)&\asymp \sup_{q\in\mathcal Q}
+             W_q\min(1,tq)^{\min(m,A+2)} .\label{eq:m-cf}
+\end{align}
+For $m\le A$ the supremum defining $M_m$ with $d_q$ retained
+is unchanged by restriction to $\mathcal Q$.
+\end{proposition}
+
+\begin{proof}
+For $q\le k<q^+/2$, approximation by the convergent at $q$ gives
+\[
+ d_k^{-1}\le C(q^+q)/k.
+\]
+Indeed for a multiple of $q$ this follows from
+\eqref{eq:cf} without a wrap around the circle. At a nonmultiple,
+$\dist(k\omega,\Z)\ge1/(2q)$ suffices. Thus
+$K_k\le C W_q(q/k)^{A+2}$. On $q^+/2\le k<q^+$, best
+approximation gives $K_k\le 2^A K_{q^+}$.
+These bounds prove the upper estimate of \eqref{eq:phi-cf}.
+For the reverse take $k=q\max(1,\lceil x/q\rceil)$ and use
+$d_k\le(k/q)d_q$. Now
+\[
+ M_m(t)=\sup_{x\ge1}\Phi(x)\min(1,tx)^m
+\]
+by monotonicity of the last factor and by setting $x=k$.
+For a fixed $q$ the product
+$\min(1,q/x)^{A+2}\min(1,tx)^m$ has its maximum at $x=q$
+or, when $q<1/t$, at one of $q,1/t$. This proves \eqref{eq:m-cf}.
+The last assertion follows by monotonicity of
+$k^{-A}\min(1,tk)^m$ when $m\le A$.
+\end{proof}
+
+The cap $A+2$ in \eqref{eq:m-cf} cannot in general be removed.
+For $A>2$, $r>3$ and $m>A+2$, choose
+$1<v<\min(A/2,(r-1)/2)$. Specify the partial quotients after a
+finite prefix as $\lfloor q^{v-1}\rfloor$ at denominator $q$.
+Then $q^+\asymp q^v$, so \eqref{eq:exist} holds with $\tau_0=v$.
+Write $b=A-2v>0$ and take $t=q^{-1-\delta}$ with
+$0<\delta<(v-1)b/(A+2)$. On denominators up to $q$ the uncapped
+expression is $O(q^{-b-m\delta})$ and on those from $q^+$ onward
+it is $O(q^{-vb})$. At $k=q\lceil q^\delta\rceil$ the full supremum
+is at least $c q^{-b-(A+2)\delta}$, larger by a power than both
+bounds. Thus multiples of a preceding denominator can determine
+the error of a higher-degree fit.
+
+\subsection{Bounded type and the first endpoint}
+For bounded type $q^+\asymp q$ on $\mathcal Q$, and every large
+scale has a comparable denominator. From \eqref{eq:radius} and
+\eqref{eq:m-cf} it follows, with $r\ge3$ also required for the
+first-order Taylor estimate, that
+\begin{align*}
+ R_n(t)&\asymp t^{n+\min(\delta,1)}
+    &&\text{if }r=s+n+1+\delta,\quad\delta\ge0,\\
+ E_m(t)&\asymp t^{1+\min(m,A-2)}
+    &&\text{if }r\ge3,\quad A\ge2.
+\end{align*}
+In particular increasing the fixed degree eventually brings no
+further improvement in the exponent. The constants here need not
+be bounded as the degree tends to infinity.
+
+\subsection{Two rotations with the same irrationality exponent}
+Let $n=3$, $s=0$ and $r=6$. Choose the next partial quotient,
+after a fixed prefix, by one of the rules
+\[
+ a_{\rm next}=q,\qquad
+ a_{\rm next}=\max\big(1,\lfloor q/\log(e+q)\rfloor\big).
+\]
+In each case $\log q^+/\log q\to2$, so the irrationality exponent
+is three. Indeed $|\,\omega-p/q\,|\asymp 1/(qq^+)$ on convergents,
+and \eqref{eq:cf} bounds the quality of all intermediate rational
+approximations. In the first case $H_{3,q}\asymp1$ on convergents.
+In the second it is comparable to $(\log q)^{-2}$ there at large $q$.
+Consequently the two Taylor errors are, respectively,
+\[
+ R_3(t)\asymp t^3,\qquad
+ R_3(t)\asymp t^3(\log(1/t))^{-2}.
+\]
+For the second upper bound split the convergent supremum at
+$t^{-1/2}$. The smaller denominators contribute $O(\sqrt t)$
+to $D_3$, and the others have the asserted logarithmic bound.
+The first denominator above $1/t$ has logarithm comparable to
+$\log(1/t)$, giving the reverse inequality.
+
+\subsection{A cubic fit that beats every fixed cubic}
+Continue with the first rotation in the previous example.
+Write $P\le L=1/t\le Q$ for consecutive denominators. Since
+$Q\asymp P^2$ and $K_q\asymp q^{-2}$ on convergents,
+\begin{equation}\label{eq:cubic-example}
+ \frac{E_3(t)}{t^3}\asymp\max\{P/L,(L/Q)^2\},
+ \qquad \frac{R_3(t)}{t^3}\asymp1 .
+\end{equation}
+The first term in the maximum comes from $P$ and the second
+from $Q$. They balance at $L=(PQ^2)^{1/3}\asymp P^{5/3}$,
+where $E_3(t)\asymp t^{17/5}$. At $L=Q$ the two errors have the
+same order. Figure~\ref{fig:gain} shows the gain in the exponent.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{0.86pt}
+\begin{picture}(340,139)
+\put(36,23){\vector(1,0){270}}
+\put(36,23){\vector(0,1){111}}
+\put(36,23){\linethickness{1.1pt}\line(2,1){160}}
+\put(196,103){\linethickness{1.1pt}\line(1,-1){80}}
+\multiput(196,23)(0,5){16}{\line(0,1){2}}
+\multiput(36,103)(5,0){32}{\line(1,0){2}}
+\put(36,23){\circle*{3.5}}
+\put(196,103){\circle*{4.5}}
+\put(276,23){\circle*{3.5}}
+\put(34,7){\makebox(4,6){$1$}}
+\put(194,7){\makebox(4,6){$5/3$}}
+\put(274,7){\makebox(4,6){$2$}}
+\put(17,100){\makebox(10,6){$2/3$}}
+\put(17,20){\makebox(10,6){$0$}}
+\put(26,128){\makebox(0,0){$g$}}
+\put(315,23){\makebox(0,0){$x$}}
+\put(117,78){\makebox(0,0){$x-1$}}
+\put(265,77){\makebox(0,0){$4-2x$}}
+\end{picture}
+\caption{For $x=\log L/\log P$, the gain
+$g=\log(R_3/E_3)/\log P$ tends to
+$\min\{x-1,4-2x\}$ on the limiting interval $[1,2]$.
+The sketch plots the limiting formula, with an error
+$O(1/\log P)$ in the finite-scale comparison.}
+\label{fig:gain}
+\end{figure}
+
+No single continuous polynomial of degree at most three attains
+$o(t^3)$ uniformly even along the balancing sequence. Indeed,
+restriction to each trigonometric-polynomial direction and the
+analytic expansion at zero fix its coefficients through degree
+three. Continuity and density then force that polynomial to be
+$T_3$, contradicting \eqref{eq:cubic-example}.
+
+\subsection{A linear interpretation}
+Under the respective boundedness hypotheses, put
+$B_n^{\rm lin}=(2\pi)^{1-n}\partial_x^{n-1}\D^{-1}$.
+Testing the Fourier multipliers on real cosines gives
+\begin{align*}
+ \sup_{|a|\le t}\nm{(T_a-I)B_n^{\rm lin}}_{X^r\to X^s}
+   &=2\sup_q H_{n,q}\sin\big(\pi\min(tq,1/2)\big)\asymp D_n(t),\\
+ \sup_{|a|\le t}\nm{(T_a-I)^m\D^{-1}}_{X^r\to X^s}
+   &=2^m\sup_q K_q\sin^m\big(\pi\min(tq,1/2)\big)\asymp M_m(t).
+\end{align*}
+Thus the two nonlinear errors are described by two translation
+moduli of linear operators. The lower comparisons required the
+nonlinear interaction in \eqref{eq:star}. For the purely linear
+equation $\D u=F$, both the best approximation error and the Taylor
+error vanish at every degree at least one, although the second
+translation modulus is positive.

@@ -1,0 +1,451 @@
+{
+  "start_utc": "2026-12-25T09:55:06.218550+00:00",
+  "pdf": "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\III\\resonances.pdf",
+  "sha256": "0a6426a78262d82358f0ad3bd7e853462e1aad2528f79ac60a3e0d3df899d0d3",
+  "source_sha256": {
+    "III\\resonances.tex": "652ca02553a5c66c87619aa2b04e162ab48ec40f9cae3ef37c98eb9b8d8fcbcb",
+    "III\\introduction.tex": "ac4db63adfaa46841618e7892722d59366f715950e03bf2999299ad72e75de76",
+    "III\\background.tex": "d59446fd007f21b9c7445d6e1330ae8d15b92154d5f78d764c041940e897cd1f",
+    "III\\reduction.tex": "370833ac8eff6978b18fb5245a8e695f24779d93200eac58d04d7a7fba91c405",
+    "III\\fast-reduction.tex": "f23cdb91c2de06f449f6f44713dc211a882c6d979ce7098148fc5bf8bc87a43d",
+    "III\\cell-correlations.tex": "b52d0c29fefbb39ebf8b99612c3ae28d71a47d73a73d33c116c7e4de57d4d910",
+    "III\\rational-selection.tex": "f9dabcc2d98f40b0cb9530241e691a0d99ae3f38a4de6ce310aa618766c97311",
+    "III\\rotation-and-variation.tex": "217e74ba51a7b2b7cadc61d0e1dd39d903e544350cc9bb3d216e84bf42cd0ff4",
+    "III\\signed-cells.tex": "eb764b2314f69457f2970c77563454ebe51f74713543daf033c5569822fabc61",
+    "III\\exponent-ledger.tex": "5efc2706d1b778c18cf060a302a4900f78d0de0c31b5a93ea3785206ae789e3c",
+    "III\\leading.tex": "5e53b48385427acb7a78435abe61b8db669b1587e7cb94ccce19795449b60966",
+    "III\\profile.tex": "3eacf3e3fb7576bb48c4d2c4510a1779962056bc2912a2b918c6f5092c2cb8d6",
+    "III\\transition.tex": "cf32d0c152c1e4d60fd291b49a1ebd8cbd0d4fe8ff6d96eae979ccbe237c6d5f",
+    "III\\realization.tex": "b2b013991464042d9572f4a82b5b2f30d260007ce6ed77acce23f41ad4d7361e",
+    "III\\certificates.tex": "8be1bd227cd321f5308b96f9828c06a8f7f2672eca83fab0eedde5bfa9ec52d6",
+    "III\\history.tex": "8c1360853b9ea76ecdad235987dda6bc0267bc17893474fb7e57c638c7a70701",
+    "III\\construction.tex": "2d8f038f8b15955ce61822260ac03df303de37ef7941bb8935e602bc760ba1b5",
+    "III\\alignment.tex": "09d2d27dbc1986f8679d56c668fcff25824e8080be5d61ce1ed1e51f002026ed",
+    "III\\references.tex": "26051778e1e06aa3794ccf9dfb51e6889016bd68699557504ad19992e6c01237"
+  },
+  "static_controls": [
+    4,
+    1
+  ],
+  "static": {
+    "labels": 137,
+    "refs": 245,
+    "sources": 12,
+    "citations": 21,
+    "uncited": [],
+    "errors": []
+  },
+  "log_flags": [],
+  "pages": 44,
+  "links": {
+    "internal": 266,
+    "external": 16
+  },
+  "destinations": 249,
+  "unresolved": [],
+  "external_urls": [
+    "https://arxiv.org/abs/1104.2979",
+    "https://arxiv.org/abs/1112.5677",
+    "https://arxiv.org/abs/2106.13472",
+    "https://doi.org/10.1016/j.cnsns.2017.06.021",
+    "https://doi.org/10.1017/CBO9780511661976",
+    "https://doi.org/10.1017/S0305004104007911",
+    "https://doi.org/10.1070/SM2002v193n03ABEH000637",
+    "https://doi.org/10.1070/SM2010v201n12ABEH004133",
+    "https://doi.org/10.1088/0951-7715/14/5/307",
+    "https://doi.org/10.1088/0951-7715/27/9/2035",
+    "https://doi.org/10.1088/0951-7715/28/7/2555",
+    "https://doi.org/10.2140/pjm.1976.63.255",
+    "https://doi.org/10.3934/dcds.2022009"
+  ],
+  "fonts": [
+    "/AKHCZK+LMRoman8-Regular",
+    "/BZIVMZ+LMRomanCaps10-Regular",
+    "/CAFSZL+LMRoman9-Bold",
+    "/DDIEWW+CMMI9",
+    "/DZGKAF+CMMI6",
+    "/FKPJSN+CMR9",
+    "/FZDNHS+CMSY8",
+    "/GJMHKB+CMEX10",
+    "/GQYLQL+CMR6",
+    "/IHAIZV+LMRoman10-Bold",
+    "/IXFAWU+LMRoman9-Regular",
+    "/JAGKKY+CMR10",
+    "/KPXLOM+CMMI8",
+    "/LPOGEQ+CMSY6",
+    "/NITCSQ+CMR8",
+    "/NOMARO+CMMI10",
+    "/PVTTLK+MSBM10",
+    "/TQTHRL+LMRoman10-Regular",
+    "/UBBQTN+MSAM10",
+    "/UTACNV+CMSY10",
+    "/VDVGTR+LMRoman10-Italic",
+    "/WXMALW+CMBX10",
+    "/YEUUOC+LMRoman9-Italic"
+  ],
+  "not_embedded": [],
+  "margins": [
+    [
+      1,
+      2423,
+      80.8,
+      125.9,
+      80.8,
+      79.3
+    ],
+    [
+      2,
+      2104,
+      80.8,
+      72.5,
+      80.8,
+      113.8
+    ],
+    [
+      3,
+      1897,
+      80.8,
+      72.5,
+      80.8,
+      120.0
+    ],
+    [
+      4,
+      3492,
+      80.8,
+      72.5,
+      80.8,
+      107.5
+    ],
+    [
+      5,
+      2140,
+      80.8,
+      72.5,
+      80.8,
+      151.1
+    ],
+    [
+      6,
+      2179,
+      80.8,
+      72.5,
+      80.8,
+      99.0
+    ],
+    [
+      7,
+      2111,
+      80.8,
+      72.5,
+      80.8,
+      109.1
+    ],
+    [
+      8,
+      2572,
+      80.8,
+      72.5,
+      80.8,
+      98.7
+    ],
+    [
+      9,
+      2582,
+      80.8,
+      72.5,
+      80.8,
+      98.2
+    ],
+    [
+      10,
+      3052,
+      80.8,
+      72.5,
+      80.8,
+      94.7
+    ],
+    [
+      11,
+      2307,
+      80.8,
+      72.5,
+      80.8,
+      99.9
+    ],
+    [
+      12,
+      3091,
+      80.8,
+      72.5,
+      80.8,
+      113.3
+    ],
+    [
+      13,
+      2201,
+      80.8,
+      72.5,
+      80.8,
+      115.2
+    ],
+    [
+      14,
+      2393,
+      80.8,
+      72.5,
+      80.8,
+      97.4
+    ],
+    [
+      15,
+      2301,
+      80.8,
+      72.5,
+      80.8,
+      117.9
+    ],
+    [
+      16,
+      2108,
+      80.8,
+      72.5,
+      80.8,
+      105.0
+    ],
+    [
+      17,
+      2434,
+      80.8,
+      72.5,
+      80.8,
+      113.6
+    ],
+    [
+      18,
+      2456,
+      80.8,
+      72.5,
+      80.8,
+      100.7
+    ],
+    [
+      19,
+      2596,
+      80.8,
+      72.5,
+      80.8,
+      89.7
+    ],
+    [
+      20,
+      2424,
+      80.8,
+      72.5,
+      80.8,
+      109.0
+    ],
+    [
+      21,
+      2330,
+      80.8,
+      72.5,
+      80.8,
+      106.5
+    ],
+    [
+      22,
+      1848,
+      80.8,
+      72.5,
+      80.8,
+      173.4
+    ],
+    [
+      23,
+      2658,
+      80.8,
+      72.5,
+      80.8,
+      100.8
+    ],
+    [
+      24,
+      2337,
+      80.8,
+      72.5,
+      80.8,
+      129.4
+    ],
+    [
+      25,
+      2331,
+      80.8,
+      72.5,
+      80.8,
+      107.7
+    ],
+    [
+      26,
+      2673,
+      80.8,
+      72.5,
+      80.8,
+      120.6
+    ],
+    [
+      27,
+      2494,
+      80.8,
+      72.5,
+      80.8,
+      100.2
+    ],
+    [
+      28,
+      2002,
+      80.8,
+      72.5,
+      80.8,
+      184.7
+    ],
+    [
+      29,
+      2232,
+      80.8,
+      72.5,
+      80.8,
+      96.7
+    ],
+    [
+      30,
+      2355,
+      80.8,
+      72.5,
+      80.8,
+      98.7
+    ],
+    [
+      31,
+      2430,
+      80.8,
+      72.5,
+      80.8,
+      108.7
+    ],
+    [
+      32,
+      2562,
+      80.8,
+      72.5,
+      80.8,
+      92.1
+    ],
+    [
+      33,
+      2411,
+      80.8,
+      72.5,
+      80.8,
+      109.9
+    ],
+    [
+      34,
+      2334,
+      80.8,
+      72.5,
+      80.8,
+      90.9
+    ],
+    [
+      35,
+      2283,
+      80.8,
+      72.5,
+      80.8,
+      119.9
+    ],
+    [
+      36,
+      2510,
+      80.8,
+      72.5,
+      80.8,
+      125.6
+    ],
+    [
+      37,
+      1861,
+      80.8,
+      72.5,
+      80.8,
+      106.7
+    ],
+    [
+      38,
+      2365,
+      80.8,
+      72.5,
+      80.8,
+      113.7
+    ],
+    [
+      39,
+      2505,
+      80.8,
+      72.5,
+      80.8,
+      101.0
+    ],
+    [
+      40,
+      2534,
+      80.8,
+      72.5,
+      80.8,
+      150.1
+    ],
+    [
+      41,
+      1967,
+      80.8,
+      72.5,
+      80.8,
+      123.7
+    ],
+    [
+      42,
+      1934,
+      80.8,
+      72.5,
+      80.8,
+      113.6
+    ],
+    [
+      43,
+      2980,
+      80.8,
+      72.5,
+      80.8,
+      104.2
+    ],
+    [
+      44,
+      1036,
+      80.8,
+      72.5,
+      80.8,
+      573.0
+    ]
+  ],
+  "visual_sheets": [
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\pdfs\\III\\resonances\\sheet-1.png",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\pdfs\\III\\resonances\\sheet-13.png",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\pdfs\\III\\resonances\\sheet-25.png",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\pdfs\\III\\resonances\\sheet-37.png"
+  ],
+  "errors": [],
+  "end_utc": "2026-12-25T09:55:23.938006+00:00",
+  "seconds": 17.719456,
+  "passed": true
+}

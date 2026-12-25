@@ -1,0 +1,275 @@
+\section{Which rows determine the leading constant?}\label{sec:cluster}
+
+In this and the next three sections we prove the asymptotic
+formulas of Theorem~\ref{thm:cluster}. We first give uniform
+estimates for the linear tail and for all the columns of the
+nonlinear problem. Only one group of columns needs further
+analysis when $T$ is small. In this section
+$\Lambda_*=\Lambda(\mathcal K)$.
+
+\subsection{The cluster of indices and the linear constant}
+Let $p_P,p_Q$ be the two consecutive convergent numerators and set
+$\theta=-(Q\omega-p_Q)/(P\omega-p_P)$. By the continued fraction,
+$|\theta-\tau_g|\lesssim(Q/U')^2$.
+Indeed if there are $n$ ones following $Q$ up to $U'$, the
+denominator recursion gives $U'\asymp F_{n+1}Q$ for the Fibonacci
+numbers $F_j$ with $F_1=F_2=1$. The two tails sharing these $n$
+ones lie in an interval of length $O(F_{n+1}^{-2})$.
+By \eqref{eq:delay}, $U'\ge Q^{301/101}$. The determinant is of modulus one, giving
+\[
+ |P\omega-p_P|=\frac1{Q+\theta P}.
+\]
+For $i$ with nearest integer $n_i$ to $i\omega$, there are unique
+integers $a,\ell$ such that
+\[
+ (i,n_i)=a(Q,p_Q)+\ell(P,p_P),\qquad
+ \|i\omega\|_{\mathbb R/\mathbb Z}=\frac{|\ell-a\theta|}{Q+\theta P}.
+\]
+In the range $Q/10\le i\le2QP^{.01}$ the rows with
+$Q d_i>P^{.04}$ have total inverse square weight
+$O(Q^2P^{-.03})$. Indeed spacing on this prefix is at least
+$c/(QP^{.01})$ by ordinary steps after $Q$. Each dyadic annulus
+$Y<Q d_i\le2Y$ therefore contains $O(1+YP^{.01})$ points.
+On the remaining rows the identities above give
+$1\le a\lesssim P^{.01}$ and $|\ell|\lesssim P^{.04}$, since
+$i=a(Q+\theta P)+(\ell-a\theta)P$.
+Uniformly on these labels,
+\begin{equation}\label{eq:cluster-div}
+   i/Q=a+O(P^{-.68}),\qquad
+   d_i^{-2}=\frac{(1+O(P^{-.68}))Q^2}{4\pi^2(\ell-a\tau_g)^2}.
+\end{equation}
+The approximation follows by expanding the sine and using
+$|\ell-a\tau_g|\ge(3a)^{-1}$, proved below, to absorb
+$a|\theta-\tau_g|$. Conversely, for $a=1$ and $|\ell|\le P^{.04}$
+these labels give the nearest integer since the indicated
+distance is less than $1/2$.
+
+For $a=1$ the largest limiting inverse square weight without
+$4\pi^2$ is $\varphi^4$, attained at $\ell=1$.
+For $a\ge2$ we have
+\begin{equation}\label{eq:cluster-rest}
+       \sum_{a\ge2}a^{-r}\sum_{\ell\in\mathbb Z}
+                         |\ell-a\tau_g|^{-2}<3<\varphi^4 .
+\end{equation}
+For the nearest integer $\ell$,
+$|\ell^2+a\ell-a^2|\ge1$ gives
+$|\ell-a\tau_g|\ge(\sqrt5a+1/2)^{-1}\ge(3a)^{-1}$.
+The other terms sum to at most
+$2\sum_{n\ge1}(n-1/2)^{-2}\le12$ by integral comparison.
+Use $r>5$ and
+$\sum_{a\ge2}a^{-p}\le 2^{-p}+2^{1-p}/(p-1)$ for $p=3,5$,
+giving an upper bound $45/16$.
+
+We verify \eqref{eq:cluster-linear}. Below $Q/8$ the nonmultiples
+of $P$ have $d_i^{-1}\lesssim P$, by the convergent $p_P/P$.
+For $k\le i\le QP^{-.02}$ their weights are
+$O(G_P(k)P^{-.04})$. For $QP^{-.02}<i<Q/8$ the same bound on
+the divisor gives $O(Q^{2-r}P^{-1.44+.02r})$.
+On the positive multiples below $Q/8$,
+\[
+                d_i=\frac{2\pi i}{PQ}(1+O(P^{-.72})).
+\]
+From $Q/8$ through $QP^{.01}$ use \eqref{eq:cluster-div}
+and \eqref{eq:cluster-rest}. From there to $U'$ (excluded)
+the ordinary steps give $O(i^{2-r})=O(Q^{2-r}P^{-.0301})$.
+The block starting at $U'$ has maximum weight
+$(1+O(1/U'))(U')^{4-r}/(4\pi^2)$ at $U'$ by best approximation.
+This is smaller than the $a=1$ maximum by \eqref{eq:delay}.
+From its successor onward the bound $Ci^{4-r}$ is
+$O((U')^{2(4-r)})$. These give the required upper estimate,
+even without the $P/k$ term. Lower tests are $Q+P$ and, when
+$G_P(k)\ge W Q^{2-r}$, the first multiple $n=P\lceil k/P\rceil$.
+In that case $k\lesssim k_*$ and $G_P(n)/G_P(k)=1+O(P/k)$.
+
+\subsection{Keeping the actual cost of the observations}
+Write $m=\|\Pi_N F\|_{A^r}$. Add the hidden real pairs in order
+and use the derivative at every intermediate force, with $L$
+the current positive carrier. On a spare strip of width $c/L$,
+\begin{equation}\label{eq:cluster-small}
+ \|h'-1\|_{A^0_{c/L}}+
+ \|(h'T_\omega h')^{-1}-1\|_{A^0_{c/L}}
+       \lesssim m+t N^{5-r}\lesssim m+P^{-.01}.
+\end{equation}
+Indeed stop first at $N$ and use the coarse actual shells beyond
+$N$ with their slope costs $C m_S S^{5-r}$. A terminal partial
+shell has upper scale at most $2L$. Its spare strip still has
+the stated width. 
+We prove uniformly at each such background
+\begin{equation}\label{eq:cluster-column}
+ L^{-r}\|\col_h e_L\|_{A^0}
+      \le \frac{\Lambda_*}{4\pi^2}(1+C_5m+O(P^{-c_0})).
+\end{equation}
+All constants are bounded uniformly upon decreasing $t_0$.
+We will refine this estimate for $T\le P^{.0001}$ below.
+
+\subsection{Columns below one eighth of the next denominator}
+For $k\le L<Q/8$, write $f_i=\widehat{e(Lh)}(i)$ and let
+$\scrM$ be the maximum residue mass on the left of
+\eqref{eq:paper-packet}. Put $v=\col_h(L^{-r}e_L)$ and
+\[
+   \widehat v^P(i)=
+     -L^{-r}d_i^{-2}(i/L)f_i\,
+                {\bf1}_{\{|i-L|\le L/10,\ P\mid i\}},
+      \qquad \widehat v^P(0)=0 .
+\]
+The transfer argument of \cite[Lemma~4.2]{second}, with the improved
+derivative bound \eqref{eq:two-lift}, gives
+\begin{equation}\label{eq:exact-transfer}
+ \nm{v-v^P}_{\calA}
+ \lesssim G_P(L)\left(P^{-.57}+(m+P^{-.01})S_{P,L}(h)
+                                    +(L/Q)\scrM\right).
+\end{equation}
+We give the details that permit this refinement and the present
+range of $L$. The inverse square sum through $B$ is at most
+$C Q^2(1+B/L)^r$ by best approximation for $B<Q$ and
+\eqref{eq:future} otherwise. No restriction involving $\rho_N L^r$
+is needed.
+
+Write $b_i=\widehat{h'e(Lh)}(i)=(i/L)f_i$ and $D=PQ/L$.
+For $|i-L|\le L/4$ one has $d_i^{-1}\lesssim D$ on the zero
+residue and $d_i^{-1}\lesssim P/\dist(i p_P,P\Z)$ on the other
+residues. For a fixed Fourier shift $j$ of $c_h$ consider
+$|i-L|\le L/10$, $|i+j-L|\le L/4$.
+The sum over residues of the resulting upper weights for
+$d_i^{-1}d_{i+j}^{-1}$ with at least one residue nonzero is
+$O(PD)$ by Cauchy--Schwarz and permutation of residues.
+Indeed split according to which residue is nonzero. The restricted
+vector has Euclidean norm $O(P)$ and the unrestricted one $O(D)$.
+The mass of $b_i$ on each such residue is $O(\scrM)$.
+With both residues zero, replacing $c_h$ by one costs at most
+$C(m+P^{-.01})D^2S_{P,L}(h)$ before the factor $L^{-r}$,
+by \eqref{eq:cluster-small}. This leaves exactly the diagonal
+$v^P$.
+
+On a slightly narrower strip $\nm{c_h}_{A^2_{c/L}}\lesssim P^{1.43}$
+by \eqref{eq:two-lift}. For $|i-L|>L/10$ two integrations by
+parts give
+\[
+          |b_i|\lesssim (P^{1.43}/L^2)
+                                  \exp(-c|i-L|/L).
+\]
+In fact the phase divided by $L-i$ has derivative within $1/2$
+of one on the strip. Shifting the contour in the direction of
+decay gives the exponential, and the amplitude after two
+integrations is bounded by $C(1+\nm{h'''}_\infty+\nm{h''}_\infty^2)$
+on that contour. For any fixed shift the sum of the two inverse
+weights against this exponential is $O(Q^2(1+|j|/L)^r)$, by the
+prefix estimate and Cauchy--Schwarz on dyadic intervals.
+Shifts from the inner band to outside the larger one require
+$|j|\ge 3L/20$. The sum of $|\widehat c_h(j)|(1+|j|/L)^r$
+there is $O(P^{1.43}/L^2)$ by the strip bound. The scalar $c_1$
+in \eqref{eq:paper-Jacobi}, before restoring $L^{-r}$, costs
+$O(Q P^{1.43}/L^2)$ by the same tail on the inner band and
+the estimate for $b_i$ elsewhere. Also $\nm{I_+c_h}_{\calA}\lesssim Q$.
+All these errors are therefore $O(D^2P^{-.57})$. The final
+normalization and multiplication differ from the identity on
+mean-zero functions by $O(m+P^{-.01})$. This proves
+\eqref{eq:exact-transfer} since $L^{-r}D^2=G_P(L)$.
+
+For $L>L_*$ the right side together with
+$\nm{v^P}_{\calA}\lesssim G_P(L)S_{P,L}(h)$ is
+$O(Q^{2-r}P^{-.0004})$ by \eqref{eq:paper-packet} and
+$e_*-.0008(r+3/2)<-.0004$.
+For $L\le L_*$ use
+$(L_*/Q)(1+\sqrt{L_*/P^{1.505}})=O(P^{-.199})$
+and \eqref{eq:paper-central}. In particular
+\[
+ G_P(L)S_{P,L}(h)\le G_P(k)+O(\Lambda_*P^{-c_0}),
+\]
+since $G_P(L)(1+L/k_*)\lesssim\Lambda(W)$.
+On the diagonal $v^P$, expansion of $d_i$ gives
+\[
+ \nm{v^P}_{\calA}
+ =(1+O(P^{-.72}))\frac{G_P(L)}{4\pi^2}
+   \sum_{\substack{.9L\le i\le1.1L\\P\mid i}}\frac L i|f_i|.
+\]
+Use the relative bandwidth
+$\delta_P=C_6m+P^{-.0005}$ with $C_6$ sufficiently large and
+$t_0$ small so $\delta_P<1/16$ eventually. Outside
+$|i-L|\le\delta_P L$ the absolute phase derivative in cycles is
+at least $\delta_P L/2$ by \eqref{eq:cluster-small}.
+One integration by parts costs $O(P^{.495}/(L\delta_P^2))$
+per row. There are $O(L/P)$ such rows in the sum, so this part
+is $O(P^{-.504})$. The remaining factor $L/i$ is at most
+$1+C m+O(P^{-.0005})$. Together with \eqref{eq:exact-transfer}
+this proves \eqref{eq:cluster-column} here even with $\Lambda(W)$
+in place of $\Lambda_*$.
+
+\subsection{The high columns including all subsequent jumps}
+For $L\ge Q/8$ put $V_L=Q^{2-r}L^r$. By best approximation
+below $Q$ and \eqref{eq:future} above it, the inverse square
+prefix through $B$ is at most
+$C Q^{2-r}\max(Q,B)^r\lesssim V_L(1+B/L)^r$.
+Each inversion has norm $O(\sqrt{V_L})$ from strip supremum
+to strip Wiener norm at a fixed loss times $1/L$.
+Since $e(Lh)$ has bounded strip supremum by reality and the
+slope bound, \eqref{eq:paper-Jacobi} and
+\eqref{eq:cluster-small} give
+\begin{equation}\label{eq:cluster-approx}
+   \nm{\col_h e_L-\D^{-1} e(Lh)}_{\calA}
+                                  \lesssim (m+P^{-.01})V_L .
+\end{equation}
+Here and below the inverse ignores the zero coefficient.
+Indeed $h'e(Lh)-e(Lh)$ is $O(m+P^{-.01})$ in strip supremum.
+The middle multiplier differs from one by $O(m+P^{-.01})$,
+and the inner scalar gains this same factor against the
+mean-zero first inverse. The outer multiplication and final
+normalization act on a mean-zero second inverse.
+
+Write $c_i=\widehat{e(Lh)}(i)$. Outside the same relative
+band $|i-L|\le\delta_P L$ one has $|c_i|\lesssim P^{-.00466}$.
+To see this for arbitrary $L$, use intervals of length
+$\asymp L^{-.997}$ for the phase $h(x)-(i/L)x$ with parameter
+$L$. Its derivative has uniformly bounded H\"older seminorm
+of order $.01$ and modulus at least $\delta_P/2$ outside
+the specified frequency band. The tangent errors sum to
+$O(L^{-.00697})$ and the tangent integrals cost
+$O(L^{-.003}\delta_P^{-1})$, giving the stated power since
+$L\ge Q/8$. We also have $|c_i|\lesssim\exp(-c|i|/L)$.
+Taking the geometric mean and using the prefix estimate gives
+a total off-band cost $O(V_LP^{-.00233})$.
+
+For $L>QP^{.01}$ every retained index is at least $k$.
+Keep one with smallest divisor, say $i_0$. Its cost is at most
+$\rho_N L^r(1+C m+O(P^{-.0005}))$ since $|c_{i_0}|\le1$.
+For the others $d_{i-i_0}\le2d_i$. Their inverse squares sum
+to at most
+\[
+ C Q^{2-r}\max(Q,2\delta_P L)^r
+             \lesssim V_L(m^r+P^{-.0005r}) .
+\]
+The upper estimate in \eqref{eq:cluster-linear}, which did not
+require the rounding term, gives \eqref{eq:cluster-column}
+with $\Lambda(W)$ here as well.
+
+When $Q/8\le L\le QP^{.01}$ the band lies in the label range
+of \eqref{eq:cluster-div}. Discarding $Qd_i>P^{.04}$ costs
+$O(Q^2 P^{-.03})$ before multiplying by $L^{-r}$.
+For each retained label,
+$(Q/L)^r\le a^{-r}(1+C m+O(P^{-.0005}))$.
+If $a=1$ is absent use \eqref{eq:cluster-rest} for the rest,
+again obtaining the estimate with $\Lambda(W)$.
+If $a=1$ occurs no other positive $a$ can occur, since the
+ratio of the band endpoints is at most $17/15$.
+Set
+\[
+ g(y)=\frac1P\sum_{j=0}^{P-1}
+     e\left(L h\left(\frac{y+j}P\right)-Q\frac{y+j}P\right).
+\]
+This periodic function has modulus at most one, with
+$\widehat g(\ell)=c_{Q+\ell P}$. Hence the contribution after
+multiplying by $L^{-r}$ is at most
+$(1+C m+O(P^{-.0005}))\mathcal K Q^{2-r}/(4\pi^2)$.
+This finishes the proof of \eqref{eq:cluster-column}.
+
+The negative carrier has the same norm by conjugation, so
+integrating along real pairs charges their true weighted mass
+once. That mass sums to at most $t-m$. For $C_5t_0<1$ we have
+\begin{equation}\label{eq:mass-pay}
+           (t-m)(1+C_5m+O(P^{-c_0}))\le t(1+O(P^{-c_0})).
+\end{equation}
+Convergence of the shells passes this upper bound to the full
+force. We have proved that
+$4\pi^2 B_N(t)\le t\Lambda_*(1+O(P^{-c_0}))$.
+To replace $\mathcal K$ by $C(T)$ only the case $a=1$ remains.
+The multiplier $1-m/t$ must be retained in this case.\par

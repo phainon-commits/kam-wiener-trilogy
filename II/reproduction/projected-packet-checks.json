@@ -1,0 +1,211 @@
+{
+  "passed": true,
+  "scope": "Exact sampled exponents, simulated smooth phase and amplitude on finite grids, plus a finite real-force support test. This is not an infinite-resolution bound or the proof of a uniform compression claim.",
+  "powers": {
+    "power_tuple_checks": 14400,
+    "distinct_weight_triples": 32,
+    "min_tail_power_slack": "0",
+    "tail_slack_identity": "2 log_P R - log_P(t L C2) + excess of C2",
+    "negative_controls": [
+      "allow_L_below_P",
+      "allow_t_above_one",
+      "use_weights_summing_above_one",
+      "force_R_equal_P",
+      "omit_C2_lower_bound"
+    ]
+  },
+  "packet_cases": [
+    {
+      "P": 8,
+      "R": 8,
+      "L": 91,
+      "h_sine_frequency": 3,
+      "amplitude_frequency": 7,
+      "residue": 0,
+      "grid": 4096,
+      "window_count": 16,
+      "curvature_over_R2_over_L": 0.8,
+      "maximum_local_slope_gap_over_R": 0.8639769582958419,
+      "largest_local_packet_over_normalized_scale": 0.36848095124818886,
+      "largest_CS_weight_over_sqrt_R_P": 1.0400859644542633,
+      "amplitude_global_packet": 0.4534911008081818,
+      "phase_only_S_L": 0.407875331285797,
+      "amplitude_global_over_R_P_times_Sobolev": 0.22432730515114777,
+      "partition_value_and_derivative_errors": [
+        2.220446049250313e-16,
+        7.105427357601002e-15
+      ],
+      "periodization_max": 8.438105832708909e-16,
+      "reassembly_residue_A0_error": 8.970713778621478e-14,
+      "projected_derivative_parseval_error": 1.0658141036401503e-14,
+      "projected_derivative_spectral_relative_error": 2.696354721799913e-15,
+      "omitting_1_over_P_max_error": 0.45506049006484545
+    },
+    {
+      "P": 8,
+      "R": 16,
+      "L": 127,
+      "h_sine_frequency": 5,
+      "amplitude_frequency": 12,
+      "residue": 3,
+      "grid": 4096,
+      "window_count": 32,
+      "curvature_over_R2_over_L": 0.8,
+      "maximum_local_slope_gap_over_R": 0.5870250925754004,
+      "largest_local_packet_over_normalized_scale": 0.3639835564293841,
+      "largest_CS_weight_over_sqrt_R_P": 0.81001349129104,
+      "amplitude_global_packet": 0.16260424323983316,
+      "phase_only_S_L": 1.2819810191619187e-15,
+      "amplitude_global_over_R_P_times_Sobolev": 0.044096329033817105,
+      "partition_value_and_derivative_errors": [
+        0.0,
+        1.4210854715202004e-14
+      ],
+      "periodization_max": 4.414341579282923e-16,
+      "reassembly_residue_A0_error": 9.6610378200839e-14,
+      "projected_derivative_parseval_error": 1.0658141036401503e-14,
+      "projected_derivative_spectral_relative_error": 1.7177046415220977e-13,
+      "omitting_1_over_P_max_error": 0.23858774766483165
+    },
+    {
+      "P": 16,
+      "R": 64,
+      "L": 209,
+      "h_sine_frequency": 13,
+      "amplitude_frequency": 28,
+      "residue": 0,
+      "grid": 4096,
+      "window_count": 128,
+      "curvature_over_R2_over_L": 0.333426064054823,
+      "maximum_local_slope_gap_over_R": 0.28022287369481313,
+      "largest_local_packet_over_normalized_scale": 0.3614478420649657,
+      "largest_CS_weight_over_sqrt_R_P": 0.7190787257452866,
+      "amplitude_global_packet": 0.06382966509414358,
+      "phase_only_S_L": 8.317544175437138e-15,
+      "amplitude_global_over_R_P_times_Sobolev": 0.010683446882546665,
+      "partition_value_and_derivative_errors": [
+        0.0,
+        5.684341886080802e-14
+      ],
+      "periodization_max": 4.790132316482172e-16,
+      "reassembly_residue_A0_error": 1.1832984475896597e-13,
+      "projected_derivative_parseval_error": 1.3322676295501878e-14,
+      "projected_derivative_spectral_relative_error": 2.911541113996927e-10,
+      "omitting_1_over_P_max_error": 0.1332202444169923
+    },
+    {
+      "P": 32,
+      "R": 128,
+      "L": 351,
+      "h_sine_frequency": 19,
+      "amplitude_frequency": 63,
+      "residue": 11,
+      "grid": 4096,
+      "window_count": 256,
+      "curvature_over_R2_over_L": 0.2046023574881868,
+      "maximum_local_slope_gap_over_R": 0.21896444999325393,
+      "largest_local_packet_over_normalized_scale": 0.36127638531209993,
+      "largest_CS_weight_over_sqrt_R_P": 0.7179770532509759,
+      "amplitude_global_packet": 0.07769644872965309,
+      "phase_only_S_L": 6.2993318332009406e-15,
+      "amplitude_global_over_R_P_times_Sobolev": 0.012528608343418018,
+      "partition_value_and_derivative_errors": [
+        0.0,
+        5.684341886080802e-14
+      ],
+      "periodization_max": 5.829181093464673e-16,
+      "reassembly_residue_A0_error": 9.00409679510702e-14,
+      "projected_derivative_parseval_error": 4.440892098500626e-15,
+      "projected_derivative_spectral_relative_error": 3.462740312245335e-08,
+      "omitting_1_over_P_max_error": 0.13599444859491136
+    }
+  ],
+  "refined_packet_case": {
+    "P": 16,
+    "R": 64,
+    "L": 209,
+    "h_sine_frequency": 13,
+    "amplitude_frequency": 28,
+    "residue": 0,
+    "grid": 8192,
+    "window_count": 128,
+    "curvature_over_R2_over_L": 0.333426064054823,
+    "maximum_local_slope_gap_over_R": 0.28278501656282806,
+    "largest_local_packet_over_normalized_scale": 0.36144808575093357,
+    "largest_CS_weight_over_sqrt_R_P": 0.719628923984616,
+    "amplitude_global_packet": 0.06382966509421294,
+    "phase_only_S_L": 7.758219712608018e-15,
+    "amplitude_global_over_R_P_times_Sobolev": 0.010683446882558274,
+    "partition_value_and_derivative_errors": [
+      0.0,
+      5.684341886080802e-14
+    ],
+    "periodization_max": 2.3660823717617244e-16,
+    "reassembly_residue_A0_error": 1.4535145179746967e-13,
+    "projected_derivative_parseval_error": 1.509903313490213e-14,
+    "projected_derivative_spectral_relative_error": 4.1764120919326694e-12,
+    "omitting_1_over_P_max_error": 0.13322024442577862
+  },
+  "refined_packet_difference": 6.936118346345665e-14,
+  "omitting_amplitude_derivative": {
+    "grid": 4096,
+    "h": "identity",
+    "R_over_P": 1,
+    "finite_cases": [
+      {
+        "K": 2,
+        "packet_over_no_derivative_norm": 2.000000000000062,
+        "packet_over_sobolev_norm": 0.18290583526186846
+      },
+      {
+        "K": 8,
+        "packet_over_no_derivative_norm": 4.0000000000000915,
+        "packet_over_sobolev_norm": 0.12221752509319476
+      },
+      {
+        "K": 32,
+        "packet_over_no_derivative_norm": 8.000000000000211,
+        "packet_over_sobolev_norm": 0.06677774205956633
+      },
+      {
+        "K": 128,
+        "packet_over_no_derivative_norm": 16.000000000000245,
+        "packet_over_sobolev_norm": 0.03418420264990157
+      }
+    ]
+  },
+  "one_support_after_truncation": {
+    "Fourier_input_cutoff": 31,
+    "budget": 9,
+    "full_pairs": 19,
+    "prefix_pairs": 17,
+    "one_approximation_pairs": 6,
+    "support_used_for_both_metrics": [
+      1,
+      18,
+      19,
+      25,
+      30,
+      31
+    ],
+    "A0_error": 6.478129060945616e-06,
+    "L2_error": 2.7815931115106184e-06,
+    "A0_normalizing_scale": 4.663923182441701e-05,
+    "L2_normalizing_scale": 1.5546410608139005e-05,
+    "selected_column_constraints_preserved_exactly": true,
+    "max_nonlinear_residual": 4.0592529337857286e-16,
+    "scope": "One shell with rationalized discrete Jacobi box constraints, followed by two measured finite norms."
+  },
+  "source_sha256": {
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\paper-II-replay-085145\\paired-mode-followup\\verify_projected_packet.py": "a8252f51c40b2d2ec029c226c624b360982ea5aac8e5433229d9c93ffafeba87",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\paper-II-replay-085145\\paired-mode-followup\\verify_shell_compression.py": "78440bfee9c2692fabeee7c2b2b1b6e6703daae86439250a7c9860e4af49fecb",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\paper-II-replay-085145\\paired-mode-followup\\verify_virtual_taylor.py": "84ae8d6faa35a6f81363b0d59cf45fbfcae10b38c0ae7052ff91ff5f04474e8b",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\paper-II-replay-085145\\paired-mode-followup\\verify_first_gap.py": "151bee7590c145c524e7079bb8d2f4a49b4b55989d12c6fc7452287843457530",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\paper-II-replay-085145\\paired-mode-followup\\full\\metric.tex": "e32b97de27b710fc7dcd6fc1d97a15df50c714dea141a70c4e72ff25404ee0b0",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\paper-II-replay-085145\\paired-mode-followup\\full\\gcd.tex": "183d566516ae603c35cff3bb0f421018a7b87a3cf01ca9b5a20292b402ecc67f",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\paper-II-replay-085145\\check_sidebands.py": "9219ccb0ffacb4f340b8145f4d2b1a4bd3027cbc6fb6a8e5490533dc25c6f9d8"
+  },
+  "started_utc": "2026-12-25T08:54:25.668396+00:00",
+  "ended_utc": "2026-12-25T08:54:28.257536+00:00",
+  "elapsed_seconds": 2.5896166999882553
+}

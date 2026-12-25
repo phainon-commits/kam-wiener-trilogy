@@ -1,0 +1,1093 @@
+{
+  "passed": true,
+  "scope": "Finite binary64 collocation and Taylor polynomials, with Fourier projection on each state coefficient. No directed-rounding, asymptotic, or complexity estimates are asserted.",
+  "base_physical_amplitude_phase": [
+    [
+      1,
+      0.017,
+      0.37
+    ]
+  ],
+  "shells_physical_amplitude_phase": [
+    [
+      [
+        2,
+        0.0008749999999999999,
+        -0.62
+      ],
+      [
+        3,
+        0.00056,
+        0.83
+      ]
+    ],
+    [
+      [
+        4,
+        0.00049,
+        -0.3
+      ],
+      [
+        5,
+        0.00020999999999999998,
+        1.2
+      ],
+      [
+        6,
+        0.00028,
+        0.95
+      ]
+    ],
+    [
+      [
+        8,
+        4.899999999999999e-05,
+        -0.41
+      ],
+      [
+        10,
+        0.00010499999999999999,
+        0.2
+      ]
+    ]
+  ],
+  "hidden_real_direction": [
+    [
+      11,
+      0.0007513148009015778,
+      0.77
+    ]
+  ],
+  "tested_lambda": [
+    0.0,
+    0.375,
+    1.0
+  ],
+  "noncollocation_grid_points": 37,
+  "reference_residual_tolerance": 2.5e-12,
+  "golden_crossgrid": {
+    "lift_A0": 1.236961985170316e-11,
+    "hidden_column_A0": 1.132096306072976e-09
+  },
+  "cases": [
+    {
+      "rotation_name": "golden",
+      "omega": 0.6180339887498949,
+      "grid": 128,
+      "nonzero_approximate_base": {
+        "residual": 5.319824442073795e-13,
+        "iterations": 3,
+        "amplitude": 0.004888813268086435
+      },
+      "independent_nonlinear_reference": {
+        "residual": 1.3241300417243806e-12,
+        "iterations": 5,
+        "projected_column_residual_floor": 2.3537030485439384e-09
+      },
+      "Taylor_orders": [
+        {
+          "order": 1,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319685664195717e-13,
+                1.6625393116885545e-06,
+                1.1766034208891656e-05
+              ],
+              "highest_flux_mean_during_recurrence": 1.7489906871821217e-20,
+              "highest_last_jet_coefficient": 0.001117585574699285,
+              "inherited_start_residual": 5.319685664195717e-13
+            },
+            {
+              "residuals_by_lambda": [
+                1.1766034208891656e-05,
+                1.2954415025382034e-05,
+                2.1304731694142542e-05
+              ],
+              "highest_flux_mean_during_recurrence": 8.986490174776093e-21,
+              "highest_last_jet_coefficient": 0.0007377757470042133,
+              "inherited_start_residual": 1.1766034208891656e-05
+            },
+            {
+              "residuals_by_lambda": [
+                2.1304731694142542e-05,
+                2.1323335799291326e-05,
+                2.1325110174792022e-05
+              ],
+              "highest_flux_mean_during_recurrence": 3.8381180422460484e-21,
+              "highest_last_jet_coefficient": 0.0005625423821798328,
+              "inherited_start_residual": 2.1304731694142542e-05
+            }
+          ],
+          "displacement_residual": 2.1325110174792022e-05,
+          "linearized_column_residual": 6.604500961905537e-07,
+          "final_lift_error_A0": 6.509836740433126e-05,
+          "hidden_column_mean": 3.3881317890172014e-21,
+          "hidden_flux_mean": 7.722558198795066e-21
+        },
+        {
+          "order": 2,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319685664195717e-13,
+                1.635683959892026e-08,
+                3.0857642953699416e-07
+              ],
+              "highest_flux_mean_during_recurrence": 1.7489906871821217e-20,
+              "highest_last_jet_coefficient": 2.1130553996306667e-05,
+              "inherited_start_residual": 5.319685664195717e-13
+            },
+            {
+              "residuals_by_lambda": [
+                3.0857642953699416e-07,
+                3.037996751972631e-07,
+                4.5070925847739973e-07
+              ],
+              "highest_flux_mean_during_recurrence": 3.9936279974060176e-21,
+              "highest_last_jet_coefficient": 1.769240993382074e-05,
+              "inherited_start_residual": 3.0857642953699416e-07
+            },
+            {
+              "residuals_by_lambda": [
+                4.5070925847739973e-07,
+                4.501717751782125e-07,
+                4.414717814510416e-07
+              ],
+              "highest_flux_mean_during_recurrence": 3.1250883542253386e-21,
+              "highest_last_jet_coefficient": 1.5083929886784079e-05,
+              "inherited_start_residual": 4.5070925847739973e-07
+            }
+          ],
+          "displacement_residual": 4.414717814510416e-07,
+          "linearized_column_residual": 3.01721097573386e-08,
+          "final_lift_error_A0": 3.102596230770305e-06,
+          "hidden_column_mean": 4.182225177068108e-21,
+          "hidden_flux_mean": 1.4459117107426924e-20
+        },
+        {
+          "order": 3,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319685664195717e-13,
+                3.9607399911906205e-10,
+                1.9984921948009923e-08
+              ],
+              "highest_flux_mean_during_recurrence": 1.7489906871821217e-20,
+              "highest_last_jet_coefficient": 1.0832976687032344e-06,
+              "inherited_start_residual": 5.319685664195717e-13
+            },
+            {
+              "residuals_by_lambda": [
+                1.9984921948009923e-08,
+                1.999864303174094e-08,
+                2.987042268089504e-08
+              ],
+              "highest_flux_mean_during_recurrence": 8.258571235729428e-21,
+              "highest_last_jet_coefficient": 1.0360905122140884e-06,
+              "inherited_start_residual": 1.9984921948009923e-08
+            },
+            {
+              "residuals_by_lambda": [
+                2.987042268089504e-08,
+                2.988357670607317e-08,
+                3.017594371254595e-08
+              ],
+              "highest_flux_mean_during_recurrence": 1.5286297719979951e-21,
+              "highest_last_jet_coefficient": 7.548558925051509e-07,
+              "inherited_start_residual": 2.987042268089504e-08
+            }
+          ],
+          "displacement_residual": 3.017594371254595e-08,
+          "linearized_column_residual": 3.1057329101183287e-09,
+          "final_lift_error_A0": 1.2967317604477668e-07,
+          "hidden_column_mean": 1.5352472168984194e-21,
+          "hidden_flux_mean": 1.2374621963793294e-20
+        },
+        {
+          "order": 5,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319685664195717e-13,
+                5.962556837157962e-13,
+                5.0778764656631004e-11
+              ],
+              "highest_flux_mean_during_recurrence": 1.7489906871821217e-20,
+              "highest_last_jet_coefficient": 2.703710991096133e-09,
+              "inherited_start_residual": 5.319685664195717e-13
+            },
+            {
+              "residuals_by_lambda": [
+                5.0778764656631004e-11,
+                5.076599015295391e-11,
+                8.683583019308827e-11
+              ],
+              "highest_flux_mean_during_recurrence": 3.829846236120518e-21,
+              "highest_last_jet_coefficient": 2.1550884644329002e-09,
+              "inherited_start_residual": 5.0778764656631004e-11
+            },
+            {
+              "residuals_by_lambda": [
+                8.683583019308827e-11,
+                8.729613039382134e-11,
+                1.200978275162079e-10
+              ],
+              "highest_flux_mean_during_recurrence": 1.8413040435430396e-21,
+              "highest_last_jet_coefficient": 3.833304488749718e-09,
+              "inherited_start_residual": 8.683583019308827e-11
+            }
+          ],
+          "displacement_residual": 1.200978275162079e-10,
+          "linearized_column_residual": 2.3418757044268296e-09,
+          "final_lift_error_A0": 5.339681427815626e-10,
+          "hidden_column_mean": 2.779326858178173e-21,
+          "hidden_flux_mean": 1.2768359935368535e-20,
+          "shifted_grid_displacement_residual": 1.2666102541802893e-10,
+          "shifted_grid_linear_residual": 2.2482759557069035e-09
+        }
+      ],
+      "Fourier_cutoffs": [
+        {
+          "order": 5,
+          "Fourier_cutoff": 12,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319650969726197e-13,
+                7.901915016414462e-12,
+                5.118785673108306e-10
+              ],
+              "highest_flux_mean_during_recurrence": 1.815992316798917e-20,
+              "highest_last_jet_coefficient": 2.3650564275770804e-10,
+              "inherited_start_residual": 5.319650969726197e-13
+            },
+            {
+              "residuals_by_lambda": [
+                5.118785673108306e-10,
+                1.4844607683014988e-07,
+                1.1344967506612957e-06
+              ],
+              "highest_flux_mean_during_recurrence": 1.5435190230239496e-21,
+              "highest_last_jet_coefficient": 1.8297062942658853e-10,
+              "inherited_start_residual": 5.118785673108306e-10
+            },
+            {
+              "residuals_by_lambda": [
+                1.1344967506612957e-06,
+                5.5492807353105245e-06,
+                1.4073567921643604e-05
+              ],
+              "highest_flux_mean_during_recurrence": 7.709323308994218e-22,
+              "highest_last_jet_coefficient": 4.801132345342635e-12,
+              "inherited_start_residual": 1.1344967506612957e-06
+            }
+          ],
+          "displacement_residual": 1.4073567921643604e-05,
+          "linearized_column_residual": 8.649125382545638e-05,
+          "final_lift_error_A0": 3.854772656786862e-07,
+          "hidden_column_mean": 1.7470054537119944e-21,
+          "hidden_flux_mean": 1.4621244507487317e-20
+        },
+        {
+          "order": 5,
+          "Fourier_cutoff": 28,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319650969726197e-13,
+                5.962522142688442e-13,
+                5.0778757500896665e-11
+              ],
+              "highest_flux_mean_during_recurrence": 1.540044864451227e-20,
+              "highest_last_jet_coefficient": 2.7037109916072368e-09,
+              "inherited_start_residual": 5.319650969726197e-13
+            },
+            {
+              "residuals_by_lambda": [
+                5.0778757500896665e-11,
+                5.073993482318517e-11,
+                1.4620734831161109e-10
+              ],
+              "highest_flux_mean_during_recurrence": 3.7785610381422304e-21,
+              "highest_last_jet_coefficient": 1.903847214414514e-09,
+              "inherited_start_residual": 5.0778757500896665e-11
+            },
+            {
+              "residuals_by_lambda": [
+                1.4620734831161109e-10,
+                7.92109798586349e-09,
+                9.527747439619372e-08
+              ],
+              "highest_flux_mean_during_recurrence": 3.0125917909181268e-21,
+              "highest_last_jet_coefficient": 5.156914944251788e-10,
+              "inherited_start_residual": 1.4620734831161109e-10
+            }
+          ],
+          "displacement_residual": 9.527747439619372e-08,
+          "linearized_column_residual": 1.089375353140621e-06,
+          "final_lift_error_A0": 1.9686000736436406e-08,
+          "hidden_column_mean": 5.982170189983496e-21,
+          "hidden_flux_mean": 6.518183226917858e-22
+        },
+        {
+          "order": 5,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319685664195717e-13,
+                5.962556837157962e-13,
+                5.0778764656631004e-11
+              ],
+              "highest_flux_mean_during_recurrence": 1.7489906871821217e-20,
+              "highest_last_jet_coefficient": 2.703710991096133e-09,
+              "inherited_start_residual": 5.319685664195717e-13
+            },
+            {
+              "residuals_by_lambda": [
+                5.0778764656631004e-11,
+                5.076599015295391e-11,
+                8.683583019308827e-11
+              ],
+              "highest_flux_mean_during_recurrence": 3.829846236120518e-21,
+              "highest_last_jet_coefficient": 2.1550884644329002e-09,
+              "inherited_start_residual": 5.0778764656631004e-11
+            },
+            {
+              "residuals_by_lambda": [
+                8.683583019308827e-11,
+                8.729613039382134e-11,
+                1.200978275162079e-10
+              ],
+              "highest_flux_mean_during_recurrence": 1.8413040435430396e-21,
+              "highest_last_jet_coefficient": 3.833304488749718e-09,
+              "inherited_start_residual": 8.683583019308827e-11
+            }
+          ],
+          "displacement_residual": 1.200978275162079e-10,
+          "linearized_column_residual": 2.3418757044268296e-09,
+          "final_lift_error_A0": 5.339681427815626e-10,
+          "hidden_column_mean": 2.779326858178173e-21,
+          "hidden_flux_mean": 1.2768359935368535e-20,
+          "shifted_grid_displacement_residual": 1.2666102541802893e-10,
+          "shifted_grid_linear_residual": 2.2482759557069035e-09
+        }
+      ],
+      "negative_controls": {
+        "drop_c1": {
+          "weighted_flux_mean": 4.824979085518092e-07,
+          "response_mean": 1.5531143181295648e-20,
+          "flux_scalar": 4.815065387728674e-07,
+          "linearized_residual": 3.64291062955515e-08,
+          "column_A0_relative_error": 9.048766184378329e-05
+        },
+        "drop_source_slope": {
+          "weighted_flux_mean": 1.224227306578481e-20,
+          "response_mean": 2.984467650091324e-21,
+          "flux_scalar": 1.8211201916477438e-07,
+          "linearized_residual": 5.6462550187188956e-05,
+          "column_A0_relative_error": 0.16716528145190304
+        },
+        "drop_final_normalization": {
+          "weighted_flux_mean": 1.2768359935368535e-20,
+          "response_mean": 2.6372543457336707e-06,
+          "flux_scalar": 4.815065387728674e-07,
+          "linearized_residual": 9.799241574431905e-10,
+          "column_A0_relative_error": 0.0016784214530204521
+        },
+        "omit_n_in_taylor_recurrence": {
+          "displacement_residual": 2.083283902839725e-05
+        }
+      },
+      "maximum_hidden_Fourier_coefficient": 0.0003703898450040294
+    },
+    {
+      "rotation_name": "golden",
+      "omega": 0.6180339887498949,
+      "grid": 256,
+      "nonzero_approximate_base": {
+        "residual": 5.319876483778074e-13,
+        "iterations": 3,
+        "amplitude": 0.004889011887638184
+      },
+      "independent_nonlinear_reference": {
+        "residual": 2.42861286636753e-17,
+        "iterations": 4,
+        "projected_column_residual_floor": 2.2618163323176455e-09
+      },
+      "Taylor_orders": [
+        {
+          "order": 1,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319598928021918e-13,
+                1.6701937447195433e-06,
+                1.1829633895503455e-05
+              ],
+              "highest_flux_mean_during_recurrence": 1.1349124799380678e-20,
+              "highest_last_jet_coefficient": 0.001119218080318932,
+              "inherited_start_residual": 5.319598928021918e-13
+            },
+            {
+              "residuals_by_lambda": [
+                1.1829633895503455e-05,
+                1.2954415025382901e-05,
+                2.13906657952935e-05
+              ],
+              "highest_flux_mean_during_recurrence": 2.1849975880588226e-21,
+              "highest_last_jet_coefficient": 0.0007377757470041579,
+              "inherited_start_residual": 1.1829633895503455e-05
+            },
+            {
+              "residuals_by_lambda": [
+                2.13906657952935e-05,
+                2.132333579932602e-05,
+                2.162916515932936e-05
+              ],
+              "highest_flux_mean_during_recurrence": 1.3416869535610109e-21,
+              "highest_last_jet_coefficient": 0.00056254238217982,
+              "inherited_start_residual": 2.13906657952935e-05
+            }
+          ],
+          "displacement_residual": 2.162916515932936e-05,
+          "linearized_column_residual": 6.958153945638189e-07,
+          "final_lift_error_A0": 6.509850117958113e-05,
+          "hidden_column_mean": 2.0381730293306602e-21,
+          "hidden_flux_mean": 1.404304525931275e-20
+        },
+        {
+          "order": 2,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319598928021918e-13,
+                1.6595754909198845e-08,
+                3.1343156177681547e-07
+              ],
+              "highest_flux_mean_during_recurrence": 1.1349124799380678e-20,
+              "highest_last_jet_coefficient": 2.120446463260678e-05,
+              "inherited_start_residual": 5.319598928021918e-13
+            },
+            {
+              "residuals_by_lambda": [
+                3.1343156177681547e-07,
+                3.0689862785988897e-07,
+                4.5070925849301224e-07
+              ],
+              "highest_flux_mean_during_recurrence": 7.892130224368437e-21,
+              "highest_last_jet_coefficient": 1.7752219821323994e-05,
+              "inherited_start_residual": 3.1343156177681547e-07
+            },
+            {
+              "residuals_by_lambda": [
+                4.5070925849301224e-07,
+                4.5017177519729445e-07,
+                4.414717814822666e-07
+              ],
+              "highest_flux_mean_during_recurrence": 3.7223127564886245e-22,
+              "highest_last_jet_coefficient": 1.6448782727467282e-05,
+              "inherited_start_residual": 4.5070925849301224e-07
+            }
+          ],
+          "displacement_residual": 4.414717814822666e-07,
+          "linearized_column_residual": 3.119055422745381e-08,
+          "final_lift_error_A0": 3.1027299991529077e-06,
+          "hidden_column_mean": 2.355810384551023e-21,
+          "hidden_flux_mean": 9.065899513581183e-21
+        },
+        {
+          "order": 3,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319598928021918e-13,
+                3.960739932643703e-10,
+                1.9984921937601582e-08
+              ],
+              "highest_flux_mean_during_recurrence": 1.1349124799380678e-20,
+              "highest_last_jet_coefficient": 1.0890854571035535e-06,
+              "inherited_start_residual": 5.319598928021918e-13
+            },
+            {
+              "residuals_by_lambda": [
+                1.9984921937601582e-08,
+                1.9998643034993546e-08,
+                3.073870545730259e-08
+              ],
+              "highest_flux_mean_during_recurrence": 7.397476218061726e-21,
+              "highest_last_jet_coefficient": 1.0360905122145596e-06,
+              "inherited_start_residual": 1.9984921937601582e-08
+            },
+            {
+              "residuals_by_lambda": [
+                3.073870545730259e-08,
+                3.0732265206626086e-08,
+                3.038889977288392e-08
+              ],
+              "highest_flux_mean_during_recurrence": 2.8297848755439077e-21,
+              "highest_last_jet_coefficient": 7.548558541966136e-07,
+              "inherited_start_residual": 3.073870545730259e-08
+            }
+          ],
+          "displacement_residual": 3.038889977288392e-08,
+          "linearized_column_residual": 3.1012887147946217e-09,
+          "final_lift_error_A0": 1.2980676451078803e-07,
+          "hidden_column_mean": 1.3896634290890865e-21,
+          "hidden_flux_mean": 2.874452628621771e-22
+        },
+        {
+          "order": 5,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319598928021918e-13,
+                5.962244586932286e-13,
+                5.0778745357832333e-11
+              ],
+              "highest_flux_mean_during_recurrence": 1.1349124799380678e-20,
+              "highest_last_jet_coefficient": 2.703710991880339e-09,
+              "inherited_start_residual": 5.319598928021918e-13
+            },
+            {
+              "residuals_by_lambda": [
+                5.0778745357832333e-11,
+                5.0765974974123496e-11,
+                8.683584407087608e-11
+              ],
+              "highest_flux_mean_during_recurrence": 8.87647515330654e-21,
+              "highest_last_jet_coefficient": 2.15508846443941e-09,
+              "inherited_start_residual": 5.0778745357832333e-11
+            },
+            {
+              "residuals_by_lambda": [
+                8.683584407087608e-11,
+                8.729543823915442e-11,
+                1.4330637024273507e-10
+              ],
+              "highest_flux_mean_during_recurrence": 2.4732700315335527e-21,
+              "highest_last_jet_coefficient": 4.182619683373823e-09,
+              "inherited_start_residual": 8.683584407087608e-11
+            }
+          ],
+          "displacement_residual": 1.4330637024273507e-10,
+          "linearized_column_residual": 2.2653119592826176e-09,
+          "final_lift_error_A0": 6.184657447973497e-10,
+          "hidden_column_mean": 2.686682629572234e-21,
+          "hidden_flux_mean": 5.139066350638823e-21,
+          "shifted_grid_displacement_residual": 1.2652926276168763e-10,
+          "shifted_grid_linear_residual": 2.155380040679694e-09
+        }
+      ],
+      "Fourier_cutoffs": [
+        {
+          "order": 5,
+          "Fourier_cutoff": 12,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319512191848119e-13,
+                8.053346184366816e-12,
+                5.11878556035128e-10
+              ],
+              "highest_flux_mean_during_recurrence": 5.395285545377123e-22,
+              "highest_last_jet_coefficient": 2.3878802332418554e-10,
+              "inherited_start_residual": 5.319512191848119e-13
+            },
+            {
+              "residuals_by_lambda": [
+                5.11878556035128e-10,
+                1.5281578604267598e-07,
+                1.1907925681065024e-06
+              ],
+              "highest_flux_mean_during_recurrence": 9.57047968723853e-22,
+              "highest_last_jet_coefficient": 1.8297062942659437e-10,
+              "inherited_start_residual": 5.11878556035128e-10
+            },
+            {
+              "residuals_by_lambda": [
+                1.1907925681065024e-06,
+                5.549280735268891e-06,
+                1.4073567921702584e-05
+              ],
+              "highest_flux_mean_during_recurrence": 2.455072058057386e-21,
+              "highest_last_jet_coefficient": 4.893167008984094e-12,
+              "inherited_start_residual": 1.1907925681065024e-06
+            }
+          ],
+          "displacement_residual": 1.4073567921702584e-05,
+          "linearized_column_residual": 8.693377916222972e-05,
+          "final_lift_error_A0": 3.854772657039081e-07,
+          "hidden_column_mean": 9.396771758602394e-22,
+          "hidden_flux_mean": 1.443471527935661e-20
+        },
+        {
+          "order": 5,
+          "Fourier_cutoff": 28,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319546886317639e-13,
+                5.962175197993247e-13,
+                5.0778749260960154e-11
+              ],
+              "highest_flux_mean_during_recurrence": 1.322455004319153e-21,
+              "highest_last_jet_coefficient": 2.7037109916073315e-09,
+              "inherited_start_residual": 5.319546886317639e-13
+            },
+            {
+              "residuals_by_lambda": [
+                5.0778749260960154e-11,
+                5.073992788429127e-11,
+                1.462073760671867e-10
+              ],
+              "highest_flux_mean_during_recurrence": 6.6530136667640016e-21,
+              "highest_last_jet_coefficient": 1.9038472144145893e-09,
+              "inherited_start_residual": 5.0778749260960154e-11
+            },
+            {
+              "residuals_by_lambda": [
+                1.462073760671867e-10,
+                7.921097923413445e-09,
+                9.527747434068257e-08
+              ],
+              "highest_flux_mean_during_recurrence": 2.1738306497893567e-21,
+              "highest_last_jet_coefficient": 5.156914944270362e-10,
+              "inherited_start_residual": 1.462073760671867e-10
+            }
+          ],
+          "displacement_residual": 9.527747434068257e-08,
+          "linearized_column_residual": 1.0893753531476683e-06,
+          "final_lift_error_A0": 1.968599808052691e-08,
+          "hidden_column_mean": 3.758708703440958e-21,
+          "hidden_flux_mean": 5.90462200755665e-21
+        },
+        {
+          "order": 5,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                5.319598928021918e-13,
+                5.962244586932286e-13,
+                5.0778745357832333e-11
+              ],
+              "highest_flux_mean_during_recurrence": 1.1349124799380678e-20,
+              "highest_last_jet_coefficient": 2.703710991880339e-09,
+              "inherited_start_residual": 5.319598928021918e-13
+            },
+            {
+              "residuals_by_lambda": [
+                5.0778745357832333e-11,
+                5.0765974974123496e-11,
+                8.683584407087608e-11
+              ],
+              "highest_flux_mean_during_recurrence": 8.87647515330654e-21,
+              "highest_last_jet_coefficient": 2.15508846443941e-09,
+              "inherited_start_residual": 5.0778745357832333e-11
+            },
+            {
+              "residuals_by_lambda": [
+                8.683584407087608e-11,
+                8.729543823915442e-11,
+                1.4330637024273507e-10
+              ],
+              "highest_flux_mean_during_recurrence": 2.4732700315335527e-21,
+              "highest_last_jet_coefficient": 4.182619683373823e-09,
+              "inherited_start_residual": 8.683584407087608e-11
+            }
+          ],
+          "displacement_residual": 1.4330637024273507e-10,
+          "linearized_column_residual": 2.2653119592826176e-09,
+          "final_lift_error_A0": 6.184657447973497e-10,
+          "hidden_column_mean": 2.686682629572234e-21,
+          "hidden_flux_mean": 5.139066350638823e-21,
+          "shifted_grid_displacement_residual": 1.2652926276168763e-10,
+          "shifted_grid_linear_residual": 2.155380040679694e-09
+        }
+      ],
+      "negative_controls": {
+        "drop_c1": {
+          "weighted_flux_mean": 4.824979084915082e-07,
+          "response_mean": 1.6558501502086508e-20,
+          "flux_scalar": 4.815065387126848e-07,
+          "linearized_residual": 3.590900715384586e-08,
+          "column_A0_relative_error": 9.048767588446992e-05
+        },
+        "drop_source_slope": {
+          "weighted_flux_mean": 1.0973378006128465e-20,
+          "response_mean": 1.179724989623128e-20,
+          "flux_scalar": 1.821120191515805e-07,
+          "linearized_residual": 5.646255696629867e-05,
+          "column_A0_relative_error": 0.16716541264094192
+        },
+        "drop_final_normalization": {
+          "weighted_flux_mean": 5.139066350638823e-21,
+          "response_mean": 2.637254345333947e-06,
+          "flux_scalar": 4.815065387126848e-07,
+          "linearized_residual": 4.037999124797357e-11,
+          "column_A0_relative_error": 0.0016784211017882532
+        },
+        "omit_n_in_taylor_recurrence": {
+          "displacement_residual": 2.1022395321854126e-05
+        }
+      },
+      "maximum_hidden_Fourier_coefficient": 0.00037038984500354564
+    },
+    {
+      "rotation_name": "silver",
+      "omega": 0.41421356237309515,
+      "grid": 128,
+      "nonzero_approximate_base": {
+        "residual": 1.2471950555648093e-12,
+        "iterations": 3,
+        "amplitude": 0.004591401828901532
+      },
+      "independent_nonlinear_reference": {
+        "residual": 1.2924210313070006e-13,
+        "iterations": 4,
+        "projected_column_residual_floor": 7.193271248833247e-10
+      },
+      "Taylor_orders": [
+        {
+          "order": 1,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                1.2471707694361456e-12,
+                1.7278607675240767e-06,
+                1.224439316827898e-05
+              ],
+              "highest_flux_mean_during_recurrence": 1.4161332086907834e-21,
+              "highest_last_jet_coefficient": 0.0010868470929086746,
+              "inherited_start_residual": 1.2471707694361456e-12
+            },
+            {
+              "residuals_by_lambda": [
+                1.224439316827898e-05,
+                1.3919346262430445e-05,
+                2.494344326775099e-05
+              ],
+              "highest_flux_mean_during_recurrence": 2.746239633676052e-21,
+              "highest_last_jet_coefficient": 0.0009923633182156442,
+              "inherited_start_residual": 1.224439316827898e-05
+            },
+            {
+              "residuals_by_lambda": [
+                2.494344326775099e-05,
+                2.488131334650763e-05,
+                2.4525641489754613e-05
+              ],
+              "highest_flux_mean_during_recurrence": 2.329340604949326e-21,
+              "highest_last_jet_coefficient": 0.0003248569461076235,
+              "inherited_start_residual": 2.494344326775099e-05
+            }
+          ],
+          "displacement_residual": 2.4525641489754613e-05,
+          "linearized_column_residual": 3.096946791183281e-06,
+          "final_lift_error_A0": 7.453539517634278e-05,
+          "hidden_column_mean": 2.837560373301906e-20,
+          "hidden_flux_mean": 1.8211208365967457e-20
+        },
+        {
+          "order": 2,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                1.2471707694361456e-12,
+                2.3750042898486312e-08,
+                4.478356590421721e-07
+              ],
+              "highest_flux_mean_during_recurrence": 1.4161332086907834e-21,
+              "highest_last_jet_coefficient": 3.020772061100041e-05,
+              "inherited_start_residual": 1.2471707694361456e-12
+            },
+            {
+              "residuals_by_lambda": [
+                4.478356590421721e-07,
+                4.4939568145810696e-07,
+                7.583072635410082e-07
+              ],
+              "highest_flux_mean_during_recurrence": 1.6039032077403207e-21,
+              "highest_last_jet_coefficient": 3.500398930807187e-05,
+              "inherited_start_residual": 4.478356590421721e-07
+            },
+            {
+              "residuals_by_lambda": [
+                7.583072635410082e-07,
+                7.583925238745237e-07,
+                7.591949162492895e-07
+              ],
+              "highest_flux_mean_during_recurrence": 1.3102540902839958e-21,
+              "highest_last_jet_coefficient": 4.197162394195184e-06,
+              "inherited_start_residual": 7.583072635410082e-07
+            }
+          ],
+          "displacement_residual": 7.591949162492895e-07,
+          "linearized_column_residual": 2.0048351344925425e-07,
+          "final_lift_error_A0": 3.0535636250230642e-06,
+          "hidden_column_mean": 3.4304834363799164e-20,
+          "hidden_flux_mean": 9.661469554619363e-22
+        },
+        {
+          "order": 3,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                1.2471707694361456e-12,
+                1.9946910052512368e-10,
+                1.0043035066336498e-08
+              ],
+              "highest_flux_mean_during_recurrence": 1.4161332086907834e-21,
+              "highest_last_jet_coefficient": 6.154397017077763e-07,
+              "inherited_start_residual": 1.2471707694361456e-12
+            },
+            {
+              "residuals_by_lambda": [
+                1.0043035066336498e-08,
+                1.0610646711088634e-08,
+                3.8645471673887793e-08
+              ],
+              "highest_flux_mean_during_recurrence": 4.331117687327653e-21,
+              "highest_last_jet_coefficient": 1.8823073615981114e-06,
+              "inherited_start_residual": 1.0043035066336498e-08
+            },
+            {
+              "residuals_by_lambda": [
+                3.8645471673887793e-08,
+                3.864313682195794e-08,
+                3.844799521205561e-08
+              ],
+              "highest_flux_mean_during_recurrence": 1.6675961149069038e-21,
+              "highest_last_jet_coefficient": 7.329582588566974e-08,
+              "inherited_start_residual": 3.8645471673887793e-08
+            }
+          ],
+          "displacement_residual": 3.844799521205561e-08,
+          "linearized_column_residual": 1.556884208174774e-08,
+          "final_lift_error_A0": 1.3188160308425495e-07,
+          "hidden_column_mean": 9.634999775017666e-21,
+          "hidden_flux_mean": 7.557122076284461e-21
+        },
+        {
+          "order": 5,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                1.2471707694361456e-12,
+                1.2247165087631018e-12,
+                5.092416787734477e-11
+              ],
+              "highest_flux_mean_during_recurrence": 1.4161332086907834e-21,
+              "highest_last_jet_coefficient": 2.6642383961666604e-09,
+              "inherited_start_residual": 1.2471707694361456e-12
+            },
+            {
+              "residuals_by_lambda": [
+                5.092416787734477e-11,
+                5.158845377793708e-11,
+                4.1095296957061045e-10
+              ],
+              "highest_flux_mean_during_recurrence": 1.8958979639715394e-21,
+              "highest_last_jet_coefficient": 1.815155266464946e-08,
+              "inherited_start_residual": 5.092416787734477e-11
+            },
+            {
+              "residuals_by_lambda": [
+                4.1095296957061045e-10,
+                4.1315333446090285e-10,
+                4.162584704009431e-10
+              ],
+              "highest_flux_mean_during_recurrence": 1.2440796412797536e-21,
+              "highest_last_jet_coefficient": 4.507169396772256e-11,
+              "inherited_start_residual": 4.1095296957061045e-10
+            }
+          ],
+          "displacement_residual": 4.162584704009431e-10,
+          "linearized_column_residual": 9.401964665796056e-10,
+          "final_lift_error_A0": 1.0998139938808152e-09,
+          "hidden_column_mean": 4.235164736271502e-21,
+          "hidden_flux_mean": 2.3134587371883078e-20,
+          "shifted_grid_displacement_residual": 3.79602837011217e-10,
+          "shifted_grid_linear_residual": 7.238919599384178e-10
+        }
+      ],
+      "Fourier_cutoffs": [
+        {
+          "order": 5,
+          "Fourier_cutoff": 12,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                1.2471603610952897e-12,
+                5.752724685503807e-12,
+                2.360204098134089e-10
+              ],
+              "highest_flux_mean_during_recurrence": 6.97478692504713e-21,
+              "highest_last_jet_coefficient": 2.6393377239931684e-09,
+              "inherited_start_residual": 1.2471603610952897e-12
+            },
+            {
+              "residuals_by_lambda": [
+                2.360204098134089e-10,
+                3.319414091512707e-07,
+                2.7894864585327472e-06
+              ],
+              "highest_flux_mean_during_recurrence": 2.660212849970537e-21,
+              "highest_last_jet_coefficient": 9.749925329022249e-10,
+              "inherited_start_residual": 2.360204098134089e-10
+            },
+            {
+              "residuals_by_lambda": [
+                2.7894864585327472e-06,
+                5.966774547550707e-06,
+                1.3749135285377051e-05
+              ],
+              "highest_flux_mean_during_recurrence": 2.5278639519620526e-21,
+              "highest_last_jet_coefficient": 6.692244932367539e-12,
+              "inherited_start_residual": 2.7894864585327472e-06
+            }
+          ],
+          "displacement_residual": 1.3749135285377051e-05,
+          "linearized_column_residual": 0.00032438251364845657,
+          "final_lift_error_A0": 1.733209529441854e-07,
+          "hidden_column_mean": 1.514071393217062e-20,
+          "hidden_flux_mean": 2.2380198653234717e-20
+        },
+        {
+          "order": 5,
+          "Fourier_cutoff": 28,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                1.2471725041596216e-12,
+                1.2247147740396258e-12,
+                5.0924166142621297e-11
+              ],
+              "highest_flux_mean_during_recurrence": 5.69100261436483e-22,
+              "highest_last_jet_coefficient": 2.664238396176144e-09,
+              "inherited_start_residual": 1.2471725041596216e-12
+            },
+            {
+              "residuals_by_lambda": [
+                5.0924166142621297e-11,
+                5.1141180049465995e-11,
+                1.0799765769176073e-09
+              ],
+              "highest_flux_mean_during_recurrence": 7.894611766206096e-21,
+              "highest_last_jet_coefficient": 1.7984574618359725e-09,
+              "inherited_start_residual": 5.0924166142621297e-11
+            },
+            {
+              "residuals_by_lambda": [
+                1.0799765769176073e-09,
+                2.2770486465123474e-08,
+                1.3585666356480397e-07
+              ],
+              "highest_flux_mean_during_recurrence": 1.6014216659026616e-21,
+              "highest_last_jet_coefficient": 1.968486655228255e-11,
+              "inherited_start_residual": 1.0799765769176073e-09
+            }
+          ],
+          "displacement_residual": 1.3585666356480397e-07,
+          "linearized_column_residual": 4.119498587588444e-06,
+          "final_lift_error_A0": 8.130931575290591e-09,
+          "hidden_column_mean": 1.8052389688357276e-20,
+          "hidden_flux_mean": 2.2234614865425384e-20
+        },
+        {
+          "order": 5,
+          "Fourier_cutoff": 56,
+          "shells": [
+            {
+              "residuals_by_lambda": [
+                1.2471707694361456e-12,
+                1.2247165087631018e-12,
+                5.092416787734477e-11
+              ],
+              "highest_flux_mean_during_recurrence": 1.4161332086907834e-21,
+              "highest_last_jet_coefficient": 2.6642383961666604e-09,
+              "inherited_start_residual": 1.2471707694361456e-12
+            },
+            {
+              "residuals_by_lambda": [
+                5.092416787734477e-11,
+                5.158845377793708e-11,
+                4.1095296957061045e-10
+              ],
+              "highest_flux_mean_during_recurrence": 1.8958979639715394e-21,
+              "highest_last_jet_coefficient": 1.815155266464946e-08,
+              "inherited_start_residual": 5.092416787734477e-11
+            },
+            {
+              "residuals_by_lambda": [
+                4.1095296957061045e-10,
+                4.1315333446090285e-10,
+                4.162584704009431e-10
+              ],
+              "highest_flux_mean_during_recurrence": 1.2440796412797536e-21,
+              "highest_last_jet_coefficient": 4.507169396772256e-11,
+              "inherited_start_residual": 4.1095296957061045e-10
+            }
+          ],
+          "displacement_residual": 4.162584704009431e-10,
+          "linearized_column_residual": 9.401964665796056e-10,
+          "final_lift_error_A0": 1.0998139938808152e-09,
+          "hidden_column_mean": 4.235164736271502e-21,
+          "hidden_flux_mean": 2.3134587371883078e-20,
+          "shifted_grid_displacement_residual": 3.79602837011217e-10,
+          "shifted_grid_linear_residual": 7.238919599384178e-10
+        }
+      ],
+      "negative_controls": {
+        "drop_c1": {
+          "weighted_flux_mean": 5.038058252321401e-08,
+          "response_mean": 1.1765817032954266e-19,
+          "flux_scalar": 5.02761604337997e-08,
+          "linearized_residual": 4.738673605916686e-09,
+          "column_A0_relative_error": 3.999142719008687e-06
+        },
+        "drop_source_slope": {
+          "weighted_flux_mean": 1.2334917294390749e-20,
+          "response_mean": 7.774174269018375e-20,
+          "flux_scalar": 7.031516906639078e-08,
+          "linearized_residual": 5.5419954082096224e-05,
+          "column_A0_relative_error": 0.10075132481784872
+        },
+        "drop_final_normalization": {
+          "weighted_flux_mean": 2.3134587371883078e-20,
+          "response_mean": 2.5403283980393943e-05,
+          "flux_scalar": 5.02761604337997e-08,
+          "linearized_residual": 3.442579790029557e-10,
+          "column_A0_relative_error": 0.006320345188245723
+        },
+        "omit_n_in_taylor_recurrence": {
+          "displacement_residual": 2.5783581038793177e-05
+        }
+      },
+      "maximum_hidden_Fourier_coefficient": 0.0018019065842990146
+    }
+  ],
+  "source_sha256": {
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\paper-II-replay-085145\\paired-mode-followup\\verify_virtual_taylor.py": "84ae8d6faa35a6f81363b0d59cf45fbfcae10b38c0ae7052ff91ff5f04474e8b",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\paper-II-replay-085145\\paired-mode-followup\\fixed-radius\\analytic-columns.tex": "892ab08acd8285525b1a2be8da633f3786a270852d1aaad8439ac4fc4852245d",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\paper-II-replay-085145\\check_sidebands.py": "9219ccb0ffacb4f340b8145f4d2b1a4bd3027cbc6fb6a8e5490533dc25c6f9d8"
+  },
+  "started_utc": "2026-12-25T08:55:29.640062+00:00",
+  "ended_utc": "2026-12-25T08:55:31.851017+00:00",
+  "elapsed_seconds": 2.2102374999958556
+}

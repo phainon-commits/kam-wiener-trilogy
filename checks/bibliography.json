@@ -1,0 +1,183 @@
+{
+  "entries_in_bib": 24,
+  "external_keys": [
+    "bg",
+    "bk",
+    "bonetto",
+    "cm",
+    "cms",
+    "douady",
+    "fhl",
+    "gentile",
+    "gk",
+    "gr",
+    "helfter",
+    "herman",
+    "khinchin",
+    "lebe",
+    "liu",
+    "lm",
+    "mo",
+    "rigor",
+    "sanders",
+    "smooth",
+    "su",
+    "tww"
+  ],
+  "companion_keys": [
+    "first",
+    "second"
+  ],
+  "entries_in_text": {
+    "I": 14,
+    "II": 11,
+    "III": 12
+  },
+  "amsplain_pdf_entries": 24,
+  "doi_title_and_page_comparisons": 17,
+  "resolutions": {
+    "lebe": "Cite 2010 per MathNet journal issue 201:12. Crossref records a print date in 2011.",
+    "cm": "Final page 3101 per publisher. Crossref gives first page only."
+  },
+  "bib_sha256": "598049395a878628559445363aa3f4d1e2e033bc5c8578dee7319e8f4e2dd477",
+  "ams_log_sha256": "b52f2168c016849faff7a5c103416adff79f3fd463b4d423c25894652052c1f3",
+  "passed": true,
+  "crossref": {
+    "bg": {
+      "doi": "10.1088/0951-7715/14/5/307",
+      "title": "Non-universal behaviour of scaling properties for generalized semistandard and standard maps",
+      "recorded_volume": "14",
+      "recorded_pages": "1029-1039",
+      "registry_year": 2001,
+      "doi_and_title_checked": true
+    },
+    "bk": {
+      "doi": "10.1007/s003659910008",
+      "title": "Polynomial Approximation on Convex Subsets of R n",
+      "recorded_volume": "16",
+      "recorded_pages": "161-199",
+      "registry_year": 2000,
+      "doi_and_title_checked": true
+    },
+    "cms": {
+      "doi": "10.1088/0951-7715/27/9/2035",
+      "title": "There is only one KAM curve",
+      "recorded_volume": "27",
+      "recorded_pages": "2035-2062",
+      "registry_year": 2014,
+      "doi_and_title_checked": true
+    },
+    "douady": {
+      "doi": "10.1017/S0143385700004697",
+      "title": "Regular dependence of invariant curves and Aubry–Mather sets of twist maps of an annulus",
+      "recorded_volume": "8",
+      "recorded_pages": "555-584",
+      "registry_year": 1988,
+      "doi_and_title_checked": true
+    },
+    "fhl": {
+      "doi": "10.1016/j.cnsns.2017.06.021",
+      "title": "On the sharpness of the Rüssmann estimates",
+      "recorded_volume": "55",
+      "recorded_pages": "42-55",
+      "registry_year": 2018,
+      "doi_and_title_checked": true
+    },
+    "gentile": {
+      "doi": "10.1088/0951-7715/28/7/2555",
+      "title": "Invariant curves for exact symplectic twist maps of the cylinder with Bryuno rotation numbers",
+      "recorded_volume": "28",
+      "recorded_pages": "2555-2585",
+      "registry_year": 2015,
+      "doi_and_title_checked": true
+    },
+    "smooth": {
+      "doi": "10.1016/j.jde.2008.05.009",
+      "title": "Analytic smoothing of geometric maps with applications to KAM theory",
+      "recorded_volume": "245",
+      "recorded_pages": "1243-1298",
+      "registry_year": 2008,
+      "doi_and_title_checked": true
+    },
+    "lm": {
+      "doi": "10.1090/pspum/069/1858552",
+      "title": "A Lagrangian proof of the invariant curve theorem for twist mappings",
+      "recorded_volume": null,
+      "recorded_pages": "733-746",
+      "registry_year": 2001,
+      "doi_and_title_checked": true
+    },
+    "liu": {
+      "doi": "10.3934/dcds.2026038",
+      "title": "Moser's twist theorem revisited",
+      "recorded_volume": "51",
+      "recorded_pages": "514-541",
+      "registry_year": 2026,
+      "doi_and_title_checked": true
+    },
+    "su": {
+      "doi": "10.1137/12087160X",
+      "title": "KAM Theory for Quasi-periodic Equilibria in One-Dimensional Quasi-periodic Media",
+      "recorded_volume": "44",
+      "recorded_pages": "3901-3927",
+      "registry_year": 2012,
+      "doi_and_title_checked": true
+    },
+    "rigor": {
+      "doi": "10.1007/s10208-016-9339-3",
+      "title": "Rigorous Computer-Assisted Application of KAM Theory: A Modern Approach",
+      "recorded_volume": "17",
+      "recorded_pages": "1123-1193",
+      "registry_year": 2017,
+      "doi_and_title_checked": true
+    },
+    "lebe": {
+      "doi": "10.1070/SM2010v201n12ABEH004133",
+      "title": "Quantitative estimates in Beurling-Helson type theorems",
+      "recorded_volume": "201",
+      "recorded_pages": "1811-1836",
+      "registry_year": 2011,
+      "doi_and_title_checked": true
+    },
+    "mo": {
+      "doi": "10.1070/SM2002v193n03ABEH000637",
+      "title": "Optimal recovery of functions and their derivatives from Fourier coefficients prescribed with an error",
+      "recorded_volume": "193",
+      "recorded_pages": "387-407",
+      "registry_year": 2002,
+      "doi_and_title_checked": true
+    },
+    "cm": {
+      "doi": "10.3934/dcds.2022009",
+      "title": "Analytic linearization of a generalization of the semi-standard map: Radius of convergence and Brjuno sum",
+      "recorded_volume": "42",
+      "recorded_pages": "3077",
+      "registry_year": 2022,
+      "doi_and_title_checked": true
+    },
+    "gk": {
+      "doi": "10.1017/CBO9780511661976",
+      "title": "Van der Corput's Method of Exponential Sums",
+      "recorded_volume": null,
+      "recorded_pages": null,
+      "registry_year": 1991,
+      "doi_and_title_checked": true
+    },
+    "gr": {
+      "doi": "10.1017/S0305004104007911",
+      "title": "On the Hardy–Littlewood majorant problem",
+      "recorded_volume": "137",
+      "recorded_pages": "511-517",
+      "registry_year": 2004,
+      "doi_and_title_checked": true
+    },
+    "sanders": {
+      "doi": "10.2140/pjm.1976.63.255",
+      "title": "Weighted Sidon sets",
+      "recorded_volume": "63",
+      "recorded_pages": "255-279",
+      "registry_year": 1976,
+      "doi_and_title_checked": true
+    }
+  }
+}

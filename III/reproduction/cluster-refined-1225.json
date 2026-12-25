@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "start_utc": "2026-12-25T09:18:26.839904+00:00",
+  "end_utc": "2026-12-25T09:18:34.127689+00:00",
+  "elapsed_seconds": 7.287011399981566,
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "implementation": {
+    "proof_run_failures": 0,
+    "candidate_search": "Uncertified floating-point selection followed by pure rational checks. Optional NumPy was absent, so the search used the existing in-memory FFT and a small standard-library matrix elimination."
+  },
+  "source_sha256": {
+    "certify_cluster_refined_1225.py": "bbdd12c0c9d9a8b5431fe53000efe9534a1a910652c4e9b280a72235f9454f57",
+    "full/cluster-bounds.tex": "db62dd9e6805172f28b113a8269761bb1d6d43de72bc3cdb113b7433f9b1826e",
+    "verify_cluster.py": "97a3bde63eb159eb132574f6562108460b512fb230ee4e400b13233123922041",
+    "verify_cluster_dual.py": "0ca9837c32a0a36fc70df25bc7fbd9184a3fbfa47cd51fcf1302c923b5525267",
+    "leading-checks.json": "e0f620a47834492d1ef2eb20caf2c22ec03459b9be69e65b1f8fa03ca8f1bfdd"
+  },
+  "evidence": {
+    "K": [
+      "9049754791737/1250000000000",
+      "36202295548057/5000000000000"
+    ],
+    "K_decimal": [
+      7.2398038333896,
+      7.2404591096114
+    ],
+    "K_over_phi4": [
+      "2112546288059/2000000000000",
+      "10563687475419/10000000000000"
+    ],
+    "K_over_phi4_decimal": [
+      1.0562731440295,
+      1.0563687475419
+    ],
+    "old_printed_bounds": [
+      "4524877/625000",
+      "18101487/2500000"
+    ],
+    "width_ratio": "3276381109/3958000000",
+    "lower": {
+      "labels": [
+        -512,
+        513
+      ],
+      "polynomial_terms": 1026,
+      "degree": 60,
+      "relative_l1_norm": "3285297289325773861/5000000000000000000",
+      "sqrt_rounding_error_decimal": 9.429544549412665e-14,
+      "sqrt_series_tail_decimal": 1.3321827599294613e-14,
+      "constant": "9049754791737/1250000000000",
+      "sqrt_polynomial_coefficient_count": 61501
+    },
+    "upper": {
+      "coefficients": [
+        "1",
+        "143448028467/1000000000000",
+        "2562808081/50000000000",
+        "5209498761/250000000000",
+        "8773806673/1000000000000",
+        "3775588761/1000000000000",
+        "1754410423/1000000000000",
+        "140187119/250000000000",
+        "54857973/250000000000",
+        "2590267/15625000000",
+        "182797579/1000000000000",
+        "126531769/1000000000000",
+        "16612413/250000000000"
+      ],
+      "retained_side_extension": 4,
+      "integer_matrix_scale": 10000000000000000000,
+      "node_labels": [
+        0,
+        1,
+        -1,
+        2,
+        -2,
+        3,
+        -3,
+        4,
+        -4,
+        5,
+        -5,
+        6,
+        -6,
+        7,
+        -7,
+        8,
+        -8,
+        9,
+        -9,
+        10,
+        -10,
+        11,
+        -11,
+        12,
+        -12,
+        13,
+        -13,
+        14,
+        -14,
+        15,
+        -15,
+        16
+      ],
+      "retained_edges": 305,
+      "matrix_dimension": 30,
+      "min_exact_pivot_decimal": 5.646013245077748e-08,
+      "min_pivot_round_down": "564601324507/10000000000000000000",
+      "reference_weighted_energy": [
+        "502743611320337420773/10000000000000000000",
+        "804389778123760007/16000000000000000"
+      ],
+      "inverse_weight_integral": [
+        "1303453861391254447/1250000000000000000",
+        "162931732673908487/156250000000000000"
+      ],
+      "constant": "36202295548057/5000000000000",
+      "inverse_details": {
+        "degree": 56,
+        "polynomial_l1_radius": "57791931861/125000000000",
+        "inverse_weight_rounding_error_decimal": 5.379376303982172e-15,
+        "inverse_weight_series_tail_decimal": 1.4861031599092188e-19
+      },
+      "negative_control_reciprocal_truncation_node_minus_1_upper": "-39485013013955691/10000000000000000000"
+    },
+    "packed_convolution_exact_controls": 6,
+    "tau_enclosure": [
+      "123606797749978969640917366873127/200000000000000000000000000000000",
+      "15450849718747371205114670859141/25000000000000000000000000000000"
+    ]
+  }
+}

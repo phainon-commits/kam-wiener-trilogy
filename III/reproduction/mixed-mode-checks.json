@@ -1,0 +1,293 @@
+{
+  "started_utc": "2026-12-25T09:18:39.074985+00:00",
+  "scope": {
+    "residues": "Exact finite integer convolution and residue permutation.",
+    "talbot": "Exact rational quadratic identity and phase alignment at sampled saddles. This neither constructs a globally smooth lift nor checks a forcing norm.",
+    "force": "Finite floating-point quadrature of exact physical-force coefficients and comparison to a perturbative prediction. This is a numerical diagnostic."
+  },
+  "residues": [
+    {
+      "U": 5,
+      "P": 28,
+      "scaled_terms": 83,
+      "carriers": 3,
+      "permutation_size": 28,
+      "mass_equalities": 84
+    },
+    {
+      "U": 8,
+      "P": 69,
+      "scaled_terms": 83,
+      "carriers": 3,
+      "permutation_size": 69,
+      "mass_equalities": 207
+    },
+    {
+      "U": 13,
+      "P": 177,
+      "scaled_terms": 83,
+      "carriers": 3,
+      "permutation_size": 177,
+      "mass_equalities": 531
+    },
+    {
+      "U": 21,
+      "P": 454,
+      "scaled_terms": 83,
+      "carriers": 3,
+      "permutation_size": 454,
+      "mass_equalities": 1362
+    },
+    {
+      "U": 34,
+      "P": 1177,
+      "scaled_terms": 83,
+      "carriers": 3,
+      "permutation_size": 1177,
+      "mass_equalities": 3531
+    }
+  ],
+  "talbot": [
+    {
+      "U": 13,
+      "P": 177,
+      "detuned": false,
+      "saddle_pairs": 63,
+      "nonintegral_pairs": 0,
+      "maximum_distance_to_integer": "0"
+    },
+    {
+      "U": 13,
+      "P": 177,
+      "detuned": true,
+      "saddle_pairs": 63,
+      "nonintegral_pairs": 56,
+      "maximum_distance_to_integer": "2035/4427"
+    },
+    {
+      "U": 21,
+      "P": 454,
+      "detuned": false,
+      "saddle_pairs": 63,
+      "nonintegral_pairs": 0,
+      "maximum_distance_to_integer": "0"
+    },
+    {
+      "U": 21,
+      "P": 454,
+      "detuned": true,
+      "saddle_pairs": 63,
+      "nonintegral_pairs": 56,
+      "maximum_distance_to_integer": "20465/45413"
+    },
+    {
+      "U": 34,
+      "P": 1177,
+      "detuned": false,
+      "saddle_pairs": 63,
+      "nonintegral_pairs": 0,
+      "maximum_distance_to_integer": "0"
+    },
+    {
+      "U": 34,
+      "P": 1177,
+      "detuned": true,
+      "saddle_pairs": 63,
+      "nonintegral_pairs": 56,
+      "maximum_distance_to_integer": "52305/117721"
+    }
+  ],
+  "force": [
+    {
+      "U": 13,
+      "low_mode": 2,
+      "P": 177,
+      "output": 11,
+      "amplitude": 0.001,
+      "grids": [
+        2048,
+        4096
+      ],
+      "quadrature_samples": 24576,
+      "coefficient_estimate": [
+        3.3193103620527895e-14,
+        -5.530013161084823
+      ],
+      "coefficient_prediction": [
+        -0.0,
+        -5.536621828268011
+      ],
+      "grid_difference": 5.1285932899252367e-14,
+      "relative_error": 0.0011936280620515318,
+      "minimum_sampled_derivative": 0.9058444672757042
+    },
+    {
+      "U": 13,
+      "low_mode": 2,
+      "P": 177,
+      "output": 11,
+      "amplitude": 0.0005,
+      "grids": [
+        2048,
+        4096
+      ],
+      "quadrature_samples": 24576,
+      "coefficient_estimate": [
+        -3.0466716321553115e-14,
+        -5.534969044800912
+      ],
+      "coefficient_prediction": [
+        -0.0,
+        -5.536621828268011
+      ],
+      "grid_difference": 6.610367804647701e-14,
+      "relative_error": 0.00029851839593967976,
+      "minimum_sampled_derivative": 0.9529222336378521
+    },
+    {
+      "U": 13,
+      "low_mode": 2,
+      "P": 177,
+      "output": 11,
+      "amplitude": 0.00025,
+      "grids": [
+        2048,
+        4096
+      ],
+      "quadrature_samples": 24576,
+      "coefficient_estimate": [
+        -1.0397329427546537e-13,
+        -5.536208593849424
+      ],
+      "coefficient_prediction": [
+        -0.0,
+        -5.536621828268011
+      ],
+      "grid_difference": 7.698058802401386e-14,
+      "relative_error": 7.463656204166479e-05,
+      "minimum_sampled_derivative": 0.976461116818926
+    },
+    {
+      "U": 13,
+      "low_mode": 2,
+      "P": 177,
+      "output": 11,
+      "amplitude": 0.000125,
+      "grids": [
+        2048,
+        4096
+      ],
+      "quadrature_samples": 24576,
+      "coefficient_estimate": [
+        -6.28921963336318e-14,
+        -5.5365185172541596
+      ],
+      "coefficient_prediction": [
+        -0.0,
+        -5.536621828268011
+      ],
+      "grid_difference": 5.056007447363112e-13,
+      "relative_error": 1.8659575650234e-05,
+      "minimum_sampled_derivative": 0.9882305584094631
+    },
+    {
+      "U": 13,
+      "low_mode": 2,
+      "P": 177,
+      "output": 15,
+      "amplitude": 0.001,
+      "grids": [
+        2048,
+        4096
+      ],
+      "quadrature_samples": 24576,
+      "coefficient_estimate": [
+        -2.200962173881096e-14,
+        5.55720013441952
+      ],
+      "coefficient_prediction": [
+        0.0,
+        5.569556793956047
+      ],
+      "grid_difference": 2.04298112157666e-14,
+      "relative_error": 0.0022186073315450094,
+      "minimum_sampled_derivative": 0.9058444672757042
+    },
+    {
+      "U": 13,
+      "low_mode": 2,
+      "P": 177,
+      "output": 15,
+      "amplitude": 0.0005,
+      "grids": [
+        2048,
+        4096
+      ],
+      "quadrature_samples": 24576,
+      "coefficient_estimate": [
+        -3.3034284942917713e-14,
+        5.566465484730591
+      ],
+      "coefficient_prediction": [
+        0.0,
+        5.569556793956047
+      ],
+      "grid_difference": 3.8676630378431066e-14,
+      "relative_error": 0.0005550368440108059,
+      "minimum_sampled_derivative": 0.9529222336378521
+    },
+    {
+      "U": 13,
+      "low_mode": 2,
+      "P": 177,
+      "output": 15,
+      "amplitude": 0.00025,
+      "grids": [
+        2048,
+        4096
+      ],
+      "quadrature_samples": 24576,
+      "coefficient_estimate": [
+        -7.321541037829359e-14,
+        5.568783832563318
+      ],
+      "coefficient_prediction": [
+        0.0,
+        5.569556793956047
+      ],
+      "grid_difference": 1.3675518276228726e-13,
+      "relative_error": 0.00013878328587442015,
+      "minimum_sampled_derivative": 0.976461116818926
+    },
+    {
+      "U": 13,
+      "low_mode": 2,
+      "P": 177,
+      "output": 15,
+      "amplitude": 0.000125,
+      "grids": [
+        2048,
+        4096
+      ],
+      "quadrature_samples": 24576,
+      "coefficient_estimate": [
+        6.183340514956392e-14,
+        5.569363545227257
+      ],
+      "coefficient_prediction": [
+        0.0,
+        5.569556793956047
+      ],
+      "grid_difference": 9.532053833516265e-13,
+      "relative_error": 3.4697326185739867e-05,
+      "minimum_sampled_derivative": 0.9882305584094631
+    }
+  ],
+  "assertions": {
+    "residues": "Coprime arithmetic, full permutation, equality of the two mass histograms.",
+    "talbot": "Curvature ratio, saddles inside their reference cells, direct and completed phase equality, all locked phase differences integral, and detuned nonintegral pairs with residual above 0.1.",
+    "force": "Positive grid Jacobian, grid disagreement below 1e-10, relative error below 2.5 percent, and a factor between 3.85 and 4.15 per amplitude halving."
+  },
+  "ended_utc": "2026-12-25T09:18:39.377921+00:00",
+  "elapsed_seconds": 0.30256609999923967
+}

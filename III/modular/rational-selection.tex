@@ -1,0 +1,270 @@
+\section{Rational approximations shared by many lags}
+\label{sec:paper-rational}
+
+The objective is to keep only those shifts for which the phase
+can be nearly stationary as the fast variable runs over its arc.
+The resulting rational approximation has a center independent of
+the lag. This makes it possible to estimate the total multiplicity
+of shifts without assigning a unique rational number to the center.
+
+We work before the common factor $1/P$ in
+\eqref{eq:paper-poisson}. All errors in this section count
+the cells with $du=dz/U$ and are summed over blocks and arcs.
+Only estimates stated as lag averages use summation in $\nu$.
+For $1\le\nu<D$ let $\mu=\log_P\nu$,
+$\bar\mu=\mu-\epsilon_L$ and $u=z/U$.
+For the near shifts \eqref{eq:paper-near} put
+\[
+ \psi(u)=u+v(u),\quad x=X+\psi(u),\quad
+ \delta=\tau+\psi(u+s)-\psi(u),\quad
+ f_n=L[h_s(x+\delta)-h_s(x)] .
+\]
+The periodicity of $v$ makes this the exact pure phase.
+The number of candidate shifts is $O(P^{a+.0484+\mu-w})$,
+$U|s|\lesssim P^{-.4370+\mu-w}$ and
+$\delta/\tau=1+O(P^{-.4370-w})$.
+With $\Delta_l=T_l-1$ and $\overline b(x)=
+\delta^{-1}\int_0^\delta b(x+t_1)\,dt_1$, set
+\[
+ B=-\frac{\Delta_s\log\psi'(u)}{\delta},\qquad
+ \Lambda_0=L\nu/U^2,\qquad
+ \mathcal D=\frac{\partial_z f_n}{\Lambda_0}.
+\]
+Then
+\begin{equation}\label{eq:paper-mask}
+ \begin{split}
+ \mathcal D
+ &=\frac U\nu[A(x+\delta)\psi'(u+s)-A(x)\psi'(u)]\\
+ &=\frac{U\delta}{\nu}\psi'(u)A(x)
+                     \frac{\exp(\delta(\overline b(x)-B))-1}{\delta}.
+ \end{split}
+\end{equation}
+In particular $|\mathcal D|\asymp|\overline b-B|$.
+Since $|\psi''|\asymp\kappa W$ with one sign,
+$|B|\asymp U|s|\kappa W/\nu$. Use a smooth cutoff $\chi$
+equal to one on $[-1,1]$ and zero off $[-2,2]$.
+
+
+\subsection{Two preliminary cutoffs}
+The global $C^5_z$ cost of $\mathcal D$ is $O(P^{.059})$.
+Indeed write the bracket in the first line of
+\eqref{eq:paper-mask} as $\Delta_s\psi'(u) A(x+\delta)$ plus
+$\psi'(u)\delta\int_0^1 A'(x+t_1\delta)\,dt_1$.
+The first difference after $j\le5$ fast derivatives costs
+$C|s|P^{.4950501}$ by \eqref{eq:paper-fast-jet}.
+In the slow average, derivatives of positive order in $z$
+cost at most $CP^{.14}/U$. Use the $A''$ strip bound,
+$H\le U$ and the chain rule at the scaled arguments.
+All positive derivatives of the arguments through order five
+are $O(1/U)$. The factors $\psi'$ and $U\delta/\nu$ have
+bounded $C^5_z$ norms. This proves the claimed bound.
+
+Here is the integration rule used at all three stages.
+Where $\|\mathcal D\|_{C_z^5}\lesssim P^\lambda$,
+take fast intervals of length at most $P^{-(\lambda+\beta)/5}$
+and put $\eta=P^{-\beta}$. On one such interval the degree-four
+Taylor polynomial $T$ for $\mathcal D$ has value error and
+integrated first derivative error $O(\eta)$. The expression
+\[
+                    \frac{1-\chi(\mathcal D/\eta)}{\mathcal D}
+\]
+has supremum and variation $O(1/\eta)$ there. Indeed its scalar
+derivative is bounded by $C(\eta+|T|)^{-2}$. The integrated
+derivative error contributes $O(1/\eta)$, and integration of
+$|T'|$ with this weight costs $O(1/\eta)$ on each of the at most
+four monotone pieces. The same estimate holds for a difference
+of nested cutoffs divided by $\mathcal D$. Thus integration by
+parts against $e(f_n)$ costs $C/(\Lambda_0\eta)$ per interval
+for an amplitude with bounded supremum and variation. With
+an extra amplitude of modulus one and derivative $O(P^\zeta)$,
+the total cost per arc and shift, before the factor $1/U$, is
+\[
+ C\big(P^{(\lambda+\beta)/5}+P^\zeta\big)/(\Lambda_0\eta)
+\]
+by bounding its integrated derivative separately. Here $\lambda+\beta>0$.
+
+First insert $\chi(P^{.19}\mathcal D)$. In the error integral
+retain both $I_t$ and $I_d$ as phase factors in the amplitude.
+By \eqref{eq:paper-fast-it} and \eqref{eq:paper-fast-id} their
+$z$ derivatives in phase units are bounded by
+$CLP^{-.8}/U\lesssim P^{.216}$.
+For $\lambda=.059$, counting every candidate and arc costs
+at most the power
+\[
+  .19+.216+a+.0484+.00193-.505+b_0<-.034
+\]
+since $\Lambda_0\gtrsim P^{.505-b_0+\mu}$.
+At fixed $n,z$ successive candidates have slopes $\mathcal D$
+separated by at least
+$cU\kappa W/(\nu P)\gtrsim P^{-a+w-\mu}$.
+Differentiate the first line of \eqref{eq:paper-mask} in $s$
+on the common arc. The term $A\psi''$ dominates the slow term
+$A'(\psi')^2$. Since $a+\mu<.171$, at most one $s$ is retained.
+
+Now remove the $I_t$ increment. Its phase cost is at most
+\[
+ CL[P^{-1.28}(\tau+|s|)+P^{-1.30}U|s|]\lesssim P^{-.06}
+\]
+by $\mu\le.156$ and $L\le L_*$. Uniqueness pays this only once.
+Keep the $I_d$ phase as an amplitude of modulus one and
+$z$ derivative $O(P^{.011})$.
+Take the second cutoff at $\beta=.27$, $\lambda=.059$.
+Now $(\lambda+\beta)/5=.0658>.011$ and the total cost exponent
+is at most $.27+.0658+a+.0484+.00193-.505+b_0<-.104$.
+In \eqref{eq:paper-goal} drop lags with
+$\bar\mu<d_0-w-.00020$ at cost $O(P^{-w-.00020})$, by the
+single-shift bound. Henceforth $d_0-w-.00020\le\bar\mu\le d_0$.
+
+\subsection{Counting candidate fractions across lags}
+Write $j=P(s+\tau)\in\mathbb Z$. Define
+\[
+ B_0=-\frac{\psi''(u)}{\psi'(u)}\frac UP
+                              \left(\frac j\nu-\frac PU\right).
+\]
+On the second cutoff,
+\begin{equation}\label{eq:paper-rational}
+ \left|\frac j\nu-\left(\frac PU
+         -\frac PU\frac{\psi'(u)}{\psi''(u)}\,b(X)\right)\right|
+                                                     =O(P^{-.189}) .
+\end{equation}
+In fact $\overline b(x)-b(X)=O(P^{-.36+\mu})$.
+Replacing $B$ by $B_0$ uses $\delta/\tau=1+O(P^{-.4370-w})$
+and $\Delta_s\log\psi'=s\psi''/\psi'+O(P^{.995}s^2)$.
+The latter error after division by $\delta$ is
+$O(P^{-.379+\mu-2w})$ or smaller. The preceding errors and
+the $.27$ tolerance are then multiplied by at most $CP^{a-w}$.
+They all have exponent strictly below $-.189$.
+
+At a fixed $(n,z)$, write $j_0/q=j/\nu$ in lowest terms.
+Its denominator divides $\nu$. For any dyadic interval
+$R\le q<2R$ there are at most $C(1+R^2 P^{-.189})$
+reduced fractions in the interval \eqref{eq:paper-rational},
+since distinct ones are separated by at least $(2R)^{-2}$.
+Each occurs at most $D/R$ times. The lag average of the
+absolute contributions with $q>P^{w+.00012}$ is therefore
+\[
+ O(P^{-w-.00012}+D P^{-.189})=O(P^{-w-.00012}).
+\]
+Both dyadic sums are geometric. The interval for the fractions
+is centered at the same number for all these lags, which suffices
+without uniqueness over the entire range of denominators.
+Dropping such labels creates no new variation in $z$, since
+$q$ is determined by $s,\nu$.
+
+For $q\le P^{w+.00012}$ the bounded-type stretch before $U$ gives
+$\|qP/U\|_{\mathbb R/\mathbb Z}\gtrsim1/q$.
+Indeed $P/U\equiv V/U\bmod1$, and the continued fraction of the
+ratio of consecutive denominators is given by reversing the
+partial quotients. Its initial string of ones has denominators
+reaching size $\gtrsim U/Q_-\gg P^{.3}$, by the continuant
+recursion. Best approximation up to this scale proves the bound.
+
+
+Use dyadic groups defined by
+\[
+ q\asymp P^\gamma,\qquad
+  \frac{U\kappa W}{P}\left|\frac{j_0}{q}-\frac PU\right|
+     =\frac{U\kappa W |s|}{\nu}\asymp P^\sigma .
+\]
+Both are independent of the particular multiple of $q$.
+Here $|B_0|\asymp |B|\asymp P^\sigma$. Since
+$|j_0/q-P/U|\gtrsim q^{-2}$, and since
+$|b_c(X)-B_0|\lesssim P^{-.0255}$ on the second cutoff,
+we may use the enlarged domain
+\begin{equation}\label{eq:paper-domain}
+\begin{split}
+ &0\le w\le .00958,\quad 0\le\gamma\le w+.00015,\qquad
+                     d_0-w-.00020\le\bar\mu\le d_0,\\
+ &\sigma\ge-.01459+w-2\gamma,\qquad
+       s_--.00005\le\sigma\le s_++.00005 .
+\end{split}
+\end{equation}
+Here $s_-,s_+$ are the class endpoints in \eqref{eq:paper-lags},
+using $-.025$ on the far left and $.0485$ on the far right.
+Indeed the arithmetic lower bound on $\sigma$ is at least
+$-.02447$, so the error in $b_c$ is $o(|B_0|)$.
+The global upper bound follows from $\|b\|_\infty\lesssim
+P^{.0484}$. Thus the dyadic comparison to $|b_c(X)|$ costs
+only constant factors. The enlarged domain absorbs these for
+all sufficiently large $P$. Groups outside the domain have
+identically zero weight in this class.
+
+\subsection{The fine test and its slow intervals}
+Put
+\begin{equation}\label{eq:paper-beta}
+ \begin{gathered}
+ l=.51457+\bar\mu,\quad l_+=.51538+\bar\mu,\quad \eta=P^{-\beta},\\
+ \beta=\frac{5(l-w-.0022)-(\sigma+.00965-w)}6 .
+ \end{gathered}
+\end{equation}
+Then $P^l\lesssim\Lambda_0\lesssim P^{l_+}$.
+Insert $\chi(\mathcal D/\eta)$ in place of the second cutoff.
+For small $\mathcal D$, specifically $|\mathcal D|\lesssim P^{-.025}$,
+the proof of the global derivative bound above gives the local
+$C_z^5$ bound $CP^{\lambda_z}$ with
+$\lambda_z=\sigma+.00965-w$. Indeed
+$|A'|\lesssim P^\sigma$ throughout the chord, and
+$P^{.4950501}/(\kappa W)\lesssim P^{.00965-w}$.
+
+
+Use the Taylor grid with exponent $(\lambda_z+\beta)/5\in(.091,.109)$.
+On any interval meeting the second cutoff, the global $C_z^1$
+bound gives $|\mathcal D|\lesssim P^{-.025}$ on the entire interval.
+There can be at most one eligible shift there per arc and group.
+Indeed distinct small fractions are separated by $P^{-2w-.00024}$,
+so their normalized slopes differ by at least
+$cP^{-a-w-.00024}\gg P^{-.025}$. To compare at a common point
+one may extend the arc by one grid length at each end.
+The variation of $g$ over this extension is bounded by
+$C P^{.4950501-.091}=o(\kappa W)$.
+Both shifted points remain in this extension when the
+comparison is made. Integration itself uses only the intersection
+with the shifted arc. Choose $\chi$ nonnegative and equal to one
+near zero, so the cutoff difference vanishes on intervals not
+meeting the second cutoff. Thus its total insertion cost at fixed lag and group is
+bounded by
+\[
+ C P^{\beta+(\lambda_z+\beta)/5+.00193-l}
+                 = C P^{-w-.00027}.
+\]
+The retained weights impose
+\begin{equation}\label{eq:paper-hit}
+                  |\overline b(x)-B|\lesssim\eta .
+\end{equation}
+We use the full average in this formula.
+
+At fixed $z,\gamma,\sigma$ assign to each reduced fraction
+$r_0=j_0/q$ the slow set
+\[
+                  E(r_0)=\{X: |b_c(X)-B_0|\le P^{-.0250}\}.
+\]
+This contains all its retained weights. Distinct targets are separated
+by $\gtrsim P^{-a+w-2\gamma}\gg P^{-.0250}$.
+The sets are disjoint, and their total number of target values is
+$O(P^{n_0})$ where $n_0=\max(0,\sigma+.01458-w+2\gamma)$.
+On each selected interval $b=B+o(|B|)$, also within a collar of
+width $CP^{-.34}$ by $\|b'\|_\infty\lesssim P^{.14}$.
+This collar contains the chord and one cell step near each endpoint.
+Intersect $E(r_0)$ with the block and class intervals, calling the
+resulting intervals $I$ and their lengths $\ell_I$.
+
+
+For a fixed $\nu$ we may require $n,n+\nu$ to be in the
+same connected class interval. The deleted pairs have
+$X$ within $\nu/U$ of a class boundary, hence cost
+$O(P^{.120+.156}/U)$ by the single-shift bound.
+The block and class requirements now only shorten $I$ at its end.
+By polynomial root counting the initial total interval count over
+all labels is $O(P^{.120+n_0}+P^{.07})$, including isolated points.
+A threshold polynomial identically zero needs no cut.
+It follows that the allowances
+\begin{equation}\label{eq:paper-allowance}
+ v_c=.1205+n_0,\qquad
+ \mathcal H(r_0)=\sum_{I\subset E(r_0)}(\ell_I+P^{-v_c}),
+ \qquad \sum_{r_0}\mathcal H(r_0)\lesssim1
+\end{equation}
+are available independently of the lag multiple. These allowances are computed before imposing the requirement
+that the second endpoint still belongs to the original block and
+class interval. The latter restriction shortens an interval at
+its end. This independence from the multiple of $q$ is used after
+estimating the signed sums.\par

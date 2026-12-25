@@ -1,0 +1,191 @@
+\section{Arithmetic progressions of output frequencies}\label{sec:packets}
+
+Fix an observed force $G$ and a carrier $L\ge k$. Write $h=h_G$. We prove two
+estimates for a column in \eqref{eq:lambda}. The first uses the worst
+residue class and is convenient for upper bounds. The second keeps
+only the multiples of $P$ in its main term.
+
+\subsection{The relevant frequencies and the curvature}
+It suffices at first to consider
+\begin{equation}\label{eq:range}
+        L\ge k,\qquad P\le L<Q/8,\qquad \rho L^A<Q^2 .
+\end{equation}
+Indeed, outside this range the column costs $O(\rho)$ by
+\eqref{eq:each} and \eqref{eq:bud}. For $L<P$ use
+$Q^2 L^{-A}\le G_A(L)\le G_A(k)\lesssim\rho$.
+For the same reason $G_A(L) S_L(G)\lesssim\rho$ outside the range.
+In this last assertion use Parseval to obtain $S_L(G)\le C(1+\sqrt{L/P})$
+and, when $L\ge P$, use
+\[
+              G_A(L)\sqrt{L/P}=Q^2 L^{-A}(P/L)^{3/2}.
+\]
+
+Inside \eqref{eq:range} we have
+\begin{equation}\label{eq:curv}
+       \nm{h''}_{c/L,0}\lesssim t C_2,\qquad
+       \nm{h'''}_{c/L,0}\lesssim t P^2 .
+\end{equation}
+Here and below a strip constant $c>0$ may decrease a fixed number
+of times. To prove \eqref{eq:curv}, observe that for $B<Q$,
+\[
+ D(B)\lesssim \min\{C_2 B^{r-2},Q^2\}.
+\]
+Use \eqref{eq:spacing}, the definition of $C_2$ up to $P$, and
+$Q^2\lesssim C_2P^{r-2}$ beyond it. For $B\ge Q$ the bound
+$D(B)\lesssim Q^2(1+B/L)^A$ follows from \eqref{eq:bud}.
+For every shell of the observed force with dyadic endpoint $S\le2L$,
+these imply \eqref{eq:prefix} with
+\[
+ M_S^2=\min\{S^{2\tau}, C_2 S^{r-2},Q^2\},\qquad b=A+r .
+\]
+For example, for $B\ge Q$ and $S<P$ absorb $(P/S)^{r-2}$ in
+$(1+B/S)^{r-2}$. Apply \eqref{eq:shell} and sum the shell masses.
+For the third derivative use $S^{3+2\tau-r}\le P^2$ when $S\le P$
+and $Q^2 S^{3-r}\lesssim P^2$ otherwise.
+
+\begin{lemma}[A progression bound]\label{lem:packet}
+If $\psi$ is real, twice continuously differentiable, and
+$e(\psi)$ is periodic with periodic phase derivative, then
+for any integer $M\ge1$,
+\begin{equation}\label{eq:packet}
+ \sup_{b\bmod M}
+   \sum_{i\equiv b\bmod M}|\widehat{e(\psi)}(i)|
+             \lesssim 1+M^{-1}\sqrt{\nm{\psi''}_\infty}.
+\end{equation}
+Here $\nm{\cdot}_\infty$ denotes the ordinary real supremum norm.
+\end{lemma}
+
+\begin{proof}
+Use a smooth partition of unity with bounded overlap on intervals
+of length comparable to
+$\ell=c_*/\max\{M,\sqrt{\nm{\psi''}_\infty}\}$, with cutoff
+derivatives $O(1/\ell)$. At the center $x_0$ of each interval choose
+$j_0\equiv b\bmod M$ nearest to $\psi'(x_0)$. After multiplication by
+$e_{-j_0}$ the localized function $v$ satisfies $|v|\lesssim1$ and
+$|v'|\lesssim1/\ell$ since the residual slope is at most
+$M/2+C\ell\nm{\psi''}_\infty$. Periodize this single piece at
+length $1/M$. Its Fourier coefficients are $M\widehat v(nM)$.
+Parseval for the periodization and its derivative gives
+\[
+       \sum_n(1+(\ell Mn)^2)|\widehat v(nM)|^2\lesssim\ell/M .
+\]
+The translates have bounded overlap. By Cauchy--Schwarz the absolute
+sum per piece is at most $C/M$, using $\ell M\le1$. Adding
+$O(1/\ell)$ pieces proves the lemma.
+\end{proof}
+
+In particular the largest residue mass
+\begin{equation}\label{eq:largest}
+ \scrM=\sup_{b\bmod P}\sum_{i\equiv b\bmod P}
+                     |\widehat{e(Lh)}(i)|
+               \lesssim 1+\sqrt{tLC_2}/P .
+\end{equation}
+
+\subsection{The transfer through the two inverses}
+For the complex direction $L^{-r}e_L$ put
+\[
+ v=\col_h(L^{-r}e_L),\quad
+ B_i=\widehat{h'e(Lh)}(i)=(i/L)\widehat{e(Lh)}(i),\quad
+ \widehat v^{\,0}(i)=-L^{-r}d_i^{-2}B_i\,{\bf1}_{|i-L|\le L/10}.
+\]
+Zero coefficients at $i=0$ are understood whenever an inverse occurs.
+Let $v^P$ retain just the multiples of $P$ in $v^0$.
+
+\begin{lemma}\label{lem:transfer}
+In the range \eqref{eq:range} the following bounds hold,
+\begin{align}
+ \nm{v^0}_s&\lesssim G_A(L)\scrM,&
+ \nm{v-v^0}_s&\lesssim G_A(L)(1+t\scrM),\label{eq:coarse}\\
+ \nm{v^P}_s&\asymp G_A(L) S_L(G),&
+ \nm{v-v^P}_s&\lesssim G_A(L)\big(1+t S_L(G)+(L/Q)\scrM\big).
+                                                    \label{eq:fine}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We estimate the central terms first. Write $a_P/P$ for the convergent
+and set $b_i=\dist(i a_P,P\Z)$. On $[3L/4,5L/4]$,
+\begin{equation}\label{eq:res}
+ d_i^{-1}\asymp PQ/L\quad(P\mid i),\qquad
+ d_i^{-1}\lesssim P/b_i\quad(P\nmid i).
+\end{equation}
+Indeed $|i(\omega-a_P/P)|\le5L/(4PQ)<1/(4P)$ and on the
+zero residue the size of this error is comparable to $L/(PQ)$.
+Let $D_*=PQ/L$. Thus the sum over residues of the squared upper
+weights is $O(D_*^2)$, and $O(P^2)$ if zero is excluded.
+
+Consider first the part of $w_0$ from \eqref{eq:jac} without $c_1$,
+omitting the common $L^{-r}$. A Fourier index $j$ of the multiplier
+$c$ takes a source at $i$ to $i+j$. For $|i-L|\le L/10$ and
+$|i+j-L|\le L/4$ its contribution has modulus bounded by
+\[
+             |\widehat c(j)|\,d_i^{-1}d_{i+j}^{-1}|B_i|.
+\]
+Translation permutes residues. The sum over residues of the products
+of the two upper weights is at most $C D_*^2$ by Cauchy--Schwarz.
+The mass of $B_i$ on each is at most $C\scrM$. Replacing $c$ by
+one gives the diagonal $v^0$ after restoring the common factor.
+The error for these shifts is at most $CtD_*^2\scrM$ before weights
+and scaling since $\nm{c-1}_{c'/L,0}\lesssim t$.
+If at least one residue is nonzero the sum of the products is
+$O(PD_*)$, by splitting according to which is nonzero. For shifts
+connecting zero to zero use only the mass $C S_L(G)$, with a factor
+$O(t)$ for $c-1$. These are the central estimates in
+\eqref{eq:coarse} and \eqref{eq:fine}. The lower comparison for
+$v^P$ follows directly from \eqref{eq:res} and $i/L\asymp1$.
+
+We give the estimates for the omitted terms. On a strip of width
+$c'/L$ we have
+\[
+ \nm c_{c'/L,0}\lesssim1,\qquad \nm c_{c'/L,2}\lesssim P^2 .
+\]
+This follows by differentiation using \eqref{eq:curv} and
+$C_2\lesssim P$, the latter from $q^2 W_q\lesssim q$. Off the
+source band one has
+\begin{equation}\label{eq:far}
+          |B_i|\lesssim(P/L)^2\exp(-c''|i-L|/L)
+                                    \quad(|i-L|> L/10).
+\end{equation}
+In the integral $\int_\T h'(x)e(Lh(x)-ix)\dd x$, factor the phase
+as $(L-i)\psi(x)$ with $\psi=\id+L(h-\id)/(L-i)$. On the strip
+$|\psi'-1|\le1/2$ for small $t_0$. Shift the contour by
+$\pm\ii c'/L$ in the direction of decay. Since $\psi$ is real on
+the real axis and $\Re\psi'\ge1/2$, this supplies the exponential
+in \eqref{eq:far}. Integrate twice by parts on this contour, using the
+amplitude operation $a\mapsto(a/\psi')'$. The resulting amplitude
+is $O(P^2)$ by \eqref{eq:curv}, and $|i-L|^{-2}\lesssim L^{-2}$.
+
+For each shift $j$, \eqref{eq:bud} gives, for any fixed $c_3>0$,
+\[
+  \sum_i d_i^{-1}d_{i+j}^{-1}\exp(-c_3|i-L|/L)
+                          \lesssim Q^2(1+|j|/L)^C .
+\]
+Apply Cauchy--Schwarz on prefixes $|i|\le2^n L$ with both squared
+costs bounded by $C Q^2(1+2^n+|j|/L)^A$, then sum dyadically.
+The off-band source therefore costs $O(D_*^2)$ by \eqref{eq:far}.
+The same bound holds for shifts from the source band to outside
+$[3L/4,5L/4]$, since these require $|j|\ge 3L/20$ and
+\[
+ \sum_{|j|\ge3L/20}|\widehat c(j)|(1+|j|/L)^C\lesssim(P/L)^2 .
+\]
+All estimates retain a strip of width $c_4/L$, by decreasing the
+decay exponents for the source and multiplier.
+
+For the scalar $c_1$ in \eqref{eq:jac} the source band costs
+$O(Q(P/L)^2)$ by $|B_i|\lesssim1$, $d_i^{-1}\lesssim Q$ there
+and the tail of $c$ at $-i$. Elsewhere use \eqref{eq:far} and
+$d_i^{-1}\lesssim Q(1+|i|/L)^{A/2}$ to obtain the same bound.
+Since $\nm{\invp c}_{c_4/L,0}\lesssim Q$, this contribution to
+$w_0$ costs $O(D_*^2)$. The last multiplication and mean correction
+in \eqref{eq:jac} change $w_0$ by at most $Ct$ times its norm,
+as $\av{w_0}=0$. Restore $L^{-r}$ and use the spare strip to pay
+$CL^s$ for the output weight. Since $L^{-A}D_*^2=G_A(L)$, this
+proves both estimates.
+\end{proof}
+
+For a complex column $v$, the real cosine and sine columns are its
+real and imaginary parts. Each rotated real part has norm at most
+$\nm v_s$ and one of the two parts has norm at least $\nm v_s/2$.
+In particular \eqref{eq:coarse}, \eqref{eq:largest}, the decrease
+of $G_A(L)\sqrt L$ and Theorem~\ref{th:uniform} prove the full upper
+bound in \eqref{eq:bounds}.

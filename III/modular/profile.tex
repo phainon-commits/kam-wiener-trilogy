@@ -1,0 +1,141 @@
+\section{The variational problem and the onset of amplification}
+\label{sec:profile}
+
+First we analyze \eqref{eq:transition-profile} independently of
+the map. We will also need polynomial tests with quantitative
+control of their costs. The notation $\nm{\cdot}_2$ denotes the
+ordinary $L^2$ norm. Put
+\[
+     M_1=\sum_j w_j<12,\qquad
+     R_1=\left(\sum_{j\ne1}w_j^2\right)^{1/2}<3 .
+\]
+For the first bound add $W+w_0$ to
+$w_{-1}+(1+\tau_g)^{-1}+w_2+(2-\tau_g)^{-1}$ by integral
+comparison. For the second use $R_1^2\le w_0^2+w_2(M_1-W-w_0)$.
+The summability of the weights gives the dual representation
+\begin{equation}\label{eq:dual}
+ \mathcal K=\max_{|\zeta_j|=1}\int_\T |H(x)|\dd x,\qquad
+              H=\sum_j w_j\zeta_j e_j .
+\end{equation}
+Indeed one takes the supremum of the real pairing in either order,
+first over phases or first over the unit ball in $L^\infty$.
+The series converges uniformly in the phases. Compactness in the
+product topology yields the maximum. For a lower bound one may
+also use $|\zeta_j|\le1$. In particular $W\le C(T)\le\mathcal K$.
+
+\subsection{Large values of the transition parameter}
+We claim that for every integer $D\ge1$ there is a real mean-zero
+polynomial $\psi_D$ of degree at most $D$ with
+\begin{equation}\label{eq:largeT-witness}
+   B_1(\psi_D)\ge\mathcal K-O(D^{-3}),\qquad
+                     \nm{\psi_D}_{A^s}\lesssim D^{s-1}.
+\end{equation}
+In \eqref{eq:dual} take maximizing phases. Factor
+$H=W\zeta_1 e_1(1+u)$, so that
+$\nm u_{\calA}=(M_1-W)/W<1$ and
+$|\widehat u(n)|\lesssim(1+|n|)^{-2}$.
+The series for $\log(1+u)$ in $\calA$ gives a periodic real
+argument $f=\operatorname{Im}\log(1+u)$ with
+$|\widehat f(n)|\lesssim(1+|n|)^{-2}$.
+To see the decay, in any $j$-fold convolution at nonzero $n$
+one of the $j$ indices has modulus at least $|n|/j$. Bound that
+factor by $C j^2/n^2$, sum the others absolutely and sum over
+the $j$ choices. This costs $C j^3\nm u_{\calA}^{j-1}/n^2$.
+Take $\psi_D=\Pi_D f-\av f$. Its cost has the asserted bound.
+Multiplication by a constant phase preserves the objective.
+Pair the test with $H$ after restoring that phase. The loss is
+at most $M_1\nm{f-\Pi_D f}_2^2/2=O(D^{-3})$, by
+$1-\cos v\le v^2/2$. This proves \eqref{eq:largeT-witness}.
+
+Taking $D$ of order $T^{1/(s+2)}$ gives
+\begin{equation}\label{eq:profile-rate}
+             0\le\mathcal K-C(T)\lesssim T^{-3/(s+2)}
+                                            \qquad(T\ge1).
+\end{equation}
+This proves continuity at infinity. The budget factor in
+\eqref{eq:transition-profile} is nondecreasing and uniformly
+Lipschitz in $\log T$ for $0<T<\infty$. At zero, $z\le T/(2\pi)$
+implies $\nm{\exp(\ii\psi)-1}_\infty\le z$, giving continuity
+there too.
+
+\subsection{Finite optimizers}
+For $0<T<\infty$ the supremum is attained. Every maximizing
+test satisfies
+\begin{equation}\label{eq:degree}
+ \begin{split}
+ & b=1\ \text{or}\ |b-1|<2z,\\
+ & |n|^s\le\frac{R_1(T-2\pi z)}{2\pi\sqrt2 B_b(\psi)}
+       \quad\text{if } \widehat\psi(n)\ne0 .
+ \end{split}
+\end{equation}
+Indeed write $p=e_b\exp(\ii\psi)$ and $G=B_b(\psi)$.
+For a budgeted objective at least $W$ we have $G\ge W$.
+By Parseval $G\le W|\widehat p(1)|+R_1$, so
+$|\widehat p(1)|>1/2$. When $b\ne1$ differentiation gives
+$|\widehat p(1)|\le z/|1-b|$. This restricts the integer shifts
+to a finite set. The real mean-zero $A^s$ ball of radius $T/(2\pi)$
+is compact in the uniform topology by its Fourier tail estimate
+and lower semicontinuity of the norm. The objective is upper
+semicontinuous there.
+
+At a maximizer choose phases in \eqref{eq:dual} aligned with $p$,
+so that $\int p\overline H=G$ and $\nm{H-Gp}_2\le R_1$
+by Parseval. For a nonzero real pair $v$ of $\psi$ at $\pm n$,
+$n>0$, replace $\psi$ by $\psi-\lambda v$ for small $\lambda>0$.
+The cost $z$ falls by $\lambda\sqrt2\, n^s\nm v_2$.
+Test the new function against this same $H$. The first variation
+of the real pairing against $Gp$ vanishes, so the new unpenalized
+value is at least $G-\lambda R_1\nm v_2+O(\lambda^2)$.
+Comparison of the linear terms in the budgeted objective gives
+\eqref{eq:degree}. In particular this argument is valid even at
+zero Fourier coefficients of $p$.
+
+\subsection{The first departure from the linear value}
+Put $a_1=(w_0+w_2)/2$. We prove \eqref{eq:transition-trigger}
+and record the size of the departure. For $0<T\le40$ the bound
+$\mathcal K<7.241$, proved independently in
+Section~\ref{sec:cluster-bounds}, gives at every maximizer
+\[
+      z\le \frac{T}{2\pi}(1-W/\mathcal K)<.35 .
+\]
+By \eqref{eq:degree} necessarily $b=1$, and no harmonic with
+$|n|\ge2$ is present. A translation reduces the phase to
+$z\sin(2\pi x)$. Write $J_n^{\rm Bes}$ for the Bessel function
+of integer order $n$. For $0\le z\le .35$ the Fourier coefficients
+of $\exp(\ii z\sin(2\pi x))$ at $\pm n$, $n\ge0$, have modulus
+\[
+   J_n^{\rm Bes}(z)=\sum_{j\ge0}
+        \frac{(-1)^j(z/2)^{n+2j}}{j!(n+j)!},
+\]
+as seen by expanding the exponentials and using the alternating
+series. Thus in this range of $T$,
+\[
+ \begin{split}
+ C(T)&=\max_{0\le z\le .35}(1-2\pi z/T)_+\,B(z),\\
+ B(z)&=W J_0^{\rm Bes}(z)+\sum_{n\ge1}(w_{1-n}+w_{1+n})J_n^{\rm Bes}(z).
+ \end{split}
+\]
+Here $B>0$ and $B''<0$. Indeed the Fourier integral gives
+$|(J_n^{\rm Bes})''|\le1/2$ for all $n$.
+At order zero, integrating $-\sin^2(2\pi x)\cos(z\sin(2\pi x))$ with
+normalized measure gives $(J_0^{\rm Bes})''\le-5/16$ since
+$z\le1$. At order one use $J_1^{\rm Bes}=-(J_0^{\rm Bes})'$
+to see $(J_1^{\rm Bes})''\le0$. Hence
+$B''\le-5W/16+(12-W-w_0-w_2)/2<0$.
+
+The budgeted function is strictly log-concave wherever positive.
+Its derivative at zero is $a_1-2\pi W/T$, and the endpoint $.35$
+is excluded by the strict cost bound. Therefore the maximizing
+amplitude is zero exactly up to $T_c=2\pi W/a_1<40$.
+Monotonicity extends the strict inequality $C(T)>W$ to all
+larger $T$. More precisely, as $\epsilon=T/T_c-1\downarrow0$,
+\begin{equation}\label{eq:quadratic}
+ \begin{split}
+      C(T)&=W+\frac{a_1^2}{4D_1}\epsilon^2+O(\epsilon^3),\\
+      D_1&=\frac W4-\frac{w_{-1}+w_3}{8}+\frac{a_1^2}{W}>0 .
+ \end{split}
+\end{equation}
+Indeed the quadratic coefficient in $B$ is
+$(w_{-1}+w_3)/8-W/4$, and the implicit function theorem gives
+the maximizing amplitude $a_1\epsilon/(2D_1)+O(\epsilon^2)$.
+\par

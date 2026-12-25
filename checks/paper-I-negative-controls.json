@@ -1,0 +1,20 @@
+[
+  {
+    "name": "coefficient_omit_flux_constant",
+    "source_sha256": "f0702786cc34e2609da2cd9ca70c4f79cb718da69fa5cfe04ce3e2d6e9adbf44",
+    "mutation_sha256": "eb68b999f6ead92ac89efc0282246c9d1edf5f9e569789237ecd69a6799a0a82",
+    "exit_code": 1,
+    "utc_start": "2026-12-25T08:34:22.479896+00:00",
+    "utc_end": "2026-12-25T08:34:22.574986+00:00",
+    "elapsed_seconds": 0.09306170002673753
+  },
+  {
+    "name": "inverse_wrong_orientation",
+    "source_sha256": "f8f838d6f213b2f5ad7381998d616febb519203e4677a8dfb95d1fa97ec84f05",
+    "mutation_sha256": "c06d94a5a7994cd59a2c15453f951df5d5e2ac906284850c492d4c010ecc65b4",
+    "exit_code": 1,
+    "utc_start": "2026-12-25T08:34:22.576084+00:00",
+    "utc_end": "2026-12-25T08:34:23.111897+00:00",
+    "elapsed_seconds": 0.5338030999992043
+  }
+]

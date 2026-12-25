@@ -1,0 +1,170 @@
+\section{Indistinguishable real forces at the leading scale}
+\label{sec:realization}
+
+For the lower bound we realize the two entries of
+$\Lambda(C(T))$ separately whenever they can dominate.
+
+\subsection{A real perturbation at an unobserved frequency}
+Let $P\le L\le 2Q$, $L\ge k$. At a real mean-zero background polynomial
+$G$ of degree less than $L$, with $b_*=t-\nm G_{A^r}\ge0$, use
+$H_L=L^{-r}\cos(2\pi Lx)$. The two inputs $G\pm b_*H_L$
+have identical data. We have
+\begin{equation}\label{eq:two-real}
+ J_N(t)\ge b_*\nm{\col_{h_G} H_L}_{\calA}
+                                -C b_*^2 L^{1-2r}Q^4 .
+\end{equation}
+Indeed the inverse square prefix through $B$ is bounded by
+$CQ^2(1+B/L)^r$. For $|a|\le b_*$ write $h_a^*=h_{G+aH_L}$.
+Integrating \eqref{eq:column-size} on a strip of width $c/L$ gives
+$\nm{h_a^*-h_G}_{A^0_{c/L}}\lesssim |a|L^{-r}Q^2$.
+On a narrower strip the difference of slopes and reciprocal
+multipliers costs $O(|a|L^{1-r}Q^2)$ by Cauchy's estimate.
+The two unscaled sources of the form $h'e(Lh)$ differ by this order in strip
+supremum as well, by interpolation between the lifts.
+Subtracting \eqref{eq:paper-Jacobi}, including its scalars, gives
+$\nm{(\col_{h_a^*}-\col_{h_G})H_L}_{\calA}
+\lesssim |a|L^{1-2r}Q^4$.
+This is the comparison in \cite[Section~3.1]{second} with the
+indicated prefix. Integrate it and use half the distance between
+the two displacements to obtain \eqref{eq:two-real}.
+
+If $G_P(k)\ge C(T)Q^{2-r}$ then $k\lesssim k_*$.
+Use $G=0$ and $L=P\lceil k/P\rceil$.
+The derivative has norm $L^{-r}d_L^{-2}$, so the relative
+error in \eqref{eq:two-real} is at most
+$C t Q^2 L^{3-r}/P^2\lesssim P^{-.57}$.
+As in the linear test this realizes $G_P(k)$ with a relative
+loss $O(P^{-.57}+P/k)$. If the other entry dominates and
+$T\le T_c$, take $G=0$, $L=Q+P$. By \eqref{eq:cluster-div}
+and \eqref{eq:two-real} the relative loss is $O(P^{-.68}+tQ^{3-r})$.
+
+\subsection{A shift at the right endpoint}
+It remains to treat the entry from $Q$ for $T>T_c$ and
+$k\ge P^{1.1}$. We use a real mean-zero polynomial $\psi$ and
+an integer $b$ such that, with $z=\nm\psi_{A^s}$,
+\begin{equation}\label{eq:test-req}
+ \begin{split}
+   |b|+z+\deg\psi&\lesssim P^{.0001},\\
+   (1-2\pi z/T)B_b(\psi)&\ge C(T)-O(P^{-.00003}).
+ \end{split}
+\end{equation}
+For $T\le P^{.0001}$ take a maximizer by \eqref{eq:degree}.
+For $T>P^{.0001}$ use $b=1$ and \eqref{eq:largeT-witness}
+with $D=\lfloor P^{.00001}\rfloor$. Then $D^{s-1}/T\lesssim
+P^{-.0000399}$. In either case the budget factor stays bounded
+away from zero.
+
+Our preliminary displacement $v_0$ will turn a hidden carrier
+$L\ge Q$ into $Q+bP$ in the phase, up to a small exceptional set.
+For $b\ge0$ take $L=Q+bP$ and $v_0=0$.
+For $b<0$, the formal choice $Q+bP$ could be observed.
+Choose an ordinary convergent denominator $D\asymp P^{.281}$,
+available by \eqref{eq:past} and the intervening ones. Set
+\[
+   \epsilon=P^{-.00002},\quad n=\lceil -bP/D\rceil,\qquad
+   L=Q+bP+nD,\qquad v_0(x)=-\frac nL\,a_\epsilon(Dx).
+\]
+Here $a_\epsilon$ is smooth periodic real of mean zero, equal to
+$y-1/2$ on $[\epsilon,1-\epsilon]$ and of $C^j$ norm at most
+$C_j\epsilon^{-j}$. Multiply by a smooth cutoff symmetric about
+$1/2$ and vanishing near zero and one. Then $Q\le L<Q+D$,
+and $e(L(x+v_0(x)))$ equals a constant of modulus one times
+$e_{Q+bP}(x)$ except on a set of measure at most $2\epsilon$.
+Indeed the integer $n$ removes the integral parts of $Dx$.
+In both cases $L/Q=1+O(P^{-.7199})$ and
+\[
+      P\nm{v_0}_\infty\lesssim P^{-.0009},\qquad
+      F_0=(\D v_0)\circ(\id+v_0)^{-1},\qquad
+      \nm{F_0}_{A^r}\lesssim P^{-.1548}.
+\]
+To see the force estimate in the nontrivial case, in the variable
+$Dx$ the inverse has uniformly bounded derivatives through order
+$24$, since $(nD/L)\epsilon^{-24}=o(1)$.
+The second difference of $a_\epsilon$ has $C^j$ norm
+$O(D^{-2}\epsilon^{-j-2})$ by the convergent property.
+Taking $j=8$ and summing Fourier coefficients gives a cost
+$C(n/L)D^{r-2}\epsilon^{-10}=O(P^{-.1548})$.
+Taking $j=24$ gives the same bound with $\epsilon^{-26}$
+in place of $\epsilon^{-10}$ and an additional factor
+$O((D/M_0)^{23-r})$ for the tail above $M_0=\lfloor P^{.8}\rfloor$.
+Thus $\nm{F_0-\Pi_{M_0}F_0}_{A^r}=O(P^{-8})$.
+The mean of $F_0$ is zero since
+$\int (1+v_0')\D v_0=0$ by self-adjointness and periodicity.
+
+\subsection{The cost in the physical angle}
+Add a force on the $P$ lattice. Put
+\[
+         v_1(x)=\frac{\psi(Px)}{2\pi L},\qquad
+         G=\Pi_{M_0}F_0+\D v_1 .
+\]
+This polynomial is observed since its degree is below $k$.
+Using the expansion of $d_{jP}$ for $|j|\le\deg\psi$,
+\[
+ \nm{\D v_1}_{A^r}
+       =(1+O(P^{-.7199}))\,\frac{2\pi z P^r}{Q^3}.
+\]
+We have $t\gtrsim P^{-.15}$ since $T>T_c$. Therefore
+\begin{equation}\label{eq:paid}
+ \nm G_{A^r}\lesssim P^{-.1499},\qquad
+  \frac{\nm G_{A^r}}t\le \frac{2\pi z}T+O(P^{-.0048}).
+\end{equation}
+In particular $G\in\mathcal B(t)$ for all sufficiently late pairs.
+
+We check that the true solution obeys
+\begin{equation}\label{eq:transition-real}
+                    Q\nm{u(G)-v_0-v_1}_{\calA}\lesssim P^{-.0008}.
+\end{equation}
+At the start of the segment adding $\D v_1$ use
+\eqref{eq:truncate} with $\chi_{M_0}\lesssim Q^2P^{-r}$
+on the negligible tail of $F_0$. Throughout this segment the same
+estimate applies to the difference from the starting lift,
+since the added frequencies all exceed $M_0$.
+The displacement $u$ at any point of the segment thus has
+$P\nm u_\infty\lesssim P^{-.0009}+P z/Q\lesssim P^{-.0009}$.
+The lifts are analytic on a strip of width $c/S_0$ with
+$S_0=\lceil C P^{1.0001}\rceil$ larger than their input degrees.
+The slope error in strip Wiener norm is $O(P^{-.1499})$ by
+the actual mass bound. Integration on vertical segments gives
+$P|u|\lesssim P^{-.0009}$ throughout a smaller strip.
+
+The force $\D v_1$ and its derivative have respective strip
+suprema $O(z/Q^3)$ and $O(Pz/Q^3)$, by $d_{jP}\le |j|d_P$ and
+$s=r+2$. On a narrower strip evaluation along $\id+u$ changes
+this force by $O(P^{-.0009} z/Q^3)$. The required imaginary
+parts are controlled by reality and the slope bound.
+Each inverse in \eqref{eq:paper-Jacobi} costs $O(Q)$ by the
+prefix bound with scale $S_0$. Subtracting the version with
+both multipliers equal to one and the source unchanged gives
+$\col_{\id+u}(\D v_1)=v_1+O_{\calA}(P^{-.0009} z/Q)$,
+including the normalizing constants. Integration and
+\eqref{eq:test-req} give \eqref{eq:transition-real}.
+
+\subsection{The real lower test}
+For $|j|\le\lfloor P^{.001}\rfloor$ it follows that
+\[
+  \widehat{e(Lh_G)}(Q+jP)
+       =\zeta\,\widehat{\exp(\ii\psi)}(j-b)+O(P^{-.00002}),
+                          \qquad |\zeta|=1 .
+\]
+Indeed the exceptional set in the shift construction contributes
+at most $4\epsilon$ in $L^1$. The negative source has coefficients
+$O(P^{-.00002})$ on these same rows since the ideal spectra
+$Q+P\Z$ and $-Q+P\Z$ are disjoint. The conjugate rows give the
+same mass, canceling the factor $1/2$ in the real cosine.
+The argument of \eqref{eq:cluster-approx} at $G$ with
+\eqref{eq:paid} costs $O(P^{-.1499}Q^{2-r})$ after scaling.
+Use \eqref{eq:cluster-div} on the chosen labels. The discarded
+tail of the $w_j$ is $O(P^{-.001})$, and the coefficient errors
+are summed against weights of total mass less than twelve.
+Together with \eqref{eq:two-real} we obtain
+\[
+ \frac{4\pi^2 J_N(t)}{tQ^{2-r}}
+       \ge (1-2\pi z/T)B_b(\psi)-O(P^{-.00002})
+       \ge C(T)-O(P^{-.00002}),
+\]
+since $L\sim Q$ gives a relative remainder $O(tQ^{3-r})$
+in \eqref{eq:two-real}. This completes \eqref{eq:cluster-main}.
+For the parameters in \eqref{eq:cluster-original} we have
+$G_P(k)\sim Q^{2-r}$ and $T\sim P^{.146}$. Thus the formula
+there follows from continuity at infinity and the enclosure
+proved next.\par

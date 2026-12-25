@@ -1,0 +1,241 @@
+\section{Two errors on the same ball}\label{sec:errors}
+
+We prove the best approximation theorem first. Comparing its
+explicit approximant with the Taylor polynomial then isolates
+exactly the additional cost of retaining the high-frequency
+Taylor coefficients.
+
+\subsection{An approximant depending on the radius}
+Assume \eqref{eq:exist}, $\sup K_q<\infty$, and fix $m\ge1$.
+For any $L\ge1$ and $t\le1$ take
+$\nu=\min(L,1/t)$ in \eqref{eq:Phi}. Then
+\begin{equation}\label{eq:Phi-M}
+ \Phi(\nu)\le M_m(t)\min(1,tL)^{-m}.
+\end{equation}
+Indeed $\min(1,tk)\ge\min(1,tL)$ for $k\ge\nu$.
+We claim that the increments of Proposition~\ref{prop:shells}
+satisfy
+\begin{equation}\label{eq:wl-local}
+ \nm{W_L(\lambda)}_s
+ \le C|\lambda|a_L\Phi(\nu)
+ \quad\text{for }\lambda=t\text{ and for }|\lambda|\le c_0/L.
+\end{equation}
+Interpolate the last shell by $\theta g_L$, $0\le\theta\le1$.
+Throughout this path $\nm{u'}_{\beta_0/L,0}\le C|\lambda|\le C'/\nu$.
+For $\lambda=t$ the lift is real, and integration from the real
+axis bounds $|e_p\circ u|_{\beta_0/L}$ for $|p|\le L$.
+For complex $\lambda$ the same bound follows from
+$\nm u_{\beta_0/L,0}=O(1/L)$.
+Differentiating in $\theta$ is justified by the last-shell
+construction in Proposition~\ref{prop:shells}.
+Apply Proposition~\ref{prop:wave} to each wave of $\lambda g_L$
+and integrate the resulting derivative. Since
+$\sum_p|\widehat g_L(p)|\le 2^r L^{-r}a_L$, this proves
+\eqref{eq:wl-local}.
+
+Fix $0<c_*<\min(1,c_0/4)$ and let $L_*$ be the largest dyadic
+integer not exceeding $c_*/t$. For $L\le L_*$ use Cauchy's
+estimate on $W_L(\lambda)/\lambda$, extended at zero, on the
+circle of radius $c_0/L$. By \eqref{eq:wl-local},
+\begin{equation}\label{eq:low-tail}
+ \left\|W_L(t)-\sum_{j=1}^m t^j[\lambda^j]W_L\right\|_s
+ \le C_m t a_L\Phi(L)(tL)^m
+ \le C_m t a_L M_m(t).
+\end{equation}
+For $L>L_*$ omit the entire increment of the approximant.
+Now $tL>c_*$ and \eqref{eq:Phi-M}--\eqref{eq:wl-local} bound
+the true increment by $C_m t a_L M_m(t)$. Telescoping by
+\eqref{eq:telescope} and using $\sum a_L\le1$ gives
+\begin{equation}\label{eq:fit}
+ \sup_{\nm F_r\le t}\nm{u(F)-T_m(\Pi_{L_*}F)}_s
+       \le C_m t M_m(t).
+\end{equation}
+All balls in this section are real. The approximant is a
+continuous polynomial because its input is finite dimensional.
+
+\subsection{A common test for all polynomials}
+We give a finite set of real forces on which every polynomial of
+degree at most $m$ incurs the claimed error. Select $q$ such that
+\begin{equation}\label{eq:chosen}
+ K_q\min(1,tq)^m\ge M_m(t)/2 .
+\end{equation}
+If $q\le2m$, then $M_m(t)\le C t^m$. Along the fixed ray
+$\alpha\ell$ the solution is analytic near zero.
+The Fourier coefficient at $m+1$ in order $m+1$ is nonzero by
+the positive-frequency calculation of Section~\ref{sec:coeff}.
+The forward difference of order $m+1$ at zero with spacing
+$t/(m+1)$ therefore has norm at least $c t^{m+1}$ for small $t$.
+It annihilates every admissible approximant, and the sum of the
+absolute weights is $2^{m+1}$. This proves the lower estimate
+in this case.
+
+For $q>2m$ let $p=q-m$, $g_p=q^{-r}\cos(2\pi p x)$ and
+$S(\alpha,\beta)=u(\alpha\ell+\beta g_p)$. With
+$\nu=\min(q,1/t)$ we require the following complex bounds,
+\begin{equation}\label{eq:bidisk}
+ |\alpha|\le c_1/q,\qquad |\beta|\le c_2/\nu,\qquad
+ \left\|\frac{S(\alpha,\beta)-S(\alpha,0)}{\beta}\right\|_s
+       \le C K_q .
+\end{equation}
+The constants can be chosen with a fixed margin of holomorphy.
+To prove this, start at the exact low-mode lift, which has
+displacement and slope deviation $O(|\alpha|)$ on a fixed strip.
+On a strip of width $2\beta_0/q$ the initial defect has size at most
+$C|\beta|q^{-r}$. Here we may reduce the fixed strip constant
+in the iteration since the low lift is analytic on a fixed strip.
+Its scaled size is at most $C|\beta|q^{p_0-r}\le Cc_2$.
+Equation \eqref{eq:sumcoarse} bounds the displacement increment by
+$C|\beta|q^{2\tau_0-r}\le C|\beta|/q$ and the slope increment by
+$C|\beta|$ on the final strip. Consequently $\nm u_{\beta_0/q,0}$
+is $O(1/q)$ and $\nm{u'}_{\beta_0/q,0}=O(1/\nu)$, with the latter
+uniformly small. Both signs of $p$ satisfy the exponential bound
+in Proposition~\ref{prop:wave}.
+The iteration is holomorphic in the two parameters. Integrating
+its exact derivative in $\beta$ gives a bound $C\Phi(\nu)$ for
+the quotient, also at the removable singularity. By
+\eqref{eq:Phi-M} and \eqref{eq:chosen} this is at most $2C K_q$.
+This proves \eqref{eq:bidisk}. The real values agree with the
+original solution by uniqueness.
+
+Let $\Delta_{\alpha,h}$ and $\Delta_{\beta,k}$ denote forward
+differences in the indicated parameters, with steps
+\[
+ h=\kappa\min(t,1/q),\qquad k=\kappa t .
+\]
+Choose $(m+1)\kappa\le1$. All nodes of
+$\Delta_{\alpha,h}^m\Delta_{\beta,k}$ at $(0,0)$ are real and in
+the input ball. Every polynomial of total degree at most $m$
+is annihilated, irrespective of its coefficients. In the series
+of $S$ only powers $\alpha^i\beta^j$ with $i\ge m$, $j\ge1$
+can survive. The term $(m,1)$ contributes at least
+$c_m h^m k q^m K_q$ to the modulus of the weighted coefficient
+at $q$ by \eqref{eq:star}, since the difference on $\alpha^m$
+is $m!h^m$.
+
+For completeness put $R_\alpha=c_1/(2q)$, $R_\beta=c_2/(2\nu)$.
+Cauchy's estimate for the quotient in \eqref{eq:bidisk} bounds
+the norm of the coefficient at $(i,j)$ by
+$C K_q R_\alpha^{-i} R_\beta^{1-j}$.
+The absolute difference on its monomial is at most $2^m(mh)^i k^j$.
+For $mh/R_\alpha,k/R_\beta\le1/2$, summing the remaining geometric
+series gives at most
+\[
+ C_m h^m k q^m K_q
+           \big(mh/R_\alpha+k/R_\beta\big).
+\]
+Since $hq\le\kappa$ and $t\nu\le1$, a single sufficiently small
+$\kappa$ makes this less than half the leading bound. Dividing
+by the total absolute weight $2^{m+1}$ proves a lower bound
+$c_m t K_q\min(1,tq)^m$ for every approximant. Together with
+\eqref{eq:fit} this proves Theorem~\ref{thm:best}.
+\hfill$\square$
+
+\subsection{What the Taylor polynomial costs}
+Assume \eqref{eq:H} and \eqref{eq:exist}. The existence statement
+of Theorem~\ref{thm:radius} follows from
+Proposition~\ref{prop:shells}. On the ball of radius $t$ set
+\[
+ B_n(t)=\sup_{\nm F_r\le t}
+       \nm{T_n(F)-T_n(\Pi_{L_*}F)}_s .
+\]
+Theorem~\ref{thm:best} and \eqref{eq:fit} imply
+\begin{equation}\label{eq:triangle}
+ R_n(t)\asymp\max\{t M_n(t),B_n(t)\}.
+\end{equation}
+In fact $R_n\ge E_n\ge c t M_n$ and
+$B_n\le R_n+C t M_n$, while $R_n\le B_n+C t M_n$.
+
+For any $f$ in the unit ball evaluate
+$T_n(ztf)-T_n(zt\Pi_{L_*}f)$ at $n$ distinct fixed nonzero
+$z\in(0,1]$. The inverse Vandermonde matrix bounds the norm of
+each coefficient by $C_n B_n(t)$. Conversely the sum of their
+norms bounds the polynomial. Using \eqref{eq:tails} at every order,
+\[
+ B_n(t)\asymp
+   \max_{1\le j\le n} t^j\sup_{q>L_*}q^{j-1}K_q
+ \asymp t^n\sup_{q>1/t}H_{n,q}.
+\]
+For the last comparison $tq\ge c_*/2$ when $q>L_*$, so the
+highest power suffices up to constants. Replacing $L_*$ by $1/t$
+then costs a fixed factor by the multiples argument of
+Lemma~\ref{lem:kernel}. The elementary identity
+\begin{equation}\label{eq:key}
+ t^n D_n(t)=\max\left\{t M_n(t),\ t^n\sup_{q>1/t}H_{n,q}\right\}
+\end{equation}
+follows by splitting at $tq=1$. This proves \eqref{eq:radius}.
+Thus the Taylor error is comparable to the larger of the best
+polynomial error and the scaled tail of the highest coefficient.
+This comparison does not estimate the difference of the two errors.
+
+It remains to prove \eqref{eq:rays}. Apply \eqref{eq:wlref} with
+$a=A-n+1$, $b=0$ and $V=\sup H_{n,q}$. For $\nm f_r\le1$ we have
+\[
+ \nm{W_L(\lambda)}_s\le C|\lambda|a_L L^{1-n},
+ \qquad \nm{[\lambda^j]W_L}_s\le C_j a_L L^{j-n}.
+\]
+The second inequality follows by Cauchy. The coefficients through
+order $n$ sum to $P_j(f)$ by \eqref{eq:telescope} and
+Theorem~\ref{thm:coeff}. For $tL\le c_0/2$, the degree-$n$
+remainder of $W_L$ divided by $t^n$ is bounded by $C a_L t L$.
+For $tL>c_0/2$, bounding the increment and its Taylor terms
+separately gives $C a_L$ after division. The sums of the $a_L$
+over the tail of the dyadic scales tend to zero uniformly on compact
+sets of directions, by strong convergence of the input projections
+and their uniform boundedness. The finite head tends to zero by
+the first estimate. Rescaling a compact set into the unit ball
+proves \eqref{eq:rays}. Finally $D_n(t)\to0$ if and only if
+$H_{n,q}\to0$, by a finite-head and tail split in one direction
+and by $t=1/q$ in the other. This completes
+Theorem~\ref{thm:radius}.\hfill$\square$
+
+\begin{corollary}[All fractional rates]\label{cor:rates}
+Under the hypotheses of Theorem~\ref{thm:radius},
+\begin{align*}
+ R_n(t)=O(t^{n+\delta})&\iff \sup_q q^\delta H_{n,q}<\infty
+                                  &&(0\le\delta\le1),\\
+ R_n(t)=o(t^{n+\delta})&\iff q^\delta H_{n,q}\longrightarrow0
+                                  &&(0\le\delta<1).
+\end{align*}
+In particular $R_n(t)=O(t^{n+1})$ is equivalent to boundedness of
+$P_{n+1}$. One never has $R_n(t)=o(t^{n+1})$.
+\end{corollary}
+
+\begin{proof}
+Use $\min(1,x)\le x^\delta$, test at $t=1/q$, and split off any
+finite head in the little-$o$ case. At $\delta=1$ the index $q=1$
+already gives $D_n(t)\ge t H_{n,1}$ for $t\le1$.
+\end{proof}
+
+\begin{proposition}[Necessity for any jet]\label{prop:jet}
+Fix any irrational $\omega$. If a continuous polynomial $P$ of
+degree at most $n$ satisfies
+$u(F)=P(F)+o(\nm F_r^n)$ even just on the small real analytic
+forces admitting normalized analytic increasing solutions, then
+its homogeneous parts are the bounded extensions of $P_j$ for
+$1\le j\le n$, and its constant term vanishes.
+\end{proposition}
+
+\begin{proof}
+Fix a real mean-zero trigonometric polynomial $f$ and put
+$h_\lambda=\id+\sum_{j=1}^n\lambda^j P_j(f)$. For small real
+$\lambda$ it is an increasing lift, with inverse analytic on a
+fixed smaller strip by contraction. Realize it by the exact force
+\[
+ F_\lambda=(\D(h_\lambda-\id))\circ h_\lambda^{-1}.
+\]
+Its mean is zero by change of variables and
+$\av{h_\lambda'\D(h_\lambda-\id)}=0$.
+The finite recurrence gives
+$\D(h_\lambda-\id)-\lambda f(h_\lambda)=O_f(|\lambda|^{n+1})$
+on a fixed strip. Composing with the inverse and decreasing the
+width gives $F_\lambda=\lambda f+O_f(|\lambda|^{n+1})$ in $A^r$.
+Thus comparison through degree $n$ along this curve determines
+all the claimed coefficients of $P$. Density concludes the proof.
+\end{proof}
+
+For $n\ge2$ the proposition and Theorem~\ref{thm:radius} yield
+a criterion with no prior existence assumption. A normalized
+increasing branch on a small ball with a uniform Peano expansion
+of degree $n$ exists if and only if $H_{n,q}\to0$. This is a
+criterion for the expansion together with the branch. The argument
+does not give a necessary smoothness threshold for persistence alone.

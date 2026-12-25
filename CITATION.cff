@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you cite this three-paper archive or any of its manuscripts, please use the metadata below."
+title: "Quantitative response and optimal Fourier recovery of invariant circles of the generalized standard map (Papers I-III)"
+version: "1.0.0"
+date-released: "2026-12-25"
+authors:
+  - name: "phainon-commits"
+repository-code: "https://github.com/phainon-commits/kam-wiener-trilogy"
+keywords:
+  - "KAM theory"
+  - "invariant circles"
+  - "Lindstedt series"
+  - "small divisors"
+  - "weighted Wiener algebra"
+  - "optimal recovery"
+  - "continued fractions"

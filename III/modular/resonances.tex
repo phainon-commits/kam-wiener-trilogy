@@ -1,0 +1,112 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[paper=a4paper,textwidth=153mm,textheight=231.5mm,centering]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  bookmarksnumbered=true,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={How earlier resonances affect the recovery of an invariant circle},
+  pdfsubject={Sharp Fourier recovery across successive continued fraction jumps}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\D}{\Delta_\omega}
+\newcommand{\bp}{D_+}
+\newcommand{\bm}{D_-}
+\newcommand{\invp}{I_+}
+\newcommand{\invm}{I_-}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\scrM}{\mathcal M}
+\newcommand{\scrB}{\mathcal B}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\poly}{\mathrm{pol}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\Id}{\id}
+\newcommand{\col}{\mathcal L}
+\newcommand{\co}{\mathcal K}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\vphi}{\varphi}
+\newcommand{\G}{\mathcal G}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\ve}{\varepsilon}
+\title[Earlier resonances and recovery of an invariant circle]{How earlier resonances affect the recovery\\ of an invariant circle}
+\date{}
+\subjclass[2020]{Primary 37J40, 41A65. Secondary 11J70, 42A16, 11L07}
+\keywords{Invariant circle, optimal recovery, small divisors, Wiener algebra, continued fractions, oscillatory sums}
+\begin{document}
+\begin{abstract}
+We recover the invariant circle of the generalized standard map
+from the first $N$ Fourier modes of a force in a weighted Wiener
+ball of order $5.01$. For a fixed rotation with sparse pairs of
+large partial quotients we obtain a two-sided formula at every
+cutoff and every sufficiently small radius. At the second jump
+the linear tail gives the correct order, even if arbitrarily many
+observed modes act together. We determine the leading constant through a transition in the
+radius and locate the threshold at which it can exceed the linear
+constant. For another fixed rotation two subsequences with
+the same terminal denominator scales and a common growing string
+of partial quotients have different powers in the recovery error.
+On one of them allowing several observed modes increases the
+worst-case error by a power relative to the single-mode class. The proof combines estimates for Fourier
+coefficients in a moving arithmetic progression with a construction
+of real forces whose phases agree across many short intervals.
+\end{abstract}
+\maketitle
+
+\input{introduction}
+
+\input{background}
+
+\input{reduction}
+
+\input{fast-reduction}
+
+\input{cell-correlations}
+
+\input{rational-selection}
+
+\input{rotation-and-variation}
+
+\input{signed-cells}
+
+\input{exponent-ledger}
+
+\input{leading}
+
+\input{profile}
+
+\input{transition}
+
+\input{realization}
+
+\input{certificates}
+
+\input{history}
+
+\input{construction}
+
+\input{alignment}
+
+\input{references}
+\end{document}

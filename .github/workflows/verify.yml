@@ -1,0 +1,38 @@
+name: Verify trilogy manifest, 8 arithmetic suites, and LaTeX builds
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Manifest integrity, 8/8 finite checks & 3 English LaTeX builds
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify complete edition manifest, hashes, labels, and bibliography
+        run: python3 -I -B verification/contents.py
+
+      - name: Run all 8 finite arithmetic and certificate verification groups
+        run: python3 -I -B verification/reproduce.py
+
+      - name: Install LaTeX (AMS + geometry + hyperref)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-fonts-recommended
+
+      - name: Rebuild Papers I, II, and III English manuscripts from source with pdflatex
+        run: |
+          mkdir -p /tmp/tex-build/I /tmp/tex-build/II /tmp/tex-build/III
+          (cd I && pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/tex-build/I response.tex && pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/tex-build/I response.tex)
+          (cd II && pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/tex-build/II recovery.tex && pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/tex-build/II recovery.tex)
+          (cd III && pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/tex-build/III resonances.tex && pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/tex-build/III resonances.tex)
+          ls -lh /tmp/tex-build/I/response.pdf /tmp/tex-build/II/recovery.pdf /tmp/tex-build/III/resonances.pdf

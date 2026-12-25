@@ -1,0 +1,133 @@
+{
+  "start_utc": "2026-12-25T09:58:44.711658+00:00",
+  "pdf": "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\II\\guide-zh.pdf",
+  "sha256": "02fdedb9f714fb355e3b0e63915c8ddb3621e3c5667a8ad80012b6e2e98d3188",
+  "source_sha256": {
+    "II\\guide-zh.tex": "dccb5d8e688d3481a536e7a31898676abb7a4a09616ef7eb1078983982b78dfe",
+    "II\\guide-style.tex": "00eb9e4b79388dfae187569d460b41342900eef11df65a91242c6aa9240c3db0"
+  },
+  "static_controls": [
+    4,
+    1
+  ],
+  "static": {
+    "labels": 0,
+    "refs": 0,
+    "sources": 0,
+    "citations": 0,
+    "uncited": [],
+    "errors": []
+  },
+  "log_flags": [],
+  "pages": 10,
+  "links": {},
+  "destinations": 11,
+  "unresolved": [],
+  "external_urls": [],
+  "fonts": [
+    "/AKHCZK+CMR10",
+    "/BZIVMZ+SimHei",
+    "/CAFSZL+CMSY10",
+    "/DDIEWW+CMSY8",
+    "/FKPJSN+CMEX10",
+    "/IHAIZV+MicrosoftYaHei",
+    "/IXFAWU+FangSong",
+    "/JAGKKY+CMMI6",
+    "/KPXLOM+CMR6",
+    "/NOMARO+MSAM10",
+    "/PVTTLK+CMR8",
+    "/TQTHRL+CMMI10",
+    "/VDVGTR+CMMI8",
+    "/YEUUOC+MSBM10"
+  ],
+  "not_embedded": [],
+  "margins": [
+    [
+      1,
+      612,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      2,
+      596,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      3,
+      614,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      4,
+      572,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      5,
+      595,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      6,
+      621,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      7,
+      629,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      8,
+      619,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      9,
+      620,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      10,
+      627,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ]
+  ],
+  "visual_sheets": [
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\pdfs\\II\\guide-zh\\sheet-1.png"
+  ],
+  "errors": [],
+  "end_utc": "2026-12-25T09:58:47.032372+00:00",
+  "seconds": 2.320714,
+  "passed": true
+}

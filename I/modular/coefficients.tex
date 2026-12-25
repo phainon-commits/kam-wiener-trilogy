@@ -1,0 +1,193 @@
+\section{The cost of a marked input}\label{sec:coeff}
+
+Put $\bp=T_\omega-I$, $\bm=I-T_{-\omega}$, so that $\D=\bm\bp$.
+Let $\pp v=v-\av v$. The operators $\invp,\invm$ kill the zero
+mode and invert $\bp,\bm$, respectively, on every nonzero mode.
+Both have multiplier of modulus $d_k^{-1}$. A subscript $+$ or $-$
+on a function denotes translation by $\omega$ or $-\omega$.
+
+\subsection{An exact reduction}
+Use the finite algebra of commuting parameters
+$t_1,\ldots,t_j$ with $t_i^2=0$. For nonzero integers $k_i$ take
+$F=\sum_i t_i e_{k_i}$. We construct the solution with zero constant
+term in the parameters. Each coefficient indexed by a set $S$
+of labels has momentum $\sum_{i\in S} k_i$, which means it is a
+multiple of the corresponding Fourier wave. A zero momentum in the
+displacement has zero coefficient by the normalization.
+
+Mark one label, say $j$. Suppose the solution $h=\id+u$ has already
+been constructed for $F_0=\sum_{i<j} t_i e_{k_i}$. To extend it to
+$h+t_j v$ one has to solve
+\[
+ J_h v=e_{k_j}\circ h,\qquad
+ J_h=\D-(F_0'\circ h),\qquad \av v=0 .
+\]
+Differentiation gives $J_h h'=0$. Consequently, on writing
+$a=h'h'_+$, one obtains the factorization
+\begin{equation}\label{eq:jacobi}
+ h' J_h(h'w)=\bm(a\bp w).
+\end{equation}
+Indeed the two shifted terms in the right hand side are
+$h'h'_+(w_+-w)$ and $h'h'_-(w_--w)$. The remaining terms on
+the left cancel by the equation for $h'$.
+
+For later use, define a linear operator on periodic sources $g$ by
+\begin{equation}\label{eq:inverse}
+ \begin{aligned}
+ z&=\invm(h'g),&
+ c&=-\frac{\av{a^{-1}z}}{\av{a^{-1}}},\\
+ w_0&=\invp\big(a^{-1}(z+c)\big),&
+ \mathcal J_h g&=h'\big(w_0-\av{h'w_0}\big).
+ \end{aligned}
+\end{equation}
+The scalar $c$ removes the obstruction to the second inversion.
+Since $\av{h'}=1$, the output has zero mean. The formula satisfies
+$h'J_h\mathcal J_hg=\pp(h'g)$ at an exact solution. For
+$g=e_{k_j}\circ h$ the source $h'g$ is the derivative of a periodic
+function, so $\av{h'g}=0$ and $v=\mathcal J_h g$ solves the desired
+equation. Every reciprocal in the finite algebra has invertible
+constant term. Starting with $h=\id$ proves existence. Uniqueness
+follows by considering the lowest degree in the difference of two
+solutions, since $\D$ is invertible on polynomials of mean zero.
+
+Taking mixed coefficients for independent labels and extending
+multilinearly constructs the formal coefficients on arbitrary
+trigonometric polynomials. More explicitly, the coefficient of
+$t_1\cdots t_j$ is $j!$ times the symmetric multilinear form with
+diagonal $P_j$. In an equation of degree $j$ this identification
+follows by expanding on independent copies of the input and dividing
+the mixed coefficient by $j!$. It proves the mean compatibility
+of the recurrence
+\begin{equation}\label{eq:recurrence}
+ \D P_j(f)=
+ \sum_{b=0}^{j-1}\frac{f^{(b)}}{b!}
+ \sum_{\substack{l_1+\cdots+l_b=j-1\\l_i\ge1}}
+ P_{l_1}(f)\cdots P_{l_b}(f).
+\end{equation}
+The empty product contributes only for $j=1$. This construction
+requires no bound on the small divisors.
+
+\subsection{A positive-frequency test}
+Let $\ell(x)=\cos(2\pi x)$ and
+$g_p(x)=q^{-r}\cos(2\pi p x)$ for $p=q-b$ and $q>2b$, where
+$b\ge0$ is an integer. At frequency $q$ the mixed coefficient
+$[\alpha^b\beta]P_{b+1}(\alpha\ell+\beta g_p)$ has only positive
+input frequencies. At each node of \eqref{eq:recurrence} the inverse
+of $\D$ contributes a negative real multiplier. Each derivative
+contributes $\ii$ times a positive number. A term of degree $b+1$
+has $b+1$ inversions and $b$ derivatives, as follows by induction
+in \eqref{eq:recurrence}. All terms thus have the same phase.
+Keeping only the term in which the $b$ derivatives act on the
+carrier $g_p$ gives
+\begin{equation}\label{eq:star}
+ \begin{aligned}
+ q^s\big|[\alpha^b\beta]\widehat{P_{b+1}(\alpha\ell+\beta g_p)}(q)\big|
+ &\ge \frac{q^{s-r}(2\pi p)^b}{2^{b+1}b!}\,
+            d_1^{-2b} d_q^{-2}\\
+ &\ge c_b q^b K_q .
+ \end{aligned}
+\end{equation}
+The two inputs have norms at most one. Boundedness of $P_n$ on the
+real ball bounds its polarization, hence the mixed coefficient for
+$b=n-1$. This proves necessity in Theorem~\ref{thm:coeff}.
+
+\subsection{Two inversions for the largest frequency}
+Suppose now that \eqref{eq:H} holds. Then
+$\gamma=(\sup_q H_{n,q})^{-1/2}>0$ and $\tau\ge1$ by Dirichlet
+approximation. For $1\le j\le n$ set $r_j=2\tau+j-1$ and let
+$M=\max_i|k_i|$. Denote by $U(k_1,\ldots,k_j)$ the scalar coefficient
+of the wave associated to the product of all $j$ labels.
+
+\begin{lemma}\label{lem:kernel}
+Uniformly in the nonzero frequencies,
+\begin{equation}\label{eq:kernel}
+ |U(k_1,\ldots,k_j)|\le C_{j,\tau}\gamma^{-2j}
+            \prod_{i=1}^j |k_i|^{r_j}.
+\end{equation}
+For a fixed rotation, writing
+$H^*(x)=\sup_{q\ge x} q^{-2\tau}d_q^{-2}$ for $x\ge1$ and extending
+it constantly to $0<x<1$, one also has
+\begin{equation}\label{eq:kernel-tail}
+ |U(k_1,\ldots,k_j)|\le C_{j,\tau,\omega}H^*(M)
+            \prod_{i=1}^j |k_i|^{r_j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $j=1$ both inequalities follow from the multiplier.
+In the induction step mark $|k_j|=M$ in \eqref{eq:inverse}.
+Each inversion there acts at a momentum of size at most $jM$,
+so the two inversions together cost at most
+$\gamma^{-2}(jM)^{2\tau}$. The exponential
+$e_{k_j}\exp(2\pi\ii k_j u)$ costs at most $C_j M^{j-1}$
+in powers of the marked frequency. The other labels occur on
+disjoint subsets in coefficients of $u$ or $u'$. This follows by
+expanding the products, the exponential, the reciprocals and the
+two scalar corrections in the finite algebra. A derivative of
+an order-$i$ coefficient on a set $S$ costs at most
+$2\pi i\prod_{\nu\in S}|k_\nu|$, where $i=|S|$. Since
+$r_i+1\le r_j$ for $i<j$, the inductive estimates apply to all
+such factors and contribute together $\gamma^{-2(j-1)}$.
+There are only boundedly many products for fixed $j$. This proves
+\eqref{eq:kernel}, including repeated frequencies and vanishing
+partial sums.
+
+For the refinement note that $H^*(M/C)\le C' H^*(M)$ for each fixed
+$C\ge1$. Indeed, $d_{lq}\le l d_q$ with $l=\lceil C\rceil$ and
+$lq\ge M$ for $q\ge M/C$. If $\sum_{i<j}|k_i|<M/2$, every momentum
+containing the mark lies between $M/2$ and $jM$ in modulus.
+Both inversions containing the mark can then be bounded by
+$(jM)^\tau\sqrt{H^*(M/2)}$ each. If instead the sum is at least
+$M/2$, fix an unmarked label of size at least $M/(2(j-1))$.
+In each surviving product this label occurs in a nonconstant
+coefficient of $u$ or $u'$ of smaller order. Apply the refined
+induction hypothesis to that factor alone and use the coarse
+bounds for the other factors. This supplies $C H^*(M)$ in either
+case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:coeff}]
+The output weight is at most $(nM)^s$. Absorbing it on the marked
+label and summing \eqref{eq:kernel} against absolute Fourier
+coefficients proves sufficiency and the claimed norm bound since
+$r=r_n+s$. For the input tail one has $M>N$, and for the output
+tail $M>N/n$. The comparison by multiples in the preceding proof
+and \eqref{eq:kernel-tail} give the upper estimates in
+\eqref{eq:tails}. For the reverse estimates take any $q>N$ and
+use \eqref{eq:star} at $Q=(2n+1)q$ with $b=n-1$. The carrier
+$Q-b$ exceeds $N$, as does the output $Q$, and
+$H_{n,Q}\ge (2n+1)^{-2\tau-2}H_{n,q}$. Polarization tests both
+tails on real inputs. Uniform decay of the output tail is equivalent
+to relative compactness since the projections are contractions
+of finite rank converging strongly to the identity.
+
+Finally let $\alpha=(\sqrt5-1)/2$ and $\omega=\alpha/L$ for positive
+integers $L$ tending to infinity. The inequality
+$L\dist(q\alpha/L,\Z)\ge\dist(q\alpha,\Z)$ and bounded type of
+$\alpha$ give $\gamma\asymp L^{-1}$ for every fixed $\tau\ge1$.
+At output $n$ on the input $\ell$ the positive term with $n-1$
+derivatives at the root gives a lower bound proportional to
+$d_n^{-2}d_1^{-2(n-1)}\asymp L^{2n}$. This proves sharpness.
+\end{proof}
+
+\subsection{A repeated divisor at order three}
+For illustration, take the three independent labels $q,1,-1$
+with $q>1$ and put $A_k=d_k^{-2}$. At output $q$ the mixed
+coefficient divided by $(2\pi)^2$ is
+\begin{equation}\label{eq:cubic}
+ A_q^2(2A_1-A_{q+1}-A_{q-1})
+ +qA_qA_1(A_{q-1}-A_{q+1})+q^2 A_q A_1^2 .
+\end{equation}
+To see this, insert the second mixed coefficient
+$2\pi\ii A_{k+l}(kA_l+lA_k)$ for $k+l\ne0$ into
+\eqref{eq:recurrence}, taking it to be zero at $k+l=0$.
+The terms with two first-order factors contribute
+$A_q(q^2 A_1^2+2A_q A_1)$. The two remaining nonzero terms
+give the shifted divisors in \eqref{eq:cubic}.
+As $d_q\to0$ the centered second difference in parentheses
+is $O(d_q^2)$ by smoothness of
+$x\mapsto|e^{2\pi\ii x}-1|^{-2}$ near $\omega$.
+The first difference is $O(d_q)$. Thus the repeated divisor in
+the first term costs only $O(d_q^{-2})$, and the full expression
+is asymptotic to $q^2 A_q A_1^2$. The marked-input proof accounts
+for such returns without listing the individual cancellations.

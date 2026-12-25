@@ -1,0 +1,278 @@
+\section{Phase agreement and the lower bound}\label{sec:alignment}
+
+\subsection{Two centers for one family of arcs}
+We now compute the phase of $h_{00}$ where the three
+masks are active. We use local formulas on slightly larger
+arcs, allowing fixed-order derivatives in $Uu$ in every
+phase error. The same formulas apply when the slow mask
+arguments are evaluated at $W_0$ or $W_1$, as regards
+membership in the enlarged arcs, since these changes
+cost $o(1)$ even after multiplication by $U$.
+
+Write $x=n/U+u$, $z=n/U+\psi(u)$ and
+$\ell=\lfloor Dn/U\rfloor$. Then
+\[
+       y=Dz-\ell,\qquad w=\theta+B y/D,\qquad
+       \theta=\{B\ell/D\}.
+\]
+Here $0<\theta+B y/D<1$ follows from the interior
+support of the $B$ mask and $B/D=o(1)$. The unwrapped
+identity is only used under this restriction.
+Set
+\begin{equation}\label{eq:cubic-two}
+ \begin{split}
+    A_\ell&=\ell/D-c\theta,\qquad
+      n_\ell=m\lfloor E\ell/D\rfloor+m'\ell,\\
+    X&=n/U-A_\ell,\qquad
+    X_0=(n-n_\ell)/U .
+ \end{split}
+\end{equation}
+Here $X_0$ without an argument is the center value,
+so $X_0(z)=X_0+\psi(u)$. In fact
+\[
+   M A_\ell\in\mathbb Z,\qquad
+   U A_\ell-n_\ell=\sigma D\theta/M,\qquad
+   X_0-X=\sigma D\theta/(UM).
+\]
+Use $M=(Hm+h)E+(Hm'+h')D$,
+$E\equiv B\ (\mathrm{mod}\ D)$ and $mM-(Hm+h)U=\sigma D$.
+Both $X$ and $X_0$ are $O(1/D)$.
+The fast variable shifted to a common phase is
+\begin{equation}\label{eq:cubic-row}
+      y_*=Uu+\lambda U X,\qquad
+      P(x-y_*/U)=(P-M)n/U+M A_\ell\in\mathbb Z .
+\end{equation}
+
+In particular $|\lambda U X|\lesssim U^{\chi-d}=o(1)$.
+
+The quadratic terms of \eqref{eq:cubic-slow} use
+\[
+ (X+\psi)^2=(y/D+c\theta)^2
+     =(1-cB)(y/D)^2+(c/B)w^2+(c^2-c/B)\theta^2 .
+\]
+Since $D^2\theta^2$ is integral, these terms including
+the height, multiplied by $L$, equal modulo one
+\begin{equation}\label{eq:cubic-heightpay}
+             Lb(X+\psi)^2/2-K_2D^2\theta^2/M^2 .
+\end{equation}
+The subtracted term will be paid by the fractional
+shift of the quadratic center.
+
+\subsection{Phase estimates with all leading terms retained}
+Taylor expansion in $W_0-z$ gives
+\[
+      L h_{00}=L T(z)+L(R_D+S)+o(1)
+\]
+on the prescribed arcs. Indeed $L R_B=O(U^{-.339})$
+and $L\|T'-1\|\cdot\|W_0-z\|=O(U^{-.347})$.
+In this paragraph all the stated errors include the
+fixed fast derivatives. The contribution $LS$ is exactly
+\[
+      -m^2\phi(Y(z)-\xi/m),\qquad
+              Y(z)-\xi/m=(n-m'\ell)/m .
+\]
+The fast support and interior $Y$ arc ensure that
+the nearby arguments lie inside the cube prescription
+for large $m$. Consequently this phase is congruent to
+$-(n-n_\ell)^3/m$ modulo one by the binomial formula.
+Indeed $n-m'\ell\equiv n-n_\ell\pmod m$ and replacing an
+integer by another in its residue class preserves its cube
+modulo $m$.
+
+For the $D$ correction use \eqref{eq:cubic-fast} on the
+chart to get
+\[
+          R_D=-3C_3(y/D)^2\psi(u)+
+                         O(|C_3|\, b/(D^2 U^2)).
+\]
+This uses $q(\xi)-1=(1-\lambda)U\eta\psi(u)
++O(\eta b/U)$.
+
+As $y/D=X_0+\psi-(m/U)\theta$, we have
+\begin{equation}\label{eq:cubic-Rpay}
+ L\{C_3(X_0+\psi)^3+R_D\}
+       =LC_3 X_0^3+o(1).
+\end{equation}
+Indeed the errors cost at most
+$C L |C_3|[m/(U^2D)+ b/(D^2 U^2)]$,
+which is $O(U^{-\mu-\chi})$ by
+\eqref{eq:cubic-exponents} and \eqref{eq:cubic-slope}.
+
+It remains to compare the two different cubic centers.
+Use $H_e(Z)=(e^{bZ}-1)/b$ and
+$H_3(Z)=Z+bZ^2/2+b^2 Z^3/6$ with $E_3=H_3-H_e$.
+We claim
+\begin{equation}\label{eq:cubic-compare}
+\begin{split}
+  &X+\psi+\frac b2(X+\psi)^2+\frac{b^2}6(X_0+\psi)^3\\
+   &\qquad= \frac{e^{\eta y_*}-1}{U\eta}
+       +(1-\lambda)\left(X+\frac b2 X^2+\frac{b^2}6 X_0^3\right)
+                                                 +o(1/L).
+\end{split}
+\end{equation}
+To verify it, first use
+\[
+        H_e(X+\psi)=(1-\lambda) H_e(X)
+                            +(e^{\eta y_*}-1)/(U\eta).
+\]
+The cost of replacing $E_3(X+\psi)$ by
+$(1-\lambda)E_3(X)$ in phase units is
+\[
+       O(L b^3/(U D^3)+ L\lambda b^3/D^4)=o(1)
+\]
+since the first exponent is $2+l_0-3a-3d<-.0058$ and
+$\lambda U/D=o(1)$.
+
+The further change in the two cubics in
+\eqref{eq:cubic-compare}, in the same units, is bounded by
+\[
+ \begin{split}
+    &L b^2\left|(X_0+\psi)^3-(X+\psi)^3
+                   -(1-\lambda)(X_0^3-X^3)\right|\\
+    &\qquad\lesssim L b^2 |X_0-X|
+                       \left(\frac1{UD}+\frac{\lambda}{D^2}\right)
+             \lesssim U^{-\mu-\chi}.
+ \end{split}
+\]
+Here we used $|X_0-X|\lesssim D/(UM)$ and $l_0-2a=-\mu$.
+This proves the comparison. In particular the factor
+$1-\lambda$ on the last cubic cannot simply be replaced
+by one on the basis of its small relative change.
+
+Combining \eqref{eq:cubic-row}, \eqref{eq:cubic-heightpay},
+\eqref{eq:cubic-Rpay} and \eqref{eq:cubic-compare} gives,
+for every integer $l'$,
+\begin{equation}\label{eq:cubic-rows}
+  L h_{00}-l'P x\equiv
+    \Phi_{l'}(y_*)+o(1)\quad(\mathrm{mod}\ 1),\qquad
+  \Phi_{l'}(y_*)=\frac L{U\eta}(e^{\eta y_*}-1)
+                                      -\frac{l'P}U y_* .
+\end{equation}
+
+Indeed the term $L\{A_\ell+(1-\lambda)X\}$ is integral
+by \eqref{eq:cubic-row} and $P\mid L$. The quadratic
+piece is
+\[
+  K_2(n-UA_\ell)^2-K_2D^2\theta^2/M^2
+       =K_2(n-n_\ell)^2-2K_2(n-n_\ell)\sigma D\theta/M ,
+\]
+an integer since $D\theta$ is integral and $M\mid K_2$.
+Finally \eqref{eq:cubic-k3} gives a remaining cubic of size
+\[
+  |K_3(1+\kappa)-1/m|\cdot|n-n_\ell|^3
+     \lesssim \frac P{mL}\left(\frac U D\right)^3
+       \lesssim U^{2-3d-l_0-\mu}=o(1).
+\]
+All the errors in \eqref{eq:cubic-rows} are independent
+of $l'$ and are small with the fixed fast derivatives.
+
+\subsection{Plateau counting and conclusion}
+Take the alternating sum of $e(Lh_{il})$ over $i,l$ with signs
+$(-1)^{i+l}$. After factoring out $e(Lh_{00})$ the amplitude is
+\[
+     A(W_0)-e(L(T(W_1)-T(W_0)))A(W_1),\qquad
+     A(z')=1-e(\delta p_1(Dz',Bz')).
+\]
+It vanishes when $p_{23}=0$ and when both $A(W_l)$ vanish.
+Consequently its support lies on the enlarged charts where the
+phase computation is valid. With fixed derivatives in $Uu$ this
+factor equals
+\[
+               A(z)(1-e(\delta p_{23}(z)))+o(1)
+\]
+since $T'-1=o(1)$, $U(W_l-z)=o(1)$ in profile norms and
+$L(W_1-W_0)=\delta p_{23}(z)$. The leading products lie in a
+cone of angle at most $2\pi\delta<\pi/2$ by
+$1-e(v)=-2\ii\, e(v/2)\sin(\pi v)$.
+
+For fixed $y_*$ in a smaller fast plateau,
+$\xi=Uu+O(\eta)=y_*+o(1)$. For a positive fraction of
+$\ell=0,\ldots,D-1$, the uniform grid $\{B\ell/D\}$
+falls strictly inside the $B$ plateau with fixed room,
+since $\gcd(B,D)=1$. For each such $\ell$ a consecutive
+interval of $\gtrsim U/D$ choices of $n$ puts $Dn/U-\ell$
+inside the $D$ plateau with fixed room. This remains true
+after the changes to $z,W_l$. On this interval,
+\[
+               Y(z)=(n-m'\ell+\xi)/m .
+\]
+Thus a further positive fraction lands in the interior
+of the $Y$ plateau, uniformly over the smaller fast
+plateau, since $U/D\gg m$ with ratio tending to infinity.
+All three masks are therefore one for $\gtrsim U$ cells
+throughout that plateau.
+
+Change variables by the translation in \eqref{eq:cubic-row}
+on each active cell and extend its amplitude by zero.
+The shifts tend uniformly to zero, so the amplitudes
+have common compact support in $(0,1)$. By
+\eqref{eq:cubic-rows} the coefficient of the alternating
+sum at $l'P$ is an integral with phase $\Phi_{l'}$ and
+amplitude given by the average of the preceding factors times
+$e(o(1))$. The errors are included inside the amplitude.
+It has uniformly bounded fixed derivatives and modulus
+bounded below on the smaller plateau by the cone and
+counting argument.
+
+Write this amplitude as $\mathcal A_U(y_*)$. The average has
+the factor $1/U$ from the Jacobian on each cell. In particular
+all the $o(1)$ phase errors occur within a uniformly smooth
+amplitude, before using stationary phase.
+
+Put $R=L\eta/U$. For $y_0=\eta^{-1}\log(l'P/L)$ inside a fixed
+closed interval of positive length in the smaller plateau,
+$\Phi_{l'}'(y_0)=0$ and $\Phi_{l'}''(y)/R=\exp(\eta y)$.
+There are $\asymp L\eta/P$ such rows, all in $[.9L,1.1L]$.
+Both $R$ and $L\eta/P$ tend to infinity. Uniformly on those rows
+\[
+  \int \mathcal A_U(y)e(\Phi_{l'}(y))\dd y
+   =\frac{\mathcal A_U(y_0)\,e(\Phi_{l'}(y_0)+1/8)}
+           {\sqrt{R\exp(\eta y_0)}}+O(R^{-1}).
+\]
+Indeed the signed square root of
+$2(\Phi_{l'}(y)-\Phi_{l'}(y_0))/R$ gives a smooth coordinate
+with derivative bounded above and away from zero and uniformly
+bounded higher derivatives. Subtract a fixed cutoff times the
+transformed amplitude at zero and integrate the remainder once
+by parts. The constant term is the Fresnel integral, with its
+cutoff tail also $O(R^{-1})$.
+
+Each such coefficient of the alternating sum therefore has modulus
+at least $cR^{-1/2}$. Sum the moduli first and use the triangle
+inequality to select a single lift, with loss at most four. It has
+\begin{equation}\label{eq:cubic-sum}
+      \sum_{.9L\le l'P\le1.1L}
+          |\widehat{e(Lh_{il})}(l'P)|
+    \gtrsim\frac{\sqrt{L\eta U}}P
+          \asymp \sqrt{tk/U^{r-2}}\asymp P^{\delta_*}.
+\end{equation}
+Normalize this lift by translation and let $F=F_{il}$ be its
+force. We need an observed polynomial $G=\Pi_N F$ in
+\eqref{eq:proj}. The independent upper bound \eqref{eq:new-common},
+Parseval and the real phase estimate give
+\[
+ |S_{P,L}(h_F)-S_{P,L}(h_G)|
+     \lesssim L\sqrt{L/P}\,B_N(t)
+     \lesssim k\sqrt{k/P}\,t\rho_N P^{\delta_*}
+     =O(P^{-3.40}).
+\]
+Here the sum on the left is defined by the same formula also for
+the untruncated lift. By \eqref{eq:four-budget} at least half
+the budget remains at $G$. Since $k<L<3k<Q$ and
+$G_P(L)\asymp\rho_N$, \eqref{eq:proj} gives the matching lower
+bound in \eqref{eq:cubic-loud}. This proves Theorem~\ref{thm:cubic}.
+\hfill$\square$
+
+\begin{remark}
+There are two different counts of frequencies in this problem.
+The lower bound in \eqref{eq:proj} uses just one unobserved real
+pair to distinguish two solutions over a common observation.
+The observation itself is obtained by truncating a smooth force.
+Its number of active pairs can grow with $N$. In particular,
+Theorem~\ref{thm:cubic} separates the one-pair observation class
+from the unrestricted class without specifying a fixed number
+of observed pairs that realizes the larger order. The four lifts
+in \eqref{eq:cubic-four} are four alternatives for constructing
+one observation. They place no four-mode restriction on its
+Fourier support.
+\end{remark}\par

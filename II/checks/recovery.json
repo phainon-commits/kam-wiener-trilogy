@@ -1,0 +1,248 @@
+{
+  "start_utc": "2026-12-25T09:15:48.821891+00:00",
+  "pdf": "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\II\\recovery.pdf",
+  "sha256": "e5f6644fdb8756949739a53f7fc68e626b9b2daecb4bdbab4de751a126274a17",
+  "source_sha256": {
+    "II\\recovery.tex": "5631581fcda7dea66bcac3ccd22caf9880396e2d839427b988f05ac693cc1546",
+    "II\\introduction.tex": "d24c5f00baa7f812de906d10409f4fe33d428334ee1e3c8ebde22fa0b5c76112",
+    "II\\context.tex": "53489ef9d21a5dd318a17fca8afef539c9c2e77d4578f52c7e8bfd54433820aa",
+    "II\\lifts.tex": "c9180ff578c36a09a548f61b0764e70de4e0bbdeef61b1dc02ccfddbe5550ad5",
+    "II\\uniform.tex": "5981c6644d1286d74fbe8f5fb8fe640cb351906e1679eb4310fca3c612c74ed5",
+    "II\\packets.tex": "eaabba62d2282a34d7a65123b11fa0f85d40edd852099f8eb296e7388ed74f47",
+    "II\\arithmetic.tex": "edffdfef3422eb78c5431702e6529f2b918d79ca2699bfff90fa8a7f4abbfe27",
+    "II\\tests.tex": "ee91b6e3607c9dd12efaebacf3185d10d908717c958e7c8b2866b4339e914099",
+    "II\\effective.tex": "83f9e61999e6f39d580e0fba0941d409eb5cb025a812323f73486e0bc39bcc57",
+    "II\\references.tex": "0d6a55cf989fb7c268d603fb0ba0235e0d488fc4d03416edf22b2507e7fdcda6"
+  },
+  "static_controls": [
+    4,
+    1
+  ],
+  "static": {
+    "labels": 85,
+    "refs": 166,
+    "sources": 11,
+    "citations": 12,
+    "uncited": [],
+    "errors": []
+  },
+  "log_flags": [],
+  "pages": 20,
+  "links": {
+    "internal": 178,
+    "external": 16
+  },
+  "destinations": 141,
+  "unresolved": [],
+  "external_urls": [
+    "https://arxiv.org/abs/1104.2979",
+    "https://arxiv.org/abs/1104.5274",
+    "https://arxiv.org/abs/1112.5677",
+    "https://arxiv.org/abs/1601.00084",
+    "https://arxiv.org/abs/2609.15617v1",
+    "https://doi.org/10.1007/s10208-016-9339-3",
+    "https://doi.org/10.1017/S0143385700004697",
+    "https://doi.org/10.1070/SM2002v193n03ABEH000637",
+    "https://doi.org/10.1070/SM2010v201n12ABEH004133",
+    "https://doi.org/10.1088/0951-7715/27/9/2035",
+    "https://doi.org/10.1090/pspum/069/1858552",
+    "https://doi.org/10.1137/12087160X",
+    "https://www.cs.columbia.edu/~henryk/html/body_information_based_complexity.htm"
+  ],
+  "fonts": [
+    "/AKHCZK+LMRoman8-Regular",
+    "/BZIVMZ+LMRomanCaps10-Regular",
+    "/CAFSZL+LMRoman9-Bold",
+    "/DDIEWW+CMMI9",
+    "/DZGKAF+CMEX10",
+    "/FKPJSN+CMR9",
+    "/FZDNHS+CMMI8",
+    "/GJMHKB+CMR8",
+    "/GQYLQL+CMR6",
+    "/IHAIZV+LMRoman10-Bold",
+    "/IXFAWU+LMRoman9-Regular",
+    "/JAGKKY+CMSY10",
+    "/KPXLOM+CMMI10",
+    "/LPOGEQ+CMSY6",
+    "/NITCSQ+MSAM10",
+    "/NOMARO+CMR10",
+    "/PVTTLK+MSBM10",
+    "/TQTHRL+LMRoman10-Regular",
+    "/UBBQTN+CMMI6",
+    "/UTACNV+CMSY8",
+    "/VDVGTR+LMRoman10-Italic",
+    "/WXMALW+CMBX10",
+    "/YEUUOC+LMRoman9-Italic"
+  ],
+  "not_embedded": [],
+  "margins": [
+    [
+      1,
+      2088,
+      80.8,
+      125.9,
+      80.8,
+      79.3
+    ],
+    [
+      2,
+      1903,
+      80.8,
+      72.5,
+      80.8,
+      172.5
+    ],
+    [
+      3,
+      1835,
+      80.8,
+      72.5,
+      80.8,
+      120.5
+    ],
+    [
+      4,
+      2657,
+      80.8,
+      72.5,
+      80.8,
+      112.9
+    ],
+    [
+      5,
+      2030,
+      80.8,
+      72.5,
+      80.8,
+      123.7
+    ],
+    [
+      6,
+      2749,
+      80.8,
+      72.5,
+      80.8,
+      100.9
+    ],
+    [
+      7,
+      2198,
+      80.8,
+      72.5,
+      80.8,
+      125.5
+    ],
+    [
+      8,
+      2034,
+      80.8,
+      72.5,
+      80.8,
+      134.3
+    ],
+    [
+      9,
+      2070,
+      80.8,
+      72.5,
+      80.8,
+      115.9
+    ],
+    [
+      10,
+      2315,
+      80.8,
+      72.5,
+      80.8,
+      94.1
+    ],
+    [
+      11,
+      2569,
+      80.8,
+      72.5,
+      80.8,
+      93.7
+    ],
+    [
+      12,
+      2341,
+      80.8,
+      72.5,
+      80.8,
+      95.5
+    ],
+    [
+      13,
+      1873,
+      80.8,
+      72.5,
+      80.8,
+      155.5
+    ],
+    [
+      14,
+      2446,
+      80.8,
+      72.5,
+      80.8,
+      94.0
+    ],
+    [
+      15,
+      2173,
+      80.8,
+      72.5,
+      80.8,
+      93.1
+    ],
+    [
+      16,
+      2594,
+      80.8,
+      72.5,
+      80.8,
+      92.3
+    ],
+    [
+      17,
+      2610,
+      80.8,
+      72.5,
+      80.8,
+      99.9
+    ],
+    [
+      18,
+      3124,
+      80.8,
+      72.5,
+      80.8,
+      97.2
+    ],
+    [
+      19,
+      3107,
+      80.8,
+      72.5,
+      80.8,
+      113.2
+    ],
+    [
+      20,
+      2586,
+      80.8,
+      72.5,
+      80.8,
+      188.5
+    ]
+  ],
+  "visual_sheets": [
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\pdfs\\II\\recovery\\sheet-1.png",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\pdfs\\II\\recovery\\sheet-13.png"
+  ],
+  "errors": [],
+  "end_utc": "2026-12-25T09:15:55.747976+00:00",
+  "seconds": 6.926085,
+  "passed": true
+}

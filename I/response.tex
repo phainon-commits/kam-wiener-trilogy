@@ -1,0 +1,1418 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[paper=a4paper,textwidth=153mm,textheight=231.5mm,centering]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  bookmarksnumbered=true,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Sharp Taylor remainders for invariant circles of the generalized standard map},
+  pdfsubject={Arithmetic moduli of the response in weighted Wiener spaces}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\D}{\Delta_\omega}
+\newcommand{\bp}{D_+}
+\newcommand{\bm}{D_-}
+\newcommand{\invp}{I_+}
+\newcommand{\invm}{I_-}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\scrM}{\mathcal M}
+\newcommand{\scrB}{\mathcal B}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\poly}{\mathrm{pol}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Sharp Taylor remainders for invariant circles]{Sharp Taylor remainders for invariant circles\\ of the generalized standard map}
+\date{}
+\subjclass[2020]{Primary 37J40, 37E40. Secondary 41A10, 11J70}
+\keywords{Invariant circle, Lindstedt series, small divisors, weighted Wiener algebra, polynomial approximation}
+\begin{document}
+\begin{abstract}
+We fix an irrational rotation number and vary the force of the
+generalized standard map in a ball of a weighted Wiener space.
+For the normalized horizontal parameterization we characterize
+boundedness and compactness of every homogeneous Lindstedt coefficient.
+At each bounded order $n\ge2$ the worst error of the Taylor polynomial
+on a ball of radius $t$, measured in $A^s$ with input in $A^r$, is comparable to
+\[
+ t^n\sup_{q\ge1}
+ \frac{q^{s+n-1-r}\min\{tq,1\}}{|e^{2\pi \mathrm i q\omega}-1|^2}.
+\]
+The comparison holds at every sufficiently small radius.
+It separates expansions on fixed directions from uniform expansions
+on the ball. We also determine the error of best approximation by
+polynomials of any fixed degree whose coefficients may vary with
+the radius. For one rotation number the optimal cubic error has order
+$t^{17/5}$ along a sequence on which the Taylor error has order $t^3$.
+The proofs combine a change of parameter in the Newton step with
+mixed differences on two real Fourier modes.
+\end{abstract}
+\maketitle
+
+\section{The response at a fixed rotation number}\label{sec:intro}
+
+An invariant circle of an integrable twist map persists under
+suitable small perturbations. How well does its formal expansion
+predict its position when the perturbation is allowed to range over
+a whole ball of finite regularity? A Taylor expansion along every
+trigonometric polynomial does not settle the question. At small
+radii a force with a frequency growing as the radius decreases can
+give a larger error than any fixed smooth direction. We compute
+this error for the horizontal parameterization, keeping the rotation
+number fixed. The arithmetic of the rotation enters through the
+full sequence of small divisors.
+
+\subsection{The equation and the norms}
+On $\T=\R/\Z$ consider the generalized standard map
+\[
+ y'=y+F(x),\qquad x'=x+y'\pmod{1}.
+\]
+The kick $F$ is real and of mean zero. Fix $\omega\in\R\setminus\mathbb Q$.
+An increasing degree-one lift $h=\id+u$ gives the parameterization
+$(h(x),h(x)-h(x-\omega))$ of an invariant graph carrying translation
+by $\omega$ if
+\begin{equation}\label{eq:invariance}
+ \D u=F\circ h,\qquad \av u=0,\qquad
+ \D=T_\omega+T_{-\omega}-2I .
+\end{equation}
+Here $T_a v(x)=v(x+a)$ and $\av v=\int_{\T}v(x)\dd x$ for a
+periodic function. The mean fixes the origin of the parameter.
+We study $F\mapsto u(F)$. We measure regularity in the force, so
+that passing to a periodic potential with derivative $F$ would
+increase the input index by one.
+
+Write $e_k(x)=\exp(2\pi\ii kx)$ and let $A^s$, $s\ge0$, denote the
+complex Wiener space with norm
+\[
+ \nm{v}_s=\sum_{k\in\Z}\max(1,|k|)^s|\widehat v(k)|.
+\]
+Its real subspace of mean zero is $X^s$. Let $\Pi_N$ retain
+$|k|\le N$. Put
+\begin{equation}\label{eq:arithmetic}
+ d_q=|\exp(2\pi\ii q\omega)-1|,\qquad
+ A=r-s,\qquad K_q=q^{-A}d_q^{-2},\qquad H_{n,q}=q^{n-1}K_q
+\end{equation}
+for $q\ge1$. We use $d_{-q}=d_q$. Unless uniformity is specified,
+constants may depend on the rotation number, the regularity indices
+and the fixed degrees. The comparison $\asymp$ is uniform in the
+small radius, the Fourier cutoff and the input in the indicated ball.
+The coefficient $P_j(f)$ is defined initially for trigonometric
+polynomials by substituting $F=\lambda f$ and
+$u=\sum_{j\ge1}\lambda^j P_j(f)$ into \eqref{eq:invariance}.
+Thus $P_1=\D^{-1}$ on mean-zero functions. There is no factorial
+in our definition of the coefficient.
+
+\subsection{Three results}
+A continuous homogeneous polynomial is the diagonal of a continuous
+symmetric multilinear map. Its norm $\nm{\cdot}_{\poly}$ is the
+supremum of the target norm on the unit ball. Compactness means
+relative compactness of the image of that ball.
+
+\begin{theorem}[Coefficients]\label{thm:coeff}
+For $r,s\ge0$ and every integer $n\ge1$, the polynomial $P_n$ has
+a bounded extension $X^r\to X^s$ if and only if
+\begin{equation}\label{eq:H}
+ \sup_{q\ge1}H_{n,q}<\infty .
+\end{equation}
+In that case
+\begin{equation}\label{eq:tails}
+ \nm{P_n-P_n\circ\Pi_N}_{\poly}
+ \asymp \sup_{q>N} H_{n,q}
+ \asymp \nm{(I-\Pi_N)P_n}_{\poly},\qquad N\ge1 .
+\end{equation}
+In particular, compactness is equivalent to $H_{n,q}\to0$.
+With $\tau=(A-n+1)/2$ and $\gamma=\inf_{q\ge1} q^\tau d_q>0$ one has
+$\tau\ge1$ and
+$\nm{P_n}_{\poly}\le C_{n,s,\tau}\gamma^{-2n}$.
+The exponent $2n$ is sharp for uniform estimates over rotations.
+\end{theorem}
+
+For bounded coefficients through order $n$, define
+\[
+ T_n(F)=\sum_{j=1}^n P_j(F),\qquad
+ R_n(t)=\sup_{F\in X^r,\ \nm F_r\le t}\nm{u(F)-T_n(F)}_s .
+\]
+To include first-order response and approximation of arbitrary prescribed
+degree we use a separate existence assumption when necessary,
+\begin{equation}\label{eq:exist}
+ d_q\ge\gamma_0 q^{-\tau_0}\quad(q\ge1),\quad
+ \tau_0\ge1,\quad \gamma_0>0,\quad r\ge 2\tau_0+1.
+\end{equation}
+For $n\ge2$, \eqref{eq:H} implies \eqref{eq:exist} with $\tau_0=\tau$.
+No additional arithmetic condition is then needed.
+
+\begin{theorem}[Taylor error at each radius]\label{thm:radius}
+Suppose \eqref{eq:H} holds for $n\ge1$, and assume \eqref{eq:exist}
+also when $n=1$. On a sufficiently small ball of $X^r$ there is a
+unique continuous normalized increasing solution of \eqref{eq:invariance}.
+It has $u\in X^s\cap C^1(\T)$ and $\inf h'>0$.
+For every sufficiently small $t>0$,
+\begin{equation}\label{eq:radius}
+ R_n(t)\asymp t^n D_n(t),\qquad
+ D_n(t)=\sup_{q\ge1}H_{n,q}\min\{1,tq\}.
+\end{equation}
+For each compact set $\mathcal C\subset X^r$,
+\begin{equation}\label{eq:rays}
+ \sup_{f\in\mathcal C}\nm{u(tf)-T_n(tf)}_s=o(t^n).
+\end{equation}
+The corresponding uniform Peano expansion on the unit ball holds
+if and only if $H_{n,q}\to0$.
+\end{theorem}
+
+This distinguishes two endpoint questions. For a rotation of bounded
+type, $n\ge2$ and $r=s+n+1$, the coefficient is bounded and the
+expansion holds in each fixed direction. The worst error on the
+whole ball is of order $t^n$. For instance the threshold for the
+cubic coefficient is $r=s+4$, with strict inequality required for
+a uniform cubic Peano expansion. These statements concern the
+integrable point. They imply no differentiability in a neighborhood
+of that point.
+
+A different question allows the approximating polynomial itself
+to depend on $t$. Let $\mathfrak P_m$ consist of all continuous
+real polynomials $X^r\to X^s$ of total degree at most $m$, including
+constant terms. Set
+\[
+ E_m(t)=\inf_{P\in\mathfrak P_m}
+ \sup_{F\in X^r,\ \nm F_r\le t}\nm{u(F)-P(F)}_s.
+\]
+
+\begin{theorem}[Best polynomial error]\label{thm:best}
+Assume \eqref{eq:exist}, $\sup_q K_q<\infty$, and
+let $m\ge1$ be any fixed integer. For all sufficiently small $t>0$,
+\begin{equation}\label{eq:best}
+ E_m(t)\asymp t M_m(t),\qquad
+ M_m(t)=\sup_{q\ge1} K_q\min\{1,(tq)^m\}.
+\end{equation}
+A polynomial attaining this order is $F\mapsto T_m(\Pi_LF)$ for
+a suitable dyadic $L\asymp 1/t$. The untruncated formal coefficients through degree $m$ need not
+all extend continuously to the full input space.
+\end{theorem}
+
+The two suprema in \eqref{eq:radius} and \eqref{eq:best} have
+different weights beyond $1/t$. They can give different powers of
+$t$ even when $n=m$ and the Taylor polynomial is bounded.
+Section~\ref{sec:examples} gives an example and a continued-fraction
+formula for every fixed $m$.
+
+
+\subsection{Relation to earlier work}
+Herman's invariant-curve theorem gives persistence and uniqueness
+at bounded type for small exact twist perturbations of class $C^3$
+\cite[Ch.~V, \S7.10]{herman}. His treatment also includes Besov
+regularity. Liu and Wang \cite{liu} give a recent approach to
+near-critical persistence. The regularity of a graph as a function
+of the physical angle and that of its parameterization by the
+rigid rotation are distinct issues. Our estimates concern the
+dependence of the latter on the kick. Douady
+\cite[Theorem~2 and \S7.3]{douady} obtained a first-order
+approximation to the location of Aubry--Mather sets for perturbations
+of the twist map. He also explained how more normal forms and
+additional regularity lead to higher-order expansions. We ask for
+the worst error in a prescribed pair of function spaces, including
+the endpoints at which a homogeneous coefficient is bounded but
+the uniform Peano estimate fails.
+
+For analytic maps and analytic perturbations there is considerably
+more regularity along the perturbation parameter. Gentile
+\cite[Theorems~1.1--1.2]{gentile} proves convergence results under
+the Bryuno condition by exploiting cancellations. Related summation
+phenomena for special nonanalytic Hamiltonians were studied in
+\cite{bonetto}. Berretti and Gentile \cite[eqs.~(2.18)--(2.19)]{bg}
+estimate a worst convergence radius over analytic forcing classes
+in a complex-frequency scaling problem. Our radius $t$ measures
+the size of a real input ball at fixed frequency. For the same
+normalized equation as \eqref{eq:invariance}, Helfter
+\cite[Theorem~F, eq.~(20)]{helfter} proves holomorphic dependence
+on analytic potentials, with complexified rotation numbers.
+The estimates below allow the width of analyticity of the successive
+approximants to the force to shrink to zero.
+
+We use the Lagrangian reduction of Levi and Moser \cite{lm}
+in the form of Carminati, Marmi and Sauzin
+\cite[\S4, eq.~(45)]{cms}. See also Su and de la Llave
+\cite[\S\S4 and 6]{su} for a related equilibrium equation.
+The role of small-divisor sums in estimates for the cohomological
+equation is discussed by Figueras, Haro and Luque \cite{fhl}.
+Analytic approximation of finite-regularity data is a standard
+tool of KAM theory, as in Gonz\'alez-Enr\'iquez and de la Llave
+\cite{smooth}. Here each shell consists of trigonometric polynomials
+in the kick, which preserves the exact twist structure.
+
+The mechanism of the proof is as follows. In Section~\ref{sec:coeff}
+we differentiate formally with respect to a largest input frequency.
+Only two cohomological inversions then involve this particular input.
+The remaining factors are controlled inductively. In
+Section~\ref{sec:iteration} we change the independent variable
+by the inverse of a near-identity lift. The new defect is estimated
+without a bound on the second derivative of the force.
+Section~\ref{sec:local} uses the derivative structure of the
+physical source to control low output frequencies. This permits
+arbitrarily large fixed approximation degree. Finally
+Section~\ref{sec:errors} uses a mixed difference to test all
+admissible polynomials on one common grid. The use of differences
+to bound polynomial approximation is classical, for example
+in the finite-dimensional setting of Brudnyi and Kalton
+\cite{bk}. The quantitative lower estimate here comes from a
+specific interaction of two real Fourier modes of the kick.
+
+
+\section{The cost of a marked input}\label{sec:coeff}
+
+Put $\bp=T_\omega-I$, $\bm=I-T_{-\omega}$, so that $\D=\bm\bp$.
+Let $\pp v=v-\av v$. The operators $\invp,\invm$ kill the zero
+mode and invert $\bp,\bm$, respectively, on every nonzero mode.
+Both have multiplier of modulus $d_k^{-1}$. A subscript $+$ or $-$
+on a function denotes translation by $\omega$ or $-\omega$.
+
+\subsection{An exact reduction}
+Use the finite algebra of commuting parameters
+$t_1,\ldots,t_j$ with $t_i^2=0$. For nonzero integers $k_i$ take
+$F=\sum_i t_i e_{k_i}$. We construct the solution with zero constant
+term in the parameters. Each coefficient indexed by a set $S$
+of labels has momentum $\sum_{i\in S} k_i$, which means it is a
+multiple of the corresponding Fourier wave. A zero momentum in the
+displacement has zero coefficient by the normalization.
+
+Mark one label, say $j$. Suppose the solution $h=\id+u$ has already
+been constructed for $F_0=\sum_{i<j} t_i e_{k_i}$. To extend it to
+$h+t_j v$ one has to solve
+\[
+ J_h v=e_{k_j}\circ h,\qquad
+ J_h=\D-(F_0'\circ h),\qquad \av v=0 .
+\]
+Differentiation gives $J_h h'=0$. Consequently, on writing
+$a=h'h'_+$, one obtains the factorization
+\begin{equation}\label{eq:jacobi}
+ h' J_h(h'w)=\bm(a\bp w).
+\end{equation}
+Indeed the two shifted terms in the right hand side are
+$h'h'_+(w_+-w)$ and $h'h'_-(w_--w)$. The remaining terms on
+the left cancel by the equation for $h'$.
+
+For later use, define a linear operator on periodic sources $g$ by
+\begin{equation}\label{eq:inverse}
+ \begin{aligned}
+ z&=\invm(h'g),&
+ c&=-\frac{\av{a^{-1}z}}{\av{a^{-1}}},\\
+ w_0&=\invp\big(a^{-1}(z+c)\big),&
+ \mathcal J_h g&=h'\big(w_0-\av{h'w_0}\big).
+ \end{aligned}
+\end{equation}
+The scalar $c$ removes the obstruction to the second inversion.
+Since $\av{h'}=1$, the output has zero mean. The formula satisfies
+$h'J_h\mathcal J_hg=\pp(h'g)$ at an exact solution. For
+$g=e_{k_j}\circ h$ the source $h'g$ is the derivative of a periodic
+function, so $\av{h'g}=0$ and $v=\mathcal J_h g$ solves the desired
+equation. Every reciprocal in the finite algebra has invertible
+constant term. Starting with $h=\id$ proves existence. Uniqueness
+follows by considering the lowest degree in the difference of two
+solutions, since $\D$ is invertible on polynomials of mean zero.
+
+Taking mixed coefficients for independent labels and extending
+multilinearly constructs the formal coefficients on arbitrary
+trigonometric polynomials. More explicitly, the coefficient of
+$t_1\cdots t_j$ is $j!$ times the symmetric multilinear form with
+diagonal $P_j$. In an equation of degree $j$ this identification
+follows by expanding on independent copies of the input and dividing
+the mixed coefficient by $j!$. It proves the mean compatibility
+of the recurrence
+\begin{equation}\label{eq:recurrence}
+ \D P_j(f)=
+ \sum_{b=0}^{j-1}\frac{f^{(b)}}{b!}
+ \sum_{\substack{l_1+\cdots+l_b=j-1\\l_i\ge1}}
+ P_{l_1}(f)\cdots P_{l_b}(f).
+\end{equation}
+The empty product contributes only for $j=1$. This construction
+requires no bound on the small divisors.
+
+\subsection{A positive-frequency test}
+Let $\ell(x)=\cos(2\pi x)$ and
+$g_p(x)=q^{-r}\cos(2\pi p x)$ for $p=q-b$ and $q>2b$, where
+$b\ge0$ is an integer. At frequency $q$ the mixed coefficient
+$[\alpha^b\beta]P_{b+1}(\alpha\ell+\beta g_p)$ has only positive
+input frequencies. At each node of \eqref{eq:recurrence} the inverse
+of $\D$ contributes a negative real multiplier. Each derivative
+contributes $\ii$ times a positive number. A term of degree $b+1$
+has $b+1$ inversions and $b$ derivatives, as follows by induction
+in \eqref{eq:recurrence}. All terms thus have the same phase.
+Keeping only the term in which the $b$ derivatives act on the
+carrier $g_p$ gives
+\begin{equation}\label{eq:star}
+ \begin{aligned}
+ q^s\big|[\alpha^b\beta]\widehat{P_{b+1}(\alpha\ell+\beta g_p)}(q)\big|
+ &\ge \frac{q^{s-r}(2\pi p)^b}{2^{b+1}b!}\,
+            d_1^{-2b} d_q^{-2}\\
+ &\ge c_b q^b K_q .
+ \end{aligned}
+\end{equation}
+The two inputs have norms at most one. Boundedness of $P_n$ on the
+real ball bounds its polarization, hence the mixed coefficient for
+$b=n-1$. This proves necessity in Theorem~\ref{thm:coeff}.
+
+\subsection{Two inversions for the largest frequency}
+Suppose now that \eqref{eq:H} holds. Then
+$\gamma=(\sup_q H_{n,q})^{-1/2}>0$ and $\tau\ge1$ by Dirichlet
+approximation. For $1\le j\le n$ set $r_j=2\tau+j-1$ and let
+$M=\max_i|k_i|$. Denote by $U(k_1,\ldots,k_j)$ the scalar coefficient
+of the wave associated to the product of all $j$ labels.
+
+\begin{lemma}\label{lem:kernel}
+Uniformly in the nonzero frequencies,
+\begin{equation}\label{eq:kernel}
+ |U(k_1,\ldots,k_j)|\le C_{j,\tau}\gamma^{-2j}
+            \prod_{i=1}^j |k_i|^{r_j}.
+\end{equation}
+For a fixed rotation, writing
+$H^*(x)=\sup_{q\ge x} q^{-2\tau}d_q^{-2}$ for $x\ge1$ and extending
+it constantly to $0<x<1$, one also has
+\begin{equation}\label{eq:kernel-tail}
+ |U(k_1,\ldots,k_j)|\le C_{j,\tau,\omega}H^*(M)
+            \prod_{i=1}^j |k_i|^{r_j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $j=1$ both inequalities follow from the multiplier.
+In the induction step mark $|k_j|=M$ in \eqref{eq:inverse}.
+Each inversion there acts at a momentum of size at most $jM$,
+so the two inversions together cost at most
+$\gamma^{-2}(jM)^{2\tau}$. The exponential
+$e_{k_j}\exp(2\pi\ii k_j u)$ costs at most $C_j M^{j-1}$
+in powers of the marked frequency. The other labels occur on
+disjoint subsets in coefficients of $u$ or $u'$. This follows by
+expanding the products, the exponential, the reciprocals and the
+two scalar corrections in the finite algebra. A derivative of
+an order-$i$ coefficient on a set $S$ costs at most
+$2\pi i\prod_{\nu\in S}|k_\nu|$, where $i=|S|$. Since
+$r_i+1\le r_j$ for $i<j$, the inductive estimates apply to all
+such factors and contribute together $\gamma^{-2(j-1)}$.
+There are only boundedly many products for fixed $j$. This proves
+\eqref{eq:kernel}, including repeated frequencies and vanishing
+partial sums.
+
+For the refinement note that $H^*(M/C)\le C' H^*(M)$ for each fixed
+$C\ge1$. Indeed, $d_{lq}\le l d_q$ with $l=\lceil C\rceil$ and
+$lq\ge M$ for $q\ge M/C$. If $\sum_{i<j}|k_i|<M/2$, every momentum
+containing the mark lies between $M/2$ and $jM$ in modulus.
+Both inversions containing the mark can then be bounded by
+$(jM)^\tau\sqrt{H^*(M/2)}$ each. If instead the sum is at least
+$M/2$, fix an unmarked label of size at least $M/(2(j-1))$.
+In each surviving product this label occurs in a nonconstant
+coefficient of $u$ or $u'$ of smaller order. Apply the refined
+induction hypothesis to that factor alone and use the coarse
+bounds for the other factors. This supplies $C H^*(M)$ in either
+case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:coeff}]
+The output weight is at most $(nM)^s$. Absorbing it on the marked
+label and summing \eqref{eq:kernel} against absolute Fourier
+coefficients proves sufficiency and the claimed norm bound since
+$r=r_n+s$. For the input tail one has $M>N$, and for the output
+tail $M>N/n$. The comparison by multiples in the preceding proof
+and \eqref{eq:kernel-tail} give the upper estimates in
+\eqref{eq:tails}. For the reverse estimates take any $q>N$ and
+use \eqref{eq:star} at $Q=(2n+1)q$ with $b=n-1$. The carrier
+$Q-b$ exceeds $N$, as does the output $Q$, and
+$H_{n,Q}\ge (2n+1)^{-2\tau-2}H_{n,q}$. Polarization tests both
+tails on real inputs. Uniform decay of the output tail is equivalent
+to relative compactness since the projections are contractions
+of finite rank converging strongly to the identity.
+
+Finally let $\alpha=(\sqrt5-1)/2$ and $\omega=\alpha/L$ for positive
+integers $L$ tending to infinity. The inequality
+$L\dist(q\alpha/L,\Z)\ge\dist(q\alpha,\Z)$ and bounded type of
+$\alpha$ give $\gamma\asymp L^{-1}$ for every fixed $\tau\ge1$.
+At output $n$ on the input $\ell$ the positive term with $n-1$
+derivatives at the root gives a lower bound proportional to
+$d_n^{-2}d_1^{-2(n-1)}\asymp L^{2n}$. This proves sharpness.
+\end{proof}
+
+\subsection{A repeated divisor at order three}
+For illustration, take the three independent labels $q,1,-1$
+with $q>1$ and put $A_k=d_k^{-2}$. At output $q$ the mixed
+coefficient divided by $(2\pi)^2$ is
+\begin{equation}\label{eq:cubic}
+ A_q^2(2A_1-A_{q+1}-A_{q-1})
+ +qA_qA_1(A_{q-1}-A_{q+1})+q^2 A_q A_1^2 .
+\end{equation}
+To see this, insert the second mixed coefficient
+$2\pi\ii A_{k+l}(kA_l+lA_k)$ for $k+l\ne0$ into
+\eqref{eq:recurrence}, taking it to be zero at $k+l=0$.
+The terms with two first-order factors contribute
+$A_q(q^2 A_1^2+2A_q A_1)$. The two remaining nonzero terms
+give the shifted divisors in \eqref{eq:cubic}.
+As $d_q\to0$ the centered second difference in parentheses
+is $O(d_q^2)$ by smoothness of
+$x\mapsto|e^{2\pi\ii x}-1|^{-2}$ near $\omega$.
+The first difference is $O(d_q)$. Thus the repeated divisor in
+the first term costs only $O(d_q^{-2})$, and the full expression
+is asymptotic to $q^2 A_q A_1^2$. The marked-input proof accounts
+for such returns without listing the individual cancellations.
+
+
+\section{A real branch with estimates on shrinking complex disks}
+\label{sec:iteration}
+
+In this section assume \eqref{eq:exist} and write $p_0=2\tau_0+1$.
+We use the same iteration for several different estimates.
+The bound in \eqref{eq:exist} controls convergence. A second
+bound, chosen after the real radius is fixed, controls the size
+of the displacement.
+
+\subsection{Two estimates for a difference inverse}
+For a periodic analytic function on $|\im x|<\rho$, put
+\[
+ |v|_\rho=\sup_{|\im x|<\rho}|v(x)|,\qquad
+ \nm{v}_{\rho,s}=\sum_{k\in\Z}\max(1,|k|)^s
+                    e^{2\pi\rho |k|}|\widehat v(k)|.
+\]
+In particular $\nm{v}_{0,s}=\nm v_s$. The norm $\nm{\cdot}_{\rho,0}$
+is an algebra norm. Decreasing the strip width by $\sigma\le1$
+permits a weight increase by $a\ge0$ at cost $C_a\sigma^{-a}$.
+The same rule for an integer number of derivatives holds in the
+supremum norm by Cauchy's estimate.
+
+\begin{lemma}\label{lem:strip}
+For $0<\sigma<\rho\le1$ either inverse $I_\pm$ maps the strip
+supremum norm at $\rho$ to the Wiener norm $\nm{\cdot}_{\rho-\sigma,0}$
+at cost $C\sigma^{-\tau_0}$. The same is true from the Wiener norm.
+More generally, let $a\ge b\ge0$, $0<t\le1$, and suppose
+\begin{equation}\label{eq:maj}
+ d_k^{-2}\le V\big(k^a+t^{-b}k^{a-b}\big)\qquad(k\ge1).
+\end{equation}
+For both mappings the cost is at most
+\begin{equation}\label{eq:refined}
+ C_{a,b}V^{1/2}\sigma^{-a/2}
+                 \big(1+(\sigma/t)^b\big)^{1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $B(X)=V(X^a+t^{-b}X^{a-b})$. The points $k\omega$ modulo
+one for $0\le k\le L$ have mutual distances at least
+$(2\pi\sqrt{B(L)})^{-1}$, by applying \eqref{eq:maj} to differences.
+Ordering the positive indices on either semicircle by distance from
+zero, the $i$th distance on each is at least $i/(2\pi\sqrt{B(L)})$.
+Since $d_k\ge4\dist(k\omega,\Z)$, summing $i^{-2}$ gives
+$\sum_{0<|k|\le L}d_k^{-2}\le C B(L)$.
+Take $L=\lceil\sigma^{-1}\rceil$, keep the whole prefix through $L$
+and sum on the exterior dyadic annuli. This gives
+\[
+ \sum_{k\ne0} d_k^{-2}e^{-4\pi\sigma |k|}\le C_{a,b} B(1/\sigma),
+\]
+including $a=b$. Parseval on the two horizontal lines approaching
+the edges of the strip yields
+$\sum_k e^{4\pi\rho|k|}|\widehat v(k)|^2\le2|v|_\rho^2$.
+Cauchy--Schwarz proves the first bound. The second follows also
+from the individual multipliers. Set $a=2\tau_0$, $b=0$ to obtain
+the coarse estimates.
+\end{proof}
+
+\subsection{An inverse change of the parameter}
+We give the step for a trigonometric polynomial $F$ of mean zero,
+possibly complex. This is the only class needed at finite stages.
+Let $h=\id+u$ be an approximate lift with $\av u=0$,
+$\nm{u'}_{\rho,0}\le\eta$ for a small absolute $\eta$, and put
+\[
+ E=\D u-F\circ h,\qquad e=|E|_\rho .
+\]
+The identity $\av{h'E}=0$ holds exactly. Indeed $h'F(h)$ has a
+periodic primitive and $\av{u'\D u}=0$ by integration by parts
+and symmetry of $\D$ in the bilinear integral.
+
+\begin{lemma}[One correction]\label{lem:step}
+For $0<\sigma<\rho\le1$ and $e\sigma^{-p_0}$ sufficiently small,
+there is a normalized lift $H$ on width $\rho-\sigma$ with
+\begin{align}
+ \nm{H-h}_{\rho-\sigma,0}
+     +\sigma\nm{H'-h'}_{\rho-\sigma,0}
+       &\le C e\sigma^{-2\tau_0},\label{eq:step-size}\\
+ |\D(H-\id)-F(H)|_{\rho-\sigma}
+       &\le C e^2\sigma^{-p_0}.\label{eq:step-defect}
+\end{align}
+Under \eqref{eq:maj}, the displacement on the left of
+\eqref{eq:step-size} also satisfies
+\begin{equation}\label{eq:improved-step}
+ \nm{H-h}_{\rho-\sigma,0}\le
+ C_{a,b}e V\sigma^{-a}\big(1+(\sigma/t)^b\big).
+\end{equation}
+The operations preserve reality and holomorphic dependence on
+finite-dimensional parameters wherever the hypotheses hold uniformly.
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:inverse} with $g=-E$ and write $w=w_0-\av{h'w_0}$.
+For $A_h=h'h'_+$ this solves
+\[
+ \bm(A_h\bp w)=-h'E,\qquad \av{h'w}=0 .
+\]
+Since $A_h^{-1}$ is uniformly bounded in the Wiener algebra and
+$\av{A_h^{-1}}$ is bounded away from zero, the scalar corrections
+have bounded cost. We divide the available width $\sigma$ into a
+fixed number of equal parts, using a fresh part at each inversion,
+differentiation and composition. For definiteness the first two
+inversions use $\sigma/16$ each. On width $\rho-\sigma/4$,
+writing $B_\pm=T_{\pm\omega}-I$, we have
+\begin{align*}
+ \nm{B_\pm w}_{\rho-\sigma/4,0}
+ +\sigma\nm{B_\pm w'}_{\rho-\sigma/4,0}
+ &\le C e\sigma^{-\tau_0},\\
+ \sum_{j=0}^2\sigma^j\nm{w^{(j)}}_{\rho-\sigma/4,0}
+ &\le C e\sigma^{-2\tau_0}.
+\end{align*}
+The first line uses $\bp w=A_h^{-1}(z+c)$ and
+$B_-w=-T_{-\omega}\bp w$. The refined bound for
+$\nm w_{\rho-\sigma/4,0}$ is the right side of
+\eqref{eq:improved-step}, by two applications of Lemma~\ref{lem:strip}.
+
+Let $\phi=(\id-w)^{-1}$ and set $\widetilde h=h\circ\phi$.
+For any periodic $G$ the Fourier series gives
+\[
+ \nm{G\circ(\id+v)}_{\rho',0}\le
+        \nm G_{\rho'+\nm v_{\rho',0},0}.
+\]
+The difference estimate follows by integrating $G'$ on a segment.
+Thus $v=w\circ(\id+v)$ is a contraction on the ball of radius
+$\sigma/16$ on width $\rho-\sigma/2$, after reducing the smallness
+constant. Its solution $\phi-\id$ has norm at most
+$\nm w_{\rho-\sigma/4,0}$. This implies
+\begin{equation}\label{eq:cost}
+ \nm{\widetilde h-h}_{\rho-\sigma/2,0}
+      \le C\nm w_{\rho-\sigma/4,0}.
+\end{equation}
+
+Set $y=\phi(x)$ and $\delta_\pm=\phi(x\pm\omega)-y\mp\omega$.
+By the inverse equation
+\[
+ \delta_\pm=w(y\pm\omega+\delta_\pm)-w(y).
+\]
+Subtracting $w(y\pm\omega)$ and using smallness of $w'$ shows
+$|\delta_\pm|\le Ce\sigma^{-\tau_0}$. Taylor expansion at
+$y\pm\omega$ gives, with the same factor on the left for both signs,
+\[
+ (1-w'(y))\delta_\pm
+ =B_\pm w(y)+(B_\pm w')(y)\delta_\pm
+             +O(e\sigma^{-2\tau_0-2}|\delta_\pm|^2).
+\]
+The last two terms have size
+$O(e^2\sigma^{-p_0}+e^3\sigma^{-2p_0})=O(e^2\sigma^{-p_0})$.
+Expanding the flux equation gives
+$\sum_\pm h'(y\pm\omega)B_\pm w(y)=-E(y)$.
+Since $F(\widetilde h(x))=F(h(y))$, the new defect before
+normalization is exactly
+\[
+ E(y)+\sum_\pm\big(h(y\pm\omega+\delta_\pm)-h(y\pm\omega)\big).
+\]
+The linear terms in the sum give $-E(y)/(1-w'(y))$ up to
+$O(e^2\sigma^{-p_0})$. The remaining terms cost at most
+$C\sigma^{-1}\max_\pm|\delta_\pm|^2$ since $h'$ is bounded.
+Finally $e|w'|\le Ce^2\sigma^{-p_0}$. No derivative of the force
+enters this estimate.
+
+Translate the argument by setting $m_0=\av{\widetilde h-\id}$
+and $H(x)=\widetilde h(x-m_0)$. The mean of $H-\id$ vanishes by
+periodicity, also for a complex shift. Its defect is the translate
+of the preceding defect. Equation \eqref{eq:cost} gives
+$|m_0|\le C\nm w_{\rho-\sigma/4,0}\le\sigma/16$.
+On width $\rho-3\sigma/4$ the cost of translation, including
+the linear part of the lift, is at most $C|m_0|$ by the derivative
+bound and \eqref{eq:cost}. This retains the refined estimate for
+the full increment. The remaining width pays for differentiation.
+The contraction for the inverse and the bounded algebra operations
+give the asserted parameter dependence.
+\end{proof}
+
+\subsection{Summing the corrections}
+Fix $0<\beta_0<1/8$. Suppose $L\ge1$, the initial width is
+$2\beta_0/L$, the initial slope deviation has Wiener norm at most
+$\eta/2$ and $L^{p_0}e_0$ is sufficiently small, where $e_0$ denotes
+the initial strip defect. Take losses
+$\sigma_i=\beta_0 2^{-i-1}/L$, $i\ge0$. If $X_i=L^{p_0}e_i$,
+Lemma~\ref{lem:step} gives
+\[
+ X_{i+1}\le C_0 2^{p_0 i} X_i^2 .
+\]
+Thus $Y_i=C_0 2^{p_0(i+1)}X_i$ satisfies $Y_{i+1}\le Y_i^2$.
+Taking $Y_0\le1/2$ gives $Y_i\le Y_0\,2^{1-2^i}$, whence
+\begin{equation}\label{eq:sumdef}
+ \sum_{i\ge0}2^{v i}e_i\le C_v e_0\qquad(v\ge0).
+\end{equation}
+The same estimate for partial sums and \eqref{eq:step-size}
+bound the increase of the slope norm by $C e_0 L^{p_0}$. Choosing
+the smallness constant accordingly justifies all the steps by induction.
+The limit solves the equation and the total displacement $W$ from the
+initial lift obeys
+\begin{align}
+ \nm W_{\beta_0/L,0}+L^{-1}\nm{W'}_{\beta_0/L,0}
+       &\le C e_0 L^{2\tau_0},\label{eq:sumcoarse}\\
+ \nm W_s &\le C e_0 L^{s+a}V\big(1+(tL)^{-b}\big)
+                  \quad\text{under \eqref{eq:maj}}.\label{eq:sumref}
+\end{align}
+The second estimate uses \eqref{eq:sumdef} with $v=a$ and the
+remaining strip for the weight $s$. In particular the factor
+$2^{ai}$ from shrinking the strip is summable against the defects.
+The convergence is uniform on closed parameter sets with a common
+smallness margin, so the limit is holomorphic on the interior
+for holomorphic data.
+
+\subsection{Dyadic continuation and uniqueness}\label{sec:dyadic}
+For $f\in X^r$ with $\nm f_r\le1$, let $L$ run through
+$1,2,4,\ldots$. Set $f_L=\Pi_L f$, $f_{1/2}=0$,
+$g_L=f_L-f_{L/2}$ and $a_L=\nm{g_L}_r$.
+The choice of the Wiener norm gives $\sum_L a_L\le1$.
+We construct normalized solutions $u_L(\lambda)$ for $\lambda f_L$
+and put $u_{1/2}=0$ and $W_L(\lambda)=u_L(\lambda)-u_{L/2}(\lambda)$.
+
+\begin{proposition}\label{prop:shells}
+There exist $t_0,c_0>0$ independent of $f,L$ such that the
+construction works for all real $|\lambda|\le t_0$ and extends at
+level $L$ to the complex disk $|\lambda|<2c_0/L$. The following
+estimates hold on the real interval and on $|\lambda|\le c_0/L$,
+\begin{align}
+ \nm{W_L}_{\beta_0/L,0}+L^{-1}\nm{W_L'}_{\beta_0/L,0}
+       &\le C|\lambda|a_L L^{2\tau_0-r},\label{eq:wl}\\
+ \nm{W_L}_s &\le C|\lambda|a_L L^{s+a-r}
+                 V\big(1+(tL)^{-b}\big)
+                 \quad\text{under \eqref{eq:maj}}.\label{eq:wlref}
+\end{align}
+They hold also when the last band is multiplied by
+$\theta\in[0,1]$, uniformly in $\theta$. For real $\lambda$
+the solutions converge in $A^{r-2\tau_0}$ to a normalized
+increasing solution. If $\sup K_q<\infty$ there is also convergence
+in $A^s$.
+\end{proposition}
+
+\begin{proof}
+Start a shell from the preceding exact lift on width $2\beta_0/L$.
+The defect is $-\lambda g_L\circ h_{L/2}$. On width $B/L$,
+$|g_L|_{B/L}\le C_B a_L L^{-r}$. Choose $B>4\beta_0+1$ first.
+For a real parameter the reality and slope bounds imply
+$|\im h_{L/2}(x)|\le(1+\eta)|\im x|$.
+For a complex parameter we use
+$\nm{u_{L/2}}_{2\beta_0/L,0}\le C_*|\lambda|$ and choose
+$2C_*c_0<1$. Thus the starting defect is bounded by
+$C_B|\lambda| a_L L^{-r}$.
+The scaled smallness required for \eqref{eq:sumcoarse} follows from
+$r\ge p_0$. Estimates \eqref{eq:sumcoarse} and \eqref{eq:sumref}
+give \eqref{eq:wl} and \eqref{eq:wlref}.
+The resulting displacement and derivative norms, summed up to
+any shell, are at most
+$C|\lambda|\sum_{J\le L}a_J J^{p_0-r}\le C|\lambda|$.
+The constant here depends on the already fixed $B$. Choose $C_*$
+larger than this constant, then choose $t_0,c_0$ small enough to
+close the induction including the slope margin. The disks are
+nested. For real $\lambda$ and for complex $\lambda$ on its disk,
+the last shell alone also allows complex $|\theta|<2$ by the same
+argument, as the initial lift is independent of $\theta$.
+
+The remaining width in \eqref{eq:wl} permits the weight
+$r-2\tau_0$, which is at least one. Hence the real series converges
+in this space, in particular in $C^1$, and the limiting lift has
+strictly positive derivative. Passing to the equation uses only
+uniform convergence of the lifts and of the forces. If $\sup K_q$
+is finite, use \eqref{eq:wlref} with $a=A,b=0,V=\sup K_q$ to get
+absolute convergence in $A^s$.
+
+For uniqueness let $H$ be any other continuous normalized
+degree-one lift solving the same equation. Take
+$c=\max_x(h^{-1}(H(x))-x)$. Then $H(x)\le h(x+c)$ with
+equality at a contact point. At that point the two forces agree,
+so the sum of the two neighboring nonnegative gaps is zero.
+Equality propagates along the entire orbit. Irrationality and
+continuity imply $H(x)=h(x+c)$ everywhere. Taking means of the
+periodic parts gives $c=0$. This also identifies real solutions
+constructed from different finite starting lifts.
+\end{proof}
+
+\begin{remark}\label{rem:disks}
+The disk is attached to the finite prefix. Its radius tends to
+zero with $L$. The argument gives no holomorphic map on a complex
+ball of unrestricted forces. For a fixed polynomial, on the other
+hand, the last nonzero shell yields a genuine holomorphic germ,
+and uniqueness of the recurrence gives
+\begin{equation}\label{eq:telescope}
+ [\lambda^j]W_L=P_j(f_L)-P_j(f_{L/2}).
+\end{equation}
+\end{remark}
+
+
+\section{A localized estimate for a physical variation}\label{sec:local}
+
+For the Taylor problem, \eqref{eq:maj} with $a=A-n+1$, $b=1$
+and $V=D_n(t)$ gives the required refined estimate. For best
+approximation one would like to take $a=A$, $b=m$ and $V=M_m(t)$.
+When $m>A$ the second power in \eqref{eq:maj} is negative and the
+prefix estimate in Lemma~\ref{lem:strip} no longer follows. The
+special right hand side obtained by varying a Fourier coefficient
+of the force resolves this difficulty.
+
+Assume $\sup_q K_q<\infty$, so that $A\ge2$. For $1\le \nu\le L$,
+define
+\begin{equation}\label{eq:Phi}
+ \Phi(\nu)=\sup_{k\ge\nu} k^{-A}d_k^{-2},\qquad
+ Z=L^{A/2}\sqrt{\Phi(\nu)},\qquad
+ Z_0=\nu^{A/2}\sqrt{\Phi(\nu)}.
+\end{equation}
+Here and throughout, the indices in such suprema are integers.
+We use the following elementary facts about continued fractions
+\cite[Ch.~II]{khinchin}. Write $q<q^+$ for successive convergent
+denominators, keeping the last occurrence of a repeated initial
+denominator. Then
+\begin{equation}\label{eq:cf}
+ \frac{1}{q+q^+}<\dist(q\omega,\Z)<\frac1{q^+},\qquad
+ d_k\ge d_q\quad(1\le k<q^+).
+\end{equation}
+In particular $d_q^{-1}\asymp q^+$. These follow also from the
+unimodular basis of consecutive convergents. For the first formula,
+write the complete quotient as $a_{\rm next}+\xi$, $0<\xi<1$,
+giving the error $1/(q^++\xi q)$. For the second, express an
+integer pair $(k,p)$ in the basis of the two convergents with
+denominators $q,q^+$. If $0<k<q^+$, the coefficient of the first
+is nonzero. Either the second coefficient vanishes or their signs
+are opposite. The two convergent errors have opposite signs, so
+$|k\omega-p|\ge\dist(q\omega,\Z)$. Take $p$ nearest to $k\omega$.
+
+\begin{lemma}[Three sets of Fourier indices]\label{lem:partition}
+There is a common partition of the nonzero indices into $G,B,S$
+for which both $I_+$ and $I_-$ satisfy the following bounds.
+\begin{enumerate}
+\item On $G$ its norm from the strip supremum to the strip Wiener
+norm, with width loss $c/L$, is at most $C_c Z$ for any fixed $c>0$.
+This holds also from the strip Wiener norm.
+\item On $B$ the multipliers have modulus at most $C Z_0$.
+\item The set $S$ is contained in $0<|i|<\nu/4$. Its multipliers
+have modulus at most $C Z_0\nu/|i|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Partition the indices into the prefix $0<|i|\le L$ and the
+annuli $X/2<|i|\le X$, $X=2L,4L,\ldots$. Use $X=L$ for the
+prefix. For each block take consecutive denominators
+$q\le8X<q^+$. If $q\ge\nu$, assign the block to $G$.
+By \eqref{eq:cf} the points for $|i|\le X$ are separated from
+one another and from zero, for $i\ne0$, by at least $c_1 d_q$.
+The ordering argument of Lemma~\ref{lem:strip} bounds the sum of
+inverse squares over the block by
+$C d_q^{-2}\le C Z^2(X/L)^A$.
+Summing with the exponential loss and applying Parseval gives
+the first assertion.
+
+If $q<\nu$, take $l=\lceil\nu/q\rceil$. Then
+$\nu\le lq<2\nu$ and $d_{lq}^{-1}\le C Z_0$.
+Since $d_{lq}\le l d_q$, we have
+$Z_0\ge c_2 q^+/l\ge c_3 q$. For $i$ not divisible by $q$,
+the rational approximant of denominator $q$ gives
+$\dist(i\omega,\Z)\ge 1/q-X/(qq^+)\ge 7/(8q)$.
+For $i=uq$ in the block one has $|u|\dist(q\omega,\Z)<1/8$,
+hence
+\[
+ d_i^{-1}\le C d_q^{-1}/|u|
+        \le C l Z_0/|u|\le C' Z_0\nu/|i| .
+\]
+Assign the indices $|i|<\nu/4$ to $S$ and all others in this
+block to $B$. This completes the partition.
+\end{proof}
+
+\begin{proposition}[Response to one Fourier wave]\label{prop:wave}
+Fix $c>0$ and $C_1,C_2>0$. Suppose an exact lift $h=\id+u$
+on width $c/L$ satisfies
+\[
+ \nm{u'}_{c/L,0}\le \min(\eta,C_1/\nu),\qquad
+ |e_p\circ u|_{c/L}\le C_2,\qquad L/2\le|p|\le L ,
+\]
+where $\eta$ is sufficiently small. With the normalized inverse
+in \eqref{eq:inverse}, one has
+\begin{equation}\label{eq:wave}
+ \nm{\mathcal J_h(e_p\circ h)}_s\le C L^s Z^2
+                      = C L^{r}\Phi(\nu).
+\end{equation}
+The conclusion applies to complex lifts as well.
+\end{proposition}
+
+\begin{proof}
+Write $F_p=e_p\circ u$, $f=e_p F_p$ and $b=h'f$.
+The identity $f'=2\pi\ii p b$ gives
+\begin{equation}\label{eq:small-factor}
+ \widehat b(i)=(i/p)\widehat f(i).
+\end{equation}
+Put $J=L/\nu\ge1$. The strip suprema of $F_p$ and $F_p'/J$
+are bounded. Parseval on horizontal lines gives
+\[
+ \sum_k (1+(k/J)^2)e^{4\pi c|k|/L}|\widehat F_p(k)|^2\le C.
+\]
+By Cauchy--Schwarz and $\sum_k(1+(k/J)^2)^{-1}\le C J$,
+\begin{equation}\label{eq:packet}
+ |b|_{c/L}\le C,\qquad
+ \nm f_{c/L,0}+\nm b_{c/L,0}\le C\sqrt J,\qquad
+ \sum_{0<|i|<\nu/4}\frac{|\widehat f(i)|}{|i|}\le C/\nu .
+\end{equation}
+For the last estimate use $|i-p|\ge L/4$ and the squared
+derivative bound to obtain an $\ell^2$ norm at most $C/\nu$
+on these rows, then use $\sum_{i\ne0}i^{-2}<\infty$.
+Their exponential weights on the same strip are bounded.
+
+In the next estimates we decrease the width by fixed fractions
+of $c/L$ at the successive inversions. The first inverse
+$z=\invm b$ has Wiener norm $O(Z)$. Indeed the contributions
+on $G,B,S$ are, respectively,
+\[
+ O(Z),\qquad O(Z_0\sqrt J),\qquad O(Z_0 J^{-1}\sqrt J).
+\]
+The last uses \eqref{eq:small-factor}. These bounds suffice as
+$Z_0=Z J^{-A/2}$. For the diagonal term $\invp z$ the $G$ and $B$
+parts cost at most $C Z^2$. On $S$ the two inverses have identical
+support, so the contribution is bounded by
+\[
+ C Z_0^2\frac{\nu^2}{L}
+     \sum_{0<|i|<\nu/4}\frac{|\widehat f(i)|}{|i|}
+ \le C Z_0^2\frac{\nu}{L}.
+\]
+
+It remains to justify the estimate when multiplication moves a
+Fourier index between the inversions. For
+$C_h=(h'h'_+)^{-1}$ one has $\nm{C_h-1}_{c/L,0}\le C/\nu$.
+As $\av z=0$, the scalar $c_1=-\av{C_hz}/\av{C_h}$ is $O(Z/\nu)$,
+and $C_h(z+c_1)-z$ has Wiener norm $O(Z/\nu)$.
+The second inverse on arbitrary Wiener data costs at most
+$C Z\nu$ by Lemma~\ref{lem:partition}, including its low rows.
+Thus the part involving the change of index also costs $O(Z^2)$.
+The final normalization and multiplication by $h'$ have bounded
+norms. The remaining strip gives the factor $L^s$.
+\end{proof}
+
+At a holomorphic family of normalized solutions, the derivative
+with respect to a change $G$ of the force is
+$\mathcal J_h(G\circ h)$. In fact $\av{h'G(h)}=0$ for every
+mean-zero trigonometric polynomial $G$, and differentiation gives
+the Jacobi equation. Homogeneous solutions of that equation are
+constant multiples of $h'$ by \eqref{eq:jacobi} and
+$\av{(h'h'_+)^{-1}}\ne0$, so the normalization determines the
+derivative. Below this argument is used only on finite families
+where Proposition~\ref{prop:shells} or the local iteration proves
+holomorphy on a common strip.
+
+
+\section{Two errors on the same ball}\label{sec:errors}
+
+We prove the best approximation theorem first. Comparing its
+explicit approximant with the Taylor polynomial then isolates
+exactly the additional cost of retaining the high-frequency
+Taylor coefficients.
+
+\subsection{An approximant depending on the radius}
+Assume \eqref{eq:exist}, $\sup K_q<\infty$, and fix $m\ge1$.
+For any $L\ge1$ and $t\le1$ take
+$\nu=\min(L,1/t)$ in \eqref{eq:Phi}. Then
+\begin{equation}\label{eq:Phi-M}
+ \Phi(\nu)\le M_m(t)\min(1,tL)^{-m}.
+\end{equation}
+Indeed $\min(1,tk)\ge\min(1,tL)$ for $k\ge\nu$.
+We claim that the increments of Proposition~\ref{prop:shells}
+satisfy
+\begin{equation}\label{eq:wl-local}
+ \nm{W_L(\lambda)}_s
+ \le C|\lambda|a_L\Phi(\nu)
+ \quad\text{for }\lambda=t\text{ and for }|\lambda|\le c_0/L.
+\end{equation}
+Interpolate the last shell by $\theta g_L$, $0\le\theta\le1$.
+Throughout this path $\nm{u'}_{\beta_0/L,0}\le C|\lambda|\le C'/\nu$.
+For $\lambda=t$ the lift is real, and integration from the real
+axis bounds $|e_p\circ u|_{\beta_0/L}$ for $|p|\le L$.
+For complex $\lambda$ the same bound follows from
+$\nm u_{\beta_0/L,0}=O(1/L)$.
+Differentiating in $\theta$ is justified by the last-shell
+construction in Proposition~\ref{prop:shells}.
+Apply Proposition~\ref{prop:wave} to each wave of $\lambda g_L$
+and integrate the resulting derivative. Since
+$\sum_p|\widehat g_L(p)|\le 2^r L^{-r}a_L$, this proves
+\eqref{eq:wl-local}.
+
+Fix $0<c_*<\min(1,c_0/4)$ and let $L_*$ be the largest dyadic
+integer not exceeding $c_*/t$. For $L\le L_*$ use Cauchy's
+estimate on $W_L(\lambda)/\lambda$, extended at zero, on the
+circle of radius $c_0/L$. By \eqref{eq:wl-local},
+\begin{equation}\label{eq:low-tail}
+ \left\|W_L(t)-\sum_{j=1}^m t^j[\lambda^j]W_L\right\|_s
+ \le C_m t a_L\Phi(L)(tL)^m
+ \le C_m t a_L M_m(t).
+\end{equation}
+For $L>L_*$ omit the entire increment of the approximant.
+Now $tL>c_*$ and \eqref{eq:Phi-M}--\eqref{eq:wl-local} bound
+the true increment by $C_m t a_L M_m(t)$. Telescoping by
+\eqref{eq:telescope} and using $\sum a_L\le1$ gives
+\begin{equation}\label{eq:fit}
+ \sup_{\nm F_r\le t}\nm{u(F)-T_m(\Pi_{L_*}F)}_s
+       \le C_m t M_m(t).
+\end{equation}
+All balls in this section are real. The approximant is a
+continuous polynomial because its input is finite dimensional.
+
+\subsection{A common test for all polynomials}
+We give a finite set of real forces on which every polynomial of
+degree at most $m$ incurs the claimed error. Select $q$ such that
+\begin{equation}\label{eq:chosen}
+ K_q\min(1,tq)^m\ge M_m(t)/2 .
+\end{equation}
+If $q\le2m$, then $M_m(t)\le C t^m$. Along the fixed ray
+$\alpha\ell$ the solution is analytic near zero.
+The Fourier coefficient at $m+1$ in order $m+1$ is nonzero by
+the positive-frequency calculation of Section~\ref{sec:coeff}.
+The forward difference of order $m+1$ at zero with spacing
+$t/(m+1)$ therefore has norm at least $c t^{m+1}$ for small $t$.
+It annihilates every admissible approximant, and the sum of the
+absolute weights is $2^{m+1}$. This proves the lower estimate
+in this case.
+
+For $q>2m$ let $p=q-m$, $g_p=q^{-r}\cos(2\pi p x)$ and
+$S(\alpha,\beta)=u(\alpha\ell+\beta g_p)$. With
+$\nu=\min(q,1/t)$ we require the following complex bounds,
+\begin{equation}\label{eq:bidisk}
+ |\alpha|\le c_1/q,\qquad |\beta|\le c_2/\nu,\qquad
+ \left\|\frac{S(\alpha,\beta)-S(\alpha,0)}{\beta}\right\|_s
+       \le C K_q .
+\end{equation}
+The constants can be chosen with a fixed margin of holomorphy.
+To prove this, start at the exact low-mode lift, which has
+displacement and slope deviation $O(|\alpha|)$ on a fixed strip.
+On a strip of width $2\beta_0/q$ the initial defect has size at most
+$C|\beta|q^{-r}$. Here we may reduce the fixed strip constant
+in the iteration since the low lift is analytic on a fixed strip.
+Its scaled size is at most $C|\beta|q^{p_0-r}\le Cc_2$.
+Equation \eqref{eq:sumcoarse} bounds the displacement increment by
+$C|\beta|q^{2\tau_0-r}\le C|\beta|/q$ and the slope increment by
+$C|\beta|$ on the final strip. Consequently $\nm u_{\beta_0/q,0}$
+is $O(1/q)$ and $\nm{u'}_{\beta_0/q,0}=O(1/\nu)$, with the latter
+uniformly small. Both signs of $p$ satisfy the exponential bound
+in Proposition~\ref{prop:wave}.
+The iteration is holomorphic in the two parameters. Integrating
+its exact derivative in $\beta$ gives a bound $C\Phi(\nu)$ for
+the quotient, also at the removable singularity. By
+\eqref{eq:Phi-M} and \eqref{eq:chosen} this is at most $2C K_q$.
+This proves \eqref{eq:bidisk}. The real values agree with the
+original solution by uniqueness.
+
+Let $\Delta_{\alpha,h}$ and $\Delta_{\beta,k}$ denote forward
+differences in the indicated parameters, with steps
+\[
+ h=\kappa\min(t,1/q),\qquad k=\kappa t .
+\]
+Choose $(m+1)\kappa\le1$. All nodes of
+$\Delta_{\alpha,h}^m\Delta_{\beta,k}$ at $(0,0)$ are real and in
+the input ball. Every polynomial of total degree at most $m$
+is annihilated, irrespective of its coefficients. In the series
+of $S$ only powers $\alpha^i\beta^j$ with $i\ge m$, $j\ge1$
+can survive. The term $(m,1)$ contributes at least
+$c_m h^m k q^m K_q$ to the modulus of the weighted coefficient
+at $q$ by \eqref{eq:star}, since the difference on $\alpha^m$
+is $m!h^m$.
+
+For completeness put $R_\alpha=c_1/(2q)$, $R_\beta=c_2/(2\nu)$.
+Cauchy's estimate for the quotient in \eqref{eq:bidisk} bounds
+the norm of the coefficient at $(i,j)$ by
+$C K_q R_\alpha^{-i} R_\beta^{1-j}$.
+The absolute difference on its monomial is at most $2^m(mh)^i k^j$.
+For $mh/R_\alpha,k/R_\beta\le1/2$, summing the remaining geometric
+series gives at most
+\[
+ C_m h^m k q^m K_q
+           \big(mh/R_\alpha+k/R_\beta\big).
+\]
+Since $hq\le\kappa$ and $t\nu\le1$, a single sufficiently small
+$\kappa$ makes this less than half the leading bound. Dividing
+by the total absolute weight $2^{m+1}$ proves a lower bound
+$c_m t K_q\min(1,tq)^m$ for every approximant. Together with
+\eqref{eq:fit} this proves Theorem~\ref{thm:best}.
+\hfill$\square$
+
+\subsection{What the Taylor polynomial costs}
+Assume \eqref{eq:H} and \eqref{eq:exist}. The existence statement
+of Theorem~\ref{thm:radius} follows from
+Proposition~\ref{prop:shells}. On the ball of radius $t$ set
+\[
+ B_n(t)=\sup_{\nm F_r\le t}
+       \nm{T_n(F)-T_n(\Pi_{L_*}F)}_s .
+\]
+Theorem~\ref{thm:best} and \eqref{eq:fit} imply
+\begin{equation}\label{eq:triangle}
+ R_n(t)\asymp\max\{t M_n(t),B_n(t)\}.
+\end{equation}
+In fact $R_n\ge E_n\ge c t M_n$ and
+$B_n\le R_n+C t M_n$, while $R_n\le B_n+C t M_n$.
+
+For any $f$ in the unit ball evaluate
+$T_n(ztf)-T_n(zt\Pi_{L_*}f)$ at $n$ distinct fixed nonzero
+$z\in(0,1]$. The inverse Vandermonde matrix bounds the norm of
+each coefficient by $C_n B_n(t)$. Conversely the sum of their
+norms bounds the polynomial. Using \eqref{eq:tails} at every order,
+\[
+ B_n(t)\asymp
+   \max_{1\le j\le n} t^j\sup_{q>L_*}q^{j-1}K_q
+ \asymp t^n\sup_{q>1/t}H_{n,q}.
+\]
+For the last comparison $tq\ge c_*/2$ when $q>L_*$, so the
+highest power suffices up to constants. Replacing $L_*$ by $1/t$
+then costs a fixed factor by the multiples argument of
+Lemma~\ref{lem:kernel}. The elementary identity
+\begin{equation}\label{eq:key}
+ t^n D_n(t)=\max\left\{t M_n(t),\ t^n\sup_{q>1/t}H_{n,q}\right\}
+\end{equation}
+follows by splitting at $tq=1$. This proves \eqref{eq:radius}.
+Thus the Taylor error is comparable to the larger of the best
+polynomial error and the scaled tail of the highest coefficient.
+This comparison does not estimate the difference of the two errors.
+
+It remains to prove \eqref{eq:rays}. Apply \eqref{eq:wlref} with
+$a=A-n+1$, $b=0$ and $V=\sup H_{n,q}$. For $\nm f_r\le1$ we have
+\[
+ \nm{W_L(\lambda)}_s\le C|\lambda|a_L L^{1-n},
+ \qquad \nm{[\lambda^j]W_L}_s\le C_j a_L L^{j-n}.
+\]
+The second inequality follows by Cauchy. The coefficients through
+order $n$ sum to $P_j(f)$ by \eqref{eq:telescope} and
+Theorem~\ref{thm:coeff}. For $tL\le c_0/2$, the degree-$n$
+remainder of $W_L$ divided by $t^n$ is bounded by $C a_L t L$.
+For $tL>c_0/2$, bounding the increment and its Taylor terms
+separately gives $C a_L$ after division. The sums of the $a_L$
+over the tail of the dyadic scales tend to zero uniformly on compact
+sets of directions, by strong convergence of the input projections
+and their uniform boundedness. The finite head tends to zero by
+the first estimate. Rescaling a compact set into the unit ball
+proves \eqref{eq:rays}. Finally $D_n(t)\to0$ if and only if
+$H_{n,q}\to0$, by a finite-head and tail split in one direction
+and by $t=1/q$ in the other. This completes
+Theorem~\ref{thm:radius}.\hfill$\square$
+
+\begin{corollary}[All fractional rates]\label{cor:rates}
+Under the hypotheses of Theorem~\ref{thm:radius},
+\begin{align*}
+ R_n(t)=O(t^{n+\delta})&\iff \sup_q q^\delta H_{n,q}<\infty
+                                  &&(0\le\delta\le1),\\
+ R_n(t)=o(t^{n+\delta})&\iff q^\delta H_{n,q}\longrightarrow0
+                                  &&(0\le\delta<1).
+\end{align*}
+In particular $R_n(t)=O(t^{n+1})$ is equivalent to boundedness of
+$P_{n+1}$. One never has $R_n(t)=o(t^{n+1})$.
+\end{corollary}
+
+\begin{proof}
+Use $\min(1,x)\le x^\delta$, test at $t=1/q$, and split off any
+finite head in the little-$o$ case. At $\delta=1$ the index $q=1$
+already gives $D_n(t)\ge t H_{n,1}$ for $t\le1$.
+\end{proof}
+
+\begin{proposition}[Necessity for any jet]\label{prop:jet}
+Fix any irrational $\omega$. If a continuous polynomial $P$ of
+degree at most $n$ satisfies
+$u(F)=P(F)+o(\nm F_r^n)$ even just on the small real analytic
+forces admitting normalized analytic increasing solutions, then
+its homogeneous parts are the bounded extensions of $P_j$ for
+$1\le j\le n$, and its constant term vanishes.
+\end{proposition}
+
+\begin{proof}
+Fix a real mean-zero trigonometric polynomial $f$ and put
+$h_\lambda=\id+\sum_{j=1}^n\lambda^j P_j(f)$. For small real
+$\lambda$ it is an increasing lift, with inverse analytic on a
+fixed smaller strip by contraction. Realize it by the exact force
+\[
+ F_\lambda=(\D(h_\lambda-\id))\circ h_\lambda^{-1}.
+\]
+Its mean is zero by change of variables and
+$\av{h_\lambda'\D(h_\lambda-\id)}=0$.
+The finite recurrence gives
+$\D(h_\lambda-\id)-\lambda f(h_\lambda)=O_f(|\lambda|^{n+1})$
+on a fixed strip. Composing with the inverse and decreasing the
+width gives $F_\lambda=\lambda f+O_f(|\lambda|^{n+1})$ in $A^r$.
+Thus comparison through degree $n$ along this curve determines
+all the claimed coefficients of $P$. Density concludes the proof.
+\end{proof}
+
+For $n\ge2$ the proposition and Theorem~\ref{thm:radius} yield
+a criterion with no prior existence assumption. A normalized
+increasing branch on a small ball with a uniform Peano expansion
+of degree $n$ exists if and only if $H_{n,q}\to0$. This is a
+criterion for the expansion together with the branch. The argument
+does not give a necessary smoothness threshold for persistence alone.
+
+
+\section{Arithmetic consequences and examples}\label{sec:examples}
+\subsection{Reading the suprema}
+Let $\mathcal Q$ be the increasing sequence of convergent denominators,
+including $1$. Formula \eqref{eq:cf} shows that the suprema in
+\eqref{eq:H} and \eqref{eq:radius} can be taken over $\mathcal Q$
+under the boundedness hypothesis. Indeed the weights outside the
+divisor are nonincreasing on $[1,\infty)$ since $A-n+1\ge2$.
+For $\sigma=A-n+1$ this gives
+\begin{equation}\label{eq:two-sides}
+ D_n(t)\asymp
+ \max\left\{
+    t \max_{\substack{q\in\mathcal Q\\q\le 1/t}}
+                   \frac{(q^+)^2}{q^{\sigma-1}},
+    \ \sup_{\substack{q\in\mathcal Q\\q>1/t}}
+                   \frac{(q^+)^2}{q^\sigma}
+ \right\}.
+\end{equation}
+The two terms involve different parts of the continued fraction.
+The situation for best approximation is slightly different.
+
+\begin{proposition}\label{prop:saturation}
+Put $W_q=q^{-A}(q^+)^2$ for $q\in\mathcal Q$.
+For $A\ge2$ and every fixed integer $m\ge1$,
+\begin{align}
+ \Phi(x)&\asymp \sup_{q\in\mathcal Q}
+             W_q\min(1,q/x)^{A+2}\qquad (x\ge1),\label{eq:phi-cf}\\
+ M_m(t)&\asymp \sup_{q\in\mathcal Q}
+             W_q\min(1,tq)^{\min(m,A+2)} .\label{eq:m-cf}
+\end{align}
+For $m\le A$ the supremum defining $M_m$ with $d_q$ retained
+is unchanged by restriction to $\mathcal Q$.
+\end{proposition}
+
+\begin{proof}
+For $q\le k<q^+/2$, approximation by the convergent at $q$ gives
+\[
+ d_k^{-1}\le C(q^+q)/k.
+\]
+Indeed for a multiple of $q$ this follows from
+\eqref{eq:cf} without a wrap around the circle. At a nonmultiple,
+$\dist(k\omega,\Z)\ge1/(2q)$ suffices. Thus
+$K_k\le C W_q(q/k)^{A+2}$. On $q^+/2\le k<q^+$, best
+approximation gives $K_k\le 2^A K_{q^+}$.
+These bounds prove the upper estimate of \eqref{eq:phi-cf}.
+For the reverse take $k=q\max(1,\lceil x/q\rceil)$ and use
+$d_k\le(k/q)d_q$. Now
+\[
+ M_m(t)=\sup_{x\ge1}\Phi(x)\min(1,tx)^m
+\]
+by monotonicity of the last factor and by setting $x=k$.
+For a fixed $q$ the product
+$\min(1,q/x)^{A+2}\min(1,tx)^m$ has its maximum at $x=q$
+or, when $q<1/t$, at one of $q,1/t$. This proves \eqref{eq:m-cf}.
+The last assertion follows by monotonicity of
+$k^{-A}\min(1,tk)^m$ when $m\le A$.
+\end{proof}
+
+The cap $A+2$ in \eqref{eq:m-cf} cannot in general be removed.
+For $A>2$, $r>3$ and $m>A+2$, choose
+$1<v<\min(A/2,(r-1)/2)$. Specify the partial quotients after a
+finite prefix as $\lfloor q^{v-1}\rfloor$ at denominator $q$.
+Then $q^+\asymp q^v$, so \eqref{eq:exist} holds with $\tau_0=v$.
+Write $b=A-2v>0$ and take $t=q^{-1-\delta}$ with
+$0<\delta<(v-1)b/(A+2)$. On denominators up to $q$ the uncapped
+expression is $O(q^{-b-m\delta})$ and on those from $q^+$ onward
+it is $O(q^{-vb})$. At $k=q\lceil q^\delta\rceil$ the full supremum
+is at least $c q^{-b-(A+2)\delta}$, larger by a power than both
+bounds. Thus multiples of a preceding denominator can determine
+the error of a higher-degree fit.
+
+\subsection{Bounded type and the first endpoint}
+For bounded type $q^+\asymp q$ on $\mathcal Q$, and every large
+scale has a comparable denominator. From \eqref{eq:radius} and
+\eqref{eq:m-cf} it follows, with $r\ge3$ also required for the
+first-order Taylor estimate, that
+\begin{align*}
+ R_n(t)&\asymp t^{n+\min(\delta,1)}
+    &&\text{if }r=s+n+1+\delta,\quad\delta\ge0,\\
+ E_m(t)&\asymp t^{1+\min(m,A-2)}
+    &&\text{if }r\ge3,\quad A\ge2.
+\end{align*}
+In particular increasing the fixed degree eventually brings no
+further improvement in the exponent. The constants here need not
+be bounded as the degree tends to infinity.
+
+\subsection{Two rotations with the same irrationality exponent}
+Let $n=3$, $s=0$ and $r=6$. Choose the next partial quotient,
+after a fixed prefix, by one of the rules
+\[
+ a_{\rm next}=q,\qquad
+ a_{\rm next}=\max\big(1,\lfloor q/\log(e+q)\rfloor\big).
+\]
+In each case $\log q^+/\log q\to2$, so the irrationality exponent
+is three. Indeed $|\,\omega-p/q\,|\asymp 1/(qq^+)$ on convergents,
+and \eqref{eq:cf} bounds the quality of all intermediate rational
+approximations. In the first case $H_{3,q}\asymp1$ on convergents.
+In the second it is comparable to $(\log q)^{-2}$ there at large $q$.
+Consequently the two Taylor errors are, respectively,
+\[
+ R_3(t)\asymp t^3,\qquad
+ R_3(t)\asymp t^3(\log(1/t))^{-2}.
+\]
+For the second upper bound split the convergent supremum at
+$t^{-1/2}$. The smaller denominators contribute $O(\sqrt t)$
+to $D_3$, and the others have the asserted logarithmic bound.
+The first denominator above $1/t$ has logarithm comparable to
+$\log(1/t)$, giving the reverse inequality.
+
+\subsection{A cubic fit that beats every fixed cubic}
+Continue with the first rotation in the previous example.
+Write $P\le L=1/t\le Q$ for consecutive denominators. Since
+$Q\asymp P^2$ and $K_q\asymp q^{-2}$ on convergents,
+\begin{equation}\label{eq:cubic-example}
+ \frac{E_3(t)}{t^3}\asymp\max\{P/L,(L/Q)^2\},
+ \qquad \frac{R_3(t)}{t^3}\asymp1 .
+\end{equation}
+The first term in the maximum comes from $P$ and the second
+from $Q$. They balance at $L=(PQ^2)^{1/3}\asymp P^{5/3}$,
+where $E_3(t)\asymp t^{17/5}$. At $L=Q$ the two errors have the
+same order. Figure~\ref{fig:gain} shows the gain in the exponent.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{0.86pt}
+\begin{picture}(340,139)
+\put(36,23){\vector(1,0){270}}
+\put(36,23){\vector(0,1){111}}
+\put(36,23){\linethickness{1.1pt}\line(2,1){160}}
+\put(196,103){\linethickness{1.1pt}\line(1,-1){80}}
+\multiput(196,23)(0,5){16}{\line(0,1){2}}
+\multiput(36,103)(5,0){32}{\line(1,0){2}}
+\put(36,23){\circle*{3.5}}
+\put(196,103){\circle*{4.5}}
+\put(276,23){\circle*{3.5}}
+\put(34,7){\makebox(4,6){$1$}}
+\put(194,7){\makebox(4,6){$5/3$}}
+\put(274,7){\makebox(4,6){$2$}}
+\put(17,100){\makebox(10,6){$2/3$}}
+\put(17,20){\makebox(10,6){$0$}}
+\put(26,128){\makebox(0,0){$g$}}
+\put(315,23){\makebox(0,0){$x$}}
+\put(117,78){\makebox(0,0){$x-1$}}
+\put(265,77){\makebox(0,0){$4-2x$}}
+\end{picture}
+\caption{For $x=\log L/\log P$, the gain
+$g=\log(R_3/E_3)/\log P$ tends to
+$\min\{x-1,4-2x\}$ on the limiting interval $[1,2]$.
+The sketch plots the limiting formula, with an error
+$O(1/\log P)$ in the finite-scale comparison.}
+\label{fig:gain}
+\end{figure}
+
+No single continuous polynomial of degree at most three attains
+$o(t^3)$ uniformly even along the balancing sequence. Indeed,
+restriction to each trigonometric-polynomial direction and the
+analytic expansion at zero fix its coefficients through degree
+three. Continuity and density then force that polynomial to be
+$T_3$, contradicting \eqref{eq:cubic-example}.
+
+\subsection{A linear interpretation}
+Under the respective boundedness hypotheses, put
+$B_n^{\rm lin}=(2\pi)^{1-n}\partial_x^{n-1}\D^{-1}$.
+Testing the Fourier multipliers on real cosines gives
+\begin{align*}
+ \sup_{|a|\le t}\nm{(T_a-I)B_n^{\rm lin}}_{X^r\to X^s}
+   &=2\sup_q H_{n,q}\sin\big(\pi\min(tq,1/2)\big)\asymp D_n(t),\\
+ \sup_{|a|\le t}\nm{(T_a-I)^m\D^{-1}}_{X^r\to X^s}
+   &=2^m\sup_q K_q\sin^m\big(\pi\min(tq,1/2)\big)\asymp M_m(t).
+\end{align*}
+Thus the two nonlinear errors are described by two translation
+moduli of linear operators. The lower comparisons required the
+nonlinear interaction in \eqref{eq:star}. For the purely linear
+equation $\D u=F$, both the best approximation error and the Taylor
+error vanish at every degree at least one, although the second
+translation modulus is positive.
+
+
+\begin{thebibliography}{99}
+\bibitem{bg}
+A. Berretti and G. Gentile,
+\href{https://doi.org/10.1088/0951-7715/14/5/307}{\emph{Non-universal
+behaviour of scaling properties for generalized semistandard and standard maps}},
+Nonlinearity \textbf{14} (2001), 1029--1039.
+
+\bibitem{bonetto}
+F. Bonetto, G. Gallavotti, G. Gentile and V. Mastropietro,
+\href{https://www.numdam.org/item/ASNSP_1998_4_26_3_545_0/}{\emph{Lindstedt
+series, ultraviolet divergences and Moser's theorem}},
+Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{26} (1998), 545--593.
+
+\bibitem{bk}
+Y. A. Brudnyi and N. J. Kalton,
+\href{https://doi.org/10.1007/s003659910008}{\emph{Polynomial approximation
+on convex subsets of $\R^n$}},
+Constr. Approx. \textbf{16} (2000), 161--199.
+
+\bibitem{cms}
+C. Carminati, S. Marmi and D. Sauzin,
+\href{https://doi.org/10.1088/0951-7715/27/9/2035}{\emph{There is only
+one KAM curve}}, Nonlinearity \textbf{27} (2014), 2035--2062.
+\href{https://arxiv.org/abs/1104.2979}{arXiv:1104.2979}.
+
+\bibitem{douady}
+R. Douady,
+\href{https://doi.org/10.1017/S0143385700004697}{\emph{Regular dependence
+of invariant curves and Aubry--Mather sets of twist maps of an annulus}},
+Ergodic Theory Dynam. Systems \textbf{8} (1988), 555--584.
+
+\bibitem{fhl}
+J.-Ll. Figueras, \`A. Haro and A. Luque,
+\href{https://doi.org/10.1016/j.cnsns.2017.06.021}{\emph{On the sharpness
+of the R\"ussmann estimates}}, Commun. Nonlinear Sci. Numer. Simul.
+\textbf{55} (2018), 42--55.
+
+\bibitem{gentile}
+G. Gentile,
+\href{https://doi.org/10.1088/0951-7715/28/7/2555}{\emph{Invariant curves
+for exact symplectic twist maps of the cylinder with Bryuno rotation numbers}},
+Nonlinearity \textbf{28} (2015), 2555--2585.
+
+\bibitem{smooth}
+A. Gonz\'alez-Enr\'iquez and R. de la Llave,
+\href{https://doi.org/10.1016/j.jde.2008.05.009}{\emph{Analytic smoothing
+of geometric maps with applications to KAM theory}},
+J. Differential Equations \textbf{245} (2008), 1243--1298.
+
+\bibitem{helfter}
+M. Helfter,
+\emph{Jet rigidity of Mather's $\beta$-function and complexified KAM curves
+holomorphic in potential for analytic standard maps},
+\href{https://arxiv.org/abs/2609.15617v1}{arXiv:2609.15617v1} (2026).
+
+\bibitem{herman}
+M. R. Herman,
+\href{https://numdam.org/item/AST_1986__144__1_0/}{\emph{Sur les courbes
+invariantes par les diff\'eomorphismes de l'anneau}}, vol.~II,
+Ast\'erisque \textbf{144}, Soci\'et\'e Math\'ematique de France, 1986.
+
+\bibitem{khinchin}
+A. Ya. Khinchin, \emph{Continued Fractions}, Dover, Mineola, NY, 1997.
+
+\bibitem{lm}
+M. Levi and J. Moser,
+\href{https://doi.org/10.1090/pspum/069/1858552}{\emph{A Lagrangian proof
+of the invariant curve theorem for twist mappings}},
+in \emph{Smooth Ergodic Theory and Its Applications},
+Proc. Sympos. Pure Math. \textbf{69}, Amer. Math. Soc., Providence, RI,
+2001, 733--746.
+
+\bibitem{liu}
+Y. Liu and L. Wang,
+\href{https://doi.org/10.3934/dcds.2026038}{\emph{Moser's twist theorem
+revisited}}, Discrete Contin. Dyn. Syst. \textbf{51} (2026), 514--541.
+
+\bibitem{su}
+X. Su and R. de la Llave,
+\href{https://doi.org/10.1137/12087160X}{\emph{KAM theory for quasi-periodic
+equilibria in one-dimensional quasi-periodic media}},
+SIAM J. Math. Anal. \textbf{44} (2012), 3901--3927.
+\href{https://arxiv.org/abs/1104.5274}{arXiv:1104.5274}.
+\end{thebibliography}
+
+\end{document}

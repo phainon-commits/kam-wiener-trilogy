@@ -1,0 +1,116 @@
+{
+  "start_utc": "2026-12-25T09:58:36.034205+00:00",
+  "pdf": "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\I\\guide-zh.pdf",
+  "sha256": "6b4f966d03566f6b381db2956644622464f2cd95186f3cf66b93fd1e29680078",
+  "source_sha256": {
+    "I\\guide-zh.tex": "e48109888523388ade2878bb31030cb73999eafc1ba83ec9c19b4647021a5abb",
+    "I\\guide-style.tex": "00eb9e4b79388dfae187569d460b41342900eef11df65a91242c6aa9240c3db0"
+  },
+  "static_controls": [
+    4,
+    1
+  ],
+  "static": {
+    "labels": 0,
+    "refs": 0,
+    "sources": 0,
+    "citations": 0,
+    "uncited": [],
+    "errors": []
+  },
+  "log_flags": [],
+  "pages": 8,
+  "links": {},
+  "destinations": 9,
+  "unresolved": [],
+  "external_urls": [],
+  "fonts": [
+    "/AKHCZK+CMR10",
+    "/BZIVMZ+SimHei",
+    "/CAFSZL+CMMI8",
+    "/DDIEWW+CMEX10",
+    "/FKPJSN+CMR8",
+    "/IHAIZV+MicrosoftYaHei",
+    "/IXFAWU+FangSong",
+    "/JAGKKY+MSAM10",
+    "/NOMARO+CMSY6",
+    "/PVTTLK+CMR6",
+    "/TQTHRL+CMMI10",
+    "/VDVGTR+CMSY10",
+    "/YEUUOC+CMSY8"
+  ],
+  "not_embedded": [],
+  "margins": [
+    [
+      1,
+      674,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      2,
+      676,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      3,
+      625,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      4,
+      650,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      5,
+      641,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      6,
+      637,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      7,
+      643,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      8,
+      656,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ]
+  ],
+  "visual_sheets": [
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\pdfs\\I\\guide-zh\\sheet-1.png"
+  ],
+  "errors": [],
+  "end_utc": "2026-12-25T09:58:38.186899+00:00",
+  "seconds": 2.152694,
+  "passed": true
+}

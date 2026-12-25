@@ -1,0 +1,191 @@
+{
+  "start_utc": "2026-12-25T09:58:52.966864+00:00",
+  "pdf": "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\III\\guide-zh.pdf",
+  "sha256": "e1bb3d0375fe036930d77ba3ff06110329d19d40339e674749f5b41ff2c34c02",
+  "source_sha256": {
+    "III\\guide-zh.tex": "d718e37c3911e3493b44cba4065a97e796a55e4fc0c42a717990df1c1a871c96",
+    "III\\guide-style.tex": "00eb9e4b79388dfae187569d460b41342900eef11df65a91242c6aa9240c3db0"
+  },
+  "static_controls": [
+    4,
+    1
+  ],
+  "static": {
+    "labels": 0,
+    "refs": 0,
+    "sources": 0,
+    "citations": 0,
+    "uncited": [],
+    "errors": []
+  },
+  "log_flags": [],
+  "pages": 17,
+  "links": {},
+  "destinations": 18,
+  "unresolved": [],
+  "external_urls": [],
+  "fonts": [
+    "/AKHCZK+CMR10",
+    "/BZIVMZ+SimHei",
+    "/CAFSZL+CMSY10",
+    "/DDIEWW+CMSY8",
+    "/FKPJSN+CMMI6",
+    "/IHAIZV+MicrosoftYaHei",
+    "/IXFAWU+FangSong",
+    "/JAGKKY+CMR8",
+    "/KPXLOM+CMSY6",
+    "/NOMARO+CMR6",
+    "/PVTTLK+CMEX10",
+    "/TQTHRL+CMMI10",
+    "/UTACNV+MSAM10",
+    "/VDVGTR+CMMI8",
+    "/YEUUOC+MSBM10"
+  ],
+  "not_embedded": [],
+  "margins": [
+    [
+      1,
+      652,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      2,
+      587,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      3,
+      517,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      4,
+      610,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      5,
+      616,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      6,
+      610,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      7,
+      660,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      8,
+      579,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      9,
+      602,
+      80.8,
+      90.8,
+      80.8,
+      84.6
+    ],
+    [
+      10,
+      563,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      11,
+      643,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      12,
+      645,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      13,
+      603,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      14,
+      570,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      15,
+      621,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      16,
+      610,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ],
+    [
+      17,
+      613,
+      80.8,
+      90.8,
+      80.8,
+      85.5
+    ]
+  ],
+  "visual_sheets": [
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\pdfs\\III\\guide-zh\\sheet-1.png",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\pdfs\\III\\guide-zh\\sheet-13.png"
+  ],
+  "errors": [],
+  "end_utc": "2026-12-25T09:58:56.705747+00:00",
+  "seconds": 3.738883,
+  "passed": true
+}

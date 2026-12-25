@@ -1,0 +1,179 @@
+\section{A uniform upper bound for the transition}\label{sec:transition}
+
+For $T>P^{.0001}$ formula \eqref{eq:profile-rate} replaces
+$\mathcal K$ by $C(T)$ in the upper bound of Section~\ref{sec:cluster}
+with relative error $O(P^{-c_0})$. Also, if $k<P^{1.1}$ then
+$G_P(k)\ge\mathcal K Q^{2-r}$ for late pairs, so the replacement
+costs nothing. We can therefore assume
+\begin{equation}\label{eq:transition-range}
+         T\le P^{.0001},\qquad t\lesssim P^{-.1499},\qquad
+                                   P^{1.1}\le k\le Q .
+\end{equation}
+We consider only the columns where an $a=1$ label occurs in the
+retained band of Section~\ref{sec:cluster}. For these columns
+$L/Q=1+O(P^{-.0005})$ by \eqref{eq:cluster-div} and $m\le t$.
+Put
+\[
+   M_0=\lfloor P^{.8}\rfloor,\qquad H=\lfloor P^{.001}\rfloor,
+                  \qquad J=HP .
+\]
+In particular $M_0<J<k$ for late pairs. Write $h_0$ for the lift
+of the observed force up to $M_0$. We first show that on a short
+set of output rows this lift supplies total Fourier mass at most
+one up to a decaying error. The remaining observed frequencies
+can spread this mass. We will keep the exact cost of that spread.
+
+\subsection{A short interval in the output progression}
+We have
+\begin{equation}\label{eq:transition-cubic}
+   \|h_0'''\|_\infty\lesssim t P^{.995}\lesssim P^{.8451}.
+\end{equation}
+Indeed for each shell of scale $S\le M_0$ use
+$M_S^2=\min(S^4,P^2)$ in \eqref{eq:prefix} with exponent ten.
+This follows below $P$ by spacing. For $B\ge P$ use
+$B^4\le P^2(B/S)^{10}$. A partial shell can be taken at
+its actual upper endpoint. The third derivative in
+\eqref{eq:shell} costs
+$C S^{3-r}\min(S^4,P^2)\lesssim P^{.995}$ per unit mass.
+
+We claim
+\begin{equation}\label{eq:transition-finite}
+  \sum_{|j|\le 2H}|\widehat{e(L h_0)}(Q+jP)|
+                                          \le1+O(P^{-.009}).
+\end{equation}
+Average normalized smooth nonnegative windows of width $R_0/P$
+with $R_0=P^{.04}$ as in Lemma~\ref{lem:positive-low-window}.
+On a window centered at $x_0$, in the variable
+$y=P(x-x_0)/R_0\in[-1,1]$, the phase in cycles up to a constant is
+\[
+  R_0(\beta-j)y+\gamma y^2+O(R_0^3 P^{-.4349}),\qquad
+ \beta=(Lh_0'(x_0)-Q)/P,\quad
+ \gamma=Lh_0''(x_0)R_0^2/(2P^2).
+\]
+For $|\gamma|\ge\sqrt{R_0}$ the integral for the quadratic part
+is $O(R_0^{-1/4})$. Remove the interval where the derivative has
+modulus below $\sqrt{|\gamma|}$, and integrate by parts on the
+remaining pieces. Otherwise the linear coefficient has modulus
+at least $R_0/2$ except for a single nearest integer to $\beta$.
+Integration by parts costs $O(R_0^{-1})$ for the other rows.
+The exceptional row costs at most one. Sum over $4H+1$ rows
+and average over the centers to obtain \eqref{eq:transition-finite}.
+This argument uses the short length of the sum. The longer
+projection in Lemma~\ref{lem:paper-central} needed the estimates
+on signed correlations.
+
+\subsection{The cost of the resonant part of the phase}
+At any intermediate lift $h$ in the column argument with observed
+mass $m$, we will construct a real mean-zero polynomial $\psi$
+of degree at most $H$ such that
+\begin{equation}\label{eq:transition-split}
+ \begin{split}
+   2\pi L(h-h_0)&=\psi(Px)+E(x),\qquad
+             \nm E_{\calA}\lesssim P^{-.0048},\\
+   2\pi\nm\psi_{A^s}&\le (1+O(P^{-.0005}))(m/t)\,T .
+ \end{split}
+\end{equation}
+Here the second estimate must be relative even when $T$ is
+arbitrarily small. All frequencies through $J$ have been observed.
+By \eqref{eq:truncate} and
+$\chi_J\lesssim Q^2J^{-r}+Q^{2-r}$, the part above $J$ costs
+at most
+\[
+           C Q t\chi_J\lesssim T H^{-r}+tQ^{3-r}
+                                         \lesssim P^{-.0049}
+\]
+in phase, including any part already added of the hidden force.
+
+From $M_0$ through $J$ integrate along successive real pairs.
+Each path is real. Only after fixing the intermediate lift do we
+split the derivative into the two signed complex columns.
+For an individual signed input $e_j$, $M_0<|j|\le J$, at the
+corresponding intermediate lift $h_j$, put
+$V_j^*=P^2+Q^2(|j|/P)^r$.
+The prefix through $B$ is bounded by $C V_j^*(1+B/|j|)^r$.
+Separate $B<P$, $P\le B<Q$ and $B\ge Q$, using
+\eqref{eq:future} on the last range. As in \eqref{eq:cluster-approx}
+the Jacobi formula gives
+\[
+       \col_{h_j}e_j=\D^{-1}e(j h_j)+O_{\calA}(t V_j^*).
+\]
+After integration and multiplication by $2\pi L$, the total error
+is $O(t[Q t P^2 M_0^{-r}+T])=O(P^{-.1498})$.
+
+Reality and the spare strip give
+$|\widehat{e(j h_j)}(i)|\lesssim\exp(-c|i|/|j|)$.
+Thus $|i|\ge Q/2$ is negligible to every power by the type bound.
+Below $Q/2$ in modulus and off $P\Z$, the inverse squares sum to
+$O(P^2)$ in each block of $P$ consecutive indices, by comparison
+with $p_P/P$. After exponential damping the total off-lattice
+phase cost is at most $C H Q t P^2 M_0^{-r}\lesssim P^{-.436}$.
+At $i=nP$ with $0<|i|<Q/2$ the inverse square is $O(Q^2/n^2)$.
+The portion with $|n|>H$ costs $O(T H^{-r-1})$, since
+$(P/|j|)^r\exp(-c|n|P/|j|)\lesssim |n|^{-r}$.
+
+Define $\psi$ by the remaining integrated main inverses at $nP$,
+$0<|n|\le H$, multiplied by $2\pi L$ and expressed in the scaled
+variable. The two signs give a real profile.
+To compute its cost per input coefficient we use
+\begin{equation}\label{eq:transition-one}
+ \sum_{0<|n|\le H}
+    (|n|P/|j|)^r|\widehat{e(j h_j)}(nP)|
+                                       \le1+O(P^{-.005}).
+\end{equation}
+For $|j|<P^{.995}$ this follows from the exponential bound.
+Otherwise there is at most one $n$ with
+$|nP-j|\le P^{-.005}|j|$ since $|j|\le HP$. Its Fourier
+coefficient costs at most one before weighting. Outside this set
+the identity obtained by differentiating the phase gives
+\[
+   |nP-j|\,|\widehat{e(j h_j)}(nP)|
+                        \le |j|\nm{h_j'-1}_\infty\lesssim |j|t .
+\]
+These other rows together cost $O(H P^{.006r+.005}t)=O(P^{-.11})$.
+This proves \eqref{eq:transition-one}.
+Now $d_{nP}^{-2}=(1+O(P^{-.72}))Q^2/(4\pi^2 n^2)$ throughout.
+Since $s=r+2$, the cost in $2\pi\nm\psi_{A^s}$ per unit input
+mass is at most
+$(1+O(P^{-.005}))L Q^2/P^r$. The signed masses sum to at most
+$m$, and $L/Q=1+O(P^{-.0005})$. This proves
+\eqref{eq:transition-split}.
+
+\subsection{Convolution with the observed budget}
+Write $g=\exp(\ii\psi)$ and
+$c_j^0=\widehat{e(Lh_0)}(Q+jP)$. For $|\ell|\le H$ the
+coefficient at $Q+\ell P$ of $e(Lh)$ differs from
+$\sum_n\widehat g(n)c^0_{\ell-n}$ by at most $\nm E_\infty$.
+The part $|n|>H$ costs $O((1+T)^2/H)=O(P^{-.0008})$ per row
+since the real $C^2$ norm of $g$ is $O((1+T)^2)$.
+The weighted sum of these errors obeys the same bound since
+$\sum w_\ell<12$. The remaining sum satisfies
+\[
+ \sum_{|\ell|\le H} w_\ell
+    \left|\sum_{|n|\le H}\widehat g(n)c^0_{\ell-n}\right|
+ \le\sum_{|j|\le2H}|c_j^0| B_j(\psi)
+ \le(1+O(P^{-.009}))\sup_b B_b(\psi)
+\]
+by \eqref{eq:transition-finite}. Put $x=m/t$, $u=2\pi z/T$.
+By \eqref{eq:transition-split}, $u\le(1+CP^{-.0005})x$ and
+$0\le x\le1$. Thus $1-x\le(1-u)_++CP^{-.0005}$, including
+when $u>1$. Since $B_b(\psi)\le M_1$, this gives
+\[
+         (1-m/t)\sup_b B_b(\psi)\le C(T)+O(P^{-.0005}).
+\]
+In the $a=1$ band of Section~\ref{sec:cluster}, the labels with
+$|\ell|>H$ cost $O(Q^2/H)$ before scaling, by
+\eqref{eq:cluster-div} and summability with a quadratic tail.
+The rows outside the label set and the Jacobi errors were already
+bounded there, and $m\le t\lesssim P^{-.1499}$. Thus on these
+columns we have
+\[
+ (1-m/t)L^{-r}\nm{\col_h e_L}_{\calA}
+    \le\big(C(T)+O(P^{-.0005})\big)Q^{2-r}/(4\pi^2).
+\]
+For all other columns use the estimate with $\Lambda(W)$ and
+\eqref{eq:mass-pay}. If $m=t$ the path is empty. Otherwise every unit real column
+along it is bounded by
+$t\Lambda(C(T))(1+O(P^{-c_0}))/(4\pi^2(t-m))$.
+The total hidden mass on this one path is at most $t-m$.
+Integration gives the claimed upper estimate in
+\eqref{eq:cluster-main} for every $T$.\par

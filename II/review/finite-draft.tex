@@ -1,0 +1,379 @@
+% Proposed replacement for the effective section, Paper II.
+% Requires lem:newton, prop:prefix, eq:cmp, th:uniform and the
+% introductory notation. The last subsection is independent of the
+% arithmetic algorithm and may be placed separately.
+\section{Finite evaluation of the leading term}\label{sec:effective}
+
+We count exact real arithmetic operations, comparisons, square
+roots of nonnegative numbers and powers of positive integers by
+fixed real exponents. The inputs include $\omega,e(\omega),\pi$
+and the constants of \eqref{eq:ass}. Integer parts may be used.
+Alternatively, normalize $\omega$ to $(0,1)$ and implement the
+integer searches below by comparisons. The bounds concern the
+numerical size of the cutoff and the inverse radius. They give
+no bound for bit complexity.
+
+\begin{theorem}\label{th:effective}
+Set $W=\lceil Q/t\rceil+2$. If $A>2\tau$, a finite maximum
+$\Lambda_{\rm f}$ can be computed in at most $W^{C(N+1)}$
+operations such that
+\[
+ |\Lambda_{\rm f}-\Lambda_N(t)|\lesssim t\rho,\qquad
+ |J_N(t)-t\Lambda_{\rm f}|+|B_N(t)-t\Lambda_{\rm f}|
+       \lesssim t^2\rho .
+\]
+For observations with at most $m$ nonzero positive indices,
+the same conclusions for the restricted problems hold with
+$W^{C(m+1)}$ operations. When $A=2\tau$ both statements hold
+if the scalar $\rho$ in \eqref{eq:rho} is supplied.
+\end{theorem}
+
+\subsection{The grid and the tail}
+
+For $A>2\tau$, compute $\rho$ by scanning from $k$ through
+the first integer $d\ge k$ with
+$d^{A-2\tau}\ge8\gamma^{-2}k^A$.
+Every omitted term is at most $k^{-A}/8$, whereas the term
+at $k$ is at least $k^{-A}/4$. This scan costs a polynomial
+in $W$ and may extend beyond the carrier range below.
+The convergents through $Q$ can also be computed in polynomial
+time in $W$ by the continued fraction algorithm. Indeed, after
+normalization all partial quotients used are at most $Q$.
+Since $\rho\gtrsim Q^{2-A}$ by \eqref{eq:bud}, the quantity
+$X$ in Theorem~\ref{th:uniform} is $O(Q)$. Upon reducing $t_0$
+we may therefore keep just the carriers $k\le L\le W$, provided
+we include $\rho$ itself as a candidate. Indeed, applying the
+lower bound with the unrestricted carriers and the upper bound
+with this cutoff shows that the discarded gain is $O(t\rho)$.
+
+Fix an integer $B>A+2\tau+5$ and put $D_*=W^B$. Take
+\[
+ \zz=\left\{\pm\frac{1-x^2+2\ii x}{1+x^2}:
+                   x=j/D_*,\ -D_*\le j\le D_*,\ j\in\Z\right\}.
+\]
+Use the observed forces
+\[
+ G=t\sum_{n=1}^N \frac{a_n}{D_*} n^{-r}\Re(z_ne_n),
+ \qquad z_n\in\zz,\quad a_n\in\Z_{\ge0},\qquad
+                     \sum_{n=1}^N a_n\le D_* .
+\]
+For the hidden phase choose $\exp(\ii\theta)\in\zz$.
+For each choice evaluate the finite approximation to
+$\col_{h_G}H_{L,\theta}$ specified below and multiply its
+$A^s$ norm by $1-\sum_n a_n/D_*$. The largest of all these
+numbers and $\rho$ defines $\Lambda_{\rm f}$.
+In the restricted problem enumerate only the allowed supports,
+assigning phases only on those supports. For $N=0$ one may
+return $\rho$ directly.
+
+The rational parameterization has bounded speed and the two
+signs cover the circle. Rounding each mass down and each phase
+to a nearest grid point changes the observed input by
+$O(tW/D_*)$ in $A^r$ and the available fraction by $O(W/D_*)$.
+No new support is needed. Along the segment to the rounded
+input the real lifts have small slope on a common strip of
+width $c/L$ by Proposition~\ref{prop:prefix}.
+The source of the variation has supremum $O(tW/D_*)$ there,
+since the observed frequencies are below $L$.
+Two inversions on smaller strips give a displacement difference
+$O(L^{2\tau}tW/D_*)$ in the strip Wiener norm. By \eqref{eq:cmp}
+and $L^{-A} I_L^2\le1$ the hidden column changes by at most
+$Ct W^{2\tau+2}/D_*$. Its phase and the remaining fraction cost
+at most a further $CW/D_*$, using the bounded column norm.
+Both errors are $O(t\rho)$ because
+$t\rho\ge t k^{-A}/4\gtrsim W^{-A-1}$.
+The grid size is at most $W^{C(N+1)}$, or $W^{C(m+1)}$
+in the restricted problem.
+
+\subsection{A finite correction}
+
+We explain the arithmetic at one grid point. Write
+$K=W^6$ and take the least integer $J$ with $2^J\ge W$.
+Start with $h=\id$. Use the dyadic shells
+$S/2<|n|\le S$, $S=1,2,4,\ldots$, up to the first endpoint
+covering $N$, skipping empty shells. At each nonempty shell
+use the entire force $F=\Pi_S G$ accumulated so far and perform
+$J$ corrections. Every correction starts with a real lift
+$h=\id+u$ with $\av u=0$ and $\deg u\le K$.
+
+To implement \eqref{eq:jac}, we write its middle multiplier
+as $C_h$. For a source $g$ the exact expressions are
+\[
+ \begin{split}
+ C_h&=(h'h'_+)^{-1},\qquad h'_+=T_\omega h',\qquad
+ z=\invm(h'g),\\
+ c_1&=-\av{C_hz}/\av{C_h},\qquad
+ w_0=\invp\big(C_h(z+c_1)\big),\qquad
+ w=w_0-\av{h'w_0}.
+ \end{split}
+\]
+Both inverses delete the constant mode. For a correction use
+$g=F(h)-\D u$. Compute these expressions by replacing each
+$\exp(2\pi\ii n u)$ in the composition by its Taylor sum
+through degree $K$, retaining the factor $e_n$. Replace each
+reciprocal $1/a$, including the scalar one, by
+$\sum_{j=0}^K(1-a)^j$ at the computed argument.
+Project the resulting $w_0$ onto $|i|\le K$ \emph{before}
+subtracting its weighted mean. Call the resulting normalized
+polynomial $\widetilde w$. Replace $u$ by
+\begin{equation}\label{eq:finite-update}
+ \Pi_K\left(u+\sum_{j=1}^W
+       \frac{\partial_x^{j-1}(h'\widetilde w^{\,j})}{j!}\right).
+\end{equation}
+The term $j=1$ has zero mean by construction and the others are
+derivatives. Thus the output is exactly normalized.
+
+After the last shell, use the same finite inverse formulas with
+$g=H_{L,\theta}(h)$ and return $\Pi_K(h'\widetilde w)$ as the
+finite column. All products use ordinary convolution, keeping
+all intermediate frequencies until the stated projections.
+In particular no frequencies are folded back into the retained
+band. The shifts and inverse differences use integer powers of
+$e(\omega)$. Each application involves only a fixed number of
+nested polynomial expansions with degrees bounded by powers
+of $W$. The derivative sum in \eqref{eq:finite-update} uses
+frequencies at most $(W+1)K$ before projection. Consequently
+the operation count per grid point is polynomial in $W$.
+
+\subsection{Control of the true defect}
+
+Let $p=2\tau+1$. For a small fixed $c>0$ start shell $S$ on
+width $2c/S$ and assign the successive losses
+$\sigma_j=c\,2^{-j-1}/S$, $0\le j<J$.
+Their sum is less than $c/S$ and each is $\gtrsim W^{-2}$.
+Thus the final strip contains the starting strip of the next
+nonempty shell. The proof keeps track of the \emph{true} defect
+of the current polynomial lift. No strip norms have to be
+computed by the algorithm.
+
+Suppose one step starts on width $a$ with small Wiener slope
+deviation and $\delta_*=|\D u-F(h)|_a$ satisfying $\delta_*\sigma^{-p}$
+sufficiently small, where $\sigma=\sigma_j$.
+We claim that the new slope changes by at most
+$C\delta_*\sigma^{-p}+\exp(-c_2W)$ in $\nm{\cdot}_{a-\sigma,0}$
+and that the new true defect has supremum at most
+\begin{equation}\label{eq:finite-defect}
+              C \delta_*^2\sigma^{-p}+\exp(-c_2W)
+\end{equation}
+on that strip. Here and below positive constants in exponential
+bounds can be decreased by fixed factors.
+
+First, on width $a-\sigma/3$,
+\[
+        \nm{\widetilde w-w}_{a-\sigma/3,0}
+                          \le \exp(-c_3W^4).
+\]
+Indeed $\nm{2\pi n u}_{a,0}\le CW$ for $|n|\le W$ by the
+slope bound and normalization. The exponential series tail
+is at most $\sum_{l>K}(CW)^l/l!$. The two geometric series
+have arguments $1-a'$ of norm at most $1/2$, with $a'$ denoting
+the corresponding function or scalar to be inverted. This
+holds also for the mean of the computed reciprocal by taking
+the slope bound small with a fixed margin. All intermediate
+exact expressions have at most polynomial cost on successively
+narrower strips. In particular the exact compositions are
+bounded in strip supremum by reality and the slope bound,
+since $|n|\le S$ and $a\le2c/S$. Passing to the Wiener norm,
+differentiating and taking inverse differences on fixed fractions
+of $\sigma$ cost at most powers of $W$. Reserving one such
+fraction for the projection gives a tail at most
+$W^C\exp(-c_4 K\sigma)$. The weighted mean is bounded by
+the same algebra estimates. This proves the claim about $w$.
+
+By the contraction in Lemma~\ref{lem:newton}, with a smaller
+initial threshold, both changes of parameter
+$(\id-\zeta w)^{-1}$ and $(\id-\zeta\widetilde w)^{-1}$ exist
+for $|\zeta|\le2$ on width $a-2\sigma/3$. Their displacement
+difference in the Wiener norm is at most
+$C\exp(-c_3W^4)$ by subtraction of the contraction equations.
+Composition with $h$ keeps this bound up to a fixed factor.
+Formula \eqref{eq:lagrange} identifies the sum in
+\eqref{eq:finite-update} before projection with the first $W$
+terms of the change using $\widetilde w$ at $\zeta=1$.
+Cauchy's estimate on $|\zeta|=2$ gives an error $O(2^{-W})$.
+The remaining strip loss pays for the last projection and
+one derivative. Thus the finite update differs from the exact
+one by at most $\exp(-c_2W)$ in displacement and derivative.
+Along the real segment joining the two new lifts the image
+of the strip has imaginary part $O(1/S)$, and $|F'|$ there is
+$O(t)$ by $\deg F\le S$ and $r\ge1$. This gives
+\eqref{eq:finite-defect} and the claimed slope estimate from
+Lemma~\ref{lem:newton}.
+
+Let $e_j$ be the successive true defects on their respective
+strips and set $Y_j=C_5\,2^{p(j+1)}S^p e_j$.
+By \eqref{eq:finite-defect}, for $C_5$ sufficiently large,
+\[
+       Y_{j+1}\le Y_j^2+\delta,\qquad \delta=\exp(-c_6W),
+\]
+since $2^J<2W$ and $S\le W$. For $Y_0\le1/4$ this gives
+$Y_j\le Y_0^{2^j}+2\delta$. Indeed the first step is immediate
+and $Y_0^{2^j}\le1/16$ for $j\ge1$. It follows that
+$Y_J\lesssim\exp(-c_7W)$, with a constant $c_7$ independent of
+the shell. The total slope increase within a shell is at most
+$C Y_0+C J(\delta+\exp(-c_2W))$.
+
+At the start of the next nonempty shell the new defect differs
+from the incoming one by the added force composed with the
+current lift, up to sign. The added force of mass $m_S$ in
+$A^r$ contributes at most $C m_S S^{-r}$ by reality and the
+slope bound. Hence
+\[
+       Y_0\le C m_S S^{p-r}+C W^p\exp(-c_7W)
+\]
+at each shell, with zero incoming defect at the first one.
+Since $r\ge p$, $\sum m_S\le t$ and there are $O(\log W)$
+shells, these estimates close the induction for small $t_0$.
+In detail, the total slope increase is $O(t)$ as $t\ge1/W$,
+and the upper bound on each $Y_0$ can be made small enough
+for every scaled step. The estimates for partial sums justify
+these bounds before completion of each shell.
+
+At the last nonempty shell, the full convergent iteration of
+\eqref{eq:total} on half the remaining strip gives an
+exact normalized real lift within $\exp(-c_8W)$ of the computed
+one in the strip Wiener norm, by summing its corrections.
+This last iteration serves only to identify the error.
+Uniqueness identifies the exact lift with $h_G$. If there is
+no such shell both lifts are the identity. Otherwise $S<2L$,
+so a strip of width $c/(4L)$ is still available.
+The estimates leading to \eqref{eq:cmp} apply to the inverse
+expressions at these two lifts, since they only require reality
+and the small slope bound. They give a loss at most
+$W^C\exp(-c_8W)$ in the final column. The same exponential,
+geometric and spatial truncation estimates as above apply with
+scale $L$ to the finite column itself. Passing to the weight
+$s$ on a smaller strip costs $C L^s$. All these errors are
+$O(t\rho)$. Combining them with the grid errors and
+Theorem~\ref{th:uniform} proves Theorem~\ref{th:effective}.
+
+\subsection{Why the endpoint can require another input}
+
+For $A=2\tau$ one cannot in general compute even a factor-two
+approximation of $\rho$ from a finite continued fraction prefix,
+even if the stopping place is adaptive. This holds already at
+$N=0$ for a suitable common constant $\gamma$ in \eqref{eq:ass}.
+It also holds for a terminating program in the real arithmetic
+model above with $\omega$ and $e(\omega)$ supplied.
+
+Indeed take all irrational numbers in $(0,1)$ with continued
+fraction digits in $\{1,2\}$. They have $d_i^{-1}\le C i$
+with an absolute $C$, so $\rho\le C^2$.
+At any sufficiently late denominator $q$, keep the expansion
+through $q$, insert the digit $\lfloor D_0 q^{\tau-1}\rfloor$
+and continue with ones. Here $D_0$ is a large fixed integer.
+All original and modified rotations satisfy \eqref{eq:ass}
+with the same $\gamma=c_9/D_0$ by best approximation.
+At the inserted jump the new $\rho$ is at least $c_{10}D_0^2$,
+since the successor of $q$ is at least $D_0q^\tau/2$.
+Choose $D_0$ so that the factor-two output intervals are
+separated by a positive gap. This proves the prefix assertion.
+
+For a finite terminating computation, outside a countable
+exceptional set each executed path is locally constant in
+its decisions and its output is continuous in $\omega$.
+To see this, start with the analytic inputs
+$\omega,\cos(2\pi\omega),\sin(2\pi\omega)$ and fixed constants.
+On intervals with analytic registers each test of equality
+with a threshold either holds identically or has isolated zeros.
+The same argument applies to divisors, square-root arguments
+and the countably many integer thresholds in a floor operation.
+Identically zero square roots are constant. Restricting to
+valid open subintervals after each operation and taking the
+union over finite paths removes at most countably many exceptional
+boundary points. An original rotation outside this set exists
+by uncountability. The modified rotations converge to it and
+belong to the same input class, contradicting continuity of
+the output.
+
+At $N=0$ we have $\Lambda_0(t)=\rho$ exactly. By
+\eqref{eq:main}, a uniform relative approximation of the risks
+with error tending to zero as $t\to0$ would give a factor-two
+approximation of $\rho$ on this class at one sufficiently small
+fixed $t$. The obstruction concerns a general rotation as input.
+For a specified rotation further information about its tail
+may be available.
+
+% Optional subsection. The constants in the negative argument
+% below can depend on the fixed rotation through limsup K_q.
+\subsection{Continuity on a closed input ball}\label{sec:effective-cont}
+
+For a fixed rotation put $K_i=i^{-A}d_i^{-2}$ for $i>0$.
+On each fixed ball $\scrB(t)$ the map $F\mapsto u(F)$ is
+continuous in the strong norms. Indeed the shell estimates
+in Proposition~\ref{prop:prefix} bound the omitted terms by a
+constant times the omitted $A^r$ mass. These tails are uniformly
+small on any convergent sequence and each finite prefix is
+continuous.
+
+The following properties are equivalent for a fixed rotation
+under \eqref{eq:ass}.
+\begin{enumerate}
+\item $K_i\to0$.
+\item $B_N(t)/t\to0$ as $N\to\infty$, uniformly for $0<t\le t_0$.
+\item The response on every sufficiently small closed ball
+is uniformly continuous in the strong norms.
+\end{enumerate}
+One may replace $B_N$ in the second assertion by $J_N$,
+or uniform continuity in the third by relative compactness
+of the image.
+
+Indeed, if $K_i\to0$, then
+$\max_{1\le i\le L}d_i^{-2}=o(L^A)$ by splitting off a finite
+prefix. Ordering the points on each half-circle by their
+distance to zero gives $\sum_{0<|i|\le L}d_i^{-2}=o(L^A)$.
+With exponential damping on scale $L$ this remains true by
+dyadic summation and the global bound $C L^{2\tau}$ on
+the prefix. Thus each inverse on a loss of width $c/L$
+costs $o(L^{A/2})$ from strip supremum to Wiener norm and
+between Wiener norms. Applying both inverses to a physical
+column of frequency $L$ on a real prefix through $L$ gives
+$o(L^{s-r+A})=o(1)$ uniformly. Integrate along the hidden
+pairs in increasing order, using their total mass at most
+$t$. This proves the second assertion. Approximation by the
+continuous finite-prefix maps on compact sets of observations
+then gives uniform continuity and relative compactness.
+
+Conversely suppose $K_q\ge c_*>0$ on a sequence $q\to\infty$.
+In particular $A=2\tau$. Constants in the rest of this proof
+may depend on $c_*$. With $H_q=H_{q,0}$, integrating
+\eqref{eq:single} along the addition of a single real pair gives
+\begin{equation}\label{eq:effective-pair}
+ \nm{u(G+bH_q)-u(G)-b\col_{h_G}H_q}_s\le C b^2
+\end{equation}
+for $\deg G<q$ and $\nm G_r+|b|\le t_0$.
+Here $\rho\le\gamma^{-2}$ by \eqref{eq:ass}.
+Taking $G=0$ and both signs of $b=t/2$ rules out convergence
+of $J_N(t)/t$ to zero at small fixed $t$ since $q$ may exceed
+any $N$. Moreover the weighted coefficient at $q$ of
+$u(bH_q)$ has modulus at least $|b|c_*/2-Cb^2$. This excludes
+relative compactness by uniform decay of Fourier tails on
+compact subsets of $A^s$.
+
+To test uniform continuity we must compare nearby inputs.
+Set $\ell(x)=\cos(2\pi x)$, $a=d_1^2/4$, $G_q=a\ell/q$
+and $b=t/2$. The two forces $G_q+bH_q$ and $bH_q$ lie
+in the ball for all large $q$ and are at distance $a/q$.
+The analytic germ on the first shell gives
+$u(G_q)=-\ell/(4q)+O(q^{-2})$ on a fixed strip, by
+\eqref{eq:lin} at zero. In the column at this lift, replacing
+all slopes and reciprocal multipliers by one costs $O(q^{-1})$
+in $A^s$, by the two inverse bounds and the slope deviation
+$O(q^{-1})$. The positive exponential at output $q$ has
+coefficient tending to
+\[
+             \mu=\int_{\T}e(-\ell(x)/4)\,\dd x,\qquad |\mu|<1.
+\]
+The negative exponential contributes $o(1)$ there since its
+modulating factor is bounded on a fixed strip and the index
+after demodulation is $2q$. The purely low solution itself
+has exponentially small coefficient at $q$.
+Using \eqref{eq:effective-pair} twice, the distance between
+the outputs is at least
+\[
+               (b/2)K_q|1-\mu|-C b^2-o_{q\to\infty}(1).
+\]
+For each sufficiently small fixed $t$ this stays bounded
+away from zero. Every larger ball in the existence range
+contains such a smaller ball. This completes the proof.
+

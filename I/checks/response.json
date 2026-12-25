@@ -1,0 +1,220 @@
+{
+  "start_utc": "2026-12-25T10:12:15.329238+00:00",
+  "pdf": "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\I\\response.pdf",
+  "sha256": "b307cd24033de91b6e8f884c512df8b2238e5fff39fb2a17b29d5da13ce2be37",
+  "source_sha256": {
+    "I\\response.tex": "4b80b619dd8d481830ccfdc3ec72c1d270d847f816c61929f178ad95485186b8",
+    "I\\introduction.tex": "0a8fa3c6f89ff60f2542eb595b6423612f46f73139511588e5cdb73d2a256ffc",
+    "I\\context.tex": "2e7a6ea0f9b89147c54e83578c40b6e4737122ad1dd30a1f06cf3afbb9706e28",
+    "I\\coefficients.tex": "989a8fd303f00da23a6da3064ed995231bdad30fa686a373fbd567f8b7f73b07",
+    "I\\iteration.tex": "cce035df8a13cbbc36567e3a1341205cc15bd16a9166cf08843e77bede840c1a",
+    "I\\localization.tex": "201719efb25ed0b48813232895dff8af2159a31fc500ace57c29be68346aa273",
+    "I\\radius.tex": "1464c3678c975dd56e0ee58b364cdd401e7bd54d08bf5004e1f5873141130629",
+    "I\\examples.tex": "67e295d5483b1e1f88f102537129a8d70ec2b503b0fda145647b9451cf1e28fa",
+    "I\\references.tex": "47a100bdd716098892ef568cd8c0966beab0b33eab446c232e4aa4f7203ca2db"
+  },
+  "static_controls": [
+    4,
+    1
+  ],
+  "static": {
+    "labels": 65,
+    "refs": 111,
+    "sources": 14,
+    "citations": 14,
+    "uncited": [],
+    "errors": []
+  },
+  "log_flags": [],
+  "pages": 16,
+  "links": {
+    "internal": 125,
+    "external": 19
+  },
+  "destinations": 118,
+  "unresolved": [],
+  "external_urls": [
+    "https://arxiv.org/abs/1104.2979",
+    "https://arxiv.org/abs/1104.5274",
+    "https://arxiv.org/abs/2609.15617v1",
+    "https://doi.org/10.1007/s003659910008",
+    "https://doi.org/10.1016/j.cnsns.2017.06.021",
+    "https://doi.org/10.1016/j.jde.2008.05.009",
+    "https://doi.org/10.1017/S0143385700004697",
+    "https://doi.org/10.1088/0951-7715/14/5/307",
+    "https://doi.org/10.1088/0951-7715/27/9/2035",
+    "https://doi.org/10.1088/0951-7715/28/7/2555",
+    "https://doi.org/10.1090/pspum/069/1858552",
+    "https://doi.org/10.1137/12087160X",
+    "https://doi.org/10.3934/dcds.2026038",
+    "https://numdam.org/item/AST_1986__144__1_0/",
+    "https://www.numdam.org/item/ASNSP_1998_4_26_3_545_0/"
+  ],
+  "fonts": [
+    "/AIBCOH+LINE10",
+    "/AKHCZK+LMRoman8-Regular",
+    "/ALHFJP+LCIRCLE10",
+    "/BZIVMZ+LMRomanCaps10-Regular",
+    "/CAFSZL+LMRoman9-Bold",
+    "/DDIEWW+CMMI9",
+    "/DZGKAF+CMMI10",
+    "/FKPJSN+CMSY9",
+    "/FZDNHS+CMR10",
+    "/GJMHKB+CMSY8",
+    "/GQYLQL+CMR8",
+    "/IHAIZV+LMRoman10-Bold",
+    "/IXFAWU+LMRoman9-Regular",
+    "/JAGKKY+CMMI6",
+    "/KPXLOM+CMR6",
+    "/LPOGEQ+CMEX10",
+    "/NITCSQ+CMSY10",
+    "/NOMARO+CMSY6",
+    "/PVTTLK+CMR9",
+    "/TQTHRL+LMRoman10-Regular",
+    "/UBBQTN+CMMI8",
+    "/UTACNV+MSBM10",
+    "/VDVGTR+LMRoman10-Italic",
+    "/WXMALW+EUFM10",
+    "/XKCNTN+MSAM10",
+    "/YEUUOC+LMRoman9-Italic"
+  ],
+  "not_embedded": [],
+  "margins": [
+    [
+      1,
+      2428,
+      80.8,
+      125.9,
+      80.8,
+      79.3
+    ],
+    [
+      2,
+      1945,
+      80.8,
+      72.5,
+      80.8,
+      144.5
+    ],
+    [
+      3,
+      3208,
+      80.8,
+      72.5,
+      80.8,
+      90.8
+    ],
+    [
+      4,
+      2309,
+      80.8,
+      72.5,
+      80.8,
+      140.6
+    ],
+    [
+      5,
+      2637,
+      80.8,
+      72.5,
+      80.8,
+      91.5
+    ],
+    [
+      6,
+      2469,
+      80.8,
+      72.5,
+      80.8,
+      137.6
+    ],
+    [
+      7,
+      2073,
+      80.8,
+      72.5,
+      80.8,
+      96.1
+    ],
+    [
+      8,
+      2469,
+      80.8,
+      72.5,
+      80.8,
+      98.2
+    ],
+    [
+      9,
+      2910,
+      80.8,
+      72.5,
+      80.8,
+      90.7
+    ],
+    [
+      10,
+      2089,
+      80.8,
+      72.5,
+      80.8,
+      119.9
+    ],
+    [
+      11,
+      2331,
+      80.8,
+      72.5,
+      80.8,
+      119.3
+    ],
+    [
+      12,
+      2656,
+      80.8,
+      72.5,
+      80.8,
+      127.2
+    ],
+    [
+      13,
+      2296,
+      80.8,
+      72.5,
+      80.8,
+      109.8
+    ],
+    [
+      14,
+      2077,
+      80.8,
+      72.5,
+      80.8,
+      124.5
+    ],
+    [
+      15,
+      2503,
+      80.8,
+      72.5,
+      80.8,
+      120.2
+    ],
+    [
+      16,
+      2321,
+      80.8,
+      72.5,
+      80.8,
+      189.9
+    ]
+  ],
+  "visual_sheets": [
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\pdfs\\I\\response\\sheet-1.png",
+    "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\pdfs\\I\\response\\sheet-13.png"
+  ],
+  "errors": [],
+  "end_utc": "2026-12-25T10:12:24.572053+00:00",
+  "seconds": 9.242815,
+  "passed": true
+}

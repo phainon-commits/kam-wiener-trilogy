@@ -1,0 +1,146 @@
+{
+  "start_utc": "2026-12-25T09:18:20.584600+00:00",
+  "end_utc": "2026-12-25T09:19:02.364523+00:00",
+  "elapsed_seconds": 41.78049309999915,
+  "source_hashes": {
+    "fixed-radius/analytic-columns.tex": "892ab08acd8285525b1a2be8da633f3786a270852d1aaad8439ac4fc4852245d",
+    "fixed-radius/cell-correlations.tex": "ce48c9b61ee7636dd7a4cb5f1707e9ea3332bcc740379baf8ee91a0bcfd00ec4",
+    "fixed-radius/exponent-ledger.tex": "7369603b5f61b6f2ccdc34a39510533ccb142e03c4a83a3ddb0ea5cff50f00ba",
+    "fixed-radius/fast-reduction.tex": "bcc478dece6e5ed060f9d95ed38f9bf003f1e82502533c43210c3f8c64be0402",
+    "fixed-radius/paired-recovery.tex": "748443493c344a0c8f4ab569b951223e7d4c6871fb531cf4c47ecdb836b4c8b7",
+    "fixed-radius/rational-selection.tex": "b81e518ade0a1d1c70a4c6249163ee7c393b996897b4c2a7f989abd3e9d53152",
+    "fixed-radius/rotation-and-variation.tex": "be0dd83090d07c33cc42372d3e13415ba08a6344fea3266e893d9fd95e5cdad6",
+    "fixed-radius/signed-cells.tex": "d8cec6f774d727d395f3ca719c5b5e1d765abf06478dd88ac93f0651f252bde8",
+    "verify_paper.py": "1d321e287fd4c3e391053796a6d93e3a6005e44f4d0fdf74cda2241fdf1d628a",
+    "verify_fixed.py": "26fb2a92b589c79acd3d02ac4904de84415eaaf920bc88cf950db1197ee110f9",
+    "verify_fixed_paper.py": "3ddc8be6807712410278b2642138433c80d3069ef69a33eff4de5e573997b6e1",
+    "certify_leading.py": "e9e7057d543c66a5e0cb1358c229ac7749267efe15d32f945a69a6c028e61217",
+    "verify_cluster.py": "97a3bde63eb159eb132574f6562108460b512fb230ee4e400b13233123922041",
+    "verify_cluster_dual.py": "0ca9837c32a0a36fc70df25bc7fbd9184a3fbfa47cd51fcf1302c923b5525267",
+    "verify_first_gap.py": "151bee7590c145c524e7079bb8d2f4a49b4b55989d12c6fc7452287843457530",
+    "verify_two_inputs.py": "2041236b0468100c8364bebf6d1fd8aab6066095dc99a269ca06005fee40e0fe",
+    "certify_cluster_refined_1225.py": "bbdd12c0c9d9a8b5431fe53000efe9534a1a910652c4e9b280a72235f9454f57",
+    "verify_extremal_gaps_1225.py": "80263cbf8cdc170c37b1f81efb78db210b179e0babb33d49f6c689aecdac7573",
+    "verify_repeat_cell.py": "e56e1da346d988daa1be343cb2b44f083ec350dce9f182fd23725bd6bd5f0a5e",
+    "verify_repeat_range.py": "731f96e25ae007dd6df616e7ecfc379880a836c20381e09a8cfdac44827000a8",
+    "verify_cubic_lock.py": "9622051275697d594f8d144374da14cfe146c398731ea12f44bcb5b514edfd38",
+    "verify_envelope_gap.py": "4b719a9d16540134a46db8005491895ec28de0ce3035b129d7370cc87065ef6a",
+    "verify_cubic_force.py": "cb385b0aeddf52be92544eb1117af128726d8d6475a88761860aa0a00f6b32a5",
+    "verify_integer_cubic.py": "30178154ab6f95a9acbc053279fed25fbe984ca42f76eb51839fb3b4d0585bfb",
+    "check_mixed_modes.py": "a461cbf01b07549ec157068b67e472254c046f7c7b66628baca63beda79d9498",
+    "full/cluster-bounds.tex": "db62dd9e6805172f28b113a8269761bb1d6d43de72bc3cdb113b7433f9b1826e",
+    "full/leading-constant.tex": "7a58f8bff7ade7989f6cd1cdc1323e487a59c1adf97d914506ca484a1e8b56fa",
+    "full/ancestor.tex": "b1e5fa30a70f69a2150afa1a413b5662c8b5e73c284e1983a5be0db0705636c6",
+    "复审-极值包围-1225.md": "6f0f8e17b6e1bd50d2e567d76ce31c8f4af178fbcf813039533da9796bf71857",
+    "探索-极值唯一性-1225.md": "dcc2f1d053034b25ecdb5ee44a2cea009e79190bdef5baed0ea81d9fa8d79e19"
+  },
+  "stage": "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\paper-III-replay-i9ac3scs",
+  "cases": [
+    {
+      "script": "verify_fixed",
+      "arguments": [],
+      "exit_code": 0,
+      "start_utc": "2026-12-25T09:18:20.692119+00:00",
+      "end_utc": "2026-12-25T09:18:23.664148+00:00",
+      "elapsed_seconds": 2.9723543000000063,
+      "log": "verify_fixed.log"
+    },
+    {
+      "script": "verify_fixed_paper",
+      "arguments": [
+        "--output",
+        "fixed-paper-checks.json"
+      ],
+      "exit_code": 0,
+      "start_utc": "2026-12-25T09:18:23.664148+00:00",
+      "end_utc": "2026-12-25T09:18:23.895412+00:00",
+      "elapsed_seconds": 0.2317734000098426,
+      "log": "verify_fixed_paper.log"
+    },
+    {
+      "script": "verify_fixed_paper",
+      "arguments": [
+        "--self-test",
+        "--output",
+        "fixed-static-self-checks.json"
+      ],
+      "exit_code": 0,
+      "start_utc": "2026-12-25T09:18:23.896410+00:00",
+      "end_utc": "2026-12-25T09:18:24.280509+00:00",
+      "elapsed_seconds": 0.3848281999817118,
+      "log": "verify_fixed_paper-selftest.log"
+    },
+    {
+      "script": "certify_leading",
+      "arguments": [
+        "--write"
+      ],
+      "exit_code": 0,
+      "start_utc": "2026-12-25T09:18:24.280509+00:00",
+      "end_utc": "2026-12-25T09:18:26.757471+00:00",
+      "elapsed_seconds": 2.4765695999958552,
+      "log": "certify_leading.log"
+    },
+    {
+      "script": "certify_cluster_refined_1225",
+      "arguments": [],
+      "exit_code": 0,
+      "start_utc": "2026-12-25T09:18:26.757471+00:00",
+      "end_utc": "2026-12-25T09:18:34.141345+00:00",
+      "elapsed_seconds": 7.38367399998242,
+      "log": "certify_cluster_refined_1225.log"
+    },
+    {
+      "script": "verify_extremal_gaps_1225",
+      "arguments": [],
+      "exit_code": 0,
+      "start_utc": "2026-12-25T09:18:34.141345+00:00",
+      "end_utc": "2026-12-25T09:18:38.970815+00:00",
+      "elapsed_seconds": 4.829180999979144,
+      "log": "verify_extremal_gaps_1225.log"
+    },
+    {
+      "script": "check_mixed_modes",
+      "arguments": [],
+      "exit_code": 0,
+      "start_utc": "2026-12-25T09:18:38.970815+00:00",
+      "end_utc": "2026-12-25T09:18:39.388568+00:00",
+      "elapsed_seconds": 0.41770619997987524,
+      "log": "check_mixed_modes.log"
+    },
+    {
+      "script": "verify_repeat_cell",
+      "arguments": [
+        "--write"
+      ],
+      "exit_code": 0,
+      "start_utc": "2026-12-25T09:18:39.388568+00:00",
+      "end_utc": "2026-12-25T09:18:48.499869+00:00",
+      "elapsed_seconds": 9.111550900008297,
+      "log": "verify_repeat_cell.log"
+    },
+    {
+      "script": "verify_repeat_range",
+      "arguments": [
+        "--write"
+      ],
+      "exit_code": 0,
+      "start_utc": "2026-12-25T09:18:48.499869+00:00",
+      "end_utc": "2026-12-25T09:18:49.114368+00:00",
+      "elapsed_seconds": 0.6146065999928396,
+      "log": "verify_repeat_range.log"
+    },
+    {
+      "script": "verify_cubic_force",
+      "arguments": [
+        "--write"
+      ],
+      "exit_code": 0,
+      "start_utc": "2026-12-25T09:18:49.114368+00:00",
+      "end_utc": "2026-12-25T09:19:02.343008+00:00",
+      "elapsed_seconds": 13.228818799980218,
+      "log": "verify_cubic_force.log"
+    }
+  ],
+  "failed": 0
+}

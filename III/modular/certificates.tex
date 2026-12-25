@@ -1,0 +1,140 @@
+\section{Two rational certificates}\label{sec:cluster-bounds}
+
+We enclose the constant without any assumption about the maximizing
+phases. With $W=\varphi^4$ the bounds are
+\begin{equation}\label{eq:sharpbounds-K}
+ \begin{split}
+  7.2398038333896&<\mathcal K<7.2404591096114,\\
+  1.0562731440295&<\mathcal K/W<1.0563687475419 .
+ \end{split}
+\end{equation}
+Put $w_j=(j-\tau_g)^{-2}$.
+Duality for the absolutely summable weights gives
+\[
+ \mathcal K=\sup_{|z_j|=1}\int_{\mathbb T}
+             \left|\sum_{j\in\mathbb Z}w_j z_j e_j(x)\right|dx.
+\]
+Indeed one may take the supremum over the phases before or
+after pairing with a function of modulus at most one.
+For lower bounds the same formula allows coefficients of modulus
+at most $w_j$, including zero.
+
+\subsection{A weighted quadratic upper bound}
+Write the series in the last display as $H$. By translation and
+multiplication by a unit constant take $z_0=1$ and $z_1=-1$.
+Let $F_*$ be the series with $z_j=1$ for $j\le0$ and $z_j=-1$
+for $j\ge1$.
+Among the anchored series, $F_*$ maximizes the weighted quadratic
+form below. This will bound the original $L^1$ problem without
+requiring $F_*$ to be an extremizer for that problem.
+
+Write
+$s_j=1$ for $j\le0$, $s_j=-1$ otherwise, and $u_j=s_j z_j$.
+For the first estimate use
+$p=1+2\sum_{n=1}^{12}p_n\cos(2\pi n x)$, where the entries
+$10^{12}p_n$ in increasing order are
+\[
+ \begin{split}
+ &(143448028467,51256161620,20837995044,8773806673,\\
+ &\quad 3775588761,1754410423,560748476,219431892,\\
+ &\quad 165777088,182797579,126531769,66449652).
+ \end{split}
+\]
+Then $D_p=\|p-1\|_{A^0}=.462335454888<1$. We claim
+\begin{equation}\label{eq:sharpbounds-form}
+ \int p(|F_*|^2-|H|^2)
+    =\sum_{j<k}p_{k-j} w_j w_k s_j s_k |u_j-u_k|^2\ge0,
+\end{equation}
+taking $p_n=0$ above twelve. The equality uses
+$|u_j|=1$. Every negative edge has both endpoints in
+$[-11,12]$, so it suffices to retain the edges in $[-15,16]$.
+Put the two anchored coordinates of $u-1$ equal to zero.
+
+Here are explicit rational instructions to check positivity.
+Throughout one may enclose $\tau_g$ between
+$(\lfloor\sqrt{5D^2}\rfloor-D)/(2D)$ and this number plus
+$1/(2D)$ with $D=10^{32}$. Enclose $w_j$ by rounding the two
+corresponding endpoints out to multiples of $10^{-19}$.
+Take each signed coefficient of a retained edge at its
+lower endpoint, rounded down on the same grid. Add this
+coefficient at both diagonal entries and its negative in
+the two off-diagonal positions, omitting rows and columns
+at anchors. There are 305 contributing edges. With vertex
+order $-1,2,-2,3,\ldots,-15,16$, perform rational symmetric
+elimination. At step $k$ use $d_k=M_{kk}$ and replace each
+$M_{ij}$ with $i,j>k$ by $M_{ij}-M_{ik}M_{kj}/d_k$.
+All thirty pivots exceed $.00000005646$. The rounded form
+is a lower bound since each squared difference is nonnegative.
+This proves \eqref{eq:sharpbounds-form} for complex vectors
+by applying the real test twice.
+
+Let $U_p=\int p|F_*|^2$ and $V_p=\int p^{-1}$. By
+Cauchy--Schwarz and \eqref{eq:sharpbounds-form},
+$\mathcal K^2\le U_p V_p$.
+For $j\ge1$ the real correlations of the reference coefficients
+are
+\[
+ C_j=\frac{2}{j^2}\sum_s w_s-2\sum_{s=1-j}^0 w_s w_{s+j}.
+\]
+Indeed partial fractions give
+$\sum_s w_s w_{s+j}=2\sum_s w_s/j^2$, with the difference of
+first powers telescoping. The second term changes the cross signs.
+Thus $U_p=\sum_jw_j^2+2\sum_{n=1}^{12}p_n C_n$.
+Sum the two positive series $\sum w_j,\sum w_j^2$ through $|j|=768$,
+using upper endpoints. For each tail starting at distance $d_0$
+bound $\sum_{i\ge0}(d_0+i)^{-a}$ by $(d_0-1/2)^{1-a}/(a-1)$,
+$a=2,4$, by convexity. Use lower endpoints for the subtracted
+products. For $V_p$ sum the constant terms of $(1-p)^h$ up to
+$h=56$ with geometric error at most $D_p^{57}/(1-D_p)$.
+The resulting upper bounds are
+\[
+ U_p\le\frac{804389778123760007}{16\cdot10^{15}},\qquad
+ V_p\le\frac{162931732673908487}{15625\cdot10^{13}} .
+\]
+For the second calculation one can use exact convolution or
+the rounding rule below, with $d=D_p$, $N_h=24h+1$ and scalar
+coefficients $(-1)^h$ for powers of $p-1$.
+
+\subsection{The lower test and rounding errors}
+Use $-F_*$ restricted to $-512\le j\le513$ with slightly
+reduced amplitudes. Let $w_j^-$ be the lower bound just
+described, $c_1=w_1^-$, $D_{\rm grid}=10^{19}$. Use the polynomial
+$c_1 e_1(1+v)$ with
+\[
+  \widehat v(j-1)=-s_j
+        \lfloor D_{\rm grid} w_j^-/c_1\rfloor/D_{\rm grid}\qquad(j\ne1)
+\]
+on that interval, all other coefficients zero. It is feasible
+in the dual problem, and $d=\|v\|_{A^0}<.658$.
+The integral of $|1+v|$ equals the squared $L^2$ norm of
+the analytic square root. Take its binomial series through
+degree sixty. For a reproducible rounding rule let $V_0=1$
+and round $vV_{h-1}$ to the nearest multiple of $1/D_{\rm grid}$
+in each coefficient to obtain $V_h$. Likewise round each
+$\binom{1/2}{h} V_h$ before summing, breaking ties upward.
+With $N_h=1025h+1$ and $e_0=0$, use
+\[
+ \begin{split}
+ e_h&=d e_{h-1}+N_h/(2D_{\rm grid}),\\
+ e&=\sum_{h=1}^{60}
+   \left(\left|\binom{1/2}{h}\right| e_h+N_h/(2D_{\rm grid})\right)
+       +\left|\binom{1/2}{60}\right|d^{61}/(1-d).
+ \end{split}
+\]
+Indeed there are at most $N_h$ coefficient slots at step $h$.
+The first line bounds the error in a power, and the second
+bounds the total Wiener error including the analytic tail.
+For the resulting sum $V$ rational convolution gives
+$e<1.08\cdot10^{-13}$, $\|V\|_2<2$ and
+\[
+       c_1\left(\sum_n|\widehat V(n)|^2-4e\right)
+                     >7.2398038333896.
+\]
+The factor four covers the error of the squared norm since
+both norms are below two. Together with the upper calculation
+this proves \eqref{eq:sharpbounds-K} by division using the
+enclosure of $W$.
+
+The stand-alone file \textit{check\_constant.py} implements these
+two tests by integer and rational arithmetic. In particular it
+checks the signs of the pivots before the scalar comparison.\par

@@ -1,0 +1,118 @@
+\section{Two regularity estimates in the slow coordinate}
+\label{sec:paper-regularity}
+
+For $P^{.27}\le R\le P^{.47}$, let $h_R$ be the genuine
+normalized lift of the force below $R$, $A_R=h_R'$ and
+$b_R=A_R'/A_R$. This is a cutoff of the physical input.
+We need two different gains, one from a rotation difference
+and the other from averaging along the chord.
+
+\begin{lemma}\label{lem:paper-rotation}
+For $j=0,1$ and any integer $l'$,
+\begin{align}
+ \|\partial^j(T_{l'\omega}-1)(b-b_R)\|_\infty
+           &\lesssim |l'|\,t_0 R^{j+3-r}\log^2 P,
+                          \label{eq:paper-rotation}\\
+ \|\partial^j(\log A-\log A_R)\|_\infty
+           &\lesssim t_0 R^{j+3-r}.       \label{eq:paper-log-tail}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+On a physical shell path of scale $S$ write $h_1$ for the
+current lift, $b_1$ for its logarithmic curvature and $h_1'w_1$
+for its variation. Let $m_S$ be the weighted norm of the
+shell and $A_S$ a bound for one inverse on a fixed spare fraction
+of the $c/S$ strip. Formula \eqref{eq:paper-Jacobi} gives
+\[
+ |D_+w_1|_{c'/S}\lesssim m_S S^{-r} A_S,\qquad
+ |w_1|_{c'/S}\lesssim m_S S^{-r} A_S^2 .
+\]
+We may always take $A_S=CS^2$, and $A_S=CS$ when $S\ge R$
+and $S\le 2H$, including a terminal partial shell. Indeed below
+$U$ one inversion costs $O(Q_-+S)=O(S)$ by the bounded-ratio
+stretch. Beyond $U$ use the same large fixed strip-loss exponent
+as in Section~\ref{sec:paper-fast} since $H\ll U$ with a power gap. On the spare strip $|b_1|\lesssim S$
+by Cauchy. The variation of the logarithmic slope is
+$w_1'+b_1 w_1$, which on the high shells proves
+\eqref{eq:paper-log-tail} after differentiation and summation.
+
+
+To bound $Z=D_+b_1$, write a dot for the shell variation.
+The exact formula is
+\[
+ \dot Z=\partial_x\{(D_+w_1)' +(T_\omega b_1)D_+w_1+Zw_1\}.
+\]
+The coefficient multiplying the twice-inverted variation is
+itself a rotation difference. For $0\le i\le2$, truncation at
+$C S\log(2S)$ and Bernstein give
+\[
+ \|\partial^iZ\|_\infty
+ \lesssim (S\log(2S))^i(\|Z\|_\infty+S^{-10})
+\]
+since $|Z|_{c'/S}\lesssim S$. Consequently for $j=0,1$
+\[
+ \|\partial^j\dot Z\|_\infty
+ \lesssim m_S\left[S^{j+2-r}A_S+
+ S^{j+1-r}A_S^2\log^{j+1}(2S)(\|Z\|_\infty+S^{-10})\right].
+\]
+For $j=0$ the type-two cost $CS^2$ leaves powers $4-r,5-r<0$.
+Starting from zero and integrating the scalar inequality along
+all the shell segments gives $\|Z\|_\infty\lesssim t_0$.
+Returning to the high shells, $A_S=CS$ gives the bound
+$Cm_S S^{j+3-r}\log^2 P$. The logarithms are retained here
+because $t_0$ is fixed. Sum the actual masses and telescope the
+rotation difference to prove \eqref{eq:paper-rotation}.
+\end{proof}
+
+\paragraph{Local polynomial approximation.}
+A trigonometric polynomial of degree $N_0$ and polynomially
+bounded real supremum admits, on intervals of length
+$(4\pi N_0)^{-1}$, ordinary polynomial approximants of degree
+$O(\log P)$ with any fixed inverse-power accuracy in value and
+first derivative. Indeed the $i$-th derivative bound by Bernstein
+has factor $(2\pi N_0)^i$. At degree $m$ the derivative error
+is bounded by the supremum times $C N_0 2^{-m}$ there. Since
+$N_0$ is polynomially bounded in $P$, increasing the constant
+in $m=O(\log P)$ absorbs this prefactor.
+
+
+\begin{lemma}\label{lem:paper-variation}
+For a fixed shift and fast coordinate and any physical interval
+$I$ of length $\ell$, the fine weight in \eqref{eq:paper-mask}
+satisfies
+\[
+ \operatorname{Var}_I\big(\chi(\mathcal D/\eta)\big)
+       \lesssim P^{o(1)}(1+\ell P^{r_\chi}),\qquad
+ r_\chi=\frac{\beta+.5-\mu}{2.01}.
+\]
+This includes fixed enlargements of the cutoff, its translates,
+their products, and the restriction to the cell grid.
+\end{lemma}
+
+\begin{proof}
+Here $.441<r_\chi<.456$ as verified below. Use
+$R=P^{r_\chi}$ in Lemma~\ref{lem:paper-rotation}.
+The chord average is a difference of logarithmic slopes divided
+by $\delta$. Thus for $j=0,1$,
+\[
+ \|\partial^j(\overline b-\overline b_R)\|_\infty
+       \lesssim t_0 R^{j+3-r}/\delta\lesssim\eta R^j .
+\]
+Write $q(x)=\overline b(x)-B$ locally. In the support of the
+derivative of the cutoff we have $|q|\lesssim\eta$.
+By \eqref{eq:paper-mask}, variation on $I$ costs at most
+\[
+ C P^{.0484}\ell+
+     C\eta^{-1}\int_{I\cap\{|q|\lesssim\eta\}} |q'(x)|\,dx .
+\]
+Truncate $\overline b_R-B$ to a polynomial of degree
+$N_0=O(R\log^2 P)$ with negligible error by the analytic strip.
+On $O(1+\ell N_0)$ intervals apply local polynomial approximation.
+The derivative error relative to $q$ costs $O(\ell R)$ after
+division by $\eta$. The local approximant lies in
+$[-C\eta,C\eta]$ on the tested set, hence its derivative integral
+there costs $O(\eta)$ per monotone piece. There are only $O(\log P)$
+such pieces per interval. This proves the assertion by the
+variation product inequality and ordered sampling.
+\end{proof}\par

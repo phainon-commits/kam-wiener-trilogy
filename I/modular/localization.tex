@@ -1,0 +1,155 @@
+\section{A localized estimate for a physical variation}\label{sec:local}
+
+For the Taylor problem, \eqref{eq:maj} with $a=A-n+1$, $b=1$
+and $V=D_n(t)$ gives the required refined estimate. For best
+approximation one would like to take $a=A$, $b=m$ and $V=M_m(t)$.
+When $m>A$ the second power in \eqref{eq:maj} is negative and the
+prefix estimate in Lemma~\ref{lem:strip} no longer follows. The
+special right hand side obtained by varying a Fourier coefficient
+of the force resolves this difficulty.
+
+Assume $\sup_q K_q<\infty$, so that $A\ge2$. For $1\le \nu\le L$,
+define
+\begin{equation}\label{eq:Phi}
+ \Phi(\nu)=\sup_{k\ge\nu} k^{-A}d_k^{-2},\qquad
+ Z=L^{A/2}\sqrt{\Phi(\nu)},\qquad
+ Z_0=\nu^{A/2}\sqrt{\Phi(\nu)}.
+\end{equation}
+Here and throughout, the indices in such suprema are integers.
+We use the following elementary facts about continued fractions
+\cite[Ch.~II]{khinchin}. Write $q<q^+$ for successive convergent
+denominators, keeping the last occurrence of a repeated initial
+denominator. Then
+\begin{equation}\label{eq:cf}
+ \frac{1}{q+q^+}<\dist(q\omega,\Z)<\frac1{q^+},\qquad
+ d_k\ge d_q\quad(1\le k<q^+).
+\end{equation}
+In particular $d_q^{-1}\asymp q^+$. These follow also from the
+unimodular basis of consecutive convergents. For the first formula,
+write the complete quotient as $a_{\rm next}+\xi$, $0<\xi<1$,
+giving the error $1/(q^++\xi q)$. For the second, express an
+integer pair $(k,p)$ in the basis of the two convergents with
+denominators $q,q^+$. If $0<k<q^+$, the coefficient of the first
+is nonzero. Either the second coefficient vanishes or their signs
+are opposite. The two convergent errors have opposite signs, so
+$|k\omega-p|\ge\dist(q\omega,\Z)$. Take $p$ nearest to $k\omega$.
+
+\begin{lemma}[Three sets of Fourier indices]\label{lem:partition}
+There is a common partition of the nonzero indices into $G,B,S$
+for which both $I_+$ and $I_-$ satisfy the following bounds.
+\begin{enumerate}
+\item On $G$ its norm from the strip supremum to the strip Wiener
+norm, with width loss $c/L$, is at most $C_c Z$ for any fixed $c>0$.
+This holds also from the strip Wiener norm.
+\item On $B$ the multipliers have modulus at most $C Z_0$.
+\item The set $S$ is contained in $0<|i|<\nu/4$. Its multipliers
+have modulus at most $C Z_0\nu/|i|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Partition the indices into the prefix $0<|i|\le L$ and the
+annuli $X/2<|i|\le X$, $X=2L,4L,\ldots$. Use $X=L$ for the
+prefix. For each block take consecutive denominators
+$q\le8X<q^+$. If $q\ge\nu$, assign the block to $G$.
+By \eqref{eq:cf} the points for $|i|\le X$ are separated from
+one another and from zero, for $i\ne0$, by at least $c_1 d_q$.
+The ordering argument of Lemma~\ref{lem:strip} bounds the sum of
+inverse squares over the block by
+$C d_q^{-2}\le C Z^2(X/L)^A$.
+Summing with the exponential loss and applying Parseval gives
+the first assertion.
+
+If $q<\nu$, take $l=\lceil\nu/q\rceil$. Then
+$\nu\le lq<2\nu$ and $d_{lq}^{-1}\le C Z_0$.
+Since $d_{lq}\le l d_q$, we have
+$Z_0\ge c_2 q^+/l\ge c_3 q$. For $i$ not divisible by $q$,
+the rational approximant of denominator $q$ gives
+$\dist(i\omega,\Z)\ge 1/q-X/(qq^+)\ge 7/(8q)$.
+For $i=uq$ in the block one has $|u|\dist(q\omega,\Z)<1/8$,
+hence
+\[
+ d_i^{-1}\le C d_q^{-1}/|u|
+        \le C l Z_0/|u|\le C' Z_0\nu/|i| .
+\]
+Assign the indices $|i|<\nu/4$ to $S$ and all others in this
+block to $B$. This completes the partition.
+\end{proof}
+
+\begin{proposition}[Response to one Fourier wave]\label{prop:wave}
+Fix $c>0$ and $C_1,C_2>0$. Suppose an exact lift $h=\id+u$
+on width $c/L$ satisfies
+\[
+ \nm{u'}_{c/L,0}\le \min(\eta,C_1/\nu),\qquad
+ |e_p\circ u|_{c/L}\le C_2,\qquad L/2\le|p|\le L ,
+\]
+where $\eta$ is sufficiently small. With the normalized inverse
+in \eqref{eq:inverse}, one has
+\begin{equation}\label{eq:wave}
+ \nm{\mathcal J_h(e_p\circ h)}_s\le C L^s Z^2
+                      = C L^{r}\Phi(\nu).
+\end{equation}
+The conclusion applies to complex lifts as well.
+\end{proposition}
+
+\begin{proof}
+Write $F_p=e_p\circ u$, $f=e_p F_p$ and $b=h'f$.
+The identity $f'=2\pi\ii p b$ gives
+\begin{equation}\label{eq:small-factor}
+ \widehat b(i)=(i/p)\widehat f(i).
+\end{equation}
+Put $J=L/\nu\ge1$. The strip suprema of $F_p$ and $F_p'/J$
+are bounded. Parseval on horizontal lines gives
+\[
+ \sum_k (1+(k/J)^2)e^{4\pi c|k|/L}|\widehat F_p(k)|^2\le C.
+\]
+By Cauchy--Schwarz and $\sum_k(1+(k/J)^2)^{-1}\le C J$,
+\begin{equation}\label{eq:packet}
+ |b|_{c/L}\le C,\qquad
+ \nm f_{c/L,0}+\nm b_{c/L,0}\le C\sqrt J,\qquad
+ \sum_{0<|i|<\nu/4}\frac{|\widehat f(i)|}{|i|}\le C/\nu .
+\end{equation}
+For the last estimate use $|i-p|\ge L/4$ and the squared
+derivative bound to obtain an $\ell^2$ norm at most $C/\nu$
+on these rows, then use $\sum_{i\ne0}i^{-2}<\infty$.
+Their exponential weights on the same strip are bounded.
+
+In the next estimates we decrease the width by fixed fractions
+of $c/L$ at the successive inversions. The first inverse
+$z=\invm b$ has Wiener norm $O(Z)$. Indeed the contributions
+on $G,B,S$ are, respectively,
+\[
+ O(Z),\qquad O(Z_0\sqrt J),\qquad O(Z_0 J^{-1}\sqrt J).
+\]
+The last uses \eqref{eq:small-factor}. These bounds suffice as
+$Z_0=Z J^{-A/2}$. For the diagonal term $\invp z$ the $G$ and $B$
+parts cost at most $C Z^2$. On $S$ the two inverses have identical
+support, so the contribution is bounded by
+\[
+ C Z_0^2\frac{\nu^2}{L}
+     \sum_{0<|i|<\nu/4}\frac{|\widehat f(i)|}{|i|}
+ \le C Z_0^2\frac{\nu}{L}.
+\]
+
+It remains to justify the estimate when multiplication moves a
+Fourier index between the inversions. For
+$C_h=(h'h'_+)^{-1}$ one has $\nm{C_h-1}_{c/L,0}\le C/\nu$.
+As $\av z=0$, the scalar $c_1=-\av{C_hz}/\av{C_h}$ is $O(Z/\nu)$,
+and $C_h(z+c_1)-z$ has Wiener norm $O(Z/\nu)$.
+The second inverse on arbitrary Wiener data costs at most
+$C Z\nu$ by Lemma~\ref{lem:partition}, including its low rows.
+Thus the part involving the change of index also costs $O(Z^2)$.
+The final normalization and multiplication by $h'$ have bounded
+norms. The remaining strip gives the factor $L^s$.
+\end{proof}
+
+At a holomorphic family of normalized solutions, the derivative
+with respect to a change $G$ of the force is
+$\mathcal J_h(G\circ h)$. In fact $\av{h'G(h)}=0$ for every
+mean-zero trigonometric polynomial $G$, and differentiation gives
+the Jacobi equation. Homogeneous solutions of that equation are
+constant multiples of $h'$ by \eqref{eq:jacobi} and
+$\av{(h'h'_+)^{-1}}\ne0$, so the normalization determines the
+derivative. Below this argument is used only on finite families
+where Proposition~\ref{prop:shells} or the local iteration proves
+holomorphy on a common strip.

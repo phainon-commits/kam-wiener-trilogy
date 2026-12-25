@@ -1,0 +1,46 @@
+% XeLaTeX. The three fonts can be supplied locally or replaced by installed CJK families.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[paper=a4paper,textwidth=153mm,textheight=235mm,centering]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdfencoding=auto]{hyperref}
+\definecolor{ink}{RGB}{25,49,71}
+\definecolor{accent}{RGB}{0,107,101}
+\definecolor{muted}{RGB}{79,100,116}
+\definecolor{linecol}{RGB}{173,201,201}
+\IfFileExists{../_tmp/simfang.ttf}{
+\font\cBody="[../_tmp/simfang.ttf]" at 12.2pt
+\font\cMain="[../_tmp/simhei.ttf]" at 21pt
+\font\cLead="[../_tmp/simhei.ttf]" at 14pt
+\font\cSmall="[../_tmp/msyh.ttc]" at 9.5pt
+}{
+\font\cBody="FangSong" at 12.2pt
+\font\cMain="SimHei" at 21pt
+\font\cLead="SimHei" at 14pt
+\font\cSmall="Microsoft YaHei" at 9.5pt
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.8pt
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\zhbody}{\cBody\baselineskip=19.5pt\color{ink}%
+\abovedisplayskip=8pt\belowdisplayskip=8pt%
+\abovedisplayshortskip=4pt\belowdisplayshortskip=7pt}
+\newcommand{\openpage}[3]{\thispagestyle{empty}\zhbody
+{\cSmall\color{accent}\seriesname\hfill #1\par}
+\vskip4pt{\color{linecol}\hrule height 0.65pt}\vskip14pt
+{\color{ink}\cMain\baselineskip=27pt #2\par}
+\vskip3pt{\cSmall\color{muted}\baselineskip=15pt #3\par}\vskip8pt\zhbody}
+\newcommand{\topic}[1]{\par\vskip5pt{\color{accent}\cLead #1\par}\nobreak\zhbody}
+\newcommand{\closepage}[1]{\par\vfill{\color{linecol}\hrule height 0.65pt}\vskip6pt
+{\cSmall\color{muted}#1\hfill\thepage\par}\clearpage}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\D}{\Delta_\omega}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}

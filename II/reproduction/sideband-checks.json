@@ -1,0 +1,1062 @@
+{
+  "start_utc": "2026-12-25T08:51:54.369880+00:00",
+  "end_utc": "2026-12-25T08:51:57.403437+00:00",
+  "elapsed_seconds": 3.0327028000028804,
+  "scope": "Finite floating-point FFT checks on two grids. The scaled Jacobi model uses representative rotations, not one fixed continued fraction. No nonlinear solve or proof of asymptotics is tested.",
+  "checks": [
+    {
+      "name": "Bessel p=8 grid relative difference",
+      "value": 6.7284617813853606e-15,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=8 n=1024 Parseval",
+      "value": 1.2101430968414206e-14,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=8 n=1024 center size",
+      "value": 0.1322120882802859,
+      "comparison": "gt",
+      "limit": 0.1,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=8 n=1024 residue zero size",
+      "value": 0.02942320197233131,
+      "comparison": "gt",
+      "limit": 0.05,
+      "passed": false,
+      "required": false
+    },
+    {
+      "name": "Bessel p=8 n=1024 residue upper",
+      "value": 0.1310393233788683,
+      "comparison": "lt",
+      "limit": 1.0,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=8 n=2048 Parseval",
+      "value": 2.55351295663786e-15,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=8 n=2048 center size",
+      "value": 0.13221208828028597,
+      "comparison": "gt",
+      "limit": 0.1,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=8 n=2048 residue zero size",
+      "value": 0.02942320197233111,
+      "comparison": "gt",
+      "limit": 0.05,
+      "passed": false,
+      "required": false
+    },
+    {
+      "name": "Bessel p=8 n=2048 residue upper",
+      "value": 0.13103932337886845,
+      "comparison": "lt",
+      "limit": 1.0,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=16 grid relative difference",
+      "value": 2.2193694882534064e-15,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=16 n=4096 Parseval",
+      "value": 3.6193270602780103e-14,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=16 n=4096 center size",
+      "value": 0.13362634511729213,
+      "comparison": "gt",
+      "limit": 0.1,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=16 n=4096 residue zero size",
+      "value": 0.12658542809273463,
+      "comparison": "gt",
+      "limit": 0.05,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=16 n=4096 residue upper",
+      "value": 0.09842344068168166,
+      "comparison": "lt",
+      "limit": 1.0,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=16 n=8192 Parseval",
+      "value": 2.1871393585115584e-14,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=16 n=8192 center size",
+      "value": 0.13362634511729218,
+      "comparison": "gt",
+      "limit": 0.1,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=16 n=8192 residue zero size",
+      "value": 0.1265854280927349,
+      "comparison": "gt",
+      "limit": 0.05,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=16 n=8192 residue upper",
+      "value": 0.09842344068168186,
+      "comparison": "lt",
+      "limit": 1.0,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=32 grid relative difference",
+      "value": 1.8016992124538756e-14,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=32 n=32768 Parseval",
+      "value": 4.758415883543421e-13,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=32 n=32768 center size",
+      "value": 0.13158828876802042,
+      "comparison": "gt",
+      "limit": 0.1,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=32 n=32768 residue zero size",
+      "value": 0.1298576546327599,
+      "comparison": "gt",
+      "limit": 0.05,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=32 n=32768 residue upper",
+      "value": 0.10383754025326647,
+      "comparison": "lt",
+      "limit": 1.0,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=32 n=65536 Parseval",
+      "value": 8.166800569142652e-13,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=32 n=65536 center size",
+      "value": 0.13158828876802167,
+      "comparison": "gt",
+      "limit": 0.1,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=32 n=65536 residue zero size",
+      "value": 0.12985765463276222,
+      "comparison": "gt",
+      "limit": 0.05,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=32 n=65536 residue upper",
+      "value": 0.10383754025326664,
+      "comparison": "lt",
+      "limit": 1.0,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=64 grid relative difference",
+      "value": 1.1729883030639616e-13,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=64 n=131072 Parseval",
+      "value": 1.907585200910944e-12,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=64 n=131072 center size",
+      "value": 0.13219107915867623,
+      "comparison": "gt",
+      "limit": 0.1,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=64 n=131072 residue zero size",
+      "value": 0.13830490356253772,
+      "comparison": "gt",
+      "limit": 0.05,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=64 n=131072 residue upper",
+      "value": 0.09512212766286576,
+      "comparison": "lt",
+      "limit": 1.0,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=64 n=262144 Parseval",
+      "value": 1.1918244169351055e-12,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=64 n=262144 center size",
+      "value": 0.1321910791586631,
+      "comparison": "gt",
+      "limit": 0.1,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=64 n=262144 residue zero size",
+      "value": 0.1383049035625215,
+      "comparison": "gt",
+      "limit": 0.05,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Bessel p=64 n=262144 residue upper",
+      "value": 0.09512212766285608,
+      "comparison": "lt",
+      "limit": 1.0,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16384 grid relative difference",
+      "value": 3.6832317734525616e-14,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16384 n=2048 operator residual",
+      "value": 1.6798952024392221e-13,
+      "comparison": "lt",
+      "limit": 2e-06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16384 n=2048 source mean",
+      "value": 7.450251450954214e-16,
+      "comparison": "lt",
+      "limit": 5e-09,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16384 n=2048 corrected source mean",
+      "value": 1.7778802114062254e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16384 n=2048 normalized response mean",
+      "value": 1.4035324941384134e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16384 n=2048 center size",
+      "value": 0.1151193694572898,
+      "comparison": "gt",
+      "limit": 0.06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16384 n=4096 operator residual",
+      "value": 2.7307754204897856e-12,
+      "comparison": "lt",
+      "limit": 2e-06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16384 n=4096 source mean",
+      "value": 3.8536699809081716e-16,
+      "comparison": "lt",
+      "limit": 5e-09,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16384 n=4096 corrected source mean",
+      "value": 8.731294917695151e-18,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16384 n=4096 normalized response mean",
+      "value": 1.890776949135166e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16384 n=4096 center size",
+      "value": 0.11511936945728556,
+      "comparison": "gt",
+      "limit": 0.06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16777216 grid relative difference",
+      "value": 2.1946618428260523e-14,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16777216 n=4096 operator residual",
+      "value": 6.796146272942635e-13,
+      "comparison": "lt",
+      "limit": 2e-06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16777216 n=4096 source mean",
+      "value": 7.968355142775135e-16,
+      "comparison": "lt",
+      "limit": 5e-09,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16777216 n=4096 corrected source mean",
+      "value": 2.2254970415295025e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16777216 n=4096 normalized response mean",
+      "value": 2.6223536156242327e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16777216 n=4096 center size",
+      "value": 0.1178707270136293,
+      "comparison": "gt",
+      "limit": 0.06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16777216 n=8192 operator residual",
+      "value": 9.975433945442638e-13,
+      "comparison": "lt",
+      "limit": 2e-06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16777216 n=8192 source mean",
+      "value": 2.363743222804948e-16,
+      "comparison": "lt",
+      "limit": 5e-09,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16777216 n=8192 corrected source mean",
+      "value": 2.0724877434329155e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16777216 n=8192 normalized response mean",
+      "value": 2.1772377677924983e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=16777216 n=8192 center size",
+      "value": 0.11787072701363188,
+      "comparison": "gt",
+      "limit": 0.06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17179869184 grid relative difference",
+      "value": 2.3012658319597076e-13,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17179869184 n=8192 operator residual",
+      "value": 5.008263963911806e-13,
+      "comparison": "lt",
+      "limit": 2e-06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17179869184 n=8192 source mean",
+      "value": 2.149282482926408e-15,
+      "comparison": "lt",
+      "limit": 5e-09,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17179869184 n=8192 corrected source mean",
+      "value": 2.9318230183079744e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17179869184 n=8192 normalized response mean",
+      "value": 2.6899765875709286e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17179869184 n=8192 center size",
+      "value": 0.1198053016893225,
+      "comparison": "gt",
+      "limit": 0.06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17179869184 n=16384 operator residual",
+      "value": 5.443502221483832e-12,
+      "comparison": "lt",
+      "limit": 2e-06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17179869184 n=16384 source mean",
+      "value": 9.517704764146526e-16,
+      "comparison": "lt",
+      "limit": 5e-09,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17179869184 n=16384 corrected source mean",
+      "value": 2.787988695851922e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17179869184 n=16384 normalized response mean",
+      "value": 1.3031999492740476e-18,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17179869184 n=16384 center size",
+      "value": 0.1198053016893501,
+      "comparison": "gt",
+      "limit": 0.06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17592186044416 grid relative difference",
+      "value": 4.2162187459675985e-13,
+      "comparison": "lt",
+      "limit": 2e-08,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17592186044416 n=16384 operator residual",
+      "value": 3.9361829907758295e-12,
+      "comparison": "lt",
+      "limit": 2e-06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17592186044416 n=16384 source mean",
+      "value": 1.9899811013812697e-15,
+      "comparison": "lt",
+      "limit": 5e-09,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17592186044416 n=16384 corrected source mean",
+      "value": 3.079232677164309e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17592186044416 n=16384 normalized response mean",
+      "value": 2.4537724662452166e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17592186044416 n=16384 center size",
+      "value": 0.1191543805538049,
+      "comparison": "gt",
+      "limit": 0.06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17592186044416 n=32768 operator residual",
+      "value": 3.499383747906259e-11,
+      "comparison": "lt",
+      "limit": 2e-06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17592186044416 n=32768 source mean",
+      "value": 8.051218227322109e-16,
+      "comparison": "lt",
+      "limit": 5e-09,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17592186044416 n=32768 corrected source mean",
+      "value": 1.9701560318111868e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17592186044416 n=32768 normalized response mean",
+      "value": 1.407728378105635e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi p=17592186044416 n=32768 center size",
+      "value": 0.11915438055385515,
+      "comparison": "gt",
+      "limit": 0.06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi mean probe n=512 operator residual",
+      "value": 4.502625103152901e-14,
+      "comparison": "lt",
+      "limit": 2e-06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi mean probe n=512 nontrivial first correction",
+      "value": 0.058363789371828824,
+      "comparison": "gt",
+      "limit": 1e-05,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi mean probe n=512 nontrivial normalization",
+      "value": 0.04396787768303236,
+      "comparison": "gt",
+      "limit": 1e-05,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi mean probe n=512 corrected source mean",
+      "value": 6.959903155067472e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi mean probe n=512 normalized response mean",
+      "value": 6.754455551296725e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi mean probe n=1024 operator residual",
+      "value": 1.1699615161881695e-13,
+      "comparison": "lt",
+      "limit": 2e-06,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi mean probe n=1024 nontrivial first correction",
+      "value": 0.05836378937182867,
+      "comparison": "gt",
+      "limit": 1e-05,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi mean probe n=1024 nontrivial normalization",
+      "value": 0.04396787768302806,
+      "comparison": "gt",
+      "limit": 1e-05,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi mean probe n=1024 corrected source mean",
+      "value": 7.582046493219139e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi mean probe n=1024 normalized response mean",
+      "value": 9.816426593603733e-17,
+      "comparison": "lt",
+      "limit": 2e-12,
+      "passed": true,
+      "required": true
+    },
+    {
+      "name": "Jacobi scaled center amplification last/first",
+      "value": 2.926482512381059,
+      "comparison": "gt",
+      "limit": 1.5,
+      "passed": true,
+      "required": true
+    }
+  ],
+  "results": {
+    "sidebands": [
+      {
+        "grids": [
+          {
+            "p": 8,
+            "grid": 1024,
+            "bessel_argument": 107.63474115247546,
+            "center_l1": 1.3716629254790877,
+            "center_over_sqrt_argument": 0.1322120882802859,
+            "residue_zero_l1": 0.03815717214220484,
+            "min_residue_l1": 0.03815717214220484,
+            "max_residue_l1": 0.30097630115128954,
+            "residue_zero_over_sqrt_argument_div_p": 0.02942320197233131,
+            "max_residue_over_packet_bound": 0.1310393233788683,
+            "parseval_abs_error": 1.2101430968414206e-14
+          },
+          {
+            "p": 8,
+            "grid": 2048,
+            "bessel_argument": 107.63474115247546,
+            "center_l1": 1.3716629254790882,
+            "center_over_sqrt_argument": 0.13221208828028597,
+            "residue_zero_l1": 0.038157172142204585,
+            "min_residue_l1": 0.038157172142204585,
+            "max_residue_l1": 0.30097630115128987,
+            "residue_zero_over_sqrt_argument_div_p": 0.02942320197233111,
+            "max_residue_over_packet_bound": 0.13103932337886845,
+            "parseval_abs_error": 2.55351295663786e-15
+          }
+        ],
+        "grid_relative_difference": {
+          "center_l1": 3.2375972376373235e-16,
+          "residue_zero_l1": 6.7284617813853606e-15,
+          "max_residue_l1": 1.1066217044780755e-15
+        }
+      },
+      {
+        "grids": [
+          {
+            "p": 16,
+            "grid": 4096,
+            "bessel_argument": 512.0,
+            "center_l1": 3.0236190328835577,
+            "center_over_sqrt_argument": 0.13362634511729213,
+            "residue_zero_l1": 0.17901882920754952,
+            "min_residue_l1": 0.1251565919173566,
+            "max_residue_l1": 0.23761520534913966,
+            "residue_zero_over_sqrt_argument_div_p": 0.12658542809273463,
+            "max_residue_over_packet_bound": 0.09842344068168166,
+            "parseval_abs_error": 3.6193270602780103e-14
+          },
+          {
+            "p": 16,
+            "grid": 8192,
+            "bessel_argument": 512.0,
+            "center_l1": 3.023619032883559,
+            "center_over_sqrt_argument": 0.13362634511729218,
+            "residue_zero_l1": 0.1790188292075499,
+            "min_residue_l1": 0.12515659191735684,
+            "max_residue_l1": 0.23761520534914018,
+            "residue_zero_over_sqrt_argument_div_p": 0.1265854280927349,
+            "max_residue_over_packet_bound": 0.09842344068168186,
+            "parseval_abs_error": 2.1871393585115584e-14
+          }
+        ],
+        "grid_relative_difference": {
+          "center_l1": 4.406202021686685e-16,
+          "residue_zero_l1": 2.170598815436879e-15,
+          "max_residue_l1": 2.2193694882534064e-15
+        }
+      },
+      {
+        "grids": [
+          {
+            "p": 32,
+            "grid": 32768,
+            "bessel_argument": 2435.4961715255727,
+            "center_l1": 6.493980269918311,
+            "center_over_sqrt_argument": 0.13158828876802042,
+            "residue_zero_l1": 0.2002678807367279,
+            "min_residue_l1": 0.1544012969113888,
+            "max_residue_l1": 0.26397691891558683,
+            "residue_zero_over_sqrt_argument_div_p": 0.1298576546327599,
+            "max_residue_over_packet_bound": 0.10383754025326647,
+            "parseval_abs_error": 4.758415883543421e-13
+          },
+          {
+            "p": 32,
+            "grid": 65536,
+            "bessel_argument": 2435.4961715255727,
+            "center_l1": 6.4939802699183735,
+            "center_over_sqrt_argument": 0.13158828876802167,
+            "residue_zero_l1": 0.20026788073673152,
+            "min_residue_l1": 0.15440129691139118,
+            "max_residue_l1": 0.2639769189155873,
+            "residue_zero_over_sqrt_argument_div_p": 0.12985765463276222,
+            "max_residue_over_packet_bound": 0.10383754025326664,
+            "parseval_abs_error": 8.166800569142652e-13
+          }
+        ],
+        "grid_relative_difference": {
+          "center_l1": 9.573864840182253e-15,
+          "residue_zero_l1": 1.8016992124538756e-14,
+          "max_residue_l1": 1.6823031789081167e-15
+        }
+      },
+      {
+        "grids": [
+          {
+            "p": 64,
+            "grid": 131072,
+            "bessel_argument": 11585.237502960395,
+            "center_l1": 14.22835258791051,
+            "center_over_sqrt_argument": 0.13219107915867623,
+            "residue_zero_l1": 0.23260019523549735,
+            "min_residue_l1": 0.18171328159411892,
+            "max_residue_l1": 0.2550978399888858,
+            "residue_zero_over_sqrt_argument_div_p": 0.13830490356253772,
+            "max_residue_over_packet_bound": 0.09512212766286576,
+            "parseval_abs_error": 1.907585200910944e-12
+          },
+          {
+            "p": 64,
+            "grid": 262144,
+            "bessel_argument": 11585.237502960395,
+            "center_l1": 14.228352587909097,
+            "center_over_sqrt_argument": 0.1321910791586631,
+            "residue_zero_l1": 0.23260019523547007,
+            "min_residue_l1": 0.1817132815941098,
+            "max_residue_l1": 0.2550978399888598,
+            "residue_zero_over_sqrt_argument_div_p": 0.1383049035625215,
+            "max_residue_over_packet_bound": 0.09512212766285608,
+            "parseval_abs_error": 1.1918244169351055e-12
+          }
+        ],
+        "grid_relative_difference": {
+          "center_l1": 9.937763598605395e-14,
+          "residue_zero_l1": 1.1729883030639616e-13,
+          "max_residue_l1": 1.0184021463043566e-13
+        }
+      }
+    ],
+    "jacobi": [
+      {
+        "grids": [
+          {
+            "p": 16384,
+            "grid": 2048,
+            "carrier_in_scaled_coordinate": 169,
+            "bessel_argument": 20.279999999999998,
+            "center_l1": 123.46422350179617,
+            "center_over_single_mode_divisor": 0.5184207517718287,
+            "center_over_single_mode_divisor_and_sqrt_argument": 0.1151193694572898,
+            "max_operator_residual": 1.6798952024392221e-13,
+            "source_mean_abs": 7.450251450954214e-16,
+            "second_source_mean_relative": 1.7778802114062254e-17,
+            "response_mean_relative": 1.4035324941384134e-17,
+            "scalar_relative_to_first_inverse": 1.8502161378160044e-14,
+            "normalization_relative_to_second_inverse": 7.133455419971066e-13
+          },
+          {
+            "p": 16384,
+            "grid": 4096,
+            "carrier_in_scaled_coordinate": 169,
+            "bessel_argument": 20.279999999999998,
+            "center_l1": 123.46422350179162,
+            "center_over_single_mode_divisor": 0.5184207517718096,
+            "center_over_single_mode_divisor_and_sqrt_argument": 0.11511936945728556,
+            "max_operator_residual": 2.7307754204897856e-12,
+            "source_mean_abs": 3.8536699809081716e-16,
+            "second_source_mean_relative": 8.731294917695151e-18,
+            "response_mean_relative": 1.890776949135166e-17,
+            "scalar_relative_to_first_inverse": 4.904516340076684e-15,
+            "normalization_relative_to_second_inverse": 1.381373624640328e-13
+          }
+        ],
+        "grid_relative_difference": {
+          "center_l1": 3.6832317734525616e-14
+        }
+      },
+      {
+        "grids": [
+          {
+            "p": 16777216,
+            "grid": 4096,
+            "carrier_in_scaled_coordinate": 338,
+            "bessel_argument": 40.559999999999995,
+            "center_l1": 46849136.49619409,
+            "center_over_single_mode_divisor": 0.7506801556651307,
+            "center_over_single_mode_divisor_and_sqrt_argument": 0.1178707270136293,
+            "max_operator_residual": 6.796146272942635e-13,
+            "source_mean_abs": 7.968355142775135e-16,
+            "second_source_mean_relative": 2.2254970415295025e-17,
+            "response_mean_relative": 2.6223536156242327e-17,
+            "scalar_relative_to_first_inverse": 1.8153739005007846e-14,
+            "normalization_relative_to_second_inverse": 6.91011851823933e-12
+          },
+          {
+            "p": 16777216,
+            "grid": 8192,
+            "carrier_in_scaled_coordinate": 338,
+            "bessel_argument": 40.559999999999995,
+            "center_l1": 46849136.496195115,
+            "center_over_single_mode_divisor": 0.7506801556651471,
+            "center_over_single_mode_divisor_and_sqrt_argument": 0.11787072701363188,
+            "max_operator_residual": 9.975433945442638e-13,
+            "source_mean_abs": 2.363743222804948e-16,
+            "second_source_mean_relative": 2.0724877434329155e-17,
+            "response_mean_relative": 2.1772377677924983e-17,
+            "scalar_relative_to_first_inverse": 1.6983653718153916e-14,
+            "normalization_relative_to_second_inverse": 9.641354352769158e-12
+          }
+        ],
+        "grid_relative_difference": {
+          "center_l1": 2.1946618428260523e-14
+        }
+      },
+      {
+        "grids": [
+          {
+            "p": 17179869184,
+            "grid": 8192,
+            "carrier_in_scaled_coordinate": 676,
+            "bessel_argument": 81.11999999999999,
+            "center_l1": 17653327762397.312,
+            "center_over_single_mode_divisor": 1.0790461216185248,
+            "center_over_single_mode_divisor_and_sqrt_argument": 0.1198053016893225,
+            "max_operator_residual": 5.008263963911806e-13,
+            "source_mean_abs": 2.149282482926408e-15,
+            "second_source_mean_relative": 2.9318230183079744e-17,
+            "response_mean_relative": 2.6899765875709286e-17,
+            "scalar_relative_to_first_inverse": 6.391941593604578e-14,
+            "normalization_relative_to_second_inverse": 1.972727749520902e-11
+          },
+          {
+            "p": 17179869184,
+            "grid": 16384,
+            "carrier_in_scaled_coordinate": 676,
+            "bessel_argument": 81.11999999999999,
+            "center_l1": 17653327762401.375,
+            "center_over_single_mode_divisor": 1.0790461216187732,
+            "center_over_single_mode_divisor_and_sqrt_argument": 0.1198053016893501,
+            "max_operator_residual": 5.443502221483832e-12,
+            "source_mean_abs": 9.517704764146526e-16,
+            "second_source_mean_relative": 2.787988695851922e-17,
+            "response_mean_relative": 1.3031999492740476e-18,
+            "scalar_relative_to_first_inverse": 7.786981295200819e-14,
+            "normalization_relative_to_second_inverse": 1.872598927340722e-11
+          }
+        ],
+        "grid_relative_difference": {
+          "center_l1": 2.3012658319597076e-13
+        }
+      },
+      {
+        "grids": [
+          {
+            "p": 17592186044416,
+            "grid": 16384,
+            "carrier_in_scaled_coordinate": 1351,
+            "bessel_argument": 162.12,
+            "center_l1": 6.516246346626236e+18,
+            "center_over_single_mode_divisor": 1.5171492641150028,
+            "center_over_single_mode_divisor_and_sqrt_argument": 0.1191543805538049,
+            "max_operator_residual": 3.9361829907758295e-12,
+            "source_mean_abs": 1.9899811013812697e-15,
+            "second_source_mean_relative": 3.079232677164309e-17,
+            "response_mean_relative": 2.4537724662452166e-17,
+            "scalar_relative_to_first_inverse": 2.4317034608038565e-13,
+            "normalization_relative_to_second_inverse": 1.9359849184539805e-10
+          },
+          {
+            "p": 17592186044416,
+            "grid": 32768,
+            "carrier_in_scaled_coordinate": 1351,
+            "bessel_argument": 162.12,
+            "center_l1": 6.516246346628984e+18,
+            "center_over_single_mode_divisor": 1.5171492641156425,
+            "center_over_single_mode_divisor_and_sqrt_argument": 0.11915438055385515,
+            "max_operator_residual": 3.499383747906259e-11,
+            "source_mean_abs": 8.051218227322109e-16,
+            "second_source_mean_relative": 1.9701560318111868e-17,
+            "response_mean_relative": 1.407728378105635e-17,
+            "scalar_relative_to_first_inverse": 2.557386377632424e-13,
+            "normalization_relative_to_second_inverse": 1.9004409293176225e-10
+          }
+        ],
+        "grid_relative_difference": {
+          "center_l1": 4.2162187459675985e-13
+        }
+      }
+    ],
+    "jacobi_mean_probe": [
+      {
+        "p": 16,
+        "grid": 512,
+        "carrier_in_scaled_coordinate": 3,
+        "bessel_argument": 0.8999999999999999,
+        "center_l1": 0.0,
+        "center_over_single_mode_divisor": 0.0,
+        "center_over_single_mode_divisor_and_sqrt_argument": 0.0,
+        "max_operator_residual": 4.502625103152901e-14,
+        "source_mean_abs": 1.4199903356036969e-16,
+        "second_source_mean_relative": 6.959903155067472e-17,
+        "response_mean_relative": 6.754455551296725e-17,
+        "scalar_relative_to_first_inverse": 0.058363789371828824,
+        "normalization_relative_to_second_inverse": 0.04396787768303236
+      },
+      {
+        "p": 16,
+        "grid": 1024,
+        "carrier_in_scaled_coordinate": 3,
+        "bessel_argument": 0.8999999999999999,
+        "center_l1": 0.0,
+        "center_over_single_mode_divisor": 0.0,
+        "center_over_single_mode_divisor_and_sqrt_argument": 0.0,
+        "max_operator_residual": 1.1699615161881695e-13,
+        "source_mean_abs": 1.1412587307522973e-16,
+        "second_source_mean_relative": 7.582046493219139e-17,
+        "response_mean_relative": 9.816426593603733e-17,
+        "scalar_relative_to_first_inverse": 0.05836378937182867,
+        "normalization_relative_to_second_inverse": 0.04396787768302806
+      }
+    ]
+  }
+}

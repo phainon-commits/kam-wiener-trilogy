@@ -1,0 +1,93 @@
+\section{A change in the earlier denominators}\label{sec:history}
+
+We now prove Theorem~\ref{thm:cubic}. The rotation is new.
+We alternate two kinds of blocks, each ending with the same rule
+\eqref{eq:cubic-setting}. The first kind has only ordinary steps
+from the previous $Q$ up to the new $U$. The second has two
+additional large partial quotients, followed by a long run of ones
+before $U$. The estimates in the rest of the paper concern these
+two subsequences only.
+
+\subsection{The two histories}
+We describe the steps for \eqref{eq:cubic-loud}. Set
+\begin{equation}\label{eq:cubic-exponents}
+    l_0=2\alpha-3,\qquad \mu=.0025,\qquad d=.6625,\qquad
+          a=(l_0+\mu)/2,\qquad \chi=.018-a .
+\end{equation}
+Thus $.029158<l_0<.029159$ and $.002170<\chi<.002171$.
+Use consecutive denominators $B,D,E$ with
+\[
+       D=B^2+B^-,\qquad E\sim D^{(1-\mu)/d},\qquad
+                             E\equiv B\ (\mathrm{mod}\ D).
+\]
+Here $D$ denotes the intermediate denominator throughout
+this construction and $B^-$ is the predecessor of $B$. Take
+$E=\lfloor D^{(1-\mu)/d-1}\rfloor D+B$.
+Append a word of ones to $E$, obtaining
+\begin{equation}\label{eq:cubic-history}
+       U=mE+m'D,\qquad V=h E+h'D,\qquad
+       \sigma=mh'-hm'=\pm1,\quad
+       m\asymp D^{\mu/d}.
+\end{equation}
+Here $m'\le m$. Choose the word length nearest
+$\mu\log D/(d\log\varphi)$. Then $V/U\to1/\varphi$.
+In particular the word has length
+$(\mu/\log\varphi)\log U+O(1)$.
+Use \eqref{eq:cubic-setting} at the next two steps.
+The scales are
+\[
+       m\asymp U^\mu,\quad D\asymp U^d,\quad
+           B\asymp U^{d/2},\quad E\asymp U^{1-\mu}.
+\]
+
+At every transition use ones to delay the next exceptional step
+at $B$ or $U$ until its denominator is at least the preceding
+$Q^{100}$. The resulting rotation satisfies $q^+\lesssim q^2$,
+since $(1-\mu)/d<2$. Both words through $U$ have length at least
+$\lfloor c\log U\rfloor$ for a common $0<c<\mu/\log\varphi$.
+Here and in the theorem the length is measured at the corresponding
+$U$ on each subsequence.
+
+\subsection{The common estimates}
+For both histories $P\le8k<Q$. By \eqref{eq:arith} and the
+arithmetic sum at radius zero,
+\[
+ \rho_N\asymp G_P(k)\asymp Q^{2-r},\qquad
+ C_P\asymp U^{.99},\qquad D_P\asymp P^{.43}.
+\]
+Indeed all earlier denominators give at most $G_P(k)$ in the
+linear envelope, the ordinary steps beyond $Q$ give order
+$Q^{2-r}$ and the rest give at most $C(Q^{100})^{4-r}$.
+The curvature maximum through $U$ is attained in order at $U$
+by the type bound, and the only remaining candidate is $P$.
+Hence \eqref{eq:arith} and \eqref{eq:single} give
+\begin{equation}\label{eq:new-common}
+  J_{\le1}(t)\asymp t\rho_N,\qquad
+  J_N(t)\le B_N(t)\lesssim t\rho_N P^{\delta_*}.
+\end{equation}
+In fact $\sqrt{tkP^{.43}}/P=o(1)$ while
+$\sqrt{tkP^{.495}}/P\asymp P^{\delta_*}$.
+
+For clarity, the proof of Theorem~\ref{thm:paper-main}
+still applies on the first sequence, although the earlier
+exceptional steps need not all be paired. Here are the
+checks of its history assumptions. The future in the
+linear estimates of Section~\ref{sec:paper-analytic} uses
+only the bounded steps up to the next first step and the
+type-two tail beyond it. For the past, write $Q_-$ for
+the preceding terminal denominator, so $Q_-\lesssim
+P^{.005}$. Every step ending at or before $Q_-$ contributes
+at most $C Q_-^2$ to every $\mathcal D_j$, $1\le j\le4$,
+of Section~\ref{sec:paper-fast}, with the separate uniform
+bound for $j=1$ from type two. This fits all of
+\eqref{eq:paper-fast-slow}. From $Q_-$ to $U$ there are
+only ones. This gives the same divisor bound
+$O(Q_-+|i|)$ below $U$, the reverse continued fraction
+bound through the scale used in
+Section~\ref{sec:paper-rational}, and the bounded
+ratios used in Section~\ref{sec:paper-regularity}.
+The exceptional products in \eqref{eq:paper-return}
+are at most $Q_-^2$. These are the historical bounds
+used in that proof, so it yields $B_N(t)\lesssim t\rho_N$ on the first
+sequence. It remains to give the
+multi-frequency lower bound on the second sequence.\par

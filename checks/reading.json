@@ -1,0 +1,87 @@
+{
+  "pages": 116,
+  "destinations": 546,
+  "bookmarks": 167,
+  "embedded_fonts": 78,
+  "unchanged_page_streams": 115,
+  "internal": 569,
+  "external": 51,
+  "contents": 6,
+  "start_utc": "2026-12-25T10:12:33.983885+00:00",
+  "sha256": "3f0f2d77862b3857508a4ba42cee6d6081193cf71b222b603dcb4661e99c2658",
+  "documents": [
+    {
+      "letter": "I",
+      "stem": "response",
+      "rel": "I/response",
+      "length": 16,
+      "sha256": "b307cd24033de91b6e8f884c512df8b2238e5fff39fb2a17b29d5da13ce2be37",
+      "prefix": "I.en.",
+      "role": "en",
+      "first": 2,
+      "last": 17
+    },
+    {
+      "letter": "I",
+      "stem": "guide-zh",
+      "rel": "I/guide-zh",
+      "length": 8,
+      "sha256": "6b4f966d03566f6b381db2956644622464f2cd95186f3cf66b93fd1e29680078",
+      "prefix": "I.zh.",
+      "role": "zh",
+      "first": 18,
+      "last": 25
+    },
+    {
+      "letter": "II",
+      "stem": "recovery",
+      "rel": "II/recovery",
+      "length": 20,
+      "sha256": "e5f6644fdb8756949739a53f7fc68e626b9b2daecb4bdbab4de751a126274a17",
+      "prefix": "II.en.",
+      "role": "en",
+      "first": 26,
+      "last": 45
+    },
+    {
+      "letter": "II",
+      "stem": "guide-zh",
+      "rel": "II/guide-zh",
+      "length": 10,
+      "sha256": "02fdedb9f714fb355e3b0e63915c8ddb3621e3c5667a8ad80012b6e2e98d3188",
+      "prefix": "II.zh.",
+      "role": "zh",
+      "first": 46,
+      "last": 55
+    },
+    {
+      "letter": "III",
+      "stem": "resonances",
+      "rel": "III/resonances",
+      "length": 44,
+      "sha256": "0a6426a78262d82358f0ad3bd7e853462e1aad2528f79ac60a3e0d3df899d0d3",
+      "prefix": "III.en.",
+      "role": "en",
+      "first": 56,
+      "last": 99
+    },
+    {
+      "letter": "III",
+      "stem": "guide-zh",
+      "rel": "III/guide-zh",
+      "length": 17,
+      "sha256": "e1bb3d0375fe036930d77ba3ff06110329d19d40339e674749f5b41ff2c34c02",
+      "prefix": "III.zh.",
+      "role": "zh",
+      "first": 100,
+      "last": 116
+    }
+  ],
+  "render": {
+    "width_px": 810,
+    "identical_pages": 115,
+    "cover_preview": "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\reading-gxyre88q\\collection-001.png"
+  },
+  "end_utc": "2026-12-25T10:13:43.135765+00:00",
+  "passed": true
+}

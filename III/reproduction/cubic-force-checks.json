@@ -1,0 +1,216 @@
+{
+  "status": "passed",
+  "scope": [
+    "Local analytic formulas on guarded fast and slow branches at x and both x\u00b1omega.",
+    "Actual Delta and T composition at all three arguments; omega is a finite rational CF approximant.",
+    "The complete phase uses a known exact integer and reports unwrapped error.",
+    "Force errors compare literal Delta and a separately grouped nonlinear residual.",
+    "One-edge numbers need not be small. The U^-5.018 comparison is for the sum of the two edges.",
+    "Extremely small force ratios are limited by numerical precision. Use the comparison on the target scale.",
+    "No global extension of the arcs, Fourier force norm, or numerical KAM solution."
+  ],
+  "started_utc": "2026-12-25T09:18:49.213963+00:00",
+  "finished_utc": "2026-12-25T09:19:02.328483+00:00",
+  "elapsed_seconds": 13.114842300012242,
+  "source_sha256": {
+    "verify_cubic_force.py": "cb385b0aeddf52be92544eb1117af128726d8d6475a88761860aa0a00f6b32a5",
+    "verify_integer_cubic.py": "30178154ab6f95a9acbc053279fed25fbe984ca42f76eb51839fb3b4d0585bfb",
+    "full/ancestor.tex": "b1e5fa30a70f69a2150afa1a413b5662c8b5e73c284e1983a5be0db0705636c6"
+  },
+  "target": "U^-5.018",
+  "cases": [
+    {
+      "delay": 239,
+      "log10_U": 152.681266523171,
+      "decimal_digits": 889,
+      "m": 2,
+      "samples": [
+        {
+          "candidate": 8,
+          "input_uU": "9/25",
+          "n_mod_m": 1
+        },
+        {
+          "candidate": 31,
+          "input_uU": "17/100",
+          "n_mod_m": 0
+        },
+        {
+          "candidate": 53,
+          "input_uU": "33/100",
+          "n_mod_m": 0
+        },
+        {
+          "candidate": 66,
+          "input_uU": "7/20",
+          "n_mod_m": 1
+        },
+        {
+          "candidate": 71,
+          "input_uU": "21/100",
+          "n_mod_m": 0
+        }
+      ],
+      "min_phi_branch_slack": "6.997958258E-2",
+      "quadratic_force_div_target": {
+        "corrected": "3.298416251E-104",
+        "drop_D": "1.102975998E+49",
+        "drop_B": "1.102975998E+49",
+        "flip_D": "2.205951996E+49",
+        "flip_B": "2.205951996E+49",
+        "drop_both": "1.601366355E-4"
+      },
+      "full_force_div_target": "3.298416251E-104",
+      "full_force_drop_Rc_div_target": "3.298416251E-104",
+      "max_single_edge_corrected_div_target": "9.123627641E+200",
+      "separate_pure_crossings_div_target": [
+        "1.102975998E+49",
+        "1.102975998E+49"
+      ],
+      "separate_crossings_plus_Delta_R_div_target": [
+        "3.299913206E-104",
+        "2.588289802E-155"
+      ],
+      "sum_of_pure_crossings_div_target": "1.601366355E-4",
+      "full_absolute_phase_error_turns": "5.828341991E-2",
+      "altered_absolute_phase_error_turns": {
+        "drop_R_D": "6.681633070E+49",
+        "drop_R_c": "7.992087239E-1",
+        "drop_C3": "1.276885903E+101",
+        "drop_quadratic_height": "5.491284930E+49",
+        "old_X": "1.445007916E+50"
+      }
+    },
+    {
+      "delay": 336,
+      "log10_U": 213.9022531829431,
+      "decimal_digits": 1208,
+      "m": 3,
+      "samples": [
+        {
+          "candidate": 1,
+          "input_uU": "7/20",
+          "n_mod_m": 2
+        },
+        {
+          "candidate": 6,
+          "input_uU": "11/25",
+          "n_mod_m": 1
+        },
+        {
+          "candidate": 9,
+          "input_uU": "67/100",
+          "n_mod_m": 0
+        },
+        {
+          "candidate": 25,
+          "input_uU": "57/100",
+          "n_mod_m": 2
+        },
+        {
+          "candidate": 27,
+          "input_uU": "47/100",
+          "n_mod_m": 1
+        }
+      ],
+      "min_phi_branch_slack": "1.233333333E-1",
+      "quadratic_force_div_target": {
+        "corrected": "1.161806602E-145",
+        "drop_D": "1.495261884E+69",
+        "drop_B": "1.495261884E+69",
+        "flip_D": "2.990523768E+69",
+        "flip_B": "2.990523768E+69",
+        "drop_both": "2.232993338E-5"
+      },
+      "full_force_div_target": "1.161806602E-145",
+      "full_force_drop_Rc_div_target": "1.161806602E-145",
+      "max_single_edge_corrected_div_target": "1.407381433E+282",
+      "separate_pure_crossings_div_target": [
+        "1.495261884E+69",
+        "1.495261884E+69"
+      ],
+      "separate_crossings_plus_Delta_R_div_target": [
+        "1.161870845E-145",
+        "2.231634241E-217"
+      ],
+      "sum_of_pure_crossings_div_target": "2.232993338E-5",
+      "full_absolute_phase_error_turns": "1.212939259E-2",
+      "altered_absolute_phase_error_turns": {
+        "drop_R_D": "2.388538351E+70",
+        "drop_R_c": "1.215041507E+0",
+        "drop_C3": "1.654457841E+142",
+        "drop_quadratic_height": "1.212931857E+70",
+        "old_X": "4.614621781E+70"
+      }
+    },
+    {
+      "delay": 450,
+      "log10_U": 285.64573849924903,
+      "decimal_digits": 1581,
+      "m": 3,
+      "samples": [
+        {
+          "candidate": 6,
+          "input_uU": "13/50",
+          "n_mod_m": 2
+        },
+        {
+          "candidate": 20,
+          "input_uU": "21/50",
+          "n_mod_m": 0
+        },
+        {
+          "candidate": 25,
+          "input_uU": "41/100",
+          "n_mod_m": 2
+        },
+        {
+          "candidate": 28,
+          "input_uU": "19/100",
+          "n_mod_m": 0
+        },
+        {
+          "candidate": 36,
+          "input_uU": "31/100",
+          "n_mod_m": 2
+        }
+      ],
+      "min_phi_branch_slack": "1.233333333E-1",
+      "quadratic_force_div_target": {
+        "corrected": "2.995054820E-194",
+        "drop_D": "1.333753546E+92",
+        "drop_B": "1.333753546E+92",
+        "flip_D": "2.667507091E+92",
+        "flip_B": "2.667507091E+92",
+        "drop_both": "1.159116034E-6"
+      },
+      "full_force_div_target": "2.995054820E-194",
+      "full_force_drop_Rc_div_target": "2.995054820E-194",
+      "max_single_edge_corrected_div_target": "6.055121344E+376",
+      "separate_pure_crossings_div_target": [
+        "1.333753546E+92",
+        "1.333753546E+92"
+      ],
+      "separate_crossings_plus_Delta_R_div_target": [
+        "2.995060680E-194",
+        "5.013032570E-290"
+      ],
+      "sum_of_pure_crossings_div_target": "1.159116034E-6",
+      "full_absolute_phase_error_turns": "1.206033019E-2",
+      "altered_absolute_phase_error_turns": {
+        "drop_R_D": "1.175463738E+94",
+        "drop_R_c": "6.217428014E-1",
+        "drop_C3": "1.866848515E+190",
+        "drop_quadratic_height": "2.986020850E+94",
+        "old_X": "4.687003074E+94"
+      }
+    }
+  ],
+  "precision_regression": {
+    "added_digits": 35,
+    "relative_target_tolerance": "1e-12",
+    "original_corrected_ratio": "2.995054820E-194",
+    "higher_precision_corrected_ratio": "2.995054820E-194",
+    "higher_precision_full_ratio": "2.995054820E-194"
+  }
+}

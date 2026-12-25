@@ -1,0 +1,366 @@
+\section{Four lifts with small physical forces}\label{sec:four}
+
+In this section we construct four competing backgrounds on a
+block of the second kind. We do this in the coordinate of the
+rotation and then bound the forces after changing back to the
+physical angle. In Section~\ref{sec:alignment} an alternating sum
+will select a family of intervals where all four lifts have explicit
+formulas. At least one of them will have a large projected sum.
+Symbols for local parameters in the next two sections are independent
+of those in Sections~\ref{sec:paper-fast}--\ref{sec:cluster-bounds}.
+
+\subsection{Tuning two integer coefficients}
+We use a signed shift $\sigma_j=j\omega-p_j$ at a
+convergent denominator $j$ and write $\theta_U=\sigma_U$.
+In particular
+\[
+       |\sigma_B|\asymp 1/D,\qquad
+       |\sigma_D|\asymp 1/E,\qquad |\sigma_E|\lesssim1/E,
+            \qquad |\theta_U|\asymp 1/P .
+\]
+
+Choose a large fixed constant $A_0$ and let $H$ be the
+integer nearest $A_0 U^\chi$. Define
+\begin{equation}\label{eq:cubic-params}
+ \begin{split}
+ M&=V+HU,\qquad \lambda=M/P,\qquad c=(Hm+h)/M,\\
+ \kappa&=\frac{2\theta_U D(1-cB)}
+                           {\sigma_D U\lambda}.
+ \end{split}
+\end{equation}
+In this section $c$ denotes this ratio.
+We have $c\asymp m/U$, $cB=o(1)$,
+$\lambda\asymp A_0 U^{\chi-1}$ and
+$\kappa=O(U^{d-1-\mu-\chi})$.
+Choose a positive multiple $K_2$ of $M$ so that
+\begin{equation}\label{eq:cubic-round}
+ L_*'=\frac{2Um K_2^2(1+\kappa)}{3(1-\lambda)}\sim2k,
+       \qquad L=P\,\left\lfloor L_*'/P+1/2\right\rfloor .
+\end{equation}
+Indeed the required real $K_2$ divided by $M$ grows
+like $U^{(l_0-\mu)/2-\chi}$ up to a constant and the
+exponent is positive. In particular $k<L<3k<Q$.
+Use
+\begin{equation}\label{eq:cubic-slope}
+ \begin{split}
+   b&=\frac{2U^2 K_2}{L(1-\lambda)}\asymp U^{-a},
+    \qquad \eta=\frac b{U\lambda}\asymp A_0^{-1}U^{-.018},\\
+   K_3&=\frac{L(1-\lambda)b^2}{6U^3},
+    \qquad C_3=\frac{\kappa(1-\lambda)b^2}{6}.
+ \end{split}
+\end{equation}
+The comparison constants for $\eta$ can be chosen
+independently of $A_0$ on late enough blocks. The definitions give
+\begin{equation}\label{eq:cubic-k3}
+           K_3(1+\kappa)=L_*'/(mL)=1/m+O(P/(mL)).
+\end{equation}
+The tuning includes $\kappa$ because the first correction
+needed for the force budget also contributes to the cubic
+phase.
+
+\subsection{The three slow coordinates}
+Write $\{x\}=x-\lfloor x\rfloor$. On fixed chart intervals
+inside $(0,1)$ set
+\[
+ \begin{gathered}
+       y=\{Dz\},\qquad w=\{Bz\},\qquad \theta=w-(B/D)y,\\
+       X_0(z)=y/D+(m/U)\theta,\qquad Y(z)=Ez+(m'/m)y.
+ \end{gathered}
+\]
+The variable $z$ is the argument of the slow lift.
+We will use cutoffs supported well inside all charts,
+and preserve the local formulas on slightly larger open
+intervals. Choose, for example, the $y,w$ plateaus in
+$(.3,.6)$ and supporting arcs inside $(.2,.7)$, with
+fixed positive plateau lengths. Then $\theta$ stays on
+the same real chart and equals $\{B\ell/D\}$ with
+$\ell=\lfloor Dz\rfloor$, since $B/D=o(1)$.
+The fractional part of $Y$ uses a similar interior
+plateau. Periodic smooth extensions of the local coordinate
+functions and powers are understood as follows. Use a fixed
+smooth periodic coordinate agreeing with $y$ on the larger
+$y$ arc, and use this in $Y$ and in the subtraction
+$(B/D)y$. For the square of $\theta$ use a smooth periodic
+square function $F_2$ evaluated at $Bz-(B/D)y$. Thus
+\begin{equation}\label{eq:cubic-height-split}
+ F_2(Bz-(B/D)y)=F_2(Bz)+O_{C^j}(B/D)
+\end{equation}
+in the two independent coordinates $Bz,Dz$ through every
+fixed order $j$. In $X_0$ use a bounded smooth periodic
+extension of the chart identity in the $\theta$ argument.
+For the cubic of the fractional part of $Y$ use a smooth
+periodic $\phi$ equal to the cube inside the enlarged arc.
+
+Define
+\begin{equation}\label{eq:cubic-slow}
+ \begin{split}
+  f_D(y)&=\frac{b(1-cB)}{2D^2}y^2,\qquad
+             f_B(w)=\frac{bc}{2B}w^2 ,\\
+  d_0&\equiv \frac{Lb}2(c^2-c/B)-\frac{K_2D^2}{M^2}
+                   \ (\mathrm{mod}\ D^2),\qquad |d_0|\le D^2,\\
+  T(z)&=z+ f_D(Dz)+f_B(Bz)+\frac{d_0}{L} F_2(Bz-(B/D)y)\\
+       &\qquad
+        +(b^2/6+C_3)X_0(z)^3.
+ \end{split}
+\end{equation}
+Here $d_0$ is real and the congruence means equality up
+to an integer multiple of $D^2$. Use independent periodic
+extensions of the two pure squares in $f_D,f_B$.
+The extension \eqref{eq:cubic-height-split} matters for
+the force cost, since a pure $B$ frequency is much cheaper
+than a $D$ frequency. The variable $Y$ will only enter the inner lift.
+
+\subsection{The fast coordinate and its corrections}
+On the fast chart prescribe
+\[
+        \psi(u)=b^{-1}\log(1+\lambda(e^{U\eta u}-1)),
+                 \qquad U\eta=b/\lambda.
+\]
+For $s$ in a closed interval interior to $(0,1)$, set
+$v_*(s)=U\psi(s/U)-s$. Extend this by multiplying the same
+formula by a smooth cutoff supported in $(0,1)$ and equal to one
+on a neighborhood of that interval, then periodize. All fixed
+$C^j$ norms are $O(\eta)$ by the formula and $U\eta=b/\lambda$.
+Let $z=x+v(x)$ with $v(x)=U^{-1}v_*(Ux)$, and set
+$q=(1+v_*')\circ(\id+v_*)^{-1}$. Differentiation gives
+\begin{equation}\label{eq:cubic-fast}
+  z'=q(Uz),\qquad q-1=O_{C^j}(\eta),\qquad
+ q(\xi)-1=\frac{1-\lambda}{\lambda}
+                        (1-e^{-b\xi/U})
+\end{equation}
+on the fast chart for the last identity, with
+$\xi=\{Uz\}$. Use a fixed fast interval strictly
+inside $(0,1)$.
+
+In its prescribed part $x=n/U+u$, $z=n/U+\psi(u)$,
+$\xi=U\psi(u)$. Let $\beta_f$ be a smooth periodic
+function agreeing with $\xi$ on the chart. Define
+the corrections as functions of $z$ by
+\begin{equation}\label{eq:cubic-R}
+ \begin{split}
+  R_j(z)&=-\frac{2\theta_U j}{\sigma_j U}
+                   f_j(jz)(q(Uz)-1),\qquad j=B,D,\\
+  S(z)&=-\frac{m^2}{L}\phi(Y(z)-\beta_f(Uz)/m).
+ \end{split}
+\end{equation}
+Let $p_1,p_2,p_3$ be nonnegative smooth interior masks
+bounded by one and equal to one on their plateaus,
+respectively on the product of the $D,B$ arcs, the
+$Y$ arc, and the fast arc. Use $0<\delta<1/40$.
+The fast mask is supported strictly inside the region where the
+formula for $\psi$ applies, with fixed room to spare. This is
+possible since $Uz-Ux=O(\eta)$. Write
+$p_{23}(z)=p_2(Y(z))p_3(Uz)$.
+For $i,l\in\{0,1\}$ define
+\begin{equation}\label{eq:cubic-four}
+ \begin{split}
+   T_i(z)&=T(z)+i\delta p_1(Dz,Bz)/L,\\
+   W_l(z)&=z+R_D(z)+R_B(z)+S(z)+l\delta p_{23}(z)/L,\\
+   h_{il}(x)&=T_i(W_l(z(x))).
+ \end{split}
+\end{equation}
+The two masks in $p_{23}$ involve only the arguments $Dz,Ez,Uz$,
+all of which have small shifts. We keep the mask with argument
+$Bz$ outside. Including that argument in the inner switch would
+incur the much larger shift $1/D$ at the cost of the highest
+frequency $U$.
+
+\subsection{Profiles and inverse changes of angle}
+For a periodic profile $f$ in at most four independent variables,
+integer frequency vector $\nu$ with $\max_j|\nu_j|=J\ge1$, and
+$0\le\gamma\le r$, we use
+\begin{equation}\label{eq:profile-rule}
+         \|f(\nu x)\|_{A^\gamma}\lesssim J^\gamma\|f\|_{C^{16}} .
+\end{equation}
+Indeed restriction sends index $n$ to $\nu\cdot n$.
+Decay of order sixteen more than suffices to sum absolutely.
+The triangle inequality already accounts for indices with equal
+images. We work in every fixed smooth order, increasing it by
+a fixed amount before any differentiation.
+If $J\|u\|_{C^b}=o(1)$ for such orders, the inverse of
+$x\mapsto x+u(\nu x)$ has displacement $s(\nu x)$, where
+\[
+      s(\zeta)=-u(\zeta+\nu s(\zeta)),\qquad
+           \nm s_{C^b}\lesssim_b\nm u_{C^b}.
+\]
+Contraction gives existence. Successive differentiations give the
+bound since $1+\nu\cdot\nabla u=1+o(1)$, with the gradient evaluated
+at the shifted argument. Adding a profile $w$ obeying the same
+smallness changes $s$ by $O_{C^b}(\nm w_{C^b})$.
+To see this, differentiate the equation for $u+a w$ in $a\in[0,1]$.
+The numerator is the shifted $-w$ and the denominator has the same
+form as above. Composition with such an inverse preserves uniform
+profile estimates.
+
+\subsection{Budget of the physical slow force}
+We give the power estimates in detail. Throughout this
+section a profile bound of exponent $e$ means $O(U^e)$
+in all required fixed smooth orders in its independent
+periodic arguments. Constants can depend on fixed $A_0$
+unless specified otherwise. Numerical bounds on exponents
+below are rounded outwards.
+
+Put $p=d/2$, $e=1-\mu$ and $s_L=3+l_0$ for the next
+table only. Split the height as in \eqref{eq:cubic-height-split}.
+For a profile of size exponent $u$, largest frequency
+exponent $v$ and largest translation exponent $-w_1$,
+the second difference costs $O(U^{u-2w_1})$ and its
+Wiener cost at order $r$ is $O(U^{u-2w_1+rv})$.
+The difference of first derivatives at the two shifted
+points costs $O(U^{u+v-w_1})$.
+\begin{equation}\label{eq:cubic-costs}
+\begin{array}{c|c|c|c|r|r}
+  &u&v&w_1&u-2w_1+rv&u+v-w_1\\ \hline
+ f_B&-a-e-p&p&d&-1.0100&-1.6758\\
+ \text{pure height}&2d-s_L&p&d&-1.3695&-2.0354\\
+ f_D&-a-2d&d&e&-.0167&-1.6758\\
+ \text{mixed height}&d+p-s_L&d&d&-.0412&-2.0354\\
+ X_0^3\ \text{term}&-2a-3d&d&d&-.0250&-2.0191\\
+ p_1/L&-s_L&d&d&-1.0350&-3.0291
+\end{array}
+\end{equation}
+The factor $X_0$ is $O(1/D)$ with its profile derivatives
+since $m/U=o(1/D)$. In particular every entry in the next
+to last column is strictly less than $-.008$.
+
+Write $T_*=T_i$ for either outer lift. First take its pure $B$
+terms. Their physical force after inverse composition has the
+costs in the table by \eqref{eq:profile-rule}. Then add the profiles
+with largest frequency $D$, whose displacement has size $O(U^{v_D})$
+with $v_D=-a-2d$. All these displacements times $U$ tend to zero.
+The newly added terms therefore have their tabulated costs. For
+an earlier row with entries $u,v,w_1$ the change of its second
+difference under the change of inverse costs at most
+\[
+              C U^{u-2w_1+v+v_D+rd}
+\]
+in $A^r$, by the mean value formula and the inverse estimate.
+The exponent is at most $-.360$ on the two pure $B$ rows. This is
+why the pure part of the height can be kept at its lower frequency.
+It follows that
+\begin{equation}\label{eq:cubic-slowbound}
+        F_*=(\D T_*)\circ T_*^{-1},\qquad
+                    \|F_*\|_{A^r}=o(t).
+\end{equation}
+Here $\D$ acting on a lift annihilates its affine part. We used
+$t=P^{-.004}\asymp U^{-.008}$.
+
+\subsection{Two cancellations in the fast physical force}
+Work with profiles in the four arguments $Bz,Dz,Ez,Uz$
+before restriction. Translation of $x$ moves $z$ to
+$z\pm\omega+d_\pm$ with
+\begin{equation}\label{eq:cubic-zedge}
+    d_\pm=\pm d_*+O(\eta/(UP^2)),\qquad
+               d_*=\theta_U(q(Uz)-1)/U .
+\end{equation}
+Indeed $d_\pm=[v_*(Ux\pm\theta_U)-v_*(Ux)]/U$.
+Express $Ux$ in terms of $Uz$ by the inverse fast coordinate.
+The opposite shifts then give \eqref{eq:cubic-zedge} in profile
+norms. In particular
+$d_++d_-=\Delta_\omega v$, of size
+$O(A_0^{-1}U^{-5.018})$. For $j=D,B$ the sizes of
+$R_j$ in \eqref{eq:cubic-R} have exponents at most
+$-2.6988,-3.3688$ respectively. More explicitly their
+size bounds are
+\[
+        r_j=C\,|\theta_U| j\,\|f_j\|_{C^n}\eta/(U|\sigma_j|)
+\]
+with $n$ a sufficiently large fixed order.
+For their second differences under translation of $x$
+we have
+\begin{equation}\label{eq:cubic-Rdiff}
+ \D(R_j\circ z)
+     =-2j\sigma_j f_j''(jz)d_*
+       +O\left(r_j\left\{|\sigma_j|^3+
+                    |\sigma_j|/P+j\eta/(UP)\right\}\right).
+\end{equation}
+Indeed the pure second difference in $jz$ has leading
+coefficient $\sigma_j^2$. Moving the fast argument as
+well gives costs $O(|\sigma_j|/P+1/P^2)$ on profiles
+divided by $r_j$ by the opposite shifts of $Ux$.
+The extra shift $j d_\pm$ in the slow argument costs
+$O(j\eta/(UP))$. As $P^{-1}\lesssim|\sigma_j|$,
+this proves the formula with all needed derivatives.
+Its errors have exponents at most $-5.054$ for $D$
+and $-5.356$ for $B$.
+
+The terms $S$ and $l\delta p_{23}/L$ have size
+$O(m^2/L)$ in the independent arguments $Dz,Ez,Uz$.
+The first differences in each of these arguments, taken modulo
+integers, are $O(U^{-(1-\mu)})$. The sum of the two signed
+increments is $O(E\eta/(UP^2))$ on the first two arguments and
+$O(\eta/P^2)$ on the third. Thus Taylor's formula gives the
+first and second difference bounds
+\[
+      O\left(\frac{m^2}L U^{-(1-\mu)}\right),\qquad
+      O\left(\frac{m^2}L U^{-2(1-\mu)}\right)
+                                   =O(U^{-5.01915}).
+\]
+The latter is $o(U^{-5.018})$. The margin here is one reason
+for the choice of $\mu$.
+
+In the remainder of this section $W_l$ as a function of $x$
+denotes $W_l(z(x))$.
+Put $\delta_\pm=W_l(x\pm\omega)-W_l(x)\mp\omega$.
+Using the first differences in the preceding estimates,
+\[
+ \delta_\pm=\pm d_*+O(U^{-3.69}),\qquad
+          \delta_++\delta_-=O(U^{-4.693}).
+\]
+For example $R_D$ has first difference $O(U^{-2.6988-.9975})$
+and the last two terms have first differences $O(m^3/(LU))$.
+The derivative estimates from \eqref{eq:cubic-costs} give
+$\|T_*'-1\|=O(U^{-.678})$, $\|T_*''\|=O(1)$ and
+\[
+   T_*'(W_l+\omega)-T_*'(W_l-\omega)
+       =2\sum_{j=D,B}j\sigma_j f_j''(jz)+O(U^{-2.019}).
+\]
+Indeed the first derivative terms from the remainder of
+the table have this bound. In the two principal terms
+the Taylor errors cost $O(j|\sigma_j|^2\|f_j\|_{C^n})$.
+Replacing $W_l$ by $z$ costs $O(U^{-2.698})$.
+
+Subtract $F_*(T_*(W_l))$ from $\Delta_\omega(T_*(W_l))$.
+The two linear edges sum to
+\begin{equation}\label{eq:cubic-cancel}
+  T_*'(W_l-\omega)(\delta_++\delta_-)
+  +\{T_*'(W_l+\omega)-T_*'(W_l-\omega)\}\delta_+ .
+\end{equation}
+In the first term the derivative can be replaced by one
+at cost $O(U^{-.678-4.693})$. In the second one can
+use $\delta_+=d_*$ at cost $O(U^{-1.6758-3.69})$.
+Then \eqref{eq:cubic-Rdiff} cancels both leading terms
+from the derivative difference, leaving the error
+$O(U^{-2.019-3.018})$ from that difference. The quadratic
+cost in the edges is $O(U^{-6.036})$. Consequently
+\begin{equation}\label{eq:cubic-defect}
+ \Delta_\omega(T_*(W_l))-F_*(T_*(W_l))
+                           =\Delta_\omega v+o(U^{-5.018}).
+\end{equation}
+The cancellation is a global estimate on profiles.
+It does not require the two principal terms to have
+independent lower bounds on the active rectangle.
+
+To compose with the inverse, first take $z=x+v(x)$
+as the independent slow coordinate and keep the four
+profile arguments specified above. In these coordinates
+$W_l-z$ and $T_*(W_l)-z$ times $U$ tend to zero with
+their fixed profile derivatives. The inverse rule of this section thus preserves the residual
+bound, including a uniform constant on the $\D v$ term for all
+sufficiently late blocks. Here $\D v$ is understood as a function
+of $z$ by undoing the fast coordinate, as in \eqref{eq:cubic-zedge}.
+Summing Fourier coefficients at cost $C U^r$ in
+\eqref{eq:profile-rule} gives $O(A_0^{-1}t)+o(t)$.
+Choose $A_0$ large, then take sufficiently late blocks. With
+\eqref{eq:cubic-slowbound} this proves for all four lifts
+\begin{equation}\label{eq:four-budget}
+               F_{il}=(\D h_{il})\circ h_{il}^{-1},\qquad
+                    \nm{F_{il}}_{A^r}\le t/2 .
+\end{equation}
+The mappings have positive derivative. For any of them
+$\int F_{il}=\int h_{il}'\D h_{il}=0$ by self-adjointness,
+commutation with differentiation and periodicity of the
+displacement. Precomposition of $h_{il}$ by a translation
+normalizes its displacement without changing its force or
+any modulus $|\widehat{e(Lh_{il})}(j)|$. We defer this normalization
+until after the alternating sum.\par

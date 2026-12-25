@@ -1,0 +1,131 @@
+{
+  "start_utc": "2026-12-25T10:07:58.990831+00:00",
+  "python": "3.12.16",
+  "tests": [
+    {
+      "name": "I / coefficients, envelopes and radius",
+      "start_utc": "2026-12-25T10:07:58.990831+00:00",
+      "result": "UTC start 2026-12-25T10:07:59.094898+00:00\n--- coefficients.py ---\nstart 2026-12-25T18:07:59.180+08:00\ncases 64 exact identities 4016 zero-output checks 207 nonzero intermediate constants 1586 end 2026-12-25T18:08:00.204+08:00 seconds 1.025\nPASS: suppressing the mean correction breaks outer compatibility.\nPASS: 16 printed cubic identities and 16 omitted odd-term controls.\n--- envelopes.py ---\nPASS: 13 exact centered differences and one uncentered control.\nPASS: 48 exact finite envelope splits and convergent maxima.\nPASS: substituting the best envelope for the Taylor profile loses a factor 64.\n--- radius.py ---\n{\n  \"start\": \"2026-12-25T10:08:01.075517+00:00\",\n  \"end\": \"2026-12-25T10:08:11.073910+00:00\",\n  \"seconds\": 9.998149299994111,\n  \"tests\": {\n    \"diagonal_moduli\": 45,\n    \"circle_spacing\": 315,\n    \"fixed_shift_negative_control\": 1,\n    \"mixed_signed_fourier_recurrence\": 24,\n    \"integer_difference_moments\": 45\n  },\n  \"metrics\": {\n    \"spacing_ratio_max\": 3.2562951452998967,\n    \"one_shift_over_translation_modulus_negative_control\": 8.972180543505244e-06,\n    \"min_full_coefficient_over_star\": 1.1129582233322681\n  },\n  \"failed\": 0,\n  \"scope\": \"Finite diagnostics only. No simulation of the nonlinear worst-case supremum or proof of all frequencies.\"\n}\nUTC end 2026-12-25T10:08:11.084477+00:00 elapsed 11.988 s",
+      "passed": true,
+      "end_utc": "2026-12-25T10:08:11.093484+00:00",
+      "seconds": 12.1026
+    },
+    {
+      "name": "II / six arithmetic comparisons",
+      "start_utc": "2026-12-25T10:08:11.093484+00:00",
+      "result": {
+        "compared_fields": {
+          "zones": 62,
+          "finite_endpoint": 79,
+          "dominant_row": 25,
+          "projected_band": 61,
+          "history_error_exponents": 168,
+          "historical": 27
+        },
+        "total": 422
+      },
+      "passed": true,
+      "end_utc": "2026-12-25T10:08:11.177073+00:00",
+      "seconds": 0.0839
+    },
+    {
+      "name": "II / fixed residue diagnostic",
+      "start_utc": "2026-12-25T10:08:11.177073+00:00",
+      "result": {
+        "zero": [
+          "0.02942320197233",
+          "0.02942320197234"
+        ],
+        "best": [
+          "0.23208445491337",
+          "0.23208445491338"
+        ],
+        "average": [
+          "0.13221208828028",
+          "0.13221208828029"
+        ],
+        "original_diagnostics_below_threshold": 2
+      },
+      "passed": true,
+      "end_utc": "2026-12-25T10:08:11.483534+00:00",
+      "seconds": 0.3061
+    },
+    {
+      "name": "III / five independent arithmetic comparisons",
+      "start_utc": "2026-12-25T10:08:11.483534+00:00",
+      "result": {
+        "compared_fields": {
+          "powers": 9,
+          "finite_envelope": 210,
+          "cluster": 15,
+          "shift_arithmetic": 48,
+          "two_mode_filters": 112
+        },
+        "total": 394
+      },
+      "passed": true,
+      "end_utc": "2026-12-25T10:08:12.337212+00:00",
+      "seconds": 0.8536
+    },
+    {
+      "name": "III / exponent table and discrete Poisson test",
+      "start_utc": "2026-12-25T10:08:12.337212+00:00",
+      "result": "class 1 3D vertices 4\nclass 2 3D vertices 10\nclass 3 3D vertices 10\nclass 4 3D vertices 8\nclass 5 3D vertices 8\nclass 6 3D vertices 8\nclass 7 3D vertices 8\nclass 8 3D vertices 8\nmargin 1 (Fraction(316177, 120600000), 5)\nmargin 2 (Fraction(185463, 1675000), 7)\nmargin 3 (Fraction(817, 25000), 1)\nmargin 4 (Fraction(75419, 10050000), 8)\nmargin 5 (Fraction(171097, 600000), 8)\ns0 5e-05 0.00978\nv+m 0.1207 0.23616\nbeta 0.4160716666666667 0.548985\nrchi 0.4416542288557214 0.4557587064676617\ngrid 0.091505 0.108325\nvc 0.1205 0.19351\nmu 0.00622 0.15558\np upper increasing branch 0.29980845771144277 0.3398731343283582\nledger rows 256\na 4.273894436519258e-07\nepsilon 4.273894436519258e-07\ndegree 4.065477888730385e-06\ngrid 2.0327389443651925e-05\nrow 0.004490427389443652\nnear shift 2.0427389443651924e-05\nglobal derivative 0.0009499\nid fast 0.000570727389443652\nfirst insertion 9.002738944365193e-05\nsecond insertion 0.0002900273894436519\nslope uniqueness 0.01984042738944365\nrational 0.000840427389443652\nB floor 1.0427389443651925e-05\nfine uniqueness 0.0005404273894436519\nfar 1 0.018490027389443654\nfar 2 0.005840454778887304\nIt 0.006040827389443652\nIt slow 0.04904082738944365\nB0 Taylor after conversion 0.01984042738944365\ncoarse b 0.00015182724252491695\nprevious jump 8.284014525225991e-05\nPoisson normalized and dropped-factor negative controls 18",
+      "passed": true,
+      "end_utc": "2026-12-25T10:08:12.661268+00:00",
+      "seconds": 0.3243
+    },
+    {
+      "name": "III / history and alternating phases",
+      "start_utc": "2026-12-25T10:08:12.661268+00:00",
+      "result": {
+        "summary": "PASS: 58 strict power checks and 5700 integer cells.\n  merged cubic and switch, physical force: margin 203/175250 (0.0011583452)\n  merged cubic and switch, raw second difference: margin 203/175250 (0.0011583452)\n  E before U: margin 1/400 (0.0025000000)\n  old split cubic, raw second difference: margin 5129/1402000 (0.0036583452)\n  D cubic cancellation, chart center drift: margin 13097/2804000 (0.0046708274)\n  cubic center shift, first component: margin 13097/2804000 (0.0046708274)\nNegative controls: misplaced mask, both omitted force cancellations, omitted lambda term, wrong K2, sigma, E residue and wrapped chart.\nPASS: 45 formal four-character identities.\nFinite character controls: 1140 cells with m divisible by 3.",
+        "structured_output": true
+      },
+      "passed": true,
+      "end_utc": "2026-12-25T10:08:14.476363+00:00",
+      "seconds": 1.8148
+    },
+    {
+      "name": "III / rational enclosure of K",
+      "start_utc": "2026-12-25T10:08:14.476363+00:00",
+      "result": "7.2398038333896 < K < 7.2404591096114\n1.0562731440295 < K / phi^4 < 1.0563687475419\nControls passed: signed convolution and negative pivot after graph truncation.",
+      "passed": true,
+      "end_utc": "2026-12-25T10:08:19.051006+00:00",
+      "seconds": 4.5747
+    },
+    {
+      "name": "III / transition and figure coordinates",
+      "start_utc": "2026-12-25T10:08:19.051006+00:00",
+      "result": {
+        "summary": "Large-T exponent: 300/901; at T=P^.0001: 3/90100\nW: [6.854101966250, 6.854101966250] (rounded display)\nTc: [27.415987819684, 27.415987819684] (rounded display)\nD: [2.003748502634, 2.003748502634] (rounded display)\ncoefficient: [0.307857585995, 0.307857585995] (rounded display)\nR1^2 <= 7.3501552614, total weight <= 11.3644503884 (rounded display)\nShort window: cubic .8451; total error -.009; tail -.00491; Jacobi -.1498.\nRealization: powers, fifteen integer shifts and a floor negative control.\nT                  optimizer z          profile\n   1.00000000       0.000000000000       6.854101966250\n  20.00000000       0.000000000000       6.854101966250\n  27.38857183       0.000000000000       6.854101966250\n  27.41598782       0.000000000000       6.854101966250\n  27.41872942       0.000039194042       6.854101969328\n  30.00000000       0.034436156186       6.856428265479\n  35.00000000       0.089114893643       6.869223060238\n  40.00000000       0.131939451426       6.886586932889\nPASS: budget factor and doubled opening coefficient negative controls.",
+        "cross_check": {
+          "20": [
+            0.0,
+            6.85410196625
+          ],
+          "30": [
+            0.034436156186,
+            6.856428265479
+          ],
+          "35": [
+            0.089114893643,
+            6.869223060238
+          ],
+          "40": [
+            0.131939451426,
+            6.886586932889
+          ]
+        },
+        "coordinates": 54,
+        "max_error_bp": 0.0004993400000010695
+      },
+      "passed": true,
+      "end_utc": "2026-12-25T10:08:19.752782+00:00",
+      "seconds": 0.7024
+    }
+  ],
+  "end_utc": "2026-12-25T10:08:19.752782+00:00",
+  "seconds": 20.7627,
+  "passed": true
+}

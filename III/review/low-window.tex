@@ -1,0 +1,97 @@
+% Insert after defining the model and its first cutoff.
+% Here kappa includes the factor P^{-b_0} and W starts at one.
+\begin{lemma}[A positive window at low curvature]\label{lem:positive-low-window}
+Let $H$ be a real $C^2$ lift of degree one and $a_0$ a real
+$C^1$ periodic function with $|a_0|\le1$. Put
+$b_0=4\cdot10^{-7}$, $T=P^{b_0/4}$ and $\ell=T/P$.
+Let $K$ bound $|H''|$ on the closed $2\ell$-neighborhood of
+$\operatorname{supp}a_0$. For every integer $L\ge1$,
+\begin{equation}\label{eq:positive-low-window}
+ \sum_{m\in\mathbb Z}|\widehat{a_0 e(LH)}(mP)|
+ \le \int_0^1 |a_0(x)|\,dx+
+ C\left(T^{-2}+\ell\|a_0'\|_\infty+L\ell^2 K\right).
+\end{equation}
+In particular, writing $y=L/k_*$ and $\kappa=P^{2-b_0}/k_*$,
+the left side is at most
+\[
+                 1+C(1+y)P^{-2\cdot10^{-7}}
+\]
+in both of the following cases for $0<t\le t_0$.
+\begin{enumerate}
+\item $P\le L<P^{1.505-b_0}$, $a_0=1$ and $H=h$
+is the true lift for a force in $\mathcal B(t)$ of degree at
+most $L$, with $\|h''\|_\infty\lesssim P^{.495}$.
+\item $P^{1.505-b_0}\le L\le L_*$, $H=\widetilde h$
+and $a_0(x)=1-\chi_1(Ux)$, with the smooth cutoff and model
+estimates above.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first give a sampling estimate. For $r_0\in H^1(\mathbb R)$
+supported in $[-1,1]$ and $\beta\in\mathbb R$,
+\begin{equation}\label{eq:positive-window-sampling}
+ \sum_{m\in\mathbb Z}|\widehat r_0(T(m-\beta))|
+                         \le C\|r_0\|_{H^1(\mathbb R)},\qquad T\ge1 .
+\end{equation}
+The transform on the line has kernel $e(-\xi z)$.
+For $f=r_0$ and $f=r_0'$ separately, periodize $e(T\beta z)f(z)$
+with period $1/T$. The normalized Fourier coefficients are
+$T\widehat f(T(m-\beta))$. At most $2T+2$ translates overlap,
+so Parseval gives
+\[
+ \sum_m |\widehat f(T(m-\beta))|^2
+       \le T^{-1}(2T+2)\|f\|_2^2 .
+\]
+Using $r_0'$ before modulation supplies the factor $2\pi iT(m-\beta)$.
+Cauchy--Schwarz proves \eqref{eq:positive-window-sampling},
+since $\sum_m(1+T^2(m-\beta)^2)^{-1}$ is uniformly bounded.
+
+Fix a nonnegative $\varphi\in C_c^\infty((-1,1))$ of integral one.
+By translation invariance evaluate each Fourier integral at $x+\ell z$
+and average against $\varphi(z)\,dz$. Set $\beta_x=LH'(x)/P$ and
+\[
+ R_x(z)=L\big(H(x+\ell z)-H(x)-\ell zH'(x)\big),\qquad
+ r_x(z)=\varphi(z)\big(a_0(x+\ell z)e(R_x(z))-a_0(x)\big).
+\]
+The coefficient at $mP$ is exactly
+\[
+ \int_0^1 e(LH(x)-mPx)
+ \left[a_0(x)\widehat\varphi(T(m-\beta_x))
+                 +\widehat r_x(T(m-\beta_x))\right]dx .
+\]
+If the interval $[x-\ell,x+\ell]$ misses the support then $r_x=0$.
+Otherwise that entire interval lies in the specified neighborhood.
+Hence $|R_x|+|\partial_z R_x|\le C L\ell^2K$ for $|z|\le1$.
+Subtracting the frozen amplitude and differentiating once gives
+\[
+        \|r_x\|_{H^1}\le C(\ell\|a_0'\|_\infty+L\ell^2K).
+\]
+Apply \eqref{eq:positive-window-sampling} at each center.
+For the main term choose one integer nearest to $\beta_x$.
+Its sample of $\widehat\varphi$ has modulus at most one by
+positivity and normalization. The other samples sum in modulus
+to $O(T^{-2})$ by two integrations by parts, since their distances
+from $\beta_x$ are at least $j-1/2$ at integer displacement
+$j\ge1$ from the chosen integer. This also covers ties.
+Integrating the absolute sums proves \eqref{eq:positive-low-window}.
+
+In the first case $L\ell^2K\lesssim P^{-b_0/2}$.
+In the second, the polynomial approximation to $g$ implies
+$|g(Ux)|\le4\kappa$ on the support of $a_0$.
+Bernstein's inequality for $g_1$ and the cutoff definition give
+\[
+ \|a_0'\|_\infty\lesssim U P^{.00193}\frac{P^{.495}}{\kappa}
+                      \lesssim P^{.5+.00193+.00958}.
+\]
+There $|H_0''|\lesssim \kappa+P^{.0484}$.
+Since $\|H_0'''\|_\infty\lesssim P^{.995}$ and
+$\|(\widetilde h-H_0)''\|_\infty\lesssim1$, we can take
+\[
+ K=C(\kappa+P^{.0484}+1+T P^{-.005})\lesssim\kappa .
+\]
+Thus $L\ell^2 K\lesssim y T^2 P^{-b_0}=y P^{-b_0/2}$
+and $\ell\|a_0'\|_\infty=O(P^{-.48})$. In both cases
+$T^{-2}=P^{-b_0/2}$, as required.
+\end{proof}
+

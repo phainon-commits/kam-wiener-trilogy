@@ -1,0 +1,64 @@
+{
+  "archive": "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\checkpoints\\paper-I-v3.zip",
+  "manifest": "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\checkpoints\\paper-I-v3.json",
+  "workspace": "E:\\Codex\\2026-12-12\\kam-wiener\\papers\\_tmp\\release-paper-I-v3-p748sss4",
+  "utc_start": "2026-12-25T10:12:25.859995+00:00",
+  "passed": true,
+  "documents": {
+    "response": {
+      "inline_matches_modular": true,
+      "static": {
+        "labels": 65,
+        "refs": 111,
+        "sources": 14,
+        "citations": 14,
+        "uncited": [],
+        "errors": []
+      },
+      "sealed_sha256": "b307cd24033de91b6e8f884c512df8b2238e5fff39fb2a17b29d5da13ce2be37",
+      "rebuilt_sha256": "b307cd24033de91b6e8f884c512df8b2238e5fff39fb2a17b29d5da13ce2be37",
+      "byte_identical": true,
+      "pages": 16,
+      "external_links": 19,
+      "named_destinations": 118,
+      "sealed_internal_links": 125
+    },
+    "guide-zh": {
+      "inline_matches_modular": true,
+      "static": {
+        "labels": 0,
+        "refs": 0,
+        "sources": 0,
+        "citations": 0,
+        "uncited": [],
+        "errors": []
+      },
+      "sealed_sha256": "6b4f966d03566f6b381db2956644622464f2cd95186f3cf66b93fd1e29680078",
+      "rebuilt_sha256": "6b4f966d03566f6b381db2956644622464f2cd95186f3cf66b93fd1e29680078",
+      "byte_identical": true,
+      "pages": 8,
+      "external_links": 0,
+      "named_destinations": 9,
+      "sealed_internal_links": 0
+    }
+  },
+  "zip_sha256": "c49c224d188c66dbdfaeeff78bf936c6002025bdfd52dbafef3940e9b51c716d",
+  "manifest_sha256": "f8f65c550a2290a0bcdeb43263a8b70ed849d6948d9068b9019318bdbac7f201",
+  "members": 30,
+  "guide_provisioning": {
+    "expected_sources": [
+      "msyh.ttc",
+      "simfang.ttf",
+      "simhei.ttf"
+    ],
+    "archive_contains_any_font": false,
+    "readme_lists_exact_paths": true,
+    "local_copy_sha256": {
+      "msyh.ttc": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+      "simfang.ttf": "fb8fd25dd5ffb09951f54d2038b7a44405659dcf7db059f502a34d62e4d689ee",
+      "simhei.ttf": "9b1959db3b3abeb7efdaec26edf7dfe871a6039de8d614af7248575207be629e"
+    }
+  },
+  "utc_end": "2026-12-25T10:12:32.421286+00:00",
+  "elapsed_seconds": 6.561338599974988
+}

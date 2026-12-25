@@ -1,0 +1,182 @@
+\section{One observed frequency and the full projection}\label{sec:arith}
+
+\subsection{A genuine one-frequency background}
+Let $G=mH_{q,\theta}$, $0\le m\le t$. Translation by $1/q$ and
+uniqueness give $h(x)=x+\phi(qx)/q$. Put $a=mq W_q\lesssim t$.
+We claim, on a strip of fixed width in the rescaled variable,
+\begin{equation}\label{eq:pure}
+     \nm{\phi+a\cos(2\pi\,\cdot+\theta)}_{c,0}\lesssim t a .
+\end{equation}
+In particular the estimate is relative to the actual divisor at $q$.
+
+To check this, start Lemma~\ref{lem:newton} from the identity at
+scale $q$ and write $\delta=m q^{-r}$. The first $w$ is
+$-mW_q\cos(2\pi qx+\theta)$. Its size is $\delta d_q^{-2}$,
+and $B_\pm w$ costs $C\delta d_q^{-1}$. In the proof of the lemma
+the derivatives in the first correction cost $Cq$ each. Thus
+$\delta_\pm=O(\delta d_q^{-1})$, and the first new defect is
+$O(q\delta^2d_q^{-2})$. Indeed the common denominator term costs
+$O(\delta\nm{w'}_\infty)$, the terms with $B_\pm w'$ cost
+$O(q\delta^2d_q^{-2})$, and the second-order terms in $w$ cost an
+additional relative factor $O(q\delta d_q^{-2})=O(a)$.
+The inverse change differs from its linear term by
+$O(a\delta d_q^{-2})$ in strip Wiener norm. The remaining corrections
+cost $O(q^{2\tau+1}\delta^2d_q^{-2})$ by \eqref{eq:total}, with
+$q^{2\tau+1}\delta\lesssim t$. Rescaling gives \eqref{eq:pure}.
+Inverting on a smaller strip yields
+\begin{equation}\label{eq:inverse-pure}
+ h^{-1}(x)=x+\widetilde\phi(qx)/q,\qquad
+  \nm{\widetilde\phi-a\cos(2\pi\,\cdot+\theta)}_{c',0}\lesssim ta .
+\end{equation}
+
+The only possible output indices of $e(Lh)$ are $L+\ell q$.
+Their coefficients are those of $e((L/q)\phi)$ at $\ell$.
+For a prescribed residue modulo $P$ the admissible $\ell$ lie
+in one residue class modulo $P/g_q$ or the set is empty.
+Lemma~\ref{lem:packet} in the rescaled variable now gives
+\begin{equation}\label{eq:qmass}
+                \scrM\lesssim 1+(g_q/P)\sqrt{t L W_q}.
+\end{equation}
+By \eqref{eq:coarse} this proves the upper bounds in
+\eqref{eq:singleton} and \eqref{eq:sparse}.
+
+\subsection{Averaging over carriers}
+Put $R_q=(g_q/P)\sqrt{tk W_q}$. We may assume that
+$G_A(k)R_q$ exceeds a sufficiently large constant times $\rho$,
+since the zero observation handles the remaining case.
+Then $R_q$ is large. We have
+\[
+ R_q\lesssim\sqrt{tk/q},\qquad
+ R_q\lesssim\sqrt t\,k/P,\qquad
+ G_A(k)R_q/(Q^2k^{-A})\lesssim\sqrt t\,P/k .
+\]
+Here $W_q\lesssim1/q$ and $g_q\le\min(q,P)$. Consequently
+$k/q$ and $k/P$ are large and $\rho k^A/Q^2$ is small.
+The lower bound $\rho\gtrsim Q^{2-A}$ implies that $k/Q$ is small
+as well. Thus all of $[k,4k]$ is in the range \eqref{eq:range}.
+
+Take $m=t/2$, $\theta=0$. Fix $i\in P\Z\cap[2k,3k]$ and
+vary $L$. By the change of variable $z=h(x)$,
+\begin{equation}\label{eq:reverse}
+ B_i(L)=\int_\T e(Lz-i h^{-1}(z))\dd z
+      =\widehat{e(-(i/q)\widetilde\phi)}((i-L)/q)
+          \qquad(q\mid i-L).
+\end{equation}
+The integral vanishes otherwise. The absolute sum of the Fourier
+coefficients on the right over all integer indices is at least
+$c\sqrt{tk W_q}$. In fact by \eqref{eq:inverse-pure} one can multiply
+the oscillatory function by a fixed smooth nonzero cutoff supported
+where $|\widetilde\phi''|\ge c a$. Each resulting Fourier coefficient
+is $O((tk W_q)^{-1/2})$ by the second derivative estimate for
+oscillatory integrals. For completeness, if the phase has second
+derivative of one sign and modulus at least $\lambda$, the region
+where its first derivative has modulus at most $\sqrt\lambda$ has
+length at most $2/\sqrt\lambda$. On each complementary interval
+integration by parts and monotonicity of the reciprocal derivative
+give the same order of bound for a fixed smooth amplitude.
+Parseval gives a fixed positive sum of squares. Divide the resulting
+lower bound on the absolute sum by the Wiener norm of the cutoff.
+
+The tail $|(i-L)/q|>i/(30q)$ costs at most $C\exp(-c i/q)$,
+using the fixed strip bound $\exp(Ca\,i/q)$ and small $t_0$.
+The letter $i$ denotes an integer frequency in this argument. It follows that
+\[
+       \sum_{\substack{k\le L\le4k\\|i-L|\le L/10}} |B_i(L)|
+                                      \gtrsim \sqrt{tk W_q}.
+\]
+There are $\gtrsim k/P$ choices of $i$, and every contributing
+carrier is divisible by $g_q$. Averaging over at most $C k/g_q$
+carriers produces one $L$ with
+\begin{equation}\label{eq:picked}
+                  S_L(G)\gtrsim R_q .
+\end{equation}
+The part of $v^0$ on the multiples of $P$ has norm at least
+$cG_A(k)R_q$. The error in \eqref{eq:coarse} is at most
+$CG_A(k)(1+t(1+R_q))$ by \eqref{eq:qmass}. Take $t_0$ small and
+the initial comparison constant large. Passing to a real column and
+using $b_t(G)=1/2$ in Theorem~\ref{th:uniform} proves the lower
+bounds in \eqref{eq:singleton}--\eqref{eq:bounds}.
+
+\subsection{Reduction to denominators}
+For $C_2$ take the last denominator $d\le q$. Best approximation
+gives $q^{2-r}d_q^{-2}\lesssim d^{2-r}d_d^{-2}$. For $C_1$
+write $b/d$ for this convergent and $a$ for the nearest integer
+to $q\omega$. If $a/q=b/d$ then $q=\ell d$, $d_q\gtrsim\ell d_d$,
+$g_q\le\ell g_d$ and $g_q^2 W_q\lesssim\ell^{-r}g_d^2W_d$.
+Otherwise
+\[
+ 1\le |ad-bq|
+   \le d\dist(q\omega,\Z)+q\dist(d\omega,\Z)
+   \le2q\dist(q\omega,\Z).
+\]
+Hence $g_q^2 W_q\lesssim q^{4-r}$. For $r\ge4$ this is bounded
+by a constant times the term at $1$. For $3\le r<4$, since
+$k\le Q\lesssim P^\tau$,
+\[
+             tk q^{4-r}/P^2\lesssim tP^{\tau(5-r)-2}
+                        \le tP^{-2(\tau-1)^2}\le t .
+\]
+This contribution is covered by $\rho$ inside $\gain$. At a
+denominator $q$, $d_q^{-1}\asymp q^+$. Finally if $r\ge2\tau+2$
+then $C_2\lesssim1$, and $C_1$ contains the term at $1$ unless
+$N=0$, in which case $\gain(1)\asymp\rho$. This proves
+Theorem~\ref{th:gcd}.
+
+We record the corresponding formula for the linear tail,
+\begin{equation}\label{eq:lin-tail}
+    \rho\asymp\sup_{q\ {\rm convergent}}
+                  (q q^+)^2 \max(k,q)^{-A-2}.
+\end{equation}
+Use the first multiple $nq\ge k$ and $d_{nq}\le n d_q$ for
+the lower bound. Conversely, for $i\ge k$ choose $q\le i<q^+$.
+When $i\le q^+/2$, the rational approximation with denominator $q$
+gives $d_i^{-1}\lesssim q q^+/i$, separately on multiples of $q$
+and on other residues as in \eqref{eq:res}. For $i>q^+/2$ use
+$d_i^{-1}\lesssim q^+$ and charge $q^+$ itself.
+
+\subsection{Discarding the other residues}
+Set
+\[
+ D_P=P^{2-r}Q^2,\qquad T_P=\max(1,D_P),\qquad
+ \lambda=\min(2,(r-2)/\tau).
+\]
+For $q<P$ the minimum of $q^{2\tau}$ and $P^2$ bounds $d_q^{-2}$
+up to a constant. Splitting at $P^{1/\tau}$ gives
+\begin{equation}\label{eq:old}
+               C_2\lesssim\max\{D_P,P^{2-\lambda}\}.
+\end{equation}
+Theorem~\ref{th:gcd} gives $\gain(T_P)\lesssim J_{\le1}(t)/t$,
+using $q=1$ or $P$ when available. If $P\ge k$, then
+$tkT_P/P^2\lesssim t$ by \eqref{eq:ass}. The same lower bound
+$\pp_1\gtrsim\gain(T_P)$ follows from \eqref{eq:picked} or the
+term $\rho$.
+
+For \eqref{eq:fine} we need
+\begin{equation}\label{eq:mixed}
+                 G_A(L)(L/Q)\scrM\lesssim\gain(T_P)
+\end{equation}
+in \eqref{eq:range}. By \eqref{eq:largest} and \eqref{eq:old}
+only the contribution $\sqrt{tL/P^\lambda}$ needs attention.
+Write $Y=\sqrt{tL}/P$, $U=Q^{2-A}/G_A(L)$ and $\zeta=\min(1,4/A)$.
+Then $\lambda+\zeta\ge2$. Indeed if $\lambda<2$ we have
+$2-\lambda\le1/\tau$ and $A\le r<2\tau+2\le4\tau$.
+Consequently
+\[
+ \frac{(L/Q)\sqrt{tL/P^\lambda}}{U^{1/A}Y^{1-\zeta}}
+    =t^{\zeta/2} L^{\zeta/2-2/A}P^{1-\lambda/2+2/A-\zeta}
+    \le P^{1-(\lambda+\zeta)/2}\le1 .
+\]
+As $1/A\le\zeta$, the denominator on the left is at most
+$\max(1,U,Y)$. Multiplication by $G_A(L)$ proves \eqref{eq:mixed}.
+
+Hence $V_L(G)=\sup_\theta\nm{\col_{h_G} H_{L,\theta}}_s$ satisfies
+\begin{equation}\label{eq:bridge}
+ c G_A(L)S_L(G)-C\gain(T_P)\le V_L(G)
+                     \le C G_A(L)S_L(G)+C\gain(T_P).
+\end{equation}
+This follows by absorbing the $tS_L$ term in \eqref{eq:fine}
+and using the real columns. Outside \eqref{eq:range} both
+quantities are $O(\rho)$ by Section~\ref{sec:packets}.
+Multiply by $b_t(G)$ and take suprema. The additive term is
+controlled both by $\pp_m$ and by $J_{\le m}(t)/t$, even at $m=1$.
+Together with Theorem~\ref{th:uniform} this proves Theorem~\ref{th:proj}.
