@@ -1,0 +1,242 @@
+{
+  "I/thm:coeff": [
+    "partial",
+    "Coefficient threshold and tails",
+    [
+      "KAM.I.Coeff.solve_marked_Jacobi",
+      "KAM.I.Coeff.Packet.positiveTreeSum_ge_star",
+      "KAM.I.Coeff.kernelWeight_multiple",
+      "KAM.I.Grid.star_bound"
+    ],
+    "Identify the assembled tree sum with the full coefficient and prove the operator bounds, compactness and uniform sharpness."
+  ],
+  "I/thm:radius": [
+    "partial",
+    "Taylor error at each radius",
+    [
+      "KAM.I.LiftSolution.unique",
+      "KAM.I.existence_of_shells",
+      "KAM.I.Envelope.Weight.split",
+      "KAM.I.Grid.radius_estimates",
+      "KAM.I.Envelope.Weight.D_zero_iff"
+    ],
+    "Uniqueness and arithmetic splitting hold. Construct the exact shell solutions, supply the analytic tests and prove compact-direction estimates."
+  ],
+  "I/thm:best": [
+    "partial",
+    "Best polynomial error",
+    [
+      "KAM.I.Grid.DegreeLE.mixed_eq_zero",
+      "KAM.I.Grid.minimax",
+      "KAM.I.Grid.ray_uniform"
+    ],
+    "The finite-difference argument allows arbitrary polynomial competitors. Supply the response estimates for the upper approximant and the real grid."
+  ],
+  "I/lem:kernel": [
+    "partial",
+    "Uniform marked coefficient bound",
+    [
+      "KAM.I.Coeff.jacobi_factorization",
+      "KAM.I.Coeff.marked_momentum_lower",
+      "KAM.I.Coeff.derivative_exponent_room"
+    ],
+    "Bound every factor of the marked recursion, including the resonant and mean terms."
+  ],
+  "I/lem:strip": [
+    "partial",
+    "Strip inverse and derivative bounds",
+    [
+      "KAM.I.Strip.Mem.inverse_bound",
+      "KAM.I.Strip.Mem.refined_inverse",
+      "KAM.I.Strip.Mem.derivative"
+    ],
+    "The Wiener estimates require a separate passage from a strip supremum and the arithmetic spacing estimate."
+  ],
+  "I/lem:step": [
+    "partial",
+    "One correction",
+    [
+      "KAM.I.Flux.compatible_of_mean_zero",
+      "KAM.I.Flux.real_step",
+      "KAM.I.Flux.weighted_defects"
+    ],
+    "Complete the analytic derivative, strip and increment estimates."
+  ],
+  "I/prop:shells": [
+    "partial",
+    "Existence and shell estimates",
+    [
+      "KAM.I.Flux.newton_limit",
+      "KAM.I.existence_of_shells"
+    ],
+    "Construct the iterates, prove uniform positivity and the holomorphic parameter estimates on each finite prefix."
+  ],
+  "I/lem:partition": [
+    "open",
+    "Three index sets",
+    [],
+    "Prove the small-divisor separation estimates for the three classes."
+  ],
+  "I/prop:wave": [
+    "open",
+    "Response to one wave",
+    [],
+    "Prove the two localized inversions including their zero-mode corrections."
+  ],
+  "I/cor:rates": [
+    "partial",
+    "All fractional rates",
+    [
+      "KAM.I.Envelope.Weight.response_bigO",
+      "KAM.I.Envelope.Weight.response_littleO",
+      "KAM.I.Envelope.Weight.no_next_littleO"
+    ],
+    "The rate implications are proved for a response comparable to the claimed envelope. Instantiate the comparison for the nonlinear response."
+  ],
+  "I/prop:jet": [
+    "open",
+    "Necessity for any jet",
+    [],
+    "Construct the inverse test curves and identify the jet on a dense domain."
+  ],
+  "I/prop:saturation": [
+    "partial",
+    "Saturation at the exponent A+2",
+    [
+      "KAM.I.Coeff.chord_power_le",
+      "KAM.I.Coeff.divisor_multiple_le"
+    ],
+    "Complete both inequalities using the continued fraction blocks."
+  ],
+  "II/th:uniform": [
+    "partial",
+    "Uniform leading term",
+    [
+      "KAM.II.Recovery.sandwich",
+      "KAM.II.Recovery.pair_le",
+      "KAM.II.Recovery.J_eq_inf_risk"
+    ],
+    "Prove the uniform linearization, tail estimates and finite column reduction."
+  ],
+  "II/th:proj": [
+    "open",
+    "One residue class",
+    [],
+    "Estimate the retained residue class and its error uniformly."
+  ],
+  "II/th:gcd": [
+    "open",
+    "Arithmetic bounds",
+    [],
+    "Prove the singleton and unrestricted amplitude estimates and reduce to convergents."
+  ],
+  "II/th:class": [
+    "partial",
+    "The linear law on a class",
+    [
+      "KAM.II.ClassTest.cross_iff",
+      "KAM.II.ClassTest.threshold",
+      "KAM.II.ClassTest.strict_witness"
+    ],
+    "The exponent calculation includes the exact threshold at type two. Supply the recovery implication and the counterexample rotation."
+  ],
+  "II/lem:newton": [
+    "partial",
+    "Newton estimate",
+    [
+      "KAM.I.Flux.real_step",
+      "KAM.I.Strip.Mem.diophantine"
+    ],
+    "Prove the precise differentiated and high-weight estimates for Paper II."
+  ],
+  "II/prop:prefix": [
+    "partial",
+    "Normalized solution and prefixes",
+    [
+      "KAM.I.LiftSolution.unique",
+      "KAM.I.existence_of_shells"
+    ],
+    "Construct the required prefixes with all uniform constants."
+  ],
+  "II/lem:packet": [
+    "open",
+    "Progression bound",
+    [],
+    "Prove the oscillatory packet estimate."
+  ],
+  "II/lem:transfer": [
+    "open",
+    "Transfer to residue classes",
+    [],
+    "Compare the original and projected columns."
+  ],
+  "II/th:fixed": [
+    "open",
+    "Test for a fixed rotation",
+    [],
+    "Prove the necessity, sufficiency and subcases of the individual test."
+  ],
+  "II/th:effective": [
+    "open",
+    "Finite evaluation",
+    [],
+    "Prove truncation, sampling and discretization estimates."
+  ],
+  "II/prop:cont": [
+    "open",
+    "Continuity and tails",
+    [],
+    "Prove the equivalences, including the uniform endpoint and the image compactness condition."
+  ],
+  "III/thm:paper-main": [
+    "partial",
+    "All cutoffs for the sparse pairs",
+    [
+      "KAM.III.Ledger.Point.v_identity",
+      "KAM.III.Ledger.Certificate.bounds"
+    ],
+    "The exponent ledger supports the drift estimates. The paired construction and the matching upper and lower recovery bounds remain to be proved."
+  ],
+  "III/thm:cluster": [
+    "open",
+    "Leading constant and transition",
+    [],
+    "Prove the upper bound, realization, variational formula and certified constants."
+  ],
+  "III/thm:cubic": [
+    "open",
+    "Two histories",
+    [],
+    "Construct both rotations, including the three-frequency example and its matching upper bound."
+  ],
+  "III/lem:paper-central": [
+    "open",
+    "Central projection",
+    [],
+    "Prove the projected estimates for the paired denominators."
+  ],
+  "III/fast-reduction-1": [
+    "open",
+    "Fast profiles and corrections",
+    [],
+    "Prove the two-variable reduction with the stated errors."
+  ],
+  "III/lem:positive-low-window": [
+    "open",
+    "Positive window at low curvature",
+    [],
+    "Prove positivity and the length bounds."
+  ],
+  "III/lem:paper-rotation": [
+    "open",
+    "Rotation estimates",
+    [],
+    "Prove the difference estimates for the fast and slow functions."
+  ],
+  "III/lem:paper-variation": [
+    "open",
+    "Variation on physical intervals",
+    [],
+    "Prove all variation and drift estimates."
+  ]
+}

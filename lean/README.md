@@ -2,6 +2,7 @@
 
 **Work in progress.** The Lean job checks only the modules listed in [KAM.lean](KAM.lean).
 The three papers and their original reproducibility suite have separate checks.
+The [coverage register](COVERAGE.md) indexes 31 statements. See the [handoff](HANDOFF.md) for the build procedure and the distinction between candidate and validated results.
 
 ## Selected results and scope
 
@@ -12,6 +13,9 @@ The three papers and their original reproducibility suite have separate checks.
 
 * [Envelope](KAM/I/Envelope.lean) proves the exact maximum formula at each radius. [Rates](KAM/I/Rates.lean) proves the big-O and little-o criteria under a two-sided comparison hypothesis, including the obstruction at the endpoint. [GridRadius](KAM/I/GridRadius.lean) gives a conditional assembly theorem. The hypotheses on analytic tests and coefficient estimates must still be supplied.
 * [Wiener](KAM/I/Wiener.lean) models a positive weighted coefficient space by a chart on complex ℓ¹ and defines the real zero-mean subspace.
+
+* Paper II includes [optimal recovery with arbitrary reconstructions](KAM/II/Recovery.lean), the conditional [prefix reduction](KAM/II/RecoveryInput.lean) and the [class exponent comparison](KAM/II/ClassThreshold.lean).
+* Paper III includes [the eight-domain exponent calculation](KAM/III/LedgerAll.lean). Its inputs use units of 10⁻⁵. The final comparison of reconstruction errors requires additional analytic arguments.
 
 The nonlinear construction, the full all-order kernel estimates and the two-sided response and recovery theorems remain open in Lean. No completion of a paper is claimed.
 
@@ -30,6 +34,7 @@ lake exe cache get "${modules[@]}"
 lake build KAM
 lake env python3 tools/check.py test
 lake env python3 tools/check.py audit
+lake env python3 tools/scope.py --lean
 lake env leanchecker -v KAM
 ```
 

@@ -6,6 +6,9 @@ on:
     paths:
       - 'lean/**'
       - '.github/workflows/lean.yml'
+      - 'I/modular/*.tex'
+      - 'II/modular/*.tex'
+      - 'III/modular/*.tex'
   workflow_dispatch:
 
 permissions:
@@ -54,5 +57,22 @@ jobs:
         run: lake env python3 tools/check.py test
       - name: Audit transitive axiom dependencies
         run: lake env python3 tools/check.py audit
+      - name: Match the papers to the compiled declarations
+        run: lake env python3 tools/scope.py --lean
       - name: Replay each project module with the Lean kernel
         run: lake env leanchecker -v KAM
+      - name: Report the scope of this revision
+        if: always()
+        run: |
+          {
+            echo "## Proof inventory for `$GITHUB_SHA`"
+            echo
+            echo "The result applies only to the declarations in this revision."
+            echo
+            for paper in I II III; do
+              echo "- Paper $paper has $(find "KAM/$paper" -name '*.lean' | wc -l) source modules."
+            done
+            echo
+            sed -n '/^| Paper | Proved /,/^$/p' COVERAGE.md
+            echo "[Open the exact scope report](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/lean/COVERAGE.md)"
+          } >> "$GITHUB_STEP_SUMMARY"
