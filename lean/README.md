@@ -3,7 +3,7 @@
 **Work in progress.** The Lean job checks only the modules listed in [KAM.lean](KAM.lean).
 The three papers and their original reproducibility suite have separate checks.
 
-## Results in this snapshot
+## Selected results and scope
 
 * [Lift](KAM/I/Lift.lean) and [LiftUnique](KAM/I/LiftUnique.lean) prove uniqueness for an irrational rotation. One solution is strictly increasing. The competing continuous, normalized degree-one solution need not be monotone. [LiftLimit](KAM/I/LiftLimit.lean) constructs a solution given a sequence of exact approximants with summable increments and a common lower slope.
 * [Cubic](KAM/I/Cubic.lean) expands the mixed triple and factors the centered and odd differences in the phase. [CoeffJacobi](KAM/I/CoeffJacobi.lean), [CoeffLabels](KAM/I/CoeffLabels.lean) and [Flux](KAM/I/Flux.lean) give algebraic identities for the linearized equation, square-zero marking and the inverse change of parameter.
@@ -11,6 +11,8 @@ The three papers and their original reproducibility suite have separate checks.
 * [Diff](KAM/I/Diff.lean), [DiffPolynomial](KAM/I/DiffPolynomial.lean), [DiffSeries](KAM/I/DiffSeries.lean) and [GridSteps](KAM/I/GridSteps.lean) give the finite difference identities, cancellation of arbitrary polynomial candidates, a series remainder estimate and grid choices.
 
 The nonlinear construction, the full all-order estimates and the two-sided response and recovery theorems remain open in Lean. No completion of a paper is claimed.
+
+The [proof notes](proofmap/) record parts of the analytic and algebraic arguments and remaining hypotheses. The verification branch holds candidates during development. A successful run always refers to the exact revision printed by GitHub Actions.
 
 ## Reproduce
 
