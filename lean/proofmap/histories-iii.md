@@ -10,7 +10,7 @@ $$
  P=U^2+V,\qquad Q=\lfloor P^{18/25}\rfloor P+U.
 $$
 
-The consecutive denominators have indices $u-1,u,u+1,u+2$. A digit with index $i$ advances from $q_i$ to $q_{i+1}$. Each terminal string of ones ends at $i=u-1$. Its length is eventually at least $(\mu/2)\log U$, and $V/U$ tends to $1/\varphi$. These statements hold for the whole sequence, so they also hold on each parity subsequence.
+The consecutive denominators have indices $u-1,u,u+1,u+2$. A digit with index $i$ advances from $q_i$ to $q_{i+1}$. The two digit identities in `thm_cubic` identify the initial digit and every following digit with the integer part of the corresponding continued-fraction tail. Comparing the two recurrences and cancelling the positive denominator gives the latter identity. Each terminal string of ones ends at $i=u-1$. Its length is eventually at least $(\mu/2)\log U$, and $V/U$ tends to $1/\varphi$. These statements hold for the whole sequence, so they also hold on each parity subsequence.
 
 [PairCubicCutoff](../KAM/III/PairCubicCutoff.lean) implements $N+1=\lfloor P^\alpha+1/2\rfloor$ and $t=P^{-0.004}$. The scale comparison in [PairCubicLaw](../KAM/III/PairCubicLaw.lean) uses the actual supremum $\rho_N$ over unobserved Fourier indices. The exponent is computed in [PairCubicExponents](../KAM/III/PairCubicExponents.lean).
 

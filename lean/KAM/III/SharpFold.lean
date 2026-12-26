@@ -4,13 +4,9 @@ import KAM.III.ProfileBudget
 /-! Folding bounded fields onto the actual Q + ℓP progression. -/
 noncomputable section
 namespace KAM.III.Sharp
-open KAM.I KAM.I.Strip KAM.I.Newton KAM.II KAM.II.Transfer
-open Wiener (X proj)
-open scoped ComplexConjugate
+open KAM.I KAM.I.Strip KAM.II
 
-variable {ω J M C ρ T t A : ℝ} {P Q L N : ℕ} {F B u b : Strip.Seq} {d : ℤ → ℝ} {f : X}
-
-variable {hw : Irrational ω} {j : ℕ}
+variable {P : ℕ}
 
 open Cells Profile MeasureTheory
 
@@ -21,7 +17,7 @@ theorem fold_bound {g : ℝ → ℂ} (hp : 0 < P) (hg : ∀ x, ‖g x‖ ≤ 1) 
   rw [foldDown,norm_mul,norm_inv,Complex.norm_natCast,← div_eq_inv_mul,
     div_le_iff₀ (by positivity),one_mul]
   unfold pack
-  exact (norm_sum_le _ _).trans ((Finset.sum_le_sum (fun i _ => hg (y/(P:ℝ)+node P i))).trans_eq
+  exact (norm_sum_le _ _).trans ((Finset.sum_le_sum (s := Finset.range P) (fun i _ => hg (y/(P:ℝ)+node P i))).trans_eq
     (by simp))
 
 theorem fold_coeff {g : ℝ → ℂ} (hp : 0 < P) (hg : Cells.Field g) (k : ℤ) :

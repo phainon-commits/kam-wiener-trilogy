@@ -18,17 +18,17 @@ theorem rational_bright_fine_total {P U L ν : ℕ} {ell w C R T K M Kχ t G : �
     (hKχ : 0 ≤ Kχ) (hχB : ∀ x, |rationalCutoff x| ≤ 1) (hχD : ∀ x, |deriv rationalCutoff x| ≤ Kχ)
     (hslow : ∀ x, HasDerivAt (Flow.liftJet u 0) (Flow.slopeJet u 0 x) x)
     (hv : Continuous (value v)) (hd : ∀ x, HasDerivAt (value Jd) (gd x) x)
-    (hdc : Continuous gd) (hdB : ∀ x, |gd x| ≤ Flow.jetCost*U^3*KAM.II.High.gamma P t)
+    (hdc : Continuous gd) (hdB : ∀ x, |gd x| ≤ Flow.jetCost*U^3*High.gamma P t)
     (ht : 0 ≤ t) (ht' : t ≤ 1) :
     let V := 2*K+2*Flow.jetCost*‖mode 1‖
     let E := G*(K*((2+B.jetConstant)*(8*(rationalIBPCost 1 Kχ+V))))*(1+4/(0.00027:ℝ))^2
     let a := Bright.normalizedWeight U A
-    let Jc := Cells.plan P id cls i
+    let Jc := Cells.plan (U:=U) P (id : Cells.Arc U → Cells.Arc U) cls i
     (∑ j ∈ Cells.layout P U bright.arcs, ‖∫ z in (0:ℝ)..1,
       (rationalMaskedChunk (Jc j) a u v 0 Jd L P ν R w rationalCutoff (fun _ => (P:ℝ)^(-(0.27:ℝ))) z-
         rationalFinalKernel (Jc j) a u v Jd P ν L R w T ell i z)‖) ≤ E*(P:ℝ)^(-w-0.00012) := by
   let a := Bright.normalizedWeight U A
-  let Jc := Cells.plan P id cls i
+  let Jc := Cells.plan (U:=U) P (id : Cells.Arc U → Cells.Arc U) cls i
   let Q := rationalPlanGroups P U (slowLag P ell i) T R w
   let V := 2*K+2*Flow.jetCost*‖mode 1‖
   let E₀ := K*((2+B.jetConstant)*(8*(rationalIBPCost 1 Kχ+V)))

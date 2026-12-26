@@ -22,7 +22,7 @@ theorem rational_layer_from_bounds {P U L : ℕ} {p : ℝ[X]} {w T ell C R M K C
     (err : ℕ → ℝ) (discard : ℕ → (Cells.Arc U×ℕ) → ℝ → ℝ) :
     let D := slowLag P ell i
     let a := Bright.normalizedWeight U A
-    let Jc := Cells.plan P id (slowClass P p U) i
+    let Jc := Cells.plan (U:=U) P (id : Cells.Arc U → Cells.Arc U) (slowClass P p U) i
     let V := Cells.layout P U B.arcs
     let G := rationalPlanGroups P U D T R w
     let F ν k := rationalFinalKernel (Jc k) a u v Jd P ν L R w T ell i
@@ -40,7 +40,7 @@ theorem rational_layer_from_bounds {P U L : ℕ} {p : ℝ[X]} {w T ell C R M K C
     Cells.part V Jc A (Cells.column L (Cells.model u v Jt Jd)) P D R w ≤
       (C₀+C₁+C₁^2*(1+4/(0.00020:ℝ))^2)*(P:ℝ)^(-w-0.00008) := by
   let a := Bright.normalizedWeight U A
-  let Jc := Cells.plan P id (slowClass P p U) i
+  let Jc := Cells.plan (U:=U) P (id : Cells.Arc U → Cells.Arc U) (slowClass P p U) i
   let F ν k := rationalFinalKernel (Jc k) a u v Jd P ν L R w T ell i
   have ha : Continuous a := B.regular.cont.comp (continuous_id.div_const _)
   have haB : ∀ x, |a x| ≤ 1 := fun x => B.regular.bound (x/U)

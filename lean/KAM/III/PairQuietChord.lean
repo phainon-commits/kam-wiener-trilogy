@@ -49,8 +49,7 @@ theorem slope_exact {A b ψ dψ : ℝ → ℝ}
       (Real.log (dψ (u+s))-Real.log (dψ u)) := by
     unfold curvatureAverage slopeCorrection
     rw [log_ratio_integral hA hb hlog]
-    field_simp [hnδ]
-    <;> ring
+    field_simp [hnδ]; ring
   change cellSlope X τ s A dψ ψ u = A x*dψ u*(Real.exp (δ*(curvatureAverage b x δ-slopeCorrection dψ u s δ))-1)
   rw [hphase,Real.exp_add,Real.exp_sub,Real.exp_sub,
     Real.exp_log (hA (x+δ)),Real.exp_log (hA x),Real.exp_log (hψ (u+s)),Real.exp_log (hψ u)]
@@ -74,7 +73,7 @@ theorem shift_deriv {A B ψ dψ ddψ : ℝ → ℝ}
 theorem slope_increase {A B ψ dψ ddψ : ℝ → ℝ} {I : Set ℝ}
     (hA : ∀ x, HasDerivAt A (B x) x) (hψ : ∀ x, HasDerivAt ψ (dψ x) x)
     (hdd : ∀ x, HasDerivAt dψ (ddψ x) x) (hI : Convex ℝ I)
-    {a K K' ε : ℝ} (hK : 0 ≤ K) (hK' : 0 ≤ K') {X τ u : ℝ}
+    {a K K' ε : ℝ} (hK : 0 ≤ K) (_hK' : 0 ≤ K') {X τ u : ℝ}
     (hmin : ∀ s ∈ I, a ≤ A (X+τ+ψ (u+s)))
     (hcurv : ∀ s ∈ I, 0 ≤ ddψ (u+s) ∧ ε+K*(K')^2 ≤ a*ddψ (u+s))
     (hB : ∀ s ∈ I, |B (X+τ+ψ (u+s))| ≤ K)

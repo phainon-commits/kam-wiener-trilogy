@@ -41,8 +41,11 @@ theorem active_cell_charts (p : LiftParameters) (n : ℤ) (v W : ℝ)
   let ell := ⌊(p.cells.D:ℝ)*n/p.cells.U⌋
   have hWn : |(p.cells.D:ℝ)*n/p.cells.U-(p.cells.D:ℝ)*W| ≤ 0.006 := by
     have h := (abs_sub_le ((p.cells.D:ℝ)*n/p.cells.U) ((p.cells.D:ℝ)*z) ((p.cells.D:ℝ)*W))
-    rw [abs_sub_comm _ ((p.cells.D:ℝ)*z),abs_sub_comm _ ((p.cells.D:ℝ)*W)] at h
-    exact h.trans (by linarith only [hDy,hDW])
+    have hd₁ : |(p.cells.D:ℝ)*n/p.cells.U-(p.cells.D:ℝ)*z| ≤ 0.002 := by
+      rw [abs_sub_comm]; exact hDy
+    have hd₂ : |(p.cells.D:ℝ)*z-(p.cells.D:ℝ)*W| ≤ 0.002 := by
+      rw [abs_sub_comm]; exact hDW
+    exact h.trans ((add_le_add hd₁ hd₂).trans (by norm_num))
   obtain ⟨hFn,_⟩ := frac_chart_overlap hWn hD
   obtain ⟨hFz,hFz'⟩ := frac_chart_overlap (show |(p.cells.D:ℝ)*z-(p.cells.D:ℝ)*W| ≤ 0.006 by
     rw [abs_sub_comm]; exact hDW.trans (by norm_num)) hD
@@ -56,16 +59,20 @@ theorem active_cell_charts (p : LiftParameters) (n : ℤ) (v W : ℝ)
   have hsep : (p.cells.B:ℝ)*z-(p.cells.B:ℝ)*ell/p.cells.D=
       ((p.cells.B:ℝ)/p.cells.D)*p.cells.cellD ell n v := by
     unfold CenterData.cellD
-    field_simp
+    field_simp [hDU]
     ring
   have hsep' : |(p.cells.B:ℝ)*z-(p.cells.B:ℝ)*ell/p.cells.D| ≤ 0.002 := by
-    rw [hsep,abs_mul,abs_of_nonneg (by linarith only [hy.1])]
-    exact (mul_le_mul_of_nonneg_right hBD (by linarith only [hy.1])).trans
-      (by nlinarith only [hy.2])
+    have hy₀ : 0 ≤ p.cells.cellD ell n v := (by norm_num : (0:ℝ) ≤ 0.19).trans hy.1
+    rw [hsep,abs_mul,abs_of_nonneg hy₀]
+    exact (mul_le_mul_of_nonneg_right hBD hy₀).trans
+      (by linarith only [hy.2])
   have hBℓ : |(p.cells.B:ℝ)*ell/p.cells.D-(p.cells.B:ℝ)*W| ≤ 0.006 := by
     have h := abs_sub_le ((p.cells.B:ℝ)*ell/p.cells.D) ((p.cells.B:ℝ)*z) ((p.cells.B:ℝ)*W)
-    rw [abs_sub_comm _ ((p.cells.B:ℝ)*z),abs_sub_comm _ ((p.cells.B:ℝ)*W)] at h
-    exact h.trans (by linarith only [hsep',hBW])
+    have hb₁ : |(p.cells.B:ℝ)*ell/p.cells.D-(p.cells.B:ℝ)*z| ≤ 0.002 := by
+      rw [abs_sub_comm]; exact hsep'
+    have hb₂ : |(p.cells.B:ℝ)*z-(p.cells.B:ℝ)*W| ≤ 0.002 := by
+      rw [abs_sub_comm]; exact hBW
+    exact h.trans ((add_le_add hb₁ hb₂).trans (by norm_num))
   obtain ⟨_,hθ⟩ := frac_chart_overlap hBℓ hB
   rw [p.cells.θ_fract] at hθ
   have hp : |(p.cells.B:ℝ)/p.cells.D*p.cells.cellD ell n v| ≤ 0.002 := by rwa [← hsep]

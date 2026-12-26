@@ -59,7 +59,7 @@ theorem rational_bright_final_group {P U L : ℕ} {ell w C T K M R H N₀ : ℝ}
     let t := (P:ℝ)^(-(0.025:ℝ))
     have hQbound := (rational_bright_group_data (R:=R) scale J bright hP hT hSep i hI hZ g).1
     have hBoundary := (rational_plan_cuts_count scale p hApprox.1).trans
-      (mul_le_mul_of_nonneg_right (by norm_num : (18:ℝ)≤820000) (by positivity : 0 ≤ (P:ℝ)^(0.12:ℝ)))
+      (mul_le_mul_of_nonneg_right (by norm_num : (18:ℝ)≤820000) (by positivity : 0 ≤ (P:ℝ)^(0.120:ℝ)))
     have hD := (slowLag_bounds hP.le i hε).1
     have hνmax (ν : ℕ) (hν : ν∈Finset.Ico 1 D) : (ν:ℝ) ≤ (P:ℝ)^(0.156:ℝ) :=
       (Nat.cast_le.mpr (Finset.mem_Ico.mp hν).2.le).trans
@@ -69,7 +69,7 @@ theorem rational_bright_final_group {P U L : ℕ} {ell w C T K M R H N₀ : ℝ}
     exact rational_group_total I i z g p B t Q hP.le scale.mesh scale.mesh_lo
       hD (by norm_num) scale.top (le_max_left _ _)
       (rational_group_n₀_bound hP scale.top hG hSize) hApprox.1 hBoundary hQbound hνmax
-      ha hχ rational_groupLabels_mem hSingle
+      ha hχ (fun _ hν _ hj => rational_groupLabels_mem hν hj) hSingle
       (rational_bright_group_regular scale J bright budget hR hP hT hU₂ hRlate hSep i hε hI hZ
         hChart hApprox hM hM₀ hM₁ hM₂ hMlate hH₀ hH₁ hLate law ha g)
 

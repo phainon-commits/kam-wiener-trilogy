@@ -1,4 +1,5 @@
 import KAM.III.PairLoudLowSpectrum
+import KAM.III.PairLoudHighSpectrum
 import KAM.III.PairLoudMassFinal
 
 noncomputable section
@@ -31,12 +32,20 @@ theorem H_regular (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
   have hP := (fastChart_periodic i.p.tune.ratio i.p.tune.b i.p.tune.U).int_mul i.p.cells.U (i.p.tune.U*x)
   simp only [mul_one,← i.p.alignU] at hP
   have hzP : i.p.fastLift smoothShapes (x+1)=i.p.fastLift smoothShapes x+1 := by
-    rw [hz,mul_add,mul_one,hP]
+    rw [hz]
+    dsimp only
+    rw [mul_add,mul_one]
+    change x+1+i.fast (i.p.tune.U*x+i.p.tune.U)/i.p.tune.U = x+i.fast (i.p.tune.U*x)/i.p.tune.U+1
+    rw [show i.fast (i.p.tune.U*x+i.p.tune.U) = i.fast (i.p.tune.U*x) from hP]
     ring
   have hQ := i.qFast_periodic hInv.2.2.1
   have hPer := i.combined_periodic k l hQ
-  rw [i.combined_trace,i.combined_trace,hzP,i.p.anglePath_add,
-    show (1:ℝ) • i.p.anglePath 1=(fun j => (i.p.axes j:ℝ)) by simp [LiftParameters.anglePath],hPer]
+  have hAngle : (1:ℝ) • i.p.anglePath 1 = (fun j => (i.p.axes j:ℝ)) := by
+    rw [one_smul]
+    funext j
+    change (i.p.axes j:ℝ)*1 = _
+    exact mul_one _
+  rw [i.combined_trace,i.combined_trace,hzP,i.p.anglePath_add,hAngle,hPer]
   ring
 
 theorem force_after_spectrum (h : Realization hw) (i : ProfileIndex hw A) (k l : ℝ)
@@ -51,13 +60,14 @@ theorem force_after_spectrum (h : Realization hw) (i : ProfileIndex hw A) (k l :
   have hF : Continuous F := by
     have H := Complex.continuous_re.comp ((a.mem_zero (by norm_num [r])).continuous_eval le_rfl)
     have he : Complex.re ∘ (fun x : ℝ => eval a.seq x)=F := funext fun x => by
-      rw [Function.comp_apply,a.eval,Complex.ofReal_re]
+      change (eval a.seq (x:ℂ)).re = F x
+      exact (congrArg Complex.re (a.eval x)).trans (Complex.ofReal_re _)
     rwa [he] at H
   have hPF : Function.Periodic F 1 := by
     intro x
-    have H := congrArg Complex.re (eval_periodic a.seq (x:ℂ))
-    rw [← Complex.ofReal_one,← Complex.ofReal_add,a.eval,a.eval,Complex.ofReal_re,Complex.ofReal_re] at H
-    exact H
+    have H := eval_periodic a.seq (x:ℂ)
+    rw [← Complex.ofReal_one,← Complex.ofReal_add,a.eval (x+1),a.eval x] at H
+    exact Complex.ofReal_injective H
   have hV (x : ℝ) : x+v x=i.H k l x := by unfold v; ring
   have hForce (x : ℝ) : F (x+v x)=v (x+ω)+v (x-ω)-2*v x := by
     rw [hV,hEq]
@@ -65,9 +75,12 @@ theorem force_after_spectrum (h : Realization hw) (i : ProfileIndex hw A) (k l :
     ring
   have hd := hv.differentiable (by norm_num)
   have hCD := hv.continuous_deriv (by norm_num)
+  have hdPer : Function.Periodic (deriv v) 1 := by
+    intro x
+    rw [← deriv_comp_add_const,show (fun y => v (y+1)) = v from funext hdp]
   obtain ⟨f,hf,hR⟩ := force_sequence_to_Wiener (ω:=ω) (r:=r) (by norm_num [r]) hv.continuous
-    hCD (fun x => (hd x).hasDerivAt) hdp hdp.deriv hF hPF hForce a.mem a.norm a.eval
-  exact ⟨f,hf,fun x => (hEq x).symm.trans (congrFun hR (i.H k l x))⟩
+    hCD (fun x => (hd x).hasDerivAt) hdp hdPer hF hPF hForce a.mem a.norm a.eval
+  exact ⟨f,hf,fun x => (hEq x).symm.trans (congrFun hR (i.H k l x)).symm⟩
 
 theorem t_lower (i : ProfileIndex hw A) : i.u^target/2 ≤ (blocks i.j).t := by
   have hp : 0 < ((blocks i.j).P.curr:ℝ) := Nat.cast_pos.mpr ((blocks i.j).P_valid.1.trans_le (blocks i.j).P_valid.2)
@@ -78,7 +91,7 @@ theorem t_lower (i : ProfileIndex hw A) : i.u^target/2 ≤ (blocks i.j).t := by
   rw [Real.mul_rpow (by norm_num) (by positivity),← Real.rpow_two,← Real.rpow_mul hu.le,
     show (2:ℝ)*(-0.004)=target by norm_num [target]] at H
   have htwo : (1/2:ℝ) ≤ (2:ℝ)^(-0.004:ℝ) := by
-    rw [← Real.rpow_neg_one]
+    rw [one_div,← Real.rpow_neg_one]
     exact Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
   exact ((le_of_eq (by ring)).trans (mul_le_mul_of_nonneg_right htwo (by positivity))).trans H
 
@@ -111,6 +124,8 @@ theorem force_for_all_switches (h : Realization hw) :
     hLate₁.eventually_le_const (show 0<(1/16:ℝ) by norm_num),
     hLate₂.eventually_le_const (show 0<(1/16:ℝ) by norm_num),pos (hw:=hw) (A:=A)]
     with i ⟨F,G,⟨hF⟩,⟨hG⟩,hFG⟩ ⟨D',⟨hD'⟩,hDP⟩ hReg hInv hLate₁ hLate₂ hu
+  change E*i.u^(-0.001:ℝ) ≤ (1/16:ℝ) at hLate₁
+  change D*i.u^(-0.002:ℝ) ≤ (1/16:ℝ) at hLate₂
   have hsp := (hD'.add hF (by norm_num [r])).add hG (by norm_num [r])
   have hh : (D*i.u^(-0.01:ℝ)+C s/A*i.u^target)+E*i.u^(-0.009:ℝ) ≤ (blocks i.j).t/2 := by
     rw [show (-0.01:ℝ)=target+(-0.002) by norm_num [target],

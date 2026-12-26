@@ -24,7 +24,7 @@ structure ClusterInputs (ω P Q : ℝ) (N : ℕ) (t e₀ e₁ : ℝ) : Prop wher
 
 theorem thm_cluster_from_rows_and_tests {ω Creg t₀ A : ℝ} {hw : Irrational ω}
     (h : SparsePairs hw) (reg : Shell.Regime ω 2 1 Creg r) (j₀ : ℕ)
-    (ht₀ : 0 < t₀) (ht₀' : t₀ ≤ Shell.small 2 Creg r) (hA : 0 ≤ A)
+    (_ht₀ : 0 < t₀) (ht₀' : t₀ ≤ Shell.small 2 Creg r) (hA : 0 ≤ A)
     (hinputs : ∀ j ≥ j₀, ∀ N : ℕ, h.P j ≤ N+1 → N+1 ≤ h.Q j →
       ∀ t, 0 < t → t ≤ t₀ →
       ClusterInputs ω (h.P j) (h.Q j) N t
@@ -91,7 +91,7 @@ theorem thm_cluster_crossover_from_rows_and_tests {ω Creg t₀ A : ℝ} {hw : I
     have hk₀ : 0 < k := (SparsePairs.den_pos hw (h.index j+1)).trans hk.1
     have hk₁ : k-1+1=k := Nat.sub_add_cancel hk₀
     have ht₁ : 0 < crossoverT P := Real.rpow_pos_of_pos hP _
-    have hs := hrs j hj (k-1) (by rwa [hk₁]) (by rwa [hk₁]) (crossoverT P) ht₁ ht.le
+    have hs := hrs j hj (k-1) (by rw [hk₁]; exact hk.1) (by rw [hk₁]; exact hk.2) (crossoverT P) ht₁ ht.le
     have hcast : ((k-1:ℕ):ℝ)+1 = (k:ℝ) := by exact_mod_cast hk₁
     refine ⟨?_,?_⟩
     · simpa only [clusterLinearError,hcast] using hs.1

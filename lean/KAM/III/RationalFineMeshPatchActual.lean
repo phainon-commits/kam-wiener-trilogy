@@ -19,7 +19,7 @@ theorem rational_fine_mesh_patch_actual {P U L ν : ℕ} {ell w C R T K M Kχ t 
     (hχD : ∀ x, |deriv rationalCutoff x| ≤ Kχ)
     (hslow : ∀ x, HasDerivAt (Flow.liftJet u 0) (Flow.slopeJet u 0 x) x)
     (hd : ∀ x, HasDerivAt (value Jd) (gd x) x) (hdc : Continuous gd)
-    (hdB : ∀ x, |gd x| ≤ Flow.jetCost*U^3*KAM.II.High.gamma P t)
+    (hdB : ∀ x, |gd x| ≤ Flow.jetCost*U^3*High.gamma P t)
     (ht : 0 ≤ t) (ht' : t ≤ 1) :
     let g := rationalLabelGroup P U T (rationalLabel ν j)
     let k := rationalPlanLedger P w ell g ν
@@ -83,7 +83,6 @@ theorem rational_fine_mesh_patch_actual {P U L ν : ℕ} {ell w C R T K M Kχ t 
       (fun z => rationalSlopeMask u v U ν n x η₀ rationalCutoff z-
         rationalSlopeMask u v U ν n x η₁ rationalCutoff z) hlr
     change ‖∫ z in l..r, f z‖ = _ at hW
-    dsimp only at hW
     rw [show max (max l ((U:ℝ)*I.lo x)) (min r ((U:ℝ)*I.hi x)) =
       max l ((U:ℝ)*I.lo x) from hEq.symm,intervalIntegral.integral_same,norm_zero,zero_div] at hW
     exact hZ (norm_eq_zero.mp hW)
@@ -150,8 +149,10 @@ theorem rational_fine_mesh_patch_actual {P U L ν : ℕ} {ell w C R T K M Kχ t 
   have hΛ := rational_fine_carrier_lower s hP hν₀ g
   have hΛ' : p^k.loExp/(2*1) ≤ ‖mode 1‖*((L:ℝ)*(ν:ℝ)/U^2) :=
     (div_le_self (by positivity) (by norm_num)).trans hΛ
-  exact rational_fine_actual_patch_error J I n k hk hP.le hU hν₀ hL le_rfl hKχ hV hC₅ hlr hΛ'
+  have H := rational_fine_actual_patch_error (a:=a) (A':=A') (L:=(L:ℝ)) (s:=x)
+    (M:=1) (J₅:=B.jetConstant) J I n k hk hP.le hU hν₀ hL le_rfl hKχ hV hC₅ hlr hΛ'
     hχB hχD hslow ⟨hLen',by simpa only [physicalCorrection_eq_fast] using hDeriv,by simpa only [physicalCorrection_eq_fast] using hAc,
       by simpa only [physicalCorrection_eq_fast] using hNorm,hVar',h5⟩
+  simpa only [f,η₀,η₁,mul_one] using H
 
 end KAM.III

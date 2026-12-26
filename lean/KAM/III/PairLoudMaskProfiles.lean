@@ -46,7 +46,7 @@ open Loud Filter Set KAM.II.Packet
 
 theorem waveR_smooth : ContDiff ℝ (⊤ : ℕ∞) waveR := by
   unfold waveR KAM.I.Strip.wave
-  exact Complex.contDiff_exp.comp (contDiff_const.mul Complex.contDiff_ofReal)
+  exact Complex.contDiff_exp.comp (contDiff_const.mul Complex.ofRealCLM.contDiff)
 
 theorem mask_smooth : ContDiff ℝ (⊤ : ℕ∞) mask := contDiff_const.sub waveR_smooth
 
@@ -68,15 +68,19 @@ theorem mOuter_power : Jets (fun (_ : CellIndex hw A) => mOuter) 0 := by
   intro n
   obtain ⟨C,hC,h⟩ := outerMask_budget n
   refine ⟨δswitch*C,by positivity [show 0 < δswitch by norm_num [δswitch]],Eventually.of_forall fun _ => ?_⟩
-  simpa only [Real.rpow_zero,mul_one,Real.norm_eq_abs,show |δswitch|=δswitch by norm_num [δswitch],
-    smul_eq_mul,mOuter] using h.const_smul δswitch
+  rw [Real.rpow_zero,mul_one]
+  have hh := h.const_smul δswitch
+  rw [show |δswitch|=δswitch by norm_num [δswitch]] at hh
+  exact hh
 
 theorem mInner_power : Jets (mInner : CellIndex hw A → Angles → ℝ) 0 := by
   intro n
   obtain ⟨C,hC,h⟩ := innerMask_budget n
   refine ⟨δswitch*C,by positivity [show 0 < δswitch by norm_num [δswitch]],Eventually.of_forall fun c => ?_⟩
-  simpa only [Real.rpow_zero,mul_one,Real.norm_eq_abs,show |δswitch|=δswitch by norm_num [δswitch],
-    smul_eq_mul,mInner] using (h c.index.βY c.index.βY_range).const_smul δswitch
+  rw [Real.rpow_zero,mul_one]
+  have hh := (h c.index.βY c.index.βY_range).const_smul δswitch
+  rw [show |δswitch|=δswitch by norm_num [δswitch]] at hh
+  exact hh
 
 def localInner (c : CellIndex hw A) (l t : ℝ) := c.index.innerDisplacement l (c.localAngles t)
 
@@ -97,7 +101,7 @@ theorem localInner_power (h : Realization hw) (hA : 1 ≤ A) (l : ℝ) :
 
 theorem localDisplace_power (h : Realization hw) (hA : 1 ≤ A) (l : ℝ) :
     Jets (fun (c : CellIndex hw A) t => c.localInner l t • c.p.anglePath 1) (-1.698) := by
-  have H := (localInner_power h hA l).scalar_vector pos (pull_scalar (ProfileIndex.axes_power (hw:=hw) (A:=A)).1)
+  have H := (localInner_power h hA l).scalar_vector (v:=fun c : CellIndex hw A => c.p.anglePath 1) pos (pull_scalar (f:=fun i : ProfileIndex hw A => ‖i.p.anglePath 1‖) (ProfileIndex.axes_power (hw:=hw) (A:=A)).1)
   simpa only [show (-2.698:ℝ)+1=(-1.698:ℝ) by norm_num] using H
 
 theorem localW_offset_power (h : Realization hw) (hA : 1 ≤ A) (l : ℝ) :
@@ -115,8 +119,8 @@ theorem leadingInner_power (hA : 1 ≤ A) : Jets (leadingInner : CellIndex hw A 
 
 theorem innerWave_error_power (h : Realization hw) (hA : 1 ≤ A) :
     Jets (fun (c : CellIndex hw A) t => c.innerWavePhase t-c.leadingInner t) (fD.height+1) := by
-  have hV := ((leadingInner_power (hw:=hw) hA).const_smul pos (pull_scalar ProfileIndex.inverse_L_power)).scalar_vector pos
-    (pull_scalar (ProfileIndex.axes_power (hw:=hw) (A:=A)).1)
+  have hV := ((leadingInner_power (hw:=hw) hA).const_smul pos (pull_scalar ProfileIndex.inverse_L_power)).scalar_vector (v:=fun c : CellIndex hw A => c.p.anglePath 1) pos
+    (pull_scalar (f:=fun i : ProfileIndex hw A => ‖i.p.anglePath 1‖) (ProfileIndex.axes_power (hw:=hw) (A:=A)).1)
   have hF := (pull_jets (ProfileIndex.outer_profile_power (hw:=hw) hA 0)).paths_difference
     grow (localW_offset_power h hA 0) hV le_rfl (by norm_num [lengthPower,l₀,alpha]) initialAngles
   have H := hF.const_smul pos (pull_scalar ProfileIndex.L_power)

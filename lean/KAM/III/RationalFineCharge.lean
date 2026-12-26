@@ -15,12 +15,21 @@ theorem rational_fine_patch_sum {ι κ : Type*} (J : Finset ι) (T : Finset κ)
   refine (sum_le_sum (fun j (_hj : j∈J) => norm_sum_le T (F j))).trans ?_
   rw [sum_comm]
   refine sum_le_sum (fun k hk => ?_)
-  rw [show (∑ j ∈ J, ‖F j k‖) = |∑ j ∈ J, ‖F j k‖| from
-    (abs_of_nonneg (sum_nonneg (fun _ _ => norm_nonneg _))).symm,← Real.norm_eq_abs]
-  exact rational_mask_unique_sum J (fun j => ‖F j k‖) (R k) (hR k)
-    (fun j hj => by simpa only [Real.norm_eq_abs,abs_of_nonneg (norm_nonneg _)] using hB j hj k hk)
-    (fun j hj i hi h₁ h₂ => hUnique k hk j hj i hi
-      (fun h => h₁ (by rw [h,norm_zero])) (fun h => h₂ (by rw [h,norm_zero])))
+  by_cases h : ∃ j ∈ J, F j k ≠ 0
+  · obtain ⟨j,hj,hj₀⟩ := h
+    rw [sum_eq_single_of_mem j hj]
+    · exact hB j hj k hk
+    · intro i hi hij
+      have he : F i k = 0 := by
+        by_contra hne
+        exact hij (hUnique k hk i hi j hj hne hj₀)
+      simp only [he,norm_zero]
+  · rw [sum_eq_zero (fun i hi => by
+      have he : F i k = 0 := by
+        by_contra hn
+        exact h ⟨i,hi,hn⟩
+      simp [he])]
+    exact hR k hk
 
 theorem rational_fine_arc_charge {ι : Type*} {P A B : ℝ} {z : Ledger.Point}
     (hP : 1 ≤ P) (hz : Ledger.Domain z) (T : Finset ι) (hB : 0 ≤ B)

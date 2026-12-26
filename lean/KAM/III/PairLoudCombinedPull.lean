@@ -15,19 +15,25 @@ theorem combined_power (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
   have hV := hI.scalar_vector pos (axes_power (hw:=hw) (A:=A)).1
   have hO := (outer_profile_power (hw:=hw) hA k).comp_shift grow hV (by norm_num)
   have h := hI.weaken large (show (-2.698:ℝ)≤ fD.height by norm_num [fD,a,l₀,mu,alpha,dExponent])
-  simpa only [combined,LiftParameters.combinedProfile,inverseShift] using h.add hO
+  apply (h.add hO).eq_of_fun
+  exact Eventually.of_forall fun _ _ => rfl
 
 theorem combined_periodic (i : ProfileIndex hw A) (k l : ℝ) (hq : Function.Periodic i.qFast 1) :
     LatticePeriodic (i.combined k l) := by
   have hI := i.inner_periodic l hq
   have hO := (i.outer_periodic k).shift hI (i.p.anglePath 1) 0
-  simpa only [combined,LiftParameters.combinedProfile,inverseShift,add_zero,innerDisplacement] using hI.add hO
+  have he : i.combined k l = (fun x => i.innerDisplacement l x +
+      i.p.outerProfile smoothShapes k (x+0+i.innerDisplacement l x • i.p.anglePath 1)) := by
+    funext x
+    simp only [combined,LiftParameters.combinedProfile,inverseShift,add_zero,innerDisplacement]
+  rw [he]
+  exact hI.add hO
 
 theorem combined_trace (i : ProfileIndex hw A) (k l x : ℝ) :
     i.H k l x = i.p.fastLift smoothShapes x +
       i.combined k l (i.p.anglePath (i.p.fastLift smoothShapes x)) := by
   unfold H W combined
-  rw [i.p.combinedProfile_trace]
+  exact i.p.combinedProfile_trace smoothShapes (fun z => 1+i.qFast z) k l _
 
 theorem combined_inverse (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
     ∃ s : ProfileIndex hw A → Angles → ℝ, Jets s fD.height ∧
@@ -36,7 +42,8 @@ theorem combined_inverse (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
         i.p.anglePath (i.p.fastLift smoothShapes x) := by
   have hp := combined_power h hA k l
   obtain ⟨s,hs,hI⟩ := hp.inverse_profile grow (ν:=fun i => i.p.anglePath 1)
-    ((axes_power (hw:=hw) (A:=A)).1) (by norm_num [fD,a,l₀,alpha,mu,dExponent])
+    ((axes_power (hw:=hw) (A:=A)).1.imp fun _ hh =>
+      ⟨hh.1, hh.2.mono fun _ hi => (le_abs_self _).trans hi⟩) (by norm_num [fD,a,l₀,alpha,mu,dExponent])
   obtain ⟨B,hB,hp₁⟩ := hp 1
   obtain ⟨C,hC,hC'⟩ := (axes_power (hw:=hw) (A:=A)).1
   have hV := (((ScalarPower.constant (l:=scales hw A) (U:=u) B).mul pos
@@ -57,7 +64,7 @@ theorem exact_axes_bound (i : ProfileIndex hw A) (k : Fin 4) : |(i.p.axes k:ℝ)
   let b := blocks i.j
   have hU : b.E.curr ≤ b.U.curr := by
     have he := ordinary_growth b.E_valid b.slow
-    rw [Block.U,i.loud,if_true]
+    rw [Block.U, i.loud, if_pos rfl]
     omega
   have hEB : b.B.curr ≤ b.E.curr := by
     have hg := b.E_valid.2
@@ -70,19 +77,20 @@ theorem exact_axes_bound (i : ProfileIndex hw A) (k : Fin 4) : |(i.p.axes k:ℝ)
   simp only [LiftParameters.anglePath,mul_one] at H
   rw [H]
   fin_cases k
-  · rw [show (![(i.p.cells.B:ℝ),(i.p.cells.D:ℝ),(i.p.cells.E:ℝ),i.u] : Angles) 0=(i.p.cells.B:ℝ) from rfl,
-      i.lift.center]
+  · change |(i.p.cells.B:ℝ)| ≤ i.u
+    rw [i.lift.center]
     rw [abs_of_nonneg (Nat.cast_nonneg _)]
     exact_mod_cast hEB.trans hU
-  · rw [show (![(i.p.cells.B:ℝ),(i.p.cells.D:ℝ),(i.p.cells.E:ℝ),i.u] : Angles) 1=(i.p.cells.D:ℝ) from rfl,
-      i.lift.center]
+  · change |(i.p.cells.D:ℝ)| ≤ i.u
+    rw [i.lift.center]
     rw [abs_of_nonneg (Nat.cast_nonneg _)]
     exact_mod_cast hED.trans hU
-  · rw [show (![(i.p.cells.B:ℝ),(i.p.cells.D:ℝ),(i.p.cells.E:ℝ),i.u] : Angles) 2=(i.p.cells.E:ℝ) from rfl,
-      i.lift.center]
+  · change |(i.p.cells.E:ℝ)| ≤ i.u
+    rw [i.lift.center]
     rw [abs_of_nonneg (Nat.cast_nonneg _)]
     exact_mod_cast hU
-  · exact abs_of_nonneg (Nat.cast_nonneg _)|>.le
+  · change |i.u| ≤ i.u
+    exact (abs_of_nonneg (Nat.cast_nonneg _)).le
 
 end ProfileIndex
 end KAM.III.History.LoudPhase

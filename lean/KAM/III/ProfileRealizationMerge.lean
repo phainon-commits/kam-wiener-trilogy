@@ -46,12 +46,15 @@ theorem merge_physical_realization {ω Creg t₀ A : ℝ} {hw : Irrational ω}
     refine (mul_le_mul_of_nonneg_left ?_ (by positivity [clusterLambda_pos hP hQ N (C T)])).trans hlo
     exact sub_le_sub_left (mul_le_mul_of_nonneg_right (le_max_left _ _)
       (by unfold clusterNonlinearError; positivity)) _
-  · push_neg at hflat
+  · push Not at hflat
     obtain ⟨f,g,hf,hg,hproj,hlo⟩ := hjH N hPN hNQ t ht hT hflat.1 hflat.2
     refine ⟨f,g,hf,hg,hproj,?_⟩
     have hE : A*P^(-c₀) ≤ C T*(max B A*clusterNonlinearError P N) := by
       have H : A*P^(-c₀) ≤ max B A*clusterNonlinearError P N := by
-        refine (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)).trans ?_
+        have hAP : A*P^(-c₀) ≤ max B A*P^(-c₀) :=
+          mul_le_mul_of_nonneg_right (le_max_right B A) (by positivity)
+        refine hAP.trans ?_
+        unfold clusterNonlinearError
         exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (by positivity)) (le_max_of_le_right hA)
       exact H.trans (le_mul_of_one_le_left (by unfold clusterNonlinearError; positivity) hW)
     have hD := mul_le_mul_of_nonneg_left (sub_le_sub_left hE (C T))

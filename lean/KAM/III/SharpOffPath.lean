@@ -24,7 +24,7 @@ theorem Stages.cheap (a : Stages h j) (hF : Energy F) (i : ℤ) (hi : i.natAbs �
   have hp : 0 < h.P j := SparsePairs.den_pos hw _
   by_cases hz : i = 0
   · rw [hz,flat_norm]
-    simp [chord,symbol,wave,mode,sq_nonneg]
+    simp [chord,symbol,wave,mode]
   by_cases hd : (h.P j:ℤ) ∣ i
   · rw [away,if_pos (lattice_row hp hz hi hd),zero_mul]
     positivity

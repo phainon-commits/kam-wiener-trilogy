@@ -51,12 +51,16 @@ theorem cellPlateau (c : CellIndex hw A) (hC : c.index.CellSmall)
   have hZ : z=c.p.cells.cellLift c.n (c.localV t) := by
     have hU : c.p.tune.U=c.u := c.p.alignU.trans c.u_align
     unfold z physicalFast physicalSample CenterData.cellLift
-    rw [add_div,← hU,c.p.fastLift_cell c.n (t/c.p.tune.U) (by rwa [mul_div_cancel_left₀ _ c.p.tune.Upos.ne']),
-      hU,c.u_align,← c.localV_agrees ht]
+    have htune : c.p.tune.U*(t/c.p.tune.U) ∈ Icc (0.2:ℝ) 0.75 := by
+      rwa [mul_div_cancel₀ _ c.p.tune.Upos.ne']
+    rw [add_div,← hU,c.p.fastLift_cell c.n (t/c.p.tune.U) htune,c.u_align,← hU]
+    have hLocal := c.localV_agrees ht
+    rw [← hU] at hLocal
+    rw [hLocal]
   have hF : |c.u*c.localV t| ≤ 1 := by
     have H := (abs_sub_le (t+c.index.fast t) y (0:ℝ))
     rw [sub_zero,sub_zero,abs_of_nonneg (by linarith only [hy.1] : 0≤y)] at H
-    rw [localV,mul_div_cancel_left₀ _ hp.ne',fastCoordinate,boundedClock_on ⟨by linarith only [ht.1],by linarith only [ht.2]⟩]
+    rw [localV,mul_div_cancel₀ _ hp.ne',fastCoordinate,boundedClock_on ⟨by linarith only [ht.1],by linarith only [ht.2]⟩]
     exact H.trans (by linarith only [hy.2,ht'])
   have hV : |c.localV t| ≤ 1/c.u := by
     rw [le_div_iff₀ hp]
@@ -82,13 +86,19 @@ theorem cellPlateau (c : CellIndex hw A) (hC : c.index.CellSmall)
       Int.fract_add_intCast,Int.fract_eq_self.mpr ⟨by linarith only [hyD.1],by linarith only [hyD.2]⟩]
     exact ⟨by linarith only [hyD.1],by linarith only [hyD.2]⟩
   have hBd : |(c.p.cells.B:ℝ)/c.p.cells.D*c.p.cells.cellD c.ell c.n (c.localV t)| ≤ 0.002 := by
-    rw [abs_mul,abs_of_nonneg (by linarith only [hyD.1])]
-    exact (mul_le_mul_of_nonneg_right hC.BD (by linarith only [hyD.1])).trans
+    have hnonneg : 0 ≤ c.p.cells.cellD c.ell c.n (c.localV t) := by
+      linarith only [hyD.1]
+    rw [abs_mul,abs_of_nonneg hnonneg]
+    exact (mul_le_mul_of_nonneg_right hC.BD hnonneg).trans
       (by nlinarith only [hyD.2])
   have hB : chartMask ((c.p.cells.B:ℝ)*z)=1 := by
     apply chartMask_one
-    rw [hZ,c.p.cells.cell_w_unwrapped _ _
-      ⟨by linarith only [hθ.1,(abs_le.mp hBd).1],by linarith only [hθ.2,(abs_le.mp hBd).2]⟩]
+    have hθ' : c.p.cells.θ c.ell = c.θ := rfl
+    have hw : c.p.cells.θ c.ell+(c.p.cells.B:ℝ)/c.p.cells.D*
+        c.p.cells.cellD c.ell c.n (c.localV t) ∈ Ico (0:ℝ) 1 := by
+      rw [hθ']
+      exact ⟨by linarith only [hθ.1,(abs_le.mp hBd).1],by linarith only [hθ.2,(abs_le.mp hBd).2]⟩
+    rw [hZ,c.p.cells.cell_w_unwrapped c.ell c.n (c.localV t) hw,hθ']
     exact ⟨by linarith only [hθ.1,(abs_le.mp hBd).1],by linarith only [hθ.2,(abs_le.mp hBd).2]⟩
   have hY' : chartMask (c.p.innerY smoothShapes z)=1 := by
     have hEq := c.p.innerY_cell c.ell c.n (c.localV t) hyD'
@@ -97,7 +107,7 @@ theorem cellPlateau (c : CellIndex hw A) (hC : c.index.CellSmall)
       rw [abs_div,abs_of_pos hm,div_le_iff₀ hm,c.u_align]
       exact hF.trans (by linarith only [hC.m])
     apply frac_chart_plateau (x:=(((c.n-c.p.cells.mp*c.ell:ℤ):ℝ)/c.p.cells.m)) _ hY
-    rw [hZ,← hEq,sub_sub_cancel_left]
+    rw [hZ,← hEq,sub_sub_cancel]
     exact hSm
   constructor
   · rw [leadingOuter,c.localAngles_exact ht]

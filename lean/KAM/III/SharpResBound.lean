@@ -67,6 +67,7 @@ theorem Stages.res_flat (a : Stages h j) (hl : 0 < L)
       (compose_le (by norm_num : (0:ℝ) ≤ 21) ha.le hd.le hd')
       (by positivity : 0 ≤ unitScale (h.P j) (h.Q j)/(4*Real.pi^2)/(L:ℝ)^(-r))
     unfold resPrice
+    simp only [div_eq_mul_inv] at ht ⊢
     linarith only [ht]
 
 def resLoss := compose 21 resCharge + 4*Real.pi^2*pathLoss
@@ -92,6 +93,6 @@ theorem Stages.priced_column (a : Stages h j) (reg : Shell.Regime ω 2 1 C r)
   apply le_of_eq
   unfold resPrice resLoss
   field_simp
-  <;> ring
+  ring
 
 end KAM.III.Sharp

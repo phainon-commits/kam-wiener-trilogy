@@ -24,7 +24,7 @@ theorem rational_bright_insert {P U L ν : ℕ} {ω t ell w C T K M R Kχ G : �
     (hKχ : 0 ≤ Kχ) (hχB : ∀ x, |rationalCutoff x| ≤ 1) (hχD : ∀ x, |deriv rationalCutoff x| ≤ Kχ)
     (hv : Continuous (value v)) :
     let a := Bright.normalizedWeight U A
-    let Jc := Cells.plan P id cls i
+    let Jc := Cells.plan (U:=U) P (id : Cells.Arc U → Cells.Arc U) cls i
     (∑ b ∈ Cells.layout P U bright.arcs, ‖∫ z in (0:ℝ)..1,
       (rationalChunkKernel (Jc b) a (Flow.liftJet u 0) v Jt Jd L P ν R w z-
         rationalFinalKernel (Jc b) a u v Jd P ν L R w T ell i z)‖) ≤
@@ -36,7 +36,7 @@ theorem rational_bright_insert {P U L ν : ℕ} {ω t ell w C T K M R Kχ G : �
   let G₀ := rationalFineCost C K Kχ G budget.N budget.M
   let V := Cells.layout P U bright.arcs
   let a := Bright.normalizedWeight U A
-  let Jc := Cells.plan P id cls i
+  let Jc := Cells.plan (U:=U) P (id : Cells.Arc U → Cells.Arc U) cls i
   let raw (B : Seq) b := rationalChunkKernel (Jc b) a (Flow.liftJet u 0) v B Jd L P ν R w
   let mask (B : Seq) (η : ℝ) b := rationalMaskedChunk (Jc b) a u v B Jd L P ν R w rationalCutoff (fun _ => η)
   let last b := rationalFinalKernel (Jc b) a u v Jd P ν L R w T ell i

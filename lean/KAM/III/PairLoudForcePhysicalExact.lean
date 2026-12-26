@@ -23,7 +23,7 @@ theorem W_trace (i : ProfileIndex hw A) (l x : ℝ) :
     i.W l x=z+i.innerDisplacement l (i.p.anglePath z) := by
   intro z
   unfold W z innerDisplacement
-  rw [i.p.innerProfile_trace]
+  exact i.p.innerProfile_trace smoothShapes (fun y => 1+i.qFast y) l _
 
 theorem outer_periodic (i : ProfileIndex hw A) (k : ℝ) :
     LatticePeriodic (i.p.outerProfile smoothShapes k) := by
@@ -40,7 +40,7 @@ theorem inner_periodic (i : ProfileIndex hw A) (l : ℝ)
   intro x b
   unfold innerDisplacement LiftParameters.innerProfile LiftParameters.profileBendB LiftParameters.profileBendD
     LiftParameters.profileInnerY LiftParameters.profileY
-  simp only [smoothShapes,Pi.add_apply,chartPower_int,chartMask_int,fastMask_int,
+  simp only [smoothShapes,Pi.add_apply,chartPower_int,fastMask_int,
     show i.qFast (x 3+(b 3:ℝ))=i.qFast (x 3) by simpa only [mul_one] using hq.int_mul (b 3) (x 3)]
   rw [show x 2+(b 2:ℝ)+(i.p.cells.mp:ℝ)/i.p.cells.m*chartPower 1 (x 1) =
       x 2+(i.p.cells.mp:ℝ)/i.p.cells.m*chartPower 1 (x 1)+(b 2:ℝ) by ring,
@@ -100,6 +100,7 @@ theorem actual_force_eq (h : Realization hw) (i : ProfileIndex hw A)
     show i.W l x-ω=i.W l x+(-ω) by ring,hP,hM,i.outer_periodic,i.outer_periodic]
   have hP₁ : S (i.p.shiftProfile (fun _ => i.innerEdge l 1 X) i.angleShift Y)=
       S (i.innerCenter l X+i.shiftBD+i.outerEdgeInput l 1 X) := by
+    dsimp only [S]
     rw [← i.outerProfile_ignore k _, ← i.outerProfile_ignore k (i.innerCenter l X+_+_)]
     congr 1
     funext j
@@ -116,6 +117,7 @@ theorem actual_force_eq (h : Realization hw) (i : ProfileIndex hw A)
     · rfl
   have hM₁ : S (i.p.shiftProfile (fun _ => i.innerEdge l (-1) X) (-i.angleShift) Y)=
       S (i.innerCenter l X-i.shiftBD+i.outerEdgeInput l (-1) X) := by
+    dsimp only [S]
     rw [← i.outerProfile_ignore k _, ← i.outerProfile_ignore k (i.innerCenter l X-_+_)]
     congr 1
     funext j
@@ -131,6 +133,7 @@ theorem actual_force_eq (h : Realization hw) (i : ProfileIndex hw A)
     · rfl
     · rfl
   have hS (s : ℝ) : S (Y+s • i.shiftBD)=S (i.innerCenter l X+s • i.shiftBD) := by
+    dsimp only [S]
     rw [← i.outerProfile_ignore k _, ← i.outerProfile_ignore k (i.innerCenter l X+_)]
     congr 1
     funext j
@@ -141,13 +144,14 @@ theorem actual_force_eq (h : Realization hw) (i : ProfileIndex hw A)
     · rfl
   change _+S (i.p.shiftProfile _ _ Y)+(_+S (i.p.shiftProfile _ _ Y))-2*(_+S Y)=_
   rw [hP₁,hM₁]
-  unfold outerFixed outerResidual profileSecond innerEven
+  change _ = S (Y+i.shiftBD)+S (Y-i.shiftBD)-2 • S Y + _ + _
   have hS₀ : S Y=S (i.innerCenter l X) := by simpa only [zero_smul,add_zero] using hS 0
   rw [hS₀]
-  have hS₊ : S (Y+i.shiftBD)=S (i.innerCenter l X+i.shiftBD) := by simpa only [one_smul] using hS 1
-  have hS₋ : S (Y-i.shiftBD)=S (i.innerCenter l X-i.shiftBD) := by simpa only [neg_one_smul,sub_eq_add_neg] using hS (-1)
+  have hSplus : S (Y+i.shiftBD)=S (i.innerCenter l X+i.shiftBD) := by simpa only [one_smul] using hS 1
+  have hSminus : S (Y-i.shiftBD)=S (i.innerCenter l X-i.shiftBD) := by simpa only [neg_one_smul,sub_eq_add_neg] using hS (-1)
+  rw [hSplus,hSminus]
+  unfold outerResidual innerEven
   simp only [nsmul_eq_mul,Nat.cast_ofNat]
-  rw [hS₊,hS₋]
   ring
 
 end ProfileIndex

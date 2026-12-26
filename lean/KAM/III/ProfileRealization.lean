@@ -46,10 +46,18 @@ theorem high_profile_realization_eventually {ω Creg t₀ : ℝ} {hw : Irrationa
     (eventually_ge_atTop (2:ℝ))
   filter_upwards [hBg,hT₁,hT₂,hT₃,hT₄,hT₅] with j hj hj₁ hj₂ hj₃ hj₄ hj₅
   intro N hN t ht ht₁
+  dsimp only
   let P : ℝ := h.P j
   let Q : ℝ := h.Q j
   let T := clusterBudget P Q t
   intro hCW hGain
+  change C T ≠ W at hCW
+  change gain r P Q ((N:ℝ)+1) < C T*Q^(2-r) at hGain
+  change 8*(1+A) ≤ P^(0.7199:ℝ) at hj₁
+  change 8 ≤ P^(0.719:ℝ) at hj₂
+  change 2 ≤ P^(0.001:ℝ) at hj₃
+  change 512 ≤ P^(0.01:ℝ) at hj₄
+  change 2 ≤ P^(0.00002:ℝ) at hj₅
   let H := ⌊P^(0.001:ℝ)⌋₊
   let ε := P^(-0.00002:ℝ)
   let ξ := 2*(1+A)*P^(-0.7199:ℝ)
@@ -84,12 +92,18 @@ theorem high_profile_realization_eventually {ω Creg t₀ : ℝ} {hw : Irrationa
     have h₂ := mul_le_mul_of_nonneg_left hj₂ (show 0≤P^(1.001:ℝ) by positivity)
     rw [← Real.rpow_add hp,show (1.001:ℝ)+0.719=1.72 by norm_num] at h₂
     have h₃ : (H:ℝ)*P ≤ P^(1.001:ℝ) := h₁.trans_eq (by
-      rw [← Real.rpow_one P,← Real.rpow_add hp]; norm_num)
-    linarith only [h₃,h₂,(h.Q_bounds j).1]
+      calc
+        _ = P^(0.001:ℝ)*P^(1:ℝ) := by rw [Real.rpow_one]
+        _ = _ := by rw [← Real.rpow_add hp]; norm_num)
+    have hQlow : P^(1.72:ℝ)/2 ≤ Q := (h.Q_bounds j).1
+    linarith only [h₃,h₂,hQlow]
   have hBand : ∀ n ∈ S, (h.Q j:ℤ)+n*(h.P j:ℤ) ∈ centralRows L := by
     refine retained_rows_central hL₀ ?_
     rw [abs_of_nonneg (sub_nonneg.mpr hL)]
-    have hLe : (L:ℝ)-Q ≤ Q*ξ := by change (L:ℝ) ≤ Q*(1+ξ) at hLc; linarith only [hLc]
+    have hLe : (L:ℝ)-Q ≤ Q*ξ := by
+      change (L:ℝ) ≤ Q*(1+ξ) at hLc
+      rw [mul_add,mul_one] at hLc
+      linarith only [hLc]
     have H := hLe.trans (mul_le_mul_of_nonneg_left hξ₁ hq.le)
     linarith only [H,hHP,hL]
   have hH : 0 < H := by
@@ -127,7 +141,7 @@ theorem high_profile_realization_eventually {ω Creg t₀ : ℝ} {hw : Irrationa
   have hCb' : 4*Real.pi^2*(1962*Shell.conversion 0*(testInverseConstant*Q)^2*Real.exp (4*Real.pi)*
       (L:ℝ)^(-r)*size ((1/32:ℝ)/L) (D (axis ω r 0 G))) ≤ Q^(2-r)*(Cb*P^(-0.1499:ℝ)) := by
     have hNL := Real.rpow_le_rpow_of_nonpos hq hL (by norm_num [r])
-    have H := mul_le_mul hNL hSbound (size_nonneg _ _) (by positivity)
+    have H := mul_le_mul hNL hSbound (size_nonneg _ _) (Real.rpow_nonneg hq.le _)
     calc
       _ ≤ 4*Real.pi^2*(1962*Shell.conversion 0*(testInverseConstant*Q)^2*Real.exp (4*Real.pi)*
           (Q^(-r)*(Shell.K 2 Creg r*F*P^(-0.1499:ℝ)))) := by
@@ -138,10 +152,11 @@ theorem high_profile_realization_eventually {ω Creg t₀ : ℝ} {hw : Irrationa
       _ = _ := by
         unfold Cb
         rw [show (testInverseConstant*Q)^2= testInverseConstant^2*Q^2 by ring,
-          show Q^(2-r)=Q^2*Q^(-r) by rw [← Real.rpow_two Q,← Real.rpow_add hq]; congr 1; ring]
+          show Q^(2-r)=Q^2*Q^(-r) by rw [← Real.rpow_two Q,← Real.rpow_add hq,sub_eq_add_neg]]
         ring
+  have hErr₁ : 0 ≤ 63*ξ+δ := add_nonneg (mul_nonneg (by norm_num) hξ) hδ.1
   have hColumn := retained_column_score h j reg test hLQ G hfit hGP p b hH
-    (add_nonneg hη (by positivity)) (by positivity) (by positivity) hBand hco hδ₁ hRatio hCb'
+    (add_nonneg hη (by positivity)) hErr₁ (by positivity) hBand hco hδ₁ hRatio hCb'
   have hColErr : 4/(H:ℝ)+12*(η+4*ε)+12*(63*ξ+δ)+Cb*P^(-0.1499:ℝ) ≤ Cp*P^(-c₀) := by
     have hw (v : ℝ) (hv : v ≤ -c₀) : P^v ≤ P^(-c₀) := Real.rpow_le_rpow_of_exponent_le hP hv
     have H₁ := hHcost.trans (mul_le_mul_of_nonneg_left (hw _ (by norm_num [c₀])) (by norm_num))
@@ -159,6 +174,7 @@ theorem high_profile_realization_eventually {ω Creg t₀ : ℝ} {hw : Irrationa
     G hG hGproj p b (by positivity) (by positivity) (by positivity) hPaid hPayoff hNorm
   have hw (v : ℝ) (hv : v ≤ -c₀) : P^v ≤ P^(-c₀) := Real.rpow_le_rpow_of_exponent_le hP hv
   have hTestErr : Ct*t*Q^(3-r) ≤ Ct*P^(-c₀) := by
+    rw [mul_assoc]
     refine mul_le_mul_of_nonneg_left ((mul_le_of_le_one_left (by positivity : 0≤Q^(3-r))
       (ht₁.trans ht₀)).trans ?_) hCt
     exact (Real.rpow_le_rpow_of_nonpos hp hpq (by norm_num [r])).trans (hw _ (by norm_num [r,c₀]))

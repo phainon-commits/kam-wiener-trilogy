@@ -4,17 +4,17 @@ import KAM.III.PairLoudExactPhase
 noncomputable section
 namespace KAM.III.History.LoudPhase
 
-theorem cubic_offset_factor (λ X X₀ v : ℝ) :
-    (X₀+v)^3-(X+v)^3-(1-λ)*(X₀^3-X^3) =
-      (X₀-X)*(3*v*(X₀+X)+3*v^2+λ*(X₀^2+X₀*X+X^2)) := by ring
+theorem cubic_offset_factor (ratio X X₀ v : ℝ) :
+    (X₀+v)^3-(X+v)^3-(1-ratio)*(X₀^3-X^3) =
+      (X₀-X)*(3*v*(X₀+X)+3*v^2+ratio*(X₀^2+X₀*X+X^2)) := by ring
 
-theorem phaseTaylor_factored {b : ℝ} (hb : b ≠ 0) (λ X X₀ v : ℝ) :
-    phaseTaylorError λ b X X₀ v =
+theorem phaseTaylor_factored {b : ℝ} (hb : b ≠ 0) (ratio X X₀ v : ℝ) :
+    phaseTaylorError ratio b X X₀ v =
       -(b^3/6)*(
         v*((X+v)^3+(X+v)^2*X+(X+v)*X^2+X^3)*expTailMoment 3 0 (b*(X+v))+
         X^4*(expTailMoment 3 0 (b*(X+v))-expTailMoment 3 0 (b*X))+
-        λ*X^4*expTailMoment 3 0 (b*X))+
-      b^2/6*((X₀-X)*(3*v*(X₀+X)+3*v^2+λ*(X₀^2+X₀*X+X^2))) := by
+        ratio*X^4*expTailMoment 3 0 (b*X))+
+      b^2/6*((X₀-X)*(3*v*(X₀+X)+3*v^2+ratio*(X₀^2+X₀*X+X^2))) := by
   unfold phaseTaylorError
   rw [cubic_offset_factor,taylor3_factor hb,taylor3_factor hb]
   ring

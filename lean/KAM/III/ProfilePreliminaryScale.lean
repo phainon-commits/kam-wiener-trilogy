@@ -45,16 +45,17 @@ theorem preliminary_scale {A B C : ℝ} (hA : 1 ≤ A) (hB : 0 ≤ B) (hC : 0 �
     rw [hεE,← Real.rpow_natCast (P^(0.00002:ℝ)) n,← Real.rpow_mul hp.le]
   have hw : ε ≤ 1/2 := by
     rw [show ε = (P^(0.00002:ℝ))⁻¹ by unfold ε; rw [← Real.rpow_neg hp.le]]
-    exact (inv_le_comm₀ (by positivity) (by norm_num)).mpr (by norm_num; exact hEps)
-  refine ⟨hε,hw,Nat.cast_pos.mp hM₀,?_,?_,?_⟩
-  · have H := mul_le_mul ha hD' hd₀.le (by positivity : 0 ≤ B*P^(-1.0009:ℝ))
+    have h := (inv_le_inv₀ (by positivity : 0 < P^(0.00002:ℝ)) (by norm_num : 0 < (2:ℝ))).mpr hEps
+    simpa only [one_div] using h
+  have hSmall : |a| *(D:ℝ)*A*ε⁻¹^25 ≤ 1/2 := by
+    have H := mul_le_mul ha hD' hd₀.le (by positivity : 0 ≤ B*P^(-1.0009:ℝ))
     calc
       _ ≤ (B*P^(-1.0009:ℝ)*P^(0.281:ℝ))*A*ε⁻¹^25 :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right H (zero_le_one.trans hA)) (by positivity)
       _ = B*A/P^(0.7194:ℝ) := by
         rw [hεinv]
         calc
-          _ = (B*A)*((P^(-1.0009:ℝ)*P^(0.281:ℝ))*P^((0.00002:ℝ)*(25:ℕ))) := by ring
+          _ = (B*A)*((P^(-1.0009:ℝ)*P^(0.281:ℝ))*P^((0.00002:ℝ)*(25:ℝ))) := by ring
           _ = _ := by rw [← Real.rpow_add hp,← Real.rpow_add hp,div_eq_mul_inv,← Real.rpow_neg hp.le]; norm_num
       _ ≤ _ := (div_le_iff₀ (by positivity)).mpr (by linarith only [hLarge])
   have hdSq := pow_le_pow_left₀ (abs_nonneg d) hd 2
@@ -68,7 +69,7 @@ theorem preliminary_scale {A B C : ℝ} (hA : 1 ≤ A) (hB : 0 ≤ B) (hC : 0 �
     norm_num [r]
   have hBase (n : ℕ) :
       forceSeriesMass*(D:ℝ)^r*(C*|a| *ε⁻¹^n*d^2) ≤
-        (forceSeriesMass*C*B)*P^(-0.15509+0.00002*(n:ℝ)) := by
+        (forceSeriesMass*C*B)*P^((-0.15509:ℝ)+0.00002*(n:ℝ)) := by
     rw [show forceSeriesMass*(D:ℝ)^r*(C*|a| *ε⁻¹^n*d^2)=
         (forceSeriesMass*C)*(((D:ℝ)^r*d^2)*|a| *ε⁻¹^n) by ring]
     refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
@@ -78,13 +79,14 @@ theorem preliminary_scale {A B C : ℝ} (hA : 1 ≤ A) (hB : 0 ≤ B) (hC : 0 �
     calc
       _ = (forceSeriesMass*C*B)*((P^(0.84581:ℝ)*P^(-1.0009:ℝ))*P^(0.00002*(n:ℝ))) := by ring
       _ = _ := by rw [← Real.rpow_add hp,← Real.rpow_add hp]; norm_num
+  refine ⟨hε,hw,Nat.cast_pos.mp hM₀,hSmall,?_,?_⟩
   · refine (hBase 10).trans ?_
-    have H : P^(-0.15509+0.00002*(10:ℕ)) ≤ P^(-0.1548:ℝ) :=
+    have H : P^((-0.15509:ℝ)+0.00002*(10:ℝ)) ≤ P^(-0.1548:ℝ) :=
       Real.rpow_le_rpow_of_exponent_le hP (by norm_num)
     exact mul_le_mul (by unfold E; linarith [show 0≤forceSeriesMass*C*B by positivity [forceSeriesMass_nonneg]])
       H (by positivity) hE
   · have hRatio : (D:ℝ)/(M:ℝ) ≤ 2*P^(-0.519:ℝ) := by
-      refine (div_le_div₀ hd₀.le hD' (by positivity : 0<P^(0.8:ℝ)/2) hM).trans_eq ?_
+      refine (div_le_div₀ (hd₀.le.trans hD') hD' (by positivity : 0<P^(0.8:ℝ)/2) hM).trans_eq ?_
       calc
         _ = 2*(P^(0.281:ℝ)/P^(0.8:ℝ)) := by ring
         _ = _ := by rw [← Real.rpow_sub hp]; norm_num
@@ -92,7 +94,7 @@ theorem preliminary_scale {A B C : ℝ} (hA : 1 ≤ A) (hB : 0 ≤ B) (hC : 0 �
     refine (mul_le_mul (hBase 26) hPow (by positivity) (by positivity [forceSeriesMass_nonneg])).trans ?_
     rw [mul_pow,← Real.rpow_natCast (P^(-0.519:ℝ)),← Real.rpow_mul hp.le]
     calc
-      _ = (forceSeriesMass*C*B*2^16)*(P^(-0.15509+0.00002*(26:ℕ))*P^((-0.519:ℝ)*(16:ℕ))) := by ring
+      _ = (forceSeriesMass*C*B*2^16)*(P^((-0.15509:ℝ)+0.00002*(26:ℝ))*P^((-0.519:ℝ)*(16:ℝ))) := by ring
       _ ≤ E*P^(-8:ℝ) := by
         rw [← Real.rpow_add hp]
         apply mul_le_mul _ (Real.rpow_le_rpow_of_exponent_le hP (by norm_num)) (by positivity) hE

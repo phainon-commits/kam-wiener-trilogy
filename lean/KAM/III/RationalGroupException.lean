@@ -48,7 +48,7 @@ theorem rational_group_exception_bound {P U ν : ℕ} (I : Cells.Arc U) {a : ℝ
     unfold K
     split
     · exact rational_final_atom_norm I i z j n (Nat.cast_pos.mpr hU) ha hχ
-    · simp [hU.le]
+    · simp
   have hZero b j n (hn : n ∉ E∪F) : K b j n=0 := by
     unfold K
     split
@@ -63,7 +63,7 @@ theorem rational_group_exception_bound {P U ν : ℕ} (I : Cells.Arc U) {a : ℝ
         exact hnG ⟨hnCut,hR⟩
       apply False.elim
       apply hn
-      apply mem_union_left
+      apply Finset.mem_union_left
       refine mem_filter.mpr ⟨hnCells,?_⟩
       rcases mem_union.mp hCut with hband|hC
       · exact mem_union_right _ (mem_biUnion.mpr ⟨_,hQ j hj,hband⟩)

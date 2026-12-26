@@ -29,7 +29,7 @@ theorem far_invoice (h : SparsePairs hw) (reg : Shell.Regime ω 2 1 C r)
     (hft : ‖f‖ ≤ t) (hP : h.P j ≤ N+1) (hN : N < L) (hk : N+1 ≤ h.Q j)
     (hQ : h.Q j ≤ 8*L) (hl : (h.Q j:ℝ)*(h.P j:ℝ)^(0.01:ℝ) ≤ L)
     (hδ : widthCost (h.P j) ‖proj N f‖ ≤ 1/16)
-    (hr : ∀ i : ℕ, N < i → 4*Real.pi^2*Strip.K ω r i ≤ clusterLambda (h.P j) (h.Q j) N W*
+    (hr : ∀ i : ℕ, N < i → 4*Real.pi^2*Strip.K ω r i ≤ clusterLambda (h.P j) (h.Q j) N Profile.W*
       (1+8192*clusterLinearError (h.P j) N))
     (hb : extremeCost*t ≤ 1) (z : ℂ) (hz : ‖z‖ = 1) :
     Invoice (h.P j) (h.Q j) N t ‖proj N f‖ ‖column ω r 0 f (cosine L z hz)‖ extremeCost := by

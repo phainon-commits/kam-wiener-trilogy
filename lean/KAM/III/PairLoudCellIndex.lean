@@ -75,7 +75,8 @@ theorem X_gap (c : CellIndex hw A) :
   unfold X X₀ CenterData.X CenterData.X₀ θ
   push_cast
   field_simp
-  linear_combination c.p.cells.M*H
+  rw [eq_div_iff hM] at H
+  linear_combination H
 
 theorem scalar_compact (f : CellIndex hw A → ℝ) {B : ℝ} (hB : 0 ≤ B)
     (h : ∀ c, |f c| ≤ B) : Powers f 0 :=
@@ -98,19 +99,25 @@ theorem Drow_power : Powers (Drow : CellIndex hw A → ℝ) 0 := scalar_compact 
 
 theorem centerW_power : Powers (centerW : CellIndex hw A → ℝ) (mu-1) := by
   have H := ((pull_scalar (ProfileIndex.m_power (hw:=hw) (A:=A))).mul pos (pull_scalar ProfileIndex.inv_U_pow)).mul pos θ_power
-  simpa only [centerW,div_eq_mul_inv,sub_eq_add_neg,add_zero] using H
+  change Powers (fun c : CellIndex hw A => (c.p.cells.m:ℝ)/c.u*c.θ) (mu-1)
+  simpa only [div_eq_mul_inv,sub_eq_add_neg,add_zero] using H
+
+theorem Drow_scaled :
+    Powers (fun c : CellIndex hw A => c.Drow/c.p.cells.D) (-dExponent) := by
+  have hD := (Drow_power (hw:=hw) (A:=A)).mul pos (pull_scalar ProfileIndex.inverse_D_power)
+  simpa only [div_eq_mul_inv,zero_add] using hD
 
 theorem X_power (hA : 1 ≤ A) : Powers (X : CellIndex hw A → ℝ) (-dExponent) := by
-  have hD := Drow_power.mul pos (pull_scalar ProfileIndex.inverse_D_power)
   have hc := (pull_scalar (ProfileIndex.scalar_c (hw:=hw) hA)).mul pos θ_power
   have hc' := hc.weaken large (show -e+0≤ -dExponent by norm_num [e,mu,dExponent])
-  have H := scalar_add (by simpa only [zero_add] using hD) hc'
-  simpa only [← div_eq_mul_inv,← X_actual] using H
+  rw [show (X : CellIndex hw A → ℝ) = (fun c => c.Drow/c.p.cells.D+c.p.cells.c*c.θ)
+    from funext X_actual]
+  exact scalar_add Drow_scaled hc'
 
 theorem X₀_power : Powers (X₀ : CellIndex hw A → ℝ) (-dExponent) := by
-  have hD := Drow_power.mul pos (pull_scalar ProfileIndex.inverse_D_power)
-  have H := scalar_add (by simpa only [zero_add] using hD) (centerW_power.weaken large (by norm_num [mu,dExponent]))
-  simpa only [← div_eq_mul_inv,← X₀_actual] using H
+  rw [show (X₀ : CellIndex hw A → ℝ) = (fun c => c.Drow/c.p.cells.D+c.centerW)
+    from funext X₀_actual]
+  exact scalar_add Drow_scaled (centerW_power.weaken large (by norm_num [mu,dExponent]))
 
 theorem ratio_power (hA : 1 ≤ A) :
     Powers (fun c : CellIndex hw A => c.p.tune.ratio) (χ-1) := by
@@ -121,7 +128,8 @@ theorem ratio_power (hA : 1 ≤ A) :
 
 theorem xShift_power (hA : 1 ≤ A) : Powers (xShift : CellIndex hw A → ℝ) (χ-dExponent) := by
   have H := ((ratio_power (hw:=hw) hA).mul pos (pull_scalar ProfileIndex.U_pow)).mul pos (X_power hA)
-  simpa only [xShift,sub_eq_add_neg,neg_add_cancel,add_assoc,add_zero] using H
+  rw [show χ-1+1+ -dExponent = χ-dExponent by ring] at H
+  exact H
 
 end CellIndex
 end KAM.III.History.LoudPhase

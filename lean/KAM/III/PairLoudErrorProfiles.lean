@@ -15,13 +15,13 @@ theorem localDpay_power (hA : 1 ≤ A) :
   have hX : Jets (fun (c : CellIndex hw A) (_ : ℝ) => c.X₀) (-dExponent) := X₀_power.const_profile
   have hV := localV_power (hw:=hw) hA
   have hV' := hV.weaken large (by norm_num [dExponent] : -(1:ℝ)≤ -dExponent)
-  have hw : Jets (fun (c : CellIndex hw A) (_ : ℝ) => c.centerW) (mu-1) := centerW_power.const_profile
-  have hw' := hw.weaken large (by norm_num [dExponent,mu] : mu-1≤ -dExponent)
+  have hWcenter : Jets (fun (c : CellIndex hw A) (_ : ℝ) => c.centerW) (mu-1) := centerW_power.const_profile
+  have hw' := hWcenter.weaken large (by norm_num [dExponent,mu] : mu-1≤ -dExponent)
   have hB : Jets (fun (c : CellIndex hw A) (_ : ℝ) => c.p.tune.b) (-a) :=
     (pull_scalar ProfileIndex.b_power).const_profile
   have h1 := (hX.rmul pos (hV.rpow_nat pos 2)).scale pos (-3)
   have h2 := (hV.rpow_nat pos 3).scale pos (-2)
-  have h3 := ((((hX.add hV').scale pos 2).sub hw').rmul pos (hw.rmul pos hV)).scale pos 3
+  have h3 := ((((hX.add hV').scale pos 2).sub hw').rmul pos (hWcenter.rmul pos hV)).scale pos 3
   have hE := ((hB.rmul pos hV).neg).comp_fixed_scalar large
     (by norm_num [a,l₀,alpha,mu]) (expTailMoment_smooth 1 0)
   have h4 := (((((hX.add hV').sub hw').rpow_nat pos 2).rmul pos hB).rmul pos

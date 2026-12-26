@@ -14,7 +14,7 @@ theorem scalar_cubic_height (hA : 1 ≤ A) :
     Scalar (fun i : ProfileIndex hw A => i.p.tune.b^2/6+i.p.tune.C₃) (-2*a) := by
   have h₁ := ((b_power (hw:=hw) (A:=A)).mul pos b_power).mul pos
     (ScalarPower.constant (l:=scales hw A) (U:=u) (1/6:ℝ))
-  have hC := (scalar_C₃ (hw:=hw) hA).weaken large (by norm_num [dExponent,mu,χ,a,l₀,alpha])
+  have hC : Scalar (fun i : ProfileIndex hw A => i.p.tune.C₃) (-2*a) := (scalar_C₃ (hw:=hw) hA).weaken large (by norm_num [dExponent,mu,χ,a,l₀,alpha])
   obtain ⟨C,hC₁,HC⟩ := hC
   obtain ⟨D,hD,HD⟩ := h₁
   refine ⟨D+C,add_nonneg hD hC₁,?_⟩
@@ -50,7 +50,7 @@ theorem outer_pure_power (hA : 1 ≤ A) :
     exact ⟨C,zero_le_one.trans hC,Eventually.of_forall fun _ => by simpa only [Real.rpow_zero,mul_one] using H⟩
   have H : Jets (fun (i : ProfileIndex hw A) x => (i.p.height/i.p.tune.L)*chartPower 2 x) pureHeight.height := by
     simpa only [smul_eq_mul,add_zero] using h.const_smul pos (scalar_height_div (hw:=hw) (A:=A))
-  exact (bend_power hA .B).add (H.weaken large (by norm_num [pureHeight,fB,dExponent,lengthPower,l₀,a,e,Loud.p,mu,alpha]))
+  exact (bend_power hA .B).add (H.weaken large (by norm_num [BendIndex.row,pureHeight,fB,dExponent,lengthPower,l₀,a,e,Loud.p,mu,alpha]))
 
 theorem outer_slow_power (hA : 1 ≤ A) (k : ℝ) :
     Jets (fun i : ProfileIndex hw A => i.outerSlow k) fD.height := by
@@ -58,9 +58,9 @@ theorem outer_slow_power (hA : 1 ≤ A) (k : ℝ) :
   have hH := mixed_height_power (hw:=hw) (A:=A)
   have hC := cubic_power (hw:=hw) hA
   have hM := outer_mask_power (hw:=hw) (A:=A) k
-  exact (((hD.add (hH.weaken large (by norm_num [mixedHeight,fD,dExponent,Loud.p,lengthPower,l₀,alpha,a,mu]))).add
-    (hC.weaken large (by norm_num [cubic,fD,dExponent,a,l₀,alpha,mu]))).add
-    (hM.weaken large (by norm_num [outerMask,fD,dExponent,a,l₀,alpha,mu,lengthPower])))
+  exact (((hD.add (hH.weaken large (by norm_num [BendIndex.row,mixedHeight,fD,dExponent,Loud.p,lengthPower,l₀,alpha,a,mu]))).add
+    (hC.weaken large (by norm_num [BendIndex.row,cubic,fD,dExponent,a,l₀,alpha,mu]))).add
+    (hM.weaken large (by norm_num [BendIndex.row,outerMask,fD,dExponent,a,l₀,alpha,mu,lengthPower])))
 
 theorem outer_eq (i : ProfileIndex hw A) (k : ℝ) (x : Angles) :
     i.p.outerProfile smoothShapes k x=i.outerPure (x 0)+i.outerSlow k x := by
@@ -74,7 +74,7 @@ theorem outer_eq (i : ProfileIndex hw A) (k : ℝ) (x : Angles) :
 theorem outer_profile_power (hA : 1 ≤ A) (k : ℝ) :
     Jets (fun i : ProfileIndex hw A => i.p.outerProfile smoothShapes k) fD.height := by
   have h := ((outer_pure_power (hw:=hw) hA).coord (0:Fin 4)).weaken large
-    (show fB.height ≤ fD.height by norm_num [fB,fD,dExponent,e,mu,Loud.p])
+    (show fB.height ≤ fD.height by norm_num [fB,fD,dExponent,e,mu,Loud.p] <;> linarith)
   have H := h.add (outer_slow_power hA k)
   convert H using 1
   funext i x
@@ -84,6 +84,8 @@ theorem inner_eq (i : ProfileIndex hw A) (k : ℝ) (x : Angles) :
     i.p.innerProfile smoothShapes (fun y => 1+i.qFast y) k x =
       i.bendAdjust .D x+i.bendAdjust .B x+i.innerSP k x := by
   unfold LiftParameters.innerProfile innerSP profileS profileInnerMask bendAdjust bendGain
+  change _ = -2*i.p.shiftU*i.bendFreq .D/(i.bendShift .D*i.u)*i.bend .D (x 1)*i.qFast (x 3) +
+    -2*i.p.shiftU*i.bendFreq .B/(i.bendShift .B*i.u)*i.bend .B (x 0)*i.qFast (x 3) + _
   rw [(i.bend_eq x).1,(i.bend_eq x).2]
   have hU : (i.p.cells.U:ℝ)=i.u := by rw [i.lift.center]; rfl
   have hEq : i.p.profileInnerY smoothShapes x=shapedY i.βY x := rfl

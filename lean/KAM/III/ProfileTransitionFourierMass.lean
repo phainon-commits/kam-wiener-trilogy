@@ -1,5 +1,6 @@
 import KAM.III.ProfileTransitionFourierPhase
 import KAM.III.ProfileCertificateNormalize
+import Mathlib.Analysis.PSeries
 
 /-! Retained Fourier tails have inverse-cutoff mass. -/
 noncomputable section

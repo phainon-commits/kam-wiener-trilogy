@@ -13,7 +13,7 @@ def shiftedIdeal (P Q : ℕ) (b : ℤ) (p : Phase) (ζ : ℂ) (x : ℝ) : ℂ :=
 
 theorem shiftedIdeal_norm (P Q : ℕ) (b : ℤ) (p : Phase) {ζ : ℂ} (hζ : ‖ζ‖ = 1) (x : ℝ) :
     ‖shiftedIdeal P Q b p ζ x‖ = 1 := by
-  simp [shiftedIdeal,norm_mul,hζ,wave_real,phaseExp_norm]
+  simp [shiftedIdeal,hζ,wave_real,phaseExp_norm]
 
 theorem shiftedIdeal_coefficient {P Q : ℕ} (hP : 0 < P) (b n : ℤ) (p : Phase)
     {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
@@ -69,8 +69,11 @@ theorem coefficient_from_good_phase {P Q D : ℕ} (hP : 0 < P) (hD : 0 < D)
     (hF.sub hI).mul (wave_continuous _)
   have hInt : ‖unitCoeff F j-unitCoeff I j‖ ≤ η+4*ε := by
     unfold unitCoeff
-    rw [← intervalIntegral.integral_sub ((hF.mul (wave_continuous _)).intervalIntegrable _ _)
-      ((hI.mul (wave_continuous _)).intervalIntegrable _ _)]
+    have hFInt : IntervalIntegrable (fun x : ℝ => F x*wave (-j) x) volume 0 1 :=
+      (hF.mul (wave_continuous _)).intervalIntegrable _ _
+    have hIInt : IntervalIntegrable (fun x : ℝ => I x*wave (-j) x) volume 0 1 :=
+      (hI.mul (wave_continuous _)).intervalIntegrable _ _
+    rw [← intervalIntegral.integral_sub hFInt hIInt]
     simp_rw [← sub_mul]
     have h := intervalIntegral.norm_integral_le_integral_norm (a:=(0:ℝ)) (b:=1)
       (f := fun x => (F x-I x)*wave (-j) x) zero_le_one
@@ -85,6 +88,7 @@ theorem coefficient_from_good_phase {P Q D : ℕ} (hP : 0 < P) (hD : 0 < D)
   rw [norm_sub_rev] at hnorm
   have hId := shiftedIdeal_coefficient hP b n p hζ
   change ‖unitCoeff I j‖ = _ at hId
+  change _ ≤ ‖unitCoeff F j‖
   linarith only [hInt,hnorm,hId]
 
 theorem axis_carrier_coeff {ω C : ℝ} (a : Assumptions ω 2 1 r 0)
@@ -128,7 +132,9 @@ theorem coefficient_from_shifted_lift {P Q D : ℕ} (hP : 0 < P) (hD : 0 < D)
     ring
   have hi : shiftedIdeal P Q b p ζ x = wave L a*Complex.exp ((e:ℂ)*Complex.I) := by
     unfold shiftedIdeal phaseExp e
-    rw [show ζ*wave ((Q:ℤ)+b*(P:ℤ)) x=wave L a from (testDisplacement_phase hε P Q D b x hL hx).symm]
+    have hShift : ζ*wave ((Q:ℤ)+b*(P:ℤ)) x = wave L a := by
+      simpa only [ζ,L,a,Complex.ofReal_add] using (testDisplacement_phase hε P Q D b x hL hx).symm
+    rw [hShift]
   rw [he,hi,← mul_sub,norm_mul,wave_real,one_mul]
   exact (radians_lipschitz t e).trans (hphase x)
 

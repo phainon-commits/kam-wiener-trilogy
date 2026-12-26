@@ -39,6 +39,6 @@ theorem rational_fine_actual_patch_error {u v Jd : Seq} {P C : ℝ} {U ν : ℕ}
     (s:=s) hP hU (Nat.cast_pos.mpr hν) hL hM hK hV hJ hab hData.1 hΛ
     hχB hχD hslow hData.2.1 hData.2.2.1 (fun x _ => hData.2.2.2.1 x)
     hData.2.2.2.2.1 hData.2.2.2.2.2
-  simpa only [rationalSlopeMask,Complex.ofReal_sub,signedWave] using H
+  simpa only [rationalSlopeMask,Complex.ofReal_sub,signedWave,KAM.II.Packet.waveR] using H
 
 end KAM.III

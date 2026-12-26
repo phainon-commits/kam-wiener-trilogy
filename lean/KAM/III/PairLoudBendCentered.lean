@@ -52,11 +52,12 @@ theorem bend_cancel_exact (h : Realization hw) (i : ProfileIndex hw A) (k : Bend
       · exact (by positivity [i.p.cells.Dpos] : 0 < 1/(2*(i.p.cells.D:ℝ))).trans_le H.1.1
       · apply lt_of_lt_of_le _ H.2.1.1
         rw [i.lift.center]
-        positivity [((blocks i.j).E_valid.1.trans_le (blocks i.j).E_valid.2)]
+        have hE : 0 < ((blocks i.j).E.curr:ℝ) := Nat.cast_pos.mpr
+          ((blocks i.j).E_valid.1.trans_le (blocks i.j).E_valid.2)
+        positivity
     exact abs_pos.mp h₀
   unfold bendGain bendJ qFast fastLinear
-  field_simp
-  ring
+  field_simp [hs,hU]
 
 private theorem bendShift_margin (k : BendIndex) :
     -k.row.shift < 0 ∧
@@ -86,7 +87,7 @@ theorem bend_centered_error (h : Realization hw) (hA : 1 ≤ A) (k : BendIndex) 
     (bend_scalar_ranges h (A:=A) k).2.1 (timeShift_powers h (A:=A)).2.2.2.1
     (bendShift_margin k).1 (by norm_num)
     (show max (3*(-k.row.shift)) (max (2*(-2:ℝ)) (-k.row.shift+ -2)) ≤ d by
-      simpa only [mul_neg,show (2:ℝ)*(-2)= -4 by norm_num,← sub_eq_add_neg] using (bendShift_margin k).2.2)
+      simpa only [d,mul_neg,show (2:ℝ)*(-2)= -4 by norm_num,← sub_eq_add_neg] using (bendShift_margin k).2.2)
   have hF' := hF.const_smul pos (bend_gain_power h (A:=A) k)
   have hE : -2+k.row.freq+k.row.shift-1+(k.row.height+(-0.018)+d)=correction k.row+d := by unfold correction; ring
   rw [hE] at hF'
@@ -99,8 +100,11 @@ theorem bend_centered_error (h : Realization hw) (hA : 1 ≤ A) (k : BendIndex) 
   refine Eventually.of_forall fun i x => ?_
   symm
   unfold bendCentered LiftParameters.shiftProfile
-  rw [show i.angleShift=1 • i.angleShift by simp,show -i.angleShift=(-1:ℝ) • i.angleShift by simp,
-    ← i.bend_step_exact k x 1 1 (Or.inl rfl),← i.bend_step_exact k x (-1) (-1) (Or.inr rfl)]
+  have hp := i.bend_step_exact k x 1 1 (Or.inl rfl)
+  have hm := i.bend_step_exact k x (-1) (-1) (Or.inr rfl)
+  simp only [one_smul] at hp ⊢
+  simp only [neg_one_smul] at hm
+  rw [← hp, ← hm]
   simp only [Pi.add_apply,smul_eq_mul,← sub_eq_add_neg,one_smul,neg_one_smul,f,w,vp,vm]
   have hCoords := i.bendStep_coords k
   have hL := i.bend_cancel_exact h k x

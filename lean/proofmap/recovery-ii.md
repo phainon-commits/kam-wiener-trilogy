@@ -4,6 +4,8 @@ Every norm of an input or output here is in the corresponding weighted chart on 
 
 ## Recovery
 
+[RecoveryComplex](../KAM/II/RecoveryComplex.lean) also allows a complex-valued output with an arbitrary constant term. Applying `realProj` to the output preserves the true solution and contracts the error. Thus this convention gives precisely the same set of uniform error bounds and the same infimum for every observation filter.
+
 - `KAM.II.RealCosine` and `RealPrefix` construct each hidden pair and prove the exact norm budget for every successive integer cutoff, including zero increments. `real_prefix` instantiates the abstract recovery hypotheses.
 - `ActualTail` uses the two-power estimate of Paper I at real input and sums a bound proportional to the discarded mass. `KAM.II.actual_limit` from `ActualLimit` then proves convergence of the actual outputs at **every** integer prefix. It also supplies boundedness. Neither conclusion needs decay of the kernel.
 - `ActualColumn` specializes the physical Jacobi formula at the flat lift, including both mean corrections. The row formula gives the exact cosine gain and its supremum `column_rho`. The finite-direction derivative of `Shell.actual` is the column used in the recovery tests.

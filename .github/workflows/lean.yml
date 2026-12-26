@@ -134,7 +134,15 @@ jobs:
           read -ra modules <<< "$(python3 tools/check.py dependencies)"
           lake exe cache get "${modules[@]}"
           git diff --exit-code -- lakefile.toml lake-manifest.json lean-toolchain
-      - name: Diagnose all source files without producing object files
+      - name: Restore Lake artifacts for this review
+        id: local-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: lean/.lake/build
+          key: kw-review-v1-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            kw-review-v1-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json') }}-
+      - name: Diagnose all modules in a separate environment
         run: |
           ulimit -s 262144
           lake env python3 tools/branch.py diagnostics

@@ -47,7 +47,7 @@ theorem high_realization_gap {ω Creg t ε eCol eProfile : ℝ} {hw : Irrational
   have hCt : 0 ≤ eTest := by unfold eTest; positivity
   have hTest : 4*Real.pi^2*U ≤ R*eTest := by
     have hp := Real.rpow_le_rpow_of_nonpos hQ hL (by norm_num [r] : 1-2*r≤0)
-    have hP := mul_le_mul hp (sub_le_self t (norm_nonneg G)) hb ht.le
+    have hP := mul_le_mul hp (sub_le_self t (norm_nonneg G)) hb (by positivity : 0 ≤ Q^(1-2*r))
     have H := mul_le_mul_of_nonneg_left hP (show 0 ≤ 4*Real.pi^2*realizationConstant*Q^4 by positivity)
     unfold U R eTest
     rw [show 4*Real.pi^2*(realizationConstant*Q^4*L^(1-2*r)*(t-‖G‖)) =
@@ -77,7 +77,6 @@ theorem high_realization_gap {ω Creg t ε eCol eProfile : ℝ} {hw : Irrational
   have hScale : (2*t*R)*((1-‖G‖/t)*(4*Real.pi^2*(‖Hidden.v ω r 0 G i‖-U)/R)) =
       (4*Real.pi^2)*(2*((t-‖G‖)*(‖Hidden.v ω r 0 G i‖-U))) := by
     field_simp [ht.ne',hR.ne']
-    ring
   rw [hScale] at hSc
   exact hSc.trans (mul_le_mul_of_nonneg_left hGap (by positivity))
 

@@ -40,7 +40,7 @@ theorem relative_exact (hp : 0 < P) (hq : 0 < Q) (ht : 0 < t) (L : ℕ) (m : ℝ
       ((L:ℝ)/Q*(1+resLoss*decay P))*(m/t) := by
   rw [resPrice,clusterBudget,unitScale,Real.rpow_neg (Nat.cast_nonneg _)]
   field_simp
-  <;> ring
+  ring
 
 theorem relative_profile (hp : 0 < P) (hq : 0 < Q) (ht : 0 < t)
     (hm : 0 ≤ m) (hmt : m ≤ t) (ht' : t ≤ 8*(P:ℝ)^(-0.1499:ℝ))

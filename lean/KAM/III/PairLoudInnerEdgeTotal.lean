@@ -52,7 +52,7 @@ theorem signed_inner_step_power (h : Realization hw) (hA : 1 ≤ A)
       i.innerSP l x) (-3.69) := by
     have hW := scaled_norm_power (k:=k) (shifts_power (A:=A) h).2
     have hStep := ((innerSP_power (hw:=hw) (A:=A) l).variable_step grow hV' hW
-      (by norm_num) (by norm_num [e,mu]) (by norm_num [e,mu]))
+      (by norm_num) (by norm_num [e,mu]) (show max (-3.018+1:ℝ) (-e) ≤ -e by norm_num [e,mu]))
     have hPow : innerMask.height + -e ≤ -3.69 := by
       norm_num [innerMask,lengthPower,l₀,alpha,e,mu]
     apply (hStep.weaken large hPow).eq_of_fun
@@ -90,7 +90,7 @@ theorem bend_J_power (h : Realization hw) (hA : 1 ≤ A) (k : BendIndex) :
     Jets (fun i : ProfileIndex hw A => i.bendJ k) k.row.first := by
   obtain ⟨hF,hσ,_⟩ := bend_scalar_ranges h (A:=A) k
   have hC := ((ScalarPower.constant (l:=scales hw A) (U:=u) 2).mul pos hF).mul pos hσ
-  have hD := ((bend_power hA k).derivative.derivative).coord k.coord
+  have hD := ((bend_power (hw:=hw) hA k).derivative.derivative).coord k.coord
   have H := hD.const_smul pos hC
   convert H using 1
   · funext i x

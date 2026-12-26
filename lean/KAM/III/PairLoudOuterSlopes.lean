@@ -30,7 +30,8 @@ theorem outer_heightB_power :
     intro n
     obtain ⟨C,hC,H⟩ := shape_power_budget 2 n
     exact ⟨C,zero_le_one.trans hC,Eventually.of_forall fun _ => by simpa only [Real.rpow_zero,mul_one] using H⟩
-  simpa only [outerHeightB,smul_eq_mul,add_zero] using h.const_smul pos (scalar_height_div (hw:=hw) (A:=A))
+  change Jets (fun i x => (i.p.height/i.p.tune.L)*chartPower 2 x) pureHeight.height
+  simpa only [smul_eq_mul,add_zero] using h.const_smul pos (scalar_height_div (hw:=hw) (A:=A))
 
 theorem outer_extra_power (hA : 1 ≤ A) (k : ℝ) :
     Jets (fun i : ProfileIndex hw A => i.outerExtra k) cubic.height := by
@@ -42,13 +43,15 @@ theorem outer_extra_power (hA : 1 ≤ A) (k : ℝ) :
 theorem outer_slope_bend_power (h : Realization hw) (hA : 1 ≤ A) (j : BendIndex) :
     Jets (fun i : ProfileIndex hw A => i.outerSlopeBend j) (j.row.height+j.row.freq) := by
   have H := ((bend_power hA j).derivative.coord j.coord).const_smul pos (bend_scalar_ranges h (A:=A) j).1
-  simpa only [outerSlopeBend,smul_eq_mul,add_comm] using H
+  change Jets (fun i x => i.bendFreq j*deriv (i.bend j) (x j.coord)) _
+  simpa only [smul_eq_mul,add_comm] using H
 
 theorem outer_slope_height_power (h : Realization hw) :
     Jets (outerSlopeHeight : ProfileIndex hw A → Angles → ℝ) (pureHeight.height+Loud.p) := by
   have H := ((outer_heightB_power (hw:=hw) (A:=A)).derivative.coord (0:Fin 4)).const_smul pos
     (bend_scalar_ranges h (A:=A) .B).1
-  simpa only [outerSlopeHeight,smul_eq_mul,add_comm,fB,BendIndex.row] using H
+  change Jets (fun i x => i.bendFreq .B*deriv i.outerHeightB (x 0)) _
+  simpa only [smul_eq_mul,add_comm,fB,BendIndex.row] using H
 
 theorem outer_slope_extra_power (hA : 1 ≤ A) (k : ℝ) :
     Jets (fun i : ProfileIndex hw A => i.outerSlopeExtra k) (cubic.height+dExponent) :=
@@ -56,13 +59,13 @@ theorem outer_slope_extra_power (hA : 1 ≤ A) (k : ℝ) :
 
 theorem outer_slope_power (h : Realization hw) (hA : 1 ≤ A) (k : ℝ) :
     Jets (fun i : ProfileIndex hw A => i.outerSlope k) (-0.678) := by
-  have hB := (outer_slope_bend_power h hA .B).weaken large
+  have hB : Jets (fun i : ProfileIndex hw A => i.outerSlopeBend .B) (-0.678) := (outer_slope_bend_power h hA .B).weaken large
     (by norm_num [BendIndex.row,fB,a,e,dExponent,Loud.p,l₀,alpha,mu])
-  have hD := (outer_slope_bend_power h hA .D).weaken large
+  have hD : Jets (fun i : ProfileIndex hw A => i.outerSlopeBend .D) (-0.678) := (outer_slope_bend_power h hA .D).weaken large
     (by norm_num [BendIndex.row,fD,a,e,dExponent,Loud.p,l₀,alpha,mu])
-  have hH := (outer_slope_height_power (A:=A) h).weaken large
+  have hH : Jets (outerSlopeHeight : ProfileIndex hw A → Angles → ℝ) (-0.678) := (outer_slope_height_power (A:=A) h).weaken large
     (by norm_num [pureHeight,dExponent,Loud.p,lengthPower,l₀,alpha])
-  have hE := (outer_slope_extra_power (hw:=hw) hA k).weaken large
+  have hE : Jets (fun i : ProfileIndex hw A => i.outerSlopeExtra k) (-0.678) := (outer_slope_extra_power (hw:=hw) hA k).weaken large
     (by norm_num [cubic,a,e,dExponent,Loud.p,l₀,alpha,mu])
   exact ((hB.add hD).add hH).add hE
 
@@ -88,8 +91,11 @@ theorem outer_slope_eq (hA : 1 ≤ A) (k : ℝ) :
     rw [i.outer_eq]
     simp only [outerPure,outerSlow,outerHeightB,outerExtra,Pi.add_apply]
     ring
-  rw [he,(((h₁'.add h₂').add h₃').add h₄').fderiv]
-  simp only [outerSlope,outerSlopeBend,outerSlopeHeight,outerSlopeExtra,ContinuousLinearMap.add_apply,
+  rw [he]
+  have hd := (((h₁'.add h₂').add h₃').add h₄').fderiv
+  change fderiv ℝ (fun y => i.bend .B (y 0)+i.bend .D (y 1)+i.outerHeightB (y 0)+i.outerExtra k y) x = _ at hd
+  rw [hd]
+  simp only [outerSlope,outerSlopeBend,outerSlopeHeight,outerSlopeExtra,add_apply,
     ContinuousLinearMap.comp_apply,J,ContinuousLinearMap.proj_apply,fderiv_real_direction]
   rfl
 

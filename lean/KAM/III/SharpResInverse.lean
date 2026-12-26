@@ -24,13 +24,13 @@ theorem Stages.res_inverse (a : Stages h j) {n : ℤ}
   have hn₀ := res_nonzero _ _ hn
   have hn' : (n:ℝ) ≠ 0 := by exact_mod_cast hn₀
   let i := n*(h.P j:ℤ)
-  have hi : 0 < (i.natAbs:ℤ) := Int.ofNat_pos.mpr
-    (Int.natAbs_pos.mpr (mul_ne_zero hn₀ (by exact_mod_cast hp.ne')))
+  have hi : 0 < (i.natAbs:ℤ) := Nat.cast_pos.mpr
+    (Int.natAbs_pos.mpr (show i ≠ 0 from mul_ne_zero hn₀ (by exact_mod_cast hp.ne')))
   have hd : (h.P j:ℤ) ∣ (i.natAbs:ℤ) := by
     unfold i
     rw [Int.natAbs_mul,Int.natAbs_natCast,Nat.cast_mul]
     exact dvd_mul_left _ _
-  have hi' : ((i.natAbs:ℤ):ℝ) = |(n:ℝ)|*(h.P j:ℝ) := by
+  have hi' : ((i.natAbs:ℤ):ℝ) = |(n:ℝ)| * (h.P j:ℝ) := by
     unfold i
     rw [Int.cast_natCast,abs_nat,Int.cast_mul,Int.cast_natCast,abs_mul,abs_of_pos hp']
   have hm : ((i.natAbs:ℤ):ℝ) ≤ (h.Q j:ℝ)/2 := by
@@ -65,7 +65,7 @@ theorem price_row {n : ℤ} (hn : n ≠ 0) (hp : 0 < P) (hl : 0 < L)
   rw [hw]
   apply (mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_right hX (norm_nonneg _)) (by positivity)).trans_eq
-  rw [unitScale,abs_mul,abs_of_nonneg (Nat.cast_nonneg P),
+  rw [unitScale,abs_mul,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) P),
     Real.div_rpow (by positivity) (by positivity),Real.mul_rpow (abs_nonneg _) (by positivity),
     Real.rpow_neg (Nat.cast_nonneg P),Real.rpow_neg (Nat.cast_nonneg L)]
   field_simp

@@ -48,7 +48,7 @@ theorem rational_remainder_average {U P D : ℕ} {ell w T R C : ℝ}
       (fun _ _ n j _ k _ => hSingle ν hν n j k)
     simpa only [Cells.layout,sum_product,sum_singleton,Cells.plan,F,J,N,V,id_eq] using H
   have hG := rational_large_witness_average cls i center f hP hU hD hw hw' hC hD' hNear hBound hSingle
-  have hShort := rational_short_total hP F (fun ν hν _ => hF ν hν) hD hDlo
+  have hShort := rational_short_total (w:=w) (ell:=ell) (i:=i) hP F (fun ν hν _ => hF ν hν) hD hDlo
   have hEq (ν : ℕ) (hν : ν∈S) :
       (∑ b∈V, ‖rationalFinalRemainder (Cells.plan P id cls i (I,b)) a u v Jd P ν L R w T ell i z‖) =
       if sh ν then F ν else G ν := by

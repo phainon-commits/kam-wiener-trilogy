@@ -25,8 +25,8 @@ run_cmd do
       for msg in msgs.toList do
         if msg.severity == .information then continue
         count := count + 1
-        if count ≤ 12 then
+        if count ≤ 32 then
           let s ← msg.toString
-          IO.println s!"SOURCE {path} {msg.pos.line-1} {msg.pos.column} {s.take 2000}"
+          IO.println s!"SOURCE {path} {msg.pos.line-1} {msg.pos.column} {s.take 3600}"
     IO.println s!"Grouped diagnostics found errors in {failures} of {index} files"
     if failures > 0 then throw (IO.userError "Grouped diagnostics failed")

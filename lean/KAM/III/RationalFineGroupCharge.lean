@@ -24,7 +24,7 @@ theorem rational_fine_group_patch_charge {ι : Type*} {P U ν : ℕ} {A B M : �
   have hX i (hi : i∈T) b : G i b ≤ ((X i b).card:ℝ)*((K.card:ℝ)*R) := by
     unfold G
     rw [sum_comm (s:=J)]
-    refine (norm_sum_le ..).trans ((sum_le_sum (fun n (_ : n∈X i b) => ?_)).trans_eq ?_)
+    refine (norm_sum_le ..).trans ((sum_le_sum (g:=fun _ => (K.card:ℝ)*R) (fun n (_ : n∈X i b) => ?_)).trans_eq ?_)
     · refine (norm_sum_le ..).trans ?_
       exact (rational_fine_patch_sum J K (fun j p => f i b j n p) (fun _ => R)
         (fun _ _ => hR) (fun j hj p hp => hF i hi b n j hj p hp) (fun p _ j hj l hl => hOne i hi b n p j hj l hl)).trans_eq

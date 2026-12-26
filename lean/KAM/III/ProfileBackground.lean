@@ -62,17 +62,20 @@ theorem true_phase_backgrounds {ω Creg t₀ : ℝ} {hw : Irrational ω}
   have hPay := ((tendsto_rpow_atTop (by norm_num : (0:ℝ)<0.0048)).comp hpTop).eventually
     (eventually_ge_atTop (2*Epay))
   have hSmallLimit : Tendsto (fun j => F*(h.P j:ℝ)^(-0.1499:ℝ)) atTop (𝓝 0) := by
-    simpa only [mul_zero] using
+    simpa only [mul_zero,Function.comp_apply] using
       (Filter.Tendsto.const_mul F
         ((tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<0.1499)).comp hpTop))
   have hSmall := hSmallLimit.eventually (eventually_lt_nhds (Shell.small_pos 2 reg.positive r))
   filter_upwards [hpTop.eventually hChoice,hpTop.eventually hForce,hpTop.eventually (high_profile_observation hA.le),
     eventually_ge_atTop (j₀+1),hLarg,hSBound,hPay,hSmall] with j hjChoice hjForce hjObs hjPast hjL hjS hjPay hjSmall
   intro N hN t ht ht₁
+  dsimp only
   let P : ℝ := h.P j
   let Q : ℝ := h.Q j
   let T := clusterBudget P Q t
   intro hCW hGain
+  change C T ≠ W at hCW
+  change gain r P Q ((N:ℝ)+1) < C T*Q^(2-r) at hGain
   have hP₀ : 0 < h.P j := SparsePairs.den_pos hw _
   have hQ₀ : 0 < h.Q j := SparsePairs.den_pos hw _
   have hp : 0 < P := Nat.cast_pos.mpr hP₀
@@ -107,9 +110,10 @@ theorem true_phase_backgrounds {ω Creg t₀ : ℝ} {hw : Irrational ω}
   let G₀ := proj M F₀
   have hG₀ : ‖G₀‖ ≤ R*P^(-0.1548:ℝ) := (Wiener.proj_norm _ _).trans hF₀
   have hM₀ : proj M G₀=G₀ := Wiener.proj_idem _ _
-  obtain ⟨hS₀,hSN,hSu,hMS⟩ := hjObs hQ ht hGain
+  obtain ⟨hS₀,hSN,hSu,hMS⟩ := hjObs (N:=N) hQ ht hGain
   have hSQ : (S:ℝ) ≤ 2*Q := by
     refine hSu.trans ?_
+    change A+3 ≤ P^(0.7199:ℝ) at hjS
     have H := mul_le_mul_of_nonneg_right hjS (show 0≤P^(1.0001:ℝ) by positivity)
     rw [← Real.rpow_add hp,show (0.7199:ℝ)+1.0001=1.72 by norm_num] at H
     exact H.trans (by linarith only [hQ])
@@ -123,7 +127,9 @@ theorem true_phase_backgrounds {ω Creg t₀ : ℝ} {hw : Irrational ω}
           _ = _ := by rw [← Real.rpow_add hp]; norm_num
       rw [he]
       exact mul_le_mul_of_nonneg_right (by linarith) (by positivity)
-    exact_mod_cast H₂.trans (H₃.trans (Nat.le_ceil _))
+    have HS : (A+2)*P^(1.0001:ℝ) ≤ (S:ℝ) := Nat.le_ceil _
+    have HH : (h.P j:ℝ)*(D₁:ℝ) ≤ (S:ℝ) := H₂.trans (H₃.trans HS)
+    exact_mod_cast HH
   have hD₁ (k : ℤ) (hk : D₁ < k.natAbs) : p.seq k=0 := by
     by_contra! hn
     have HH := hdeg k hn
@@ -135,6 +141,7 @@ theorem true_phase_backgrounds {ω Creg t₀ : ℝ} {hw : Irrational ω}
   have hTfloor := realization_budget_floor hp hq hQ' ht hCW
   have hPaySmall : Epay*P^(-0.0048:ℝ) ≤ 1/2 := by
     rw [Real.rpow_neg hp.le,← div_eq_mul_inv,div_le_iff₀ (by positivity)]
+    change 2*Epay ≤ P^(0.0048:ℝ) at hjPay
     linarith only [hjPay]
   have hF₀fit : ‖F₀‖ ≤ t := by
     have HF := phase_payment_bound hP hq ht hR hF₀ hTfloor (A:=‖F₀‖) (z:=0) (by simp)

@@ -6,7 +6,7 @@ namespace KAM.III
 open Finset Set
 
 theorem rational_labelScale_bounds {P U T a w : ℝ} (hP : 0 < P)
-    (hU : 0 < U) (hU₀ : P^(0.5:ℝ) ≤ 2*U) (hU₁ : U ≤ P^(0.5:ℝ)) (hT : T=P^(0.5-a+w)) :
+    (_hU : 0 < U) (hU₀ : P^(0.5:ℝ) ≤ 2*U) (hU₁ : U ≤ P^(0.5:ℝ)) (hT : T=P^(0.5-a+w)) :
     P^(-a+w)/2 ≤ U*T/P ∧ U*T/P ≤ P^(-a+w) := by
   have hT₀ : 0 < T := by rw [hT]; positivity
   have H : P^(0.5:ℝ)*(T/P)=P^(-a+w) := by

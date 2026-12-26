@@ -25,11 +25,15 @@ theorem cellCut_power : Jets (fun (_ : CellIndex hw A) => cellCut) 0 := by
   intro n
   obtain ⟨B,hB,h⟩ := compact_scalar_budget (a:=0.25) (b:=0.70) (interior_contDiff ..)
     (fun _ h => cellCut_zero h)
-  exact ⟨B,zero_le_one.trans hB,Eventually.of_forall fun _ => by simpa only [Real.rpow_zero,mul_one] using h⟩
+  exact ⟨B,zero_le_one.trans hB,Eventually.of_forall fun _ => by
+    rw [Real.rpow_zero,mul_one]
+    exact h⟩
 
 theorem cellAmp_power (h : Realization hw) (hA : 1 ≤ A) : Jets (cellAmp : CellIndex hw A → ℝ → ℂ) 0 := by
   have hO (l : ℝ) : Jets (fun c : CellIndex hw A => c.localOuterMask l) 0 :=
-    mOuter_power.along_small_path large (localW_offset_power h hA l) le_rfl initialAngles
+    by
+      apply (mOuter_power.along_small_path large (localW_offset_power h hA l) le_rfl initialAngles).eq_of_fun
+      exact Eventually.of_forall fun c t => by simp only [localOuterMask,localW,localAngles,add_assoc]
   have hI := ((innerWave_error_power h hA).weaken large
     (show fD.height+1 ≤ 0 by norm_num [fD,a,l₀,alpha,mu,dExponent])).add (leadingInner_power hA)
   have hI' : Jets (innerWavePhase : CellIndex hw A → ℝ → ℝ) 0 := by
@@ -40,7 +44,11 @@ theorem cellAmp_power (h : Realization hw) (hA : 1 ≤ A) : Jets (cellAmp : Cell
       ((hO 1).comp_fixed_scalar large le_rfl mask_smooth)).weaken large (by norm_num))
   have hE := (phaseError_power h hA).comp_fixed_scalar large (by norm_num [saving]) waveR_smooth
   have H := (cellCut_power.smul pos (hE.cmul pos hM)).translate (fun c => -c.xShift)
-  simpa only [cellAmp,cellMix,Function.comp_apply,Pi.mul_apply,Pi.sub_apply,add_zero,sub_eq_add_neg] using H
+  simp only [add_zero] at H
+  apply H.eq_of_fun
+  refine Eventually.of_forall fun c t => ?_
+  exact congrArg (fun x => cellCut x • (waveR (c.phaseError x)*c.cellMix x))
+    (sub_eq_add_neg t c.xShift).symm
 
 theorem cellAmp_support {c : CellIndex hw A} {y : ℝ} (h : c.cellAmp y ≠ 0) :
     y-c.xShift ∈ Ioo (0.25:ℝ) 0.70 := by

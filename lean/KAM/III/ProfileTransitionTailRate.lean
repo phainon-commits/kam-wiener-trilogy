@@ -22,7 +22,7 @@ theorem transition_tail_rate (p : Phase) {P : ℝ} (hP : 1 ≤ P)
   have hq := pow_le_pow_left₀ hz hp 2
   have ha : 0 ≤ F^2+F := add_nonneg (sq_nonneg _) hF
   have hb : p.cost^2+p.cost ≤ (F^2+F)*P^(0.0002:ℝ) := by
-    rw [mul_pow,← Real.rpow_natCast _ 2,← Real.rpow_mul hP₀.le,
+    rw [mul_pow,← Real.rpow_natCast (P^(0.0001:ℝ)) 2,← Real.rpow_mul hP₀.le,
       show (0.0001:ℝ)*(2:ℕ) = 0.0002 by norm_num] at hq
     have hc := hp.trans (mul_le_mul_of_nonneg_left
       (Real.rpow_le_rpow_of_exponent_le hP (show (0.0001:ℝ) ≤ 0.0002 by norm_num)) hF)

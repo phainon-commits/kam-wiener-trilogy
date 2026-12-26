@@ -1,10 +1,13 @@
+import KAM.I.Chord
+import KAM.II.ResidueMultiple
+import KAM.II.ResidueSpacing
 import KAM.II.ResidueSum
 import KAM.III.PairDivisors
 
 /-! Divisors on nonzero residue classes around the first jump. -/
 noncomputable section
 namespace KAM.III.Lattice
-open KAM.I KAM.I.Strip KAM.I.Newton KAM.I.Flux
+open KAM.I KAM.I.Strip
 
 open KAM.II
 

@@ -12,8 +12,12 @@ theorem ScalarPower.const_profile {l : Filter ι} {U f : ι → ℝ} {a : ℝ}
     (hf : ScalarPower l U f a) : ProfilePower l U (fun i (_ : E) => f i) a := by
   intro n
   obtain ⟨C,hC,h⟩ := hf
-  exact ⟨C,hC,h.mono fun i hi => (IteratedBudget.const n (E:=E) (f i)).mono
-    (by simpa only [Real.norm_eq_abs] using hi)⟩
+  refine ⟨C,hC,h.mono fun i hi => ⟨contDiff_const,fun j _ x => ?_⟩⟩
+  cases j with
+  | zero => simpa only [norm_iteratedFDeriv_zero, Real.norm_eq_abs] using hi
+  | succ j =>
+    rw [iteratedFDeriv_succ_const, Pi.zero_apply, norm_zero]
+    exact (abs_nonneg _).trans hi
 
 theorem ProfilePower.direction_family {l : Filter ι} {U : ι → ℝ} {f : ι → E → F} {v : ι → E}
     {a b : ℝ} (hU : ∀ᶠ i in l, 0 < U i) (hf : ProfilePower l U f a)
@@ -38,7 +42,10 @@ theorem ProfilePower.eq_of_fun {l : Filter ι} {U : ι → ℝ} {f g : ι → E 
 
 theorem ProfilePower.derivative {l : Filter ι} {U : ι → ℝ} {f : ι → ℝ → F} {a : ℝ}
     (hf : ProfilePower l U f a) : ProfilePower l U (fun i => deriv (f i)) a := by
-  simpa only [fderiv_apply_one_eq_deriv] using hf.direction (1:ℝ)
+  intro n
+  obtain ⟨B,hB,h⟩ := hf (n+1)
+  refine ⟨B,hB,h.mono fun i hi => ?_⟩
+  simpa only [fderiv_apply_one_eq_deriv, norm_one, mul_one] using hi.direction (1:ℝ)
 
 variable [CompleteSpace F]
 

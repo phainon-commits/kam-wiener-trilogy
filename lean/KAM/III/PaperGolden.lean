@@ -21,7 +21,7 @@ theorem W_eq_phi : W = phi^4 := by
   have h₁ : 1-Profile.golden = 1/phi^2 := by
     rw [golden_eq]
     field_simp
-    <;> linarith only [he]
+    linarith only [he]
   rw [W,w,Int.cast_one,h₁,div_pow,one_pow,one_div,inv_inv]
   ring
 

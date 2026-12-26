@@ -53,8 +53,8 @@ theorem small_radius {P Q : ℝ} (hp : 0 < P) (hq : P^(1.72:ℝ)/2 ≤ Q)
   apply hv.trans_eq
   rw [div_pow,← Real.rpow_natCast (P^(1.72:ℝ)) 3,← Real.rpow_mul hp.le,
     ← Real.rpow_add hp]
-  have he := Real.rpow_add hp (-0.1499) (1.72*(3:ℕ))
-  rw [show -0.1499+1.72*(3:ℕ) = (0.0001:ℝ)+r by norm_num [r]] at he
+  have he := Real.rpow_add hp (-0.1499) ((1.72:ℝ)*((3:ℕ):ℝ))
+  rw [show -0.1499+(1.72:ℝ)*((3:ℕ):ℝ) = (0.0001:ℝ)+r by norm_num [r]] at he
   rw [he]
   ring
 

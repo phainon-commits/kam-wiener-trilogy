@@ -30,7 +30,7 @@ theorem rational_uniform_lag_error {D : ℕ} (hD : 0 < D) {E : ℝ} (hE : 0 ≤ 
   have hD' : 0 < (D:ℝ) := Nat.cast_pos.mpr hD
   refine div_le_of_le_mul₀ hD'.le hE ?_
   simpa only [sum_const,nsmul_eq_mul,mul_comm E (D:ℝ)] using
-    (sum_le_sum hf).trans (by simpa only [sum_const,nsmul_eq_mul] using
+    (sum_le_sum hf).trans (by simpa only [sum_const,nsmul_eq_mul,mul_comm (D:ℝ) E] using
       mul_le_mul_of_nonneg_right H hE : (∑ _ ∈ Ico 1 D, E) ≤ E*(D:ℝ))
 
 end KAM.III

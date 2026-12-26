@@ -16,7 +16,11 @@ $$
   1+C(1+L/k_*)P^{-c_0},\qquad P\le L\le L_*.
 $$
 
-The constants and the starting block are chosen before the carrier and the force. The restriction to $|n-L|\le L/10$ in `CentralThin` follows by inclusion of the rows. The proof of the recovery bound only needs this smaller band.
+The constants and the starting block are chosen before the carrier and the force. The all-pair version `lem_paper_central_all` in [PaperCentral](../KAM/III/PaperCentral.lean) includes the earlier blocks. For each one, the carrier has modulus one on the real axis, so every coefficient has modulus at most one. There are at most $2L+1$ rows. Adding
+$$
+  \sum_{j<J}(2L_*(P_j)+1)P_j^{c_0}
+$$
+to the late-block constant covers all $j<J$ with one constant. The restriction to $|n-L|\le L/10$ in `CentralThin` follows by inclusion of the rows. The proof of the recovery bound only needs this smaller band.
 
 ## Keeping the coefficient one
 
@@ -39,6 +43,8 @@ The important placement of the absolute value can be checked in [RationalArcKern
 ## From one column to the error
 
 [PairConstruct](../KAM/III/PairConstruct.lean) gives existence of the infinite delayed sequence. In [PairBase](../KAM/III/PairBase.lean), digit $i$ takes $q_i$ to $q_{i+1}$. The repeated initial one is harmless because it has the same denominator and a weakly smaller successor. [PaperEnvelope](../KAM/III/PaperEnvelope.lean) proves equality of the suprema including the square-root factor.
+
+Allowing reconstructions in the entire complex Wiener space gives the same minimax error. [RecoveryComplex](../KAM/II/RecoveryComplex.lean) proves equality of the sets of attainable error bounds by projecting the output contractively to the real mean-zero space.
 
 For $k=N+1$, [PairMain](../KAM/III/PairMain.lean) controls the unrestricted error above and the one-observed-pair class below. The first term of the chain uses the true linear tail from [PairEnvelopeLinear](../KAM/III/PairEnvelopeLinear.lean). The three formulas and their endpoint conventions can be checked independently of the analytic estimates.
 

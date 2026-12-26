@@ -6,11 +6,27 @@ noncomputable section
 namespace KAM.III.History
 open KAM.I KAM.II Filter Topology
 
+/-- The denominator recurrence identifies the actual partial quotients after the first. -/
+theorem history_digit_eq {ω : ℝ} (hw : Irrational ω)
+    (hR : ∀ i, CF.den hw (i+2) =
+      historyDigit (i+1)*CF.den hw (i+1)+CF.den hw i) (i : ℕ) :
+    ⌊(CF.pair hw i).tail⌋₊ = historyDigit (i+1) := by
+  have hmul := add_right_cancel (((CF.regular_recurrence hw).2.2 i).2.1.symm.trans (hR i))
+  exact mul_right_cancel₀ (Nat.ne_of_gt (SparsePairs.den_pos hw (i+1))) hmul
+
+/-- The first partial quotient is identified by the initial denominator. -/
+theorem history_first_digit_eq {ω : ℝ} (hw : Irrational ω) (h₁ : CF.den hw 1 = 1) :
+    ⌊CF.firstTail ω⌋₊ = historyDigit 0 := by
+  have hzero : historyDigit 0 = 1 := historyDigit_get 0 0 (by decide)
+  exact (CF.regular_recurrence hw).1.symm.trans (h₁.trans hzero.symm)
+
 /-- Geometry, common final digits, true linear scale and nonlinear laws with the same witness. -/
 theorem thm_cubic :
     ∃ ω : ℝ, ∃ hw : Irrational ω, Assumptions ω 2 1 r 0 ∧
       CF.den hw 1=1 ∧
       (∀ i, CF.den hw (i+2)=historyDigit (i+1)*CF.den hw (i+1)+CF.den hw i) ∧
+      ⌊CF.firstTail ω⌋₊ = historyDigit 0 ∧
+      (∀ i, ⌊(CF.pair hw i).tail⌋₊ = historyDigit (i+1)) ∧
       (∀ j, (blocks j).before = ⟨CF.den hw ((words j).length-1),CF.den hw (words j).length⟩) ∧
       (∀ j, let b := blocks j
         CF.den hw (uIndex j-1)=b.U.prev ∧ CF.den hw (uIndex j)=b.U.curr ∧
@@ -44,7 +60,8 @@ theorem thm_cubic :
         actualB ω r 0 k (fun _ => True) b.t ≤ B*z) := by
   obtain ⟨ω,hw,ha,h₁,hR,hB,hG,hS,hL,hV⟩ := cubic_geometry
   have h : Realization hw := ⟨h₁,hR,hB⟩
-  exact ⟨ω,hw,ha,h₁,hR,hB,hG,hS,hL,hV,blocks_U_tendsto,
+  exact ⟨ω,hw,ha,h₁,hR,history_first_digit_eq hw h₁,history_digit_eq hw hR,
+    hB,hG,hS,hL,hV,blocks_U_tendsto,
     radius_tail_scales hw h₁ hR hB,h.two_histories⟩
 
 end KAM.III.History

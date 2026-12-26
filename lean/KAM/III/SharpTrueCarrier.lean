@@ -39,7 +39,7 @@ theorem damping_pos : 0 < damping := by unfold damping; positivity
 
 theorem damped_carrier {n : ℤ} (hm : Strip.mass (wide L) F (n*P) ≤ ceiling) :
     ‖F (n*P)‖ ≤ ceiling * Real.exp (-damping*(|(n:ℝ)*(P:ℝ)|/|((L:ℤ):ℝ)|)) := by
-  rw [Int.cast_natCast,abs_of_nonneg (Nat.cast_nonneg _),neg_mul,Real.exp_neg,← div_eq_mul_inv,
+  rw [Int.cast_natCast,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) L),neg_mul,Real.exp_neg,← div_eq_mul_inv,
     le_div_iff₀ (Real.exp_pos _),mul_comm]
   rw [Strip.mass,weight,Int.cast_mul,Int.cast_natCast] at hm
   have he : damping*(|(n:ℝ)*(P:ℝ)|/L) = 2*Real.pi*wide L*|(n:ℝ)*(P:ℝ)| := by

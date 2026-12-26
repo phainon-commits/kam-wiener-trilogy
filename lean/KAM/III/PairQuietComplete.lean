@@ -30,7 +30,7 @@ theorem Realization.quiet_near_realized {ω C R : ℝ} {hw : Irrational ω} (h :
       ready.interval_t₀ ready.interval_t₁ ready.interval_late ready.interval_late₁ ready.interval_ret
       hKχ ready.interval_var rationalCutoff (fun _ => rationalCutoff_zero) (fun _ => rationalCutoff_one)
       hχB hχLip data
-  exact rational_signed_pair scale actual hp (Loud.Block.P_le_twice_square (blocks j)) ready
+  exact rational_signed_pair scale actual hp (Block.P_le_twice_square (blocks j)) ready
     (zero_le_one.trans hR) hKχ hχB hχD (hl hquiet) (hInterval src)
 
 /-- The quiet history uses the rational comparison for its actual prehistory. -/

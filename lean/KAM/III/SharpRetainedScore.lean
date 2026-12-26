@@ -54,7 +54,6 @@ theorem retained_score (h : SparsePairs hw) (reg : Shell.Regime ω 2 1 C r)
   rw [← score_coefficient le_rfl hu hr]
   apply (add_le_add hg (le_refl (64*error (h.P j)))).trans
   dsimp only [baseLoss] at hb
-  dsimp only
   linarith only [hb]
 
 end KAM.III.Sharp

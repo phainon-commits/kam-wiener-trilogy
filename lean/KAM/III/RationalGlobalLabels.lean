@@ -46,8 +46,10 @@ theorem rational_planned_group_bound {P U D : ℕ} {T w R : ℝ}
   have H := rational_plan_group_count hP (by norm_num : (0:ℝ)≤0.025) (by norm_num : (0:ℝ)≤0.050)
     (by linarith : 0≤w+0.00012) hSize
   have h₂ : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  exact H.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-    (add_le_add (div_le_div_of_nonneg_right (by linarith) h₂.le) le_rfl)
-    (by positivity)) (sq_nonneg _))
+  rw [show (0.025:ℝ)+0.050=0.075 by norm_num] at H
+  have hL : (w+0.00012)/Real.log 2+2 ≤ (0.0097:ℝ)/Real.log 2+2 := by
+    exact add_le_add (div_le_div_of_nonneg_right (by linarith only [hw']) h₂.le) le_rfl
+  exact H.trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right hL (by positivity)) (sq_nonneg _))
 
 end KAM.III

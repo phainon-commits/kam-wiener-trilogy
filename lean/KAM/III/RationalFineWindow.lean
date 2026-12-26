@@ -44,7 +44,7 @@ theorem fast_curvature_collar {x y W : ℝ} (hP : 1 ≤ P) (hU : 0 < U)
     simpa only [pow_one] using J.chart 1 (by norm_num) t) x y
   refine H.trans ((mul_le_mul_of_nonneg_left hxy (by positivity)).trans ?_)
   calc
-    _ = C*(P^(0.4950501:ℝ)*P^(-(0.091:ℝ))) := by field_simp [hU.ne']; ring
+    _ = C*(P^(0.4950501:ℝ)*P^(-(0.091:ℝ))) := by field_simp [hU.ne']
     _ = C*P^(0.4040501:ℝ) := by rw [← Real.rpow_add hp,show (0.4950501:ℝ)+ -0.091=0.4040501 by norm_num]
     _ ≤ _ := (le_div_iff₀ (by positivity : 0 < 2*C)).2 (by nlinarith only [hW])
 

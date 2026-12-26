@@ -29,7 +29,6 @@ theorem frac_perturbed {x y ε : ℝ} (h : |y-x| ≤ ε)
   have hf : ⌊y⌋=⌊x⌋ := by
     apply Int.floor_eq_iff.mpr
     unfold Int.fract at h₀ h₁
-    push_cast
     constructor <;> linarith only [hh.1,hh.2,h₀,h₁]
   exact ⟨hf,by unfold Int.fract; rw [hf]; ring⟩
 
@@ -52,6 +51,7 @@ theorem active_fast_interval {t f : ℝ} {n : ℤ} (ht : t ∈ Ioc (0:ℝ) 1)
     by_contra! h
     have hEq : t=1 := le_antisymm ht.2 h
     rw [hEq,Int.fract_one] at H
+    rw [hEq] at hfr
     linarith only [H.2,hfr.1,(abs_le.mp hf).1,(abs_le.mp hf).2]
   rw [Int.fract_eq_self.mpr ⟨ht.1.le,ht'⟩] at H
   have hEq : Int.fract ((n:ℝ)+t+f)=t+f := by linarith only [H.2]

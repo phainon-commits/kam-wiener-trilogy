@@ -65,7 +65,7 @@ theorem outer_pulls (h : Realization hw) (hA : 1 ≤ A) (k : ℝ) :
         (∀ x, i.outerPull (s i) (v i) x+i.p.outerProfile smoothShapes k (i.outerPull (s i) (v i) x) • i.axesBD=x)) := by
   obtain ⟨KB,hKB,hB⟩ := (bend_scalar_ranges h (A:=A) .B).1
   have hB' : ∀ᶠ i : ProfileIndex hw A in scales hw A, ‖i.bendFreq .B‖ ≤ KB*i.u^Loud.p :=
-    hB.mono fun _ hi => by simpa only [Real.norm_eq_abs] using hi
+    hB.mono fun _ hi => by simpa only [Real.norm_eq_abs,BendIndex.row,fB] using hi
   obtain ⟨s,hs,hs'⟩ := (outer_pure_power (hw:=hw) hA).inverse_profile grow
     (ν:=fun i => i.bendFreq .B) ⟨KB,hKB,hB'⟩
     (by norm_num [fB,a,e,mu,Loud.p,dExponent,l₀,alpha])
@@ -74,14 +74,16 @@ theorem outer_pulls (h : Realization hw) (hA : 1 ≤ A) (k : ℝ) :
     (outer_slow_power hA k).comp_shift grow hsAngle
       (by norm_num [fB,a,e,mu,Loud.p,dExponent,l₀,alpha])
   obtain ⟨v,hv,hv'⟩ := hD.inverse_profile grow (ν:=axesBD)
-    ((axes_power (hw:=hw) (A:=A)).2.1)
+    ((axes_power (hw:=hw) (A:=A)).2.1.imp fun _ hh =>
+      ⟨hh.1, hh.2.mono fun _ hi => (le_abs_self _).trans hi⟩)
     (by norm_num [fD,a,mu,dExponent,l₀,alpha])
   refine ⟨s,v,hs,hv,?_⟩
   filter_upwards [hs',hv'] with i hs' hv'
   have hp₁ : Function.Periodic (s i) 1 := hs'.2 1 i.outer_pure_periodic
   have hp_d : LatticePeriodic (i.outerAddedPhysical k (s i)) := by
     have h := (i.outer_slow_periodic k).shift (LatticePeriodic.coord (0:Fin 4) hp₁) i.axesBD 0
-    simpa only [outerAddedPhysical,outerPurePull,add_zero] using h
+    change LatticePeriodic (fun x => i.outerSlow k (x+s i (x 0) • i.axesBD))
+    simpa only [add_zero] using h
   have hDS (x : Angles) : i.outerSlow k (slowBD x)=i.outerSlow k x := by
     unfold outerSlow mixedHeightProfile cubicProfile profileOuterMask
     unfold shiftedB LiftParameters.profileSlowX LiftParameters.profileTheta LiftParameters.profileY
@@ -91,7 +93,13 @@ theorem outer_pulls (h : Realization hw) (hA : 1 ≤ A) (k : ℝ) :
     have hS (y : Angles) :
         slowBD (y+z)=slowBD y := by
       funext j
-      fin_cases j <;> simp [slowBD,z,Matrix.cons_val_zero,Matrix.cons_val_one]
+      fin_cases j
+      · change y 0+(x 0-x 0)=y 0
+        rw [sub_self, add_zero]
+      · change y 1+(x 1-x 1)=y 1
+        rw [sub_self, add_zero]
+      · rfl
+      · rfl
     have hAdd (y : Angles) :
         slowBD (i.outerPurePull (s i) (y+z))=slowBD (i.outerPurePull (s i) y) := by
       unfold outerPurePull
@@ -99,7 +107,13 @@ theorem outer_pulls (h : Realization hw) (hA : 1 ≤ A) (k : ℝ) :
       change (y+z) 0=y 0 at hzero
       rw [hzero]
       funext j
-      fin_cases j <;> simp [slowBD,z,Matrix.cons_val_zero,Matrix.cons_val_one]
+      fin_cases j
+      · change y 0+(x 0-x 0)+s i (y 0)*i.axesBD 0 = y 0+s i (y 0)*i.axesBD 0
+        rw [sub_self, add_zero]
+      · change y 1+(x 1-x 1)+s i (y 0)*i.axesBD 1 = y 1+s i (y 0)*i.axesBD 1
+        rw [sub_self, add_zero]
+      · rfl
+      · rfl
     have hg (y : Angles) : i.outerAddedPhysical k (s i) (y+z)=i.outerAddedPhysical k (s i) y := by
       unfold outerAddedPhysical
       rw [← hDS (i.outerPurePull (s i) (y+z)),hAdd,hDS]

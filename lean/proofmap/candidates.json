@@ -7,7 +7,9 @@
     "KAM.III.SparsePairs.rho_envelope",
     "KAM.III.th_paper_main_of_central",
     "KAM.III.SparsePairs.drop_initial",
-    "KAM.III.th_paper_main"
+    "KAM.III.th_paper_main",
+    "KAM.II.budgets_eq_complex",
+    "KAM.II.actualJ_eq_complex"
   ],
   "III/lem:paper-central": [
     "KAM.III.low_central",
@@ -31,7 +33,8 @@
     "KAM.III.rational_near_ready_late",
     "KAM.III.rational_signed_pair",
     "KAM.III.rational_near_law",
-    "KAM.III.lem_paper_central"
+    "KAM.III.lem_paper_central",
+    "KAM.III.lem_paper_central_all"
   ],
   "III/thm:cluster": [
     "KAM.III.Profile.golden_eq",
@@ -56,11 +59,14 @@
     "KAM.III.Profile.physical_cluster_inputs",
     "KAM.III.Profile.crossover_recovery_limits",
     "KAM.III.Profile.thm_cluster",
-    "KAM.III.Profile.thm_cluster_crossover"
+    "KAM.III.Profile.thm_cluster_crossover",
+    "KAM.III.Profile.thm_cluster_crossover_general"
   ],
   "III/thm:cubic": [
     "KAM.III.History.history_realized",
     "KAM.III.History.cubic_geometry",
+    "KAM.III.History.history_first_digit_eq",
+    "KAM.III.History.history_digit_eq",
     "KAM.III.History.delta_exact",
     "KAM.III.History.quietPower_exact",
     "KAM.III.History.loudPower_exact",

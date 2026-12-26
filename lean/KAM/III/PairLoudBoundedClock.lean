@@ -32,14 +32,14 @@ theorem compact_scalar_budget {f : ℝ → ℝ} {n : ℕ} {a b : ℝ}
           exact hs x (.inl hx.le)
       rw [(hS.iteratedFDeriv (𝕜:=ℝ) j).eq_of_nhds]
       cases j with
-      | zero => rw [norm_iteratedFDeriv_zero]; simpa using (le_max_left 0 B)
+      | zero => rw [norm_iteratedFDeriv_zero,norm_zero]; exact le_max_left _ _
       | succ j => simp only [iteratedFDeriv_succ_const,Pi.zero_apply,norm_zero]; exact le_max_left _ _
   classical
   let M (j : ℕ) := if hj : j ≤ n then (hC j hj).choose else 0
   have hN j : 0 ≤ M j := by
     unfold M
     split
-    · exact (hC j _).choose_spec.1
+    · exact (hC j ‹j ≤ n›).choose_spec.1
     · exact le_rfl
   refine ⟨1+∑ j ∈ Finset.range (n+1), M j,le_add_of_nonneg_right (Finset.sum_nonneg fun j _ => hN j),
     hf,fun j hj x => ?_⟩
@@ -72,11 +72,13 @@ theorem normalized_clock_power (hA : 1 ≤ A) : Jets (fastCoordinate : CellIndex
   have H := (pull_jets (ProfileIndex.fastJets (hw:=hw) hA).1).along_small_path large boundedClock_power
     (by norm_num) (fun _ => 0)
   have H' := boundedClock_power.add (H.weaken large (by norm_num : (-0.018:ℝ)≤0))
-  simpa only [fastCoordinate,Pi.add_apply,zero_add] using H'
+  simp only [zero_add] at H'
+  exact H'
 
 theorem localV_power (hA : 1 ≤ A) : Jets (localV : CellIndex hw A → ℝ → ℝ) (-1) := by
-  have H := (normalized_clock_power hA).const_smul pos (pull_scalar ProfileIndex.inv_U_pow)
-  simpa only [localV,smul_eq_mul,div_eq_mul_inv,mul_comm,add_zero] using H
+  have H := (normalized_clock_power (hw:=hw) hA).const_smul pos (pull_scalar ProfileIndex.inv_U_pow)
+  change Jets (fun (c : CellIndex hw A) t => c.fastCoordinate t/c.u) (-1)
+  simpa only [smul_eq_mul,div_eq_mul_inv,mul_comm,add_zero] using H
 
 theorem localV_agrees (c : CellIndex hw A) {t : ℝ} (ht : t ∈ Icc (0.2:ℝ) 0.75) :
     c.localV t=ψ c.p.tune.ratio c.p.tune.b c.p.tune.U (t/c.u) := by
@@ -95,14 +97,15 @@ def pathOffset (c : CellIndex hw A) (t : ℝ) : Angles := c.localV t • c.p.ang
 def localAngles (c : CellIndex hw A) (t : ℝ) : Angles := c.initialAngles+c.pathOffset t
 
 theorem pathOffset_power (hA : 1 ≤ A) : Jets (pathOffset : CellIndex hw A → ℝ → Angles) 0 := by
-  have H := (localV_power hA).scalar_vector pos (pull_scalar (ProfileIndex.axes_power (hw:=hw) (A:=A)).1)
-  simpa only [pathOffset,show (-1:ℝ)+1=0 by norm_num] using H
+  have H := (localV_power (hw:=hw) hA).scalar_vector (v:=fun c : CellIndex hw A => c.p.anglePath 1) pos (pull_scalar (f:=fun i : ProfileIndex hw A => ‖i.p.anglePath 1‖) (ProfileIndex.axes_power (hw:=hw) (A:=A)).1)
+  rw [neg_add_cancel] at H
+  exact H
 
 theorem localAngles_exact (c : CellIndex hw A) {t : ℝ} (ht : t ∈ Icc (0.2:ℝ) 0.75) :
     c.localAngles t=c.p.anglePath (c.p.fastLift smoothShapes (((c.n:ℝ)+t)/c.u)) := by
   have hU : c.p.tune.U=c.u := by rw [c.p.alignU,c.index.lift.center]; rfl
   have ht' : c.p.tune.U*(t/c.u) ∈ Icc (0.2:ℝ) 0.75 := by
-    rwa [hU,mul_div_cancel_left₀ _ (hU ▸ c.p.tune.Upos.ne')]
+    rwa [hU,mul_div_cancel₀ _ (hU ▸ c.p.tune.Upos.ne')]
   rw [← hU] at ht'
   rw [add_div,← hU,c.p.fastLift_cell c.n (t/c.p.tune.U) ht',c.p.anglePath_add,hU,
     ← c.localV_agrees ht]

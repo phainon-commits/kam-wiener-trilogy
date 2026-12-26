@@ -11,7 +11,7 @@ structure RealSpectrum (r M : ℝ) (f : ℝ → ℝ) where
   seq : Seq
   mem : Wiener.Mem (Wiener.weight r) seq
   norm : Wiener.size (Wiener.weight r) seq ≤ M
-  eval : ∀ x, Strip.eval seq x=(f x:ℂ)
+  eval : ∀ x : ℝ, Strip.eval seq x=(f x:ℂ)
 
 theorem RealSpectrum.mem_zero {r M : ℝ} {f : ℝ → ℝ}
     (h : RealSpectrum r M f) (hr : 0 ≤ r) : Strip.Mem 0 h.seq := by
@@ -43,9 +43,8 @@ def RealSpectrum.add {r A B : ℝ} {f g : ℝ → ℝ}
     rw [hf.mem.tsum_add hg.mem] at h₂
     exact h₂.trans (add_le_add hf.norm hg.norm)
   eval x := by
-    rw [Strip.eval_add (hf.mem_zero hr) (hg.mem_zero hr) le_rfl,hf.eval,hg.eval]
-    push_cast
-    rfl
+    rw [(hf.mem_zero hr).eval_add (hg.mem_zero hr) (by simp),hf.eval,hg.eval]
+    simp only [Pi.add_apply, Complex.ofReal_add]
 
 def traceProfile {d : ℕ} (ν : Fin d → ℤ) {F : Type*} (g : (Fin d → ℝ) → F) (x : ℝ) :=
   g (fun i => (ν i:ℝ)*x)
@@ -74,7 +73,8 @@ theorem LatticePeriodic.shift {d : ℕ} {f g : (Fin d → ℝ) → ℝ}
     (hf : LatticePeriodic f) (hg : LatticePeriodic g) (ν w : Fin d → ℝ) :
     LatticePeriodic (fun x => f (x+w+g x • ν)) := by
   intro x k
-  rw [hg]
+  change f (x+(fun i => (k i:ℝ))+w+g (x+(fun i => (k i:ℝ))) • ν) = f (x+w+g x • ν)
+  rw [hg x k]
   have hE : x+(fun i => (k i:ℝ))+w+g x • ν =
       x+w+g x • ν+(fun i => (k i:ℝ)) := by abel
   rw [hE,hf]

@@ -47,14 +47,17 @@ theorem rational_bright_group_regular {P U L : ℕ} {ell w C T K M R H N₀ : �
   have hConst : rationalIntervalConstant N₀ ≤ C₁ := le_max_left _ _
   have hCN : (820000:ℝ)*(820000+3) ≤ C₁-1 := by
     have H := le_max_right (rationalIntervalConstant N₀) ((820000:ℝ)*(820000+3)+1)
-    linarith
+    change (820000:ℝ)*(820000+3) ≤ max (rationalIntervalConstant N₀) (820000*(820000+3)+1)-1
+    linarith only [H]
   have hHBound := rational_plan_cuts_count scale p hApprox.1
   have hBoundary : ((rationalPlanCuts P U p).card:ℝ) ≤ 820000*(P:ℝ)^(0.120:ℝ) :=
     hHBound.trans (mul_le_mul_of_nonneg_right (by norm_num) (by positivity))
   have hZ : z∈Icc (0:ℝ) 1 := by
     have H : z/(U:ℝ) ∈ Icc (0:ℝ) (1/(U:ℝ)) :=
       ⟨I.start.trans hz.1.le,hz.2.trans (by simpa only [Cells.step,one_div] using I.last)⟩
-    exact ⟨(div_nonneg_iff_of_pos_right hU).1 H.1,(div_le_div_iff_of_pos_right hU).1 H.2⟩
+    exact ⟨(by
+      have h := (le_div_iff₀ hU).1 H.1
+      linarith only [h]),(div_le_div_iff_of_pos_right hU).1 H.2⟩
   have hBand (ν : ℕ) (hν : ν∈Finset.Ico 1 D) (j : ℤ)
       (hj : j∈rationalGroupShifts P U ν R w T ell i g) (b : ℕ) (_hb : b∈Cells.blocks P U)
       (n : ℤ) (hn : n∈Cells.pairs (Cells.mask P U b (slowClass P p U) i) ν)
@@ -74,16 +77,17 @@ theorem rational_bright_group_regular {P U L : ℕ} {ell w C T K M R H N₀ : �
     obtain ⟨hν,hq₀,hqd,hj⟩ := rational_groupLags_mem.mp hq
     let j := rationalLabelIndex q.1 q.2
     have hqEq := rationalLabel_rationalLabelIndex (Finset.mem_Ico.mp hν).1 q.2 hqd
-    have hKey := (Finset.mem_filter.mp hj).2
+    have hKey : rationalLabelGroup P U T (rationalLabel q.1 j)=g :=
+      (Finset.mem_filter.mp hj).2
     have hChoice := (Finset.mem_filter.mp (Finset.mem_filter.mp hj).1).2
     have hNear := (Finset.mem_filter.mp (Finset.mem_filter.mp hj).1).1
     have hEnds := part.ends piece hv
     have hab : le q piece ≤ ri q piece := div_le_div_of_nonneg_right (Int.cast_le.mpr (le_max_left ..)) hU.le
-    have ha₀ : 0 ≤ le q piece := div_nonneg (Int.cast_nonneg.2 hEnds.1) hU.le
+    have ha₀ : 0 ≤ le q piece := div_nonneg (Int.cast_nonneg hEnds.1) hU.le
     have hb₀ : ri q piece ≤ 1 := by
       apply (div_le_iff₀ hU).2
       have H := max_le hEnds.2.1 (rational_pieceLast_bound part q.1 piece)
-      have H' : (max (part.lo piece) (rationalPieceLast part q.1 piece):ℝ) ≤ (r:ℝ) := Int.cast_le.mpr (H.trans hEnds.2.2)
+      have H' : ((max (part.lo piece) (rationalPieceLast part q.1 piece):ℤ):ℝ) ≤ (r:ℝ) := Int.cast_le.mpr (H.trans hEnds.2.2)
       dsimp [r] at H'
       push_cast at H'
       linarith
@@ -97,10 +101,10 @@ theorem rational_bright_group_regular {P U L : ℕ} {ell w C T K M R H N₀ : �
     have H := rational_interval_source scale J bright budget hR hP hT hU₂ hRlate
       hν hε hI ⟨hz.1.le,hz.2⟩ hChart hNear hChoice hApprox hab ha₀ hb₀
       hM hM₀ hM₁ hM₂ hMlate hBand₀
-    simpa only [hKey] using H
+    simpa only [hKey,sh,n₀,j,le,ri] using H
   exact rational_regular_group_average hP hU hD I ha i z g part rfl law
     (by norm_num) hC₁ hConst hCN hQbound hApprox.1 hBoundary
-    rational_groupLabels_mem hBand
+    (fun _ hν _ hj => rational_groupLabels_mem hν hj) hBand
     (fun q hq k hk e => (Classical.choice (hGeom q hq k hk e)).1)
     (fun q hq k hk e => (Classical.choice (hGeom q hq k hk e)).2)
 

@@ -68,7 +68,7 @@ theorem rational_signed_pair {P U L : ℕ} {ω t ell C K Kχ : ℝ}
   intro i
   let D := slowLag P ell i
   let cls := slowClass P p U
-  let Jc := Cells.plan P id cls i
+  let Jc := Cells.plan (U:=U) P (id : Cells.Arc U → Cells.Arc U) cls i
   let V := Cells.layout P U bright.arcs
   let b := Bright.normalizedWeight U (Cells.cutoff P w v)
   let e := a.E₀*(P:ℝ)^(-w-0.00012)
@@ -104,6 +104,7 @@ theorem rational_signed_pair {P U L : ℕ} {ω t ell C K Kχ : ℝ}
   exact rational_layer_from_bounds (P:=P) (L:=L) (p:=p) (w:=w) (ell:=ell) (R:=R)
     bright J i hD scale.mesh hP.le ready.cost₀_nonneg ready.cost₁_nonneg
     actual.period hF hv ht hd hχB (fun _ => e) disc hInsert hAvg (fun _ _ _ _ _ _ => le_rfl)
-    hRem (hGroups.trans (mul_le_mul_of_nonneg_right ready.costG (sq_nonneg _))) hPer
+    hRem (hGroups.trans (mul_le_mul_of_nonneg_right ready.costG (sq_nonneg _)))
+    (fun z hz g hg => by simpa only [show (0.00020:ℝ)=0.0002 by norm_num] using hPer z hz g hg)
 
 end KAM.III

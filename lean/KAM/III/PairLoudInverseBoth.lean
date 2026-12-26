@@ -27,8 +27,8 @@ theorem small_profile_injective (n : ℕ) {v : E → ℝ} {B : ℝ} (ν : E)
     simpa only [Real.norm_eq_abs,zero_smul,add_zero,sub_zero,div_eq_mul_inv,one_div,one_mul,mul_comm] using H
   intro x y hEq
   have hEq' : y=x+(v x-v y) • ν := by
-    rw [sub_smul,hEq]
-    abel
+    change x+v x • ν = y+v y • ν at hEq
+    rw [sub_smul, ← add_sub_assoc, hEq, add_sub_cancel_right]
   have H := hLine x (v x-v y)
   rw [← hEq',abs_sub_comm (v y) (v x)] at H
   have hV : v x=v y :=

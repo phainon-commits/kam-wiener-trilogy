@@ -22,6 +22,7 @@ theorem rational_final_remainder_split {P U ν : ℕ} (S : Cells.Chunk U)
   let J := Cells.nearby P U ν C w
   let N := Cells.pairs S.members ν
   let f := rationalFinalAtom (P:=P) (ν:=ν) S.arc a u v Jd L w T ell i z
+  dsimp only
   by_cases hν : rationalShortLag P ell w i ν
   · rw [if_pos hν]
     unfold rationalFinalRemainder
@@ -46,7 +47,6 @@ theorem rational_final_remainder_split {P U ν : ℕ} (S : Cells.Chunk U)
           exact hm (hValid j hj n hn hν hden hh))
     · have hc : ¬rationalFinalChoice P U T ell w i ν j := fun H => hden H.2.1
       rw [if_pos hc]
-      simp only [if_pos (lt_of_not_ge hden)]
-      rfl
+      simp only [if_pos (lt_of_not_ge hden)] <;> rfl
 
 end KAM.III

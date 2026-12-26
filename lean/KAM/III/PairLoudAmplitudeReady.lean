@@ -30,12 +30,12 @@ theorem plateau_subset (h : Realization hw) (i : ProfileIndex hw A) (hC : i.Cell
   obtain ⟨T,hT,hF⟩ := plateau_cells (B:=i.p.cells.B) (D:=i.p.cells.D) (U:=i.p.cells.U)
     (m:=i.p.cells.m) (mp:=i.p.cells.mp)
     (by exact_mod_cast hC.largeD) (by exact_mod_cast (show (100:ℝ) ≤ i.p.cells.m from by linarith only [hC.m]))
-    (by rwa [hUs]) hg
+    (by simpa only [hUs] using hC.wide) hg
   let S := T.image Int.toNat
   have hS : S ⊆ range i.U := by
     intro n hn
     obtain ⟨j,hj,rfl⟩ := mem_image.mp hn
-    apply mem_range.mpr
+    apply Finset.mem_range.mpr
     have hUeq : i.p.cells.U=(i.U:ℤ) := by rw [i.lift.center]; rfl
     have hJ := (hF j hj).2.1
     rw [hUeq] at hJ
@@ -44,30 +44,36 @@ theorem plateau_subset (h : Realization hw) (i : ProfileIndex hw A) (hC : i.Cell
     have hJ := (hF j hj).1
     have hK := (hF k hk).1
     exact (Int.toNat_of_nonneg hJ).symm.trans ((congrArg Int.ofNat H).trans (Int.toNat_of_nonneg hK))
-  refine ⟨S,hS,by rwa [hCard,← hUs],?_⟩
-  intro n hn c
-  obtain ⟨j,hj,hjn⟩ := mem_image.mp hn
-  have hN : c.n=j := by change (n:ℤ)=j; rw [← hjn,Int.toNat_of_nonneg (hF j hj).1]
-  obtain ⟨hj₀,hj₁,ell,hEll₀,hEll₁,hCN,hDN,hMN⟩ := hF j hj
-  have hForce : c.ell=ell := by
-    unfold CellIndex.ell
-    rw [hN]
-    apply Int.floor_eq_iff.mpr
-    push_cast
-    exact ⟨by linarith only [hDN.1],by linarith only [hDN.2]⟩
-  have hD : 0 < (c.p.cells.D:ℝ) := by exact_mod_cast c.p.cells.Dpos
-  have hm : 0 < (c.p.cells.m:ℝ) := by exact_mod_cast c.p.cells.mpos
-  refine ⟨?_,?_,?_⟩
-  · unfold CellIndex.Drow Int.fract
-    rw [show ⌊(c.p.cells.D:ℝ)*c.n/c.p.cells.U⌋=ell from hForce,hN]
-    exact hDN
-  · unfold CellIndex.θ CenterData.θ CenterData.residue
-    rw [hForce]
-    have h := intervalRows_mem.mp hCN
-    exact ⟨(le_div_iff₀ hD).mpr (by linarith only [h.1]),(div_le_iff₀ hD).mpr (by linarith only [h.2])⟩
-  · rw [integer_div_fract c.p.cells.mpos,hN,hForce]
-    have h := intervalRows_mem.mp hMN
-    exact ⟨(le_div_iff₀ hm).mpr (by linarith only [h.1]),(div_le_iff₀ hm).mpr (by linarith only [h.2])⟩
+  refine ⟨S,hS,?_,?_⟩
+  · change i.u/8000 ≤ (S.card:ℝ)
+    rw [hCard,← hUs]
+    exact hT
+  · intro n hn
+    let c : CellIndex hw A := ⟨i,(n:ℤ)⟩
+    change c.Drow ∈ Icc (0.4:ℝ) 0.5 ∧ c.θ ∈ Icc (0.4:ℝ) 0.5 ∧
+      Int.fract (((c.n-c.p.cells.mp*c.ell:ℤ):ℝ)/c.p.cells.m) ∈ Icc (0.4:ℝ) 0.5
+    obtain ⟨j,hj,hjn⟩ := mem_image.mp hn
+    have hN : c.n=j := by change (n:ℤ)=j; rw [← hjn,Int.toNat_of_nonneg (hF j hj).1]
+    obtain ⟨hj₀,hj₁,ell,hEll₀,hEll₁,hCN,hDN,hMN⟩ := hF j hj
+    have hForce : c.ell=ell := by
+      unfold CellIndex.ell
+      rw [hN]
+      apply Int.floor_eq_iff.mpr
+      push_cast
+      exact ⟨by linarith only [hDN.1],by linarith only [hDN.2]⟩
+    have hD : 0 < (c.p.cells.D:ℝ) := by exact_mod_cast c.p.cells.Dpos
+    have hm : 0 < (c.p.cells.m:ℝ) := by exact_mod_cast c.p.cells.mpos
+    refine ⟨?_,?_,?_⟩
+    · unfold CellIndex.Drow Int.fract
+      rw [show ⌊(c.p.cells.D:ℝ)*c.n/c.p.cells.U⌋=ell from hForce,hN]
+      exact hDN
+    · unfold CellIndex.θ CenterData.θ CenterData.residue
+      rw [hForce]
+      have h := intervalRows_mem.mp hCN
+      exact ⟨(le_div_iff₀ hD).mpr (by linarith only [h.1]),(div_le_iff₀ hD).mpr (by linarith only [h.2])⟩
+    · rw [CellIndex.integer_div_fract c.p.cells.mpos,hN,hForce]
+      have h := intervalRows_mem.mp hMN
+      exact ⟨(le_div_iff₀ hm).mpr (by linarith only [h.1]),(div_le_iff₀ hm).mpr (by linarith only [h.2])⟩
 
 theorem alignedAmplitude_eventually (h : Realization hw) (hA : 1 ≤ A) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ᶠ i : ProfileIndex hw A in scales hw A,
@@ -85,8 +91,10 @@ theorem alignedAmplitude_eventually (h : Realization hw) (hA : 1 ≤ A) :
   have hD (i : ProfileIndex hw A) : i.p.shiftD ≠ 0 := by
     have h₀ := (timeShift_bounds h i).2.1.1
     have h₁ : 0 < 1/(2*(i.p.cells.E:ℝ)) := by
+      have hE := (blocks i.j).E_valid.1.trans_le (blocks i.j).E_valid.2
       rw [i.lift.center]
-      positivity [((blocks i.j).E_valid.1.trans_le (blocks i.j).E_valid.2)]
+      change 0 < 1/(2*((blocks i.j).E.curr:ℝ))
+      positivity
     exact abs_pos.mp (h₁.trans_le h₀)
   refine ⟨M,hM,?_⟩
   filter_upwards [hF',hs,hCh,cellSmall_eventually h hA,fast_inv_genuine (hw:=hw) hA,
@@ -105,12 +113,16 @@ theorem alignedAmplitude_eventually (h : Realization hw) (hA : 1 ≤ A) :
     let c (n : ℕ) : CellIndex hw A := ⟨i,(n:ℤ)⟩
     let v (n : ℕ) := (c n).leadingOuter (y-(c n).xShift)
     let w (n : ℕ) := (c n).leadingInner (y-(c n).xShift)
-    have h := averaged_lower hU (show CellIndex.δswitch ∈ Icc (0:ℝ) (1/40) by norm_num [CellIndex.δswitch,Set.mem_Icc])
+    have h := averaged_lower (C:=i.cellFamily) (x:=y) (ε:=plateauMass) hU (show CellIndex.δswitch ∈ Icc (0:ℝ) (1/40) by norm_num [CellIndex.δswitch,Set.mem_Icc])
       S hS hCard v w (fun n _ => ((c n).local_mask_ranges _).1) (fun n _ => ((c n).local_mask_ranges _).2)
       (fun n hn => (c n).cellPlateau hC (hs n) hy (hSat n hn).1 (hSat n hn).2.1 (hSat n hn).2.2)
       (fun n _ => hCh n y hy)
-    unfold plateauMass at h ⊢
-    linarith only [h]
+    change plateauMass ≤ ‖averagedCell (U:=i.U) i.cellFamily y‖
+    calc
+      plateauMass = 2*Real.sin (Real.pi*CellIndex.δswitch)^2/8000-plateauMass := by
+        unfold plateauMass
+        ring
+      _ ≤ _ := h
   · exact i.aligned_exact hC hInv.1 hInv.2.2.2 (hD i) hCont (fun n _ => (hF n).1.continuous) l
 
 end ProfileIndex

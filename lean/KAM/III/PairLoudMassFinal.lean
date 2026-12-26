@@ -38,7 +38,8 @@ theorem stationary_scales (hA : 1 ≤ A) {ε R₀ M : ℝ} (hε : 0 < ε) :
     rw [sub_eq_add_neg,sub_eq_add_neg,Real.rpow_add hu,Real.rpow_add hu,Real.rpow_neg_one,le_div_iff₀ hu]
     exact (le_of_eq (by field_simp; ring)).trans hProd
   · change loudSlopeLower/(12*A)*i.u^(lengthPower-0.018-2) ≤ _
-    rw [div_mul_eq_mul_div,le_div_iff₀ hP]
+    rw [show i.p.tune.L/(i.p.cells.P:ℝ)*i.p.eta =
+        (i.p.tune.L*i.p.eta)/(i.p.cells.P:ℝ) by ring,le_div_iff₀ hP]
     refine (mul_le_mul_of_nonneg_left hP' (by positivity [loud_slope_constants.1])).trans ?_
     rw [sub_eq_add_neg,sub_eq_add_neg,Real.rpow_add hu,Real.rpow_add hu,
       Real.rpow_neg hu.le,Real.rpow_two]
@@ -76,7 +77,6 @@ theorem mass_scale (hA : 1 ≤ A) (i : ProfileIndex hw A) :
   rw [show (lengthPower-0.018+1)*(1/2)=2*delta+2 by linarith only [critical_fast.2.2],
     Real.rpow_add hu,Real.rpow_two]
   field_simp [show (2:ℝ)^delta ≠ 0 by positivity]
-  ring
 
 theorem loud_mass_eventually (h : Realization hw) (hA : 1 ≤ A) :
     ∃ m : ℝ, 0 < m ∧ ∀ᶠ i : ProfileIndex hw A in scales hw A,
@@ -96,8 +96,8 @@ theorem loud_mass_eventually (h : Realization hw) (hA : 1 ≤ A) :
   have hN : 2 ≤ i.p.tune.L/(i.p.cells.P:ℝ)*i.p.eta*(0.52-0.43) := by
     have H := (div_le_iff₀ (by norm_num : (0:ℝ)<0.52-0.43)).mp hScale.2.2.2
     exact H
-  obtain ⟨S,s,hS,hMass⟩ := hRows (by norm_num : (0:ℝ) ≤ 0.43) (by norm_num : (0.43:ℝ)<0.52)
-    (by norm_num : (0.52:ℝ) ≤ 1) (hu ▸ hU) i.p.tune.Lpos (by exact_mod_cast i.p.cells.Ppos)
+  obtain ⟨S,s,hS,hMass⟩ := hRows (F:=i.alignedAmplitude) (rows:=i.rowCoeffs) (by norm_num : (0:ℝ) ≤ 0.43) (by norm_num : (0.43:ℝ) < 0.52)
+    (by norm_num : (0.52:ℝ) ≤ 1) (by rw [hu]; exact hU) i.p.tune.Lpos (by exact_mod_cast i.p.cells.Ppos)
     i.eta_pos hScale.1 hScale.2.1 (by rwa [hu]) hN hAmp.1 hAmp.2.1 hAmp.2.2.1 hAmp.2.2.2
   let J : Finset ℤ := S.image (fun l => l*i.p.cells.P)
   have hP' : (i.p.cells.P:ℤ) ≠ 0 := i.p.cells.Ppos.ne'

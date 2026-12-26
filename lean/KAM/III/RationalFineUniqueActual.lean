@@ -75,7 +75,7 @@ theorem rational_fine_patch_actual_unique {P U L ν : ℕ} {ell w C R T K M grid
         have h := (hCol _ (hSeg t ht)).1
         rw [neg_one_mul] at h
         linarith only [h,H])
-  refine rational_fine_shared_patch_unique J hP.le hU hν₀ hT₀ hDom
+  refine rational_fine_shared_patch_unique (X:=(n:ℝ)/U) J hP.le hU hν₀ hT₀ hDom
     (by positivity : 0 < 8*C) hScale rationalA_range.2 s.top (by linarith only [B.separation]) hQ B.spread hGrid hWidth
     ⟨min_le_left _ _,le_max_left _ _⟩ ⟨min_le_right _ _,le_max_right _ _⟩
     hChoicej.2.1 hChoicek.2.1 ⟨le_rfl,hlr⟩ hArc ?_

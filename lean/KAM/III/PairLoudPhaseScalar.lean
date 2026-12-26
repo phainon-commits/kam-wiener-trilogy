@@ -34,7 +34,7 @@ theorem X_gap_power (hA : 1 ≤ A) :
       push_cast at H
       rw [← sq_abs] at H
       nlinarith only [H,sq_nonneg (|((c.p.cells.sigma:ℤ):ℝ)|-1),abs_nonneg (((c.p.cells.sigma:ℤ):ℝ))]
-  have H := ((((hσ.mul pos (pull_scalar ProfileIndex.D_power)).mul pos θ_power).mul pos
+  have H := (((hσ.mul pos (pull_scalar ProfileIndex.D_power)).mul pos θ_power).mul pos
     (pull_scalar ProfileIndex.inv_U_pow)).mul pos (inverse_M_power hA)
   convert H using 1
   · funext c
@@ -44,14 +44,18 @@ theorem X_gap_power (hA : 1 ≤ A) :
 
 theorem inverse_m_power :
     Powers (fun c : CellIndex hw A => ((c.p.cells.m:ℝ)⁻¹)) (-mu) := by
-  apply ScalarPower.inv pos (A:=(6:ℝ)^(-mu)/2) (by positivity)
+  apply ScalarPower.inv pos (A:=(6:ℝ)^(-mu)) (by positivity)
   refine Eventually.of_forall fun c => ?_
   rw [abs_of_pos (by exact_mod_cast c.p.cells.mpos),c.index.lift.center]
+  change (6:ℝ)^(-mu)*c.u^mu ≤ (((coeff (blocks c.index.j).slow).curr:ℤ):ℝ)
+  rw [Int.cast_natCast]
   exact (Loud.Block.loud_m_bounds (blocks c.index.j) c.index.loud).1
 
 theorem P_power : Powers (fun c : CellIndex hw A => (c.p.cells.P:ℝ)) 2 := by
   refine ⟨2,by norm_num,Eventually.of_forall fun c => ?_⟩
-  rw [abs_of_pos (by exact_mod_cast c.p.cells.Ppos),c.index.lift.center,(blocks c.index.j).loudCenters_P,Real.rpow_two]
+  change |(c.p.cells.P:ℝ)| ≤ 2*c.u^(2:ℝ)
+  have hp : 0 < (c.p.cells.P:ℝ) := by exact_mod_cast c.p.cells.Ppos
+  rw [abs_of_pos hp,c.index.lift.center,(blocks c.index.j).loudCenters_P,Real.rpow_two]
   exact (blocks c.index.j).P_le_twice_square
 
 theorem round_power (hA : 1 ≤ A) :
@@ -70,10 +74,9 @@ theorem round_power (hA : 1 ≤ A) :
     have hU' : c.u ≠ 0 := by rw [← hU]; exact_mod_cast c.p.cells.Upos.ne'
     have hn : c.u*c.X₀=((c.n-c.p.cells.center c.ell:ℤ):ℝ) := by
       unfold X₀ CenterData.X₀
-      rw [hU,mul_div_cancel_left₀ _ hU']
+      rw [hU,mul_div_cancel₀ _ hU']
     simp only [c.p.tune.cubic_mass,c.p.alignm,hn]
     field_simp [c.p.tune.Lpos.ne',show (c.p.cells.m:ℝ)≠0 by exact_mod_cast c.p.cells.mpos.ne']
-    ring
   · unfold lengthPower
     ring
 

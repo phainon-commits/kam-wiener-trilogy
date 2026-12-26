@@ -22,7 +22,7 @@ theorem common_shift_eq (c : CellIndex hw A) (t : ℝ) :
     c.p.cells.common c.ell c.n (t/c.u)=t+c.xShift := by
   have hU : c.u ≠ 0 := by rw [← c.u_align]; exact_mod_cast c.p.cells.Upos.ne'
   unfold CenterData.common xShift X
-  rw [c.u_align,← c.p.alignRatio,mul_div_cancel_left₀ _ hU]
+  rw [c.u_align,← c.p.alignRatio,mul_div_cancel₀ _ hU]
 
 theorem cell_phase_integrand (c : CellIndex hw A) (hC : c.index.CellSmall)
     (he : ∀ s, c.index.fastInv s+c.index.fast (c.index.fastInv s)=s)
@@ -41,6 +41,7 @@ theorem cell_phase_integrand (c : CellIndex hw A) (hC : c.index.CellSmall)
     have hT : (t+c.xShift)-c.xShift=t := by ring
     unfold cellAmp
     rw [hT]
+    dsimp only
     by_cases ht' : t ∈ Icc (0.2:ℝ) 0.75
     · rw [c.localMix_agrees ht',hM,mul_zero,smul_zero,zero_mul]
     · have hc : cellCut t=0 := by
@@ -53,7 +54,7 @@ theorem cell_phase_integrand (c : CellIndex hw A) (hC : c.index.CellSmall)
     have ht' : t ∈ Ioo (0.2:ℝ) 0.75 := ⟨by linarith only [hT.1],by linarith only [hT.2]⟩
     have hT' : c.p.tune.U*(t/c.u) ∈ Icc (0.2:ℝ) 0.75 := by
       have hU := c.p.alignU.trans c.u_align
-      rw [hU,mul_div_cancel_left₀ _ (hU ▸ c.p.tune.Upos.ne')]
+      rw [hU,mul_div_cancel₀ _ (hU ▸ c.p.tune.Upos.ne')]
       exact ⟨ht'.1.le,ht'.2.le⟩
     have hv := c.localV_agrees ⟨ht'.1.le,ht'.2.le⟩
     have hB : 0 < (c.p.cells.B:ℝ) := by
@@ -64,8 +65,9 @@ theorem cell_phase_integrand (c : CellIndex hw A) (hC : c.index.CellSmall)
       (by simpa only [Int.cast_natCast] using c.index.lift.knum)
       (by simpa only [Int.cast_natCast] using c.index.lift.lnum)
       c.index.slope_pos hB
-      hT' c.index.lift.height (by rwa [← hv]) hArc.theta (by rwa [← hv]) (by rwa [← hv]) hArc.cube
+      hT' c.index.lift.height (hv ▸ hArc.y) hArc.theta (hv ▸ hArc.w) (hv ▸ hArc.fast) hArc.cube
     obtain ⟨Z,hZ⟩ := hR
+    dsimp only at hZ
     rw [← hv,c.common_shift_eq] at hZ
     have hx : (c.n:ℝ)/c.p.cells.U+t/c.u=c.physicalSample t := by
       rw [physicalSample,c.u_align,add_div]
@@ -81,7 +83,9 @@ theorem cell_phase_integrand (c : CellIndex hw A) (hC : c.index.CellSmall)
       linarith only [hZ]
     rw [hZ',waveR_add,waveR_add,waveR_integer Z,one_mul]
     unfold cellAmp
-    rw [show t+c.xShift-c.xShift=t by ring,c.localMix_agrees ⟨ht'.1.le,ht'.2.le⟩,
+    rw [show t+c.xShift-c.xShift=t by ring]
+    dsimp only
+    rw [c.localMix_agrees ⟨ht'.1.le,ht'.2.le⟩,
       cellCut_one ⟨by linarith only [hT.1],by linarith only [hT.2]⟩,one_smul]
     ring
 

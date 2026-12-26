@@ -24,8 +24,9 @@ theorem rational_dyadic_target_count {P U T a w C k : ℝ} {S : Finset ℚ} {g :
   have hB (q : ℚ) (hq : q∈S) : |rationalTarget P U k q| ≤ (16*C)*P^σ := by
     have H := (rational_plan_label_dyadic hP q (hSize q hq)).2.2.2
     rw [hGroup q hq] at H
+    change rationalLabelSize P U T q < 2*P^σ at H
     rw [rational_target_size hp hU hT]
-    refine (mul_le_mul ((div_le_iff₀ hT).2 hk) H.le (by positivity) (by norm_num)).trans ?_
+    refine (mul_le_mul ((div_le_iff₀ hT).2 hk) H.le (hSize q hq).le (by norm_num)).trans ?_
     nlinarith only [mul_le_mul_of_nonneg_right hC (Real.rpow_nonneg hp.le σ)]
   have hDen (q : ℚ) (hq : q∈S) : (q.den:ℝ) ≤ Q := by
     have H := (rational_plan_label_dyadic hP q (hSize q hq)).2.1.le
@@ -34,9 +35,10 @@ theorem rational_dyadic_target_count {P U T a w C k : ℝ} {S : Finset ℚ} {g :
   have hD' : P^(-(0.01458:ℝ)+w-2*γ)/(16*C) ≤ D := by
     have H : P^(-a+w)/4/Q^2 = P^(-a+w-2*γ)/16 := by
       have hQ₂ : Q^2=4*P^(2*γ) := by
+        have hPγ : (P^γ)^2=P^(2*γ) := by
+          rw [← Real.rpow_two,← Real.rpow_mul hp.le,mul_comm γ]
         dsimp [Q]
-        rw [mul_pow,← Real.rpow_natCast,← Real.rpow_mul hp.le]
-        rw [show (2:ℝ)*γ=γ*2 by ring]
+        rw [mul_pow,hPγ]
         norm_num
       rw [hQ₂,Real.rpow_sub hp]
       ring

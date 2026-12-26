@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Data.Finset.SDiff
+import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+import Mathlib.Data.Fintype.Card
 
 open scoped BigOperators
 namespace KAM.I.Coeff

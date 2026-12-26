@@ -558,6 +558,7 @@ import KAM.II.RealCosine
 import KAM.II.RealPrefix
 import KAM.II.Recovery
 import KAM.II.RecoveryColumn
+import KAM.II.RecoveryComplex
 import KAM.II.RecoveryCutoff
 import KAM.II.RecoveryInput
 import KAM.II.RecoveryPath
@@ -1121,6 +1122,7 @@ import KAM.III.PairWindow
 import KAM.III.PaperCentral
 import KAM.III.PaperCluster
 import KAM.III.PaperClusterData
+import KAM.III.PaperClusterLimit
 import KAM.III.PaperCubic
 import KAM.III.PaperEnvelope
 import KAM.III.PaperGolden

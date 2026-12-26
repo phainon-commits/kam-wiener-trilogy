@@ -65,9 +65,13 @@ theorem high_profile_observation {A : ℝ} (hA : 0 ≤ A) :
     rw [← Real.rpow_add hp,show (0.0999:ℝ)+1.0001=1.1 by norm_num] at H
     exact (hS₁.trans (by linarith only [hPpow,H])).trans_lt hk'
   have hF : (⌊P^(0.8:ℝ)⌋₊:ℝ) ≤ (S:ℝ) := by
-    refine (Nat.floor_le (by positivity)).trans ((Real.rpow_le_rpow_of_exponent_le hP (by norm_num)).trans ?_)
+    have hExp : P^(0.8:ℝ) ≤ P^(1.0001:ℝ) :=
+      Real.rpow_le_rpow_of_exponent_le hP (by norm_num)
+    refine (Nat.floor_le (by positivity)).trans (hExp.trans ?_)
     exact (le_mul_of_one_le_left (by positivity) (by linarith only [hA])).trans hS₀
+  have hSn : S < N+1 := Nat.cast_lt.mp (show (S:ℝ) < ((N+1:ℕ):ℝ) by
+    simpa only [Nat.cast_add,Nat.cast_one] using hSk)
   exact ⟨Nat.cast_pos.mp ((by positivity : 0 < (A+2)*P^(1.0001:ℝ)).trans_le hS₀),
-    Nat.le_of_lt_succ (by exact_mod_cast hSk),hS₁,Nat.cast_le.mp hF⟩
+    Nat.le_of_lt_succ hSn,hS₁,Nat.cast_le.mp hF⟩
 
 end KAM.III.Profile

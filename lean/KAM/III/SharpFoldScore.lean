@@ -5,7 +5,7 @@ import KAM.II.ColumnCarrier
 /-! The folded a=1 band has variational score at most K. -/
 noncomputable section
 namespace KAM.III.Sharp
-open KAM.I KAM.I.Strip KAM.I.Newton KAM.II KAM.II.Transfer
+open KAM.I KAM.I.Strip KAM.II
 open Wiener (X proj)
 open scoped ComplexConjugate
 

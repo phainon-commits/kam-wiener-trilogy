@@ -20,8 +20,12 @@ theorem axesBint_power (h : Realization hw) :
   intro j
   have hZ : Scalar (fun _ : ProfileIndex hw A => (0:ℝ)) Loud.p :=
     ⟨0,le_rfl,Eventually.of_forall fun _ => by simp⟩
-  fin_cases j <;> simp only [axesBint,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two,Matrix.cons_val_three,
-    Int.cast_zero] <;> first | exact B_power | exact hZ
+  fin_cases j
+  · change Scalar (fun i : ProfileIndex hw A => (((i.p.cells.B:ℕ):ℤ):ℝ)) Loud.p
+    simpa only [Int.cast_natCast] using (B_power (hw:=hw) (A:=A))
+  all_goals
+    change Scalar (fun _ : ProfileIndex hw A => ((0:ℤ):ℝ)) Loud.p
+    simpa only [Int.cast_zero] using hZ
 
 theorem Dsecond_periodic (i : ProfileIndex hw A) (k : ℝ) : LatticePeriodic (i.Dsecond k) := by
   have h := i.outer_slow_periodic k
@@ -61,8 +65,8 @@ theorem Dsecond_ignore (i : ProfileIndex hw A) (k : ℝ) (x : Angles) :
     unfold shiftedB LiftParameters.profileSlowX LiftParameters.profileTheta LiftParameters.profileY
     rfl
   unfold Dsecond profileSecond
-  rw [show slowBD x+i.shiftBD=slowBD (x+i.shiftBD) from by funext j; fin_cases j <;> rfl,
-    show slowBD x-i.shiftBD=slowBD (x-i.shiftBD) from by funext j; fin_cases j <;> rfl,
+  rw [show slowBD x+i.shiftBD=slowBD (x+i.shiftBD) from by funext j; fin_cases j <;> simp [slowBD,shiftBD,Fin.reduceFinMk],
+    show slowBD x-i.shiftBD=slowBD (x-i.shiftBD) from by funext j; fin_cases j <;> simp [slowBD,shiftBD,Fin.reduceFinMk],
     hS,hS,hS]
 
 theorem slowPulled_ignore (i : ProfileIndex hw A) (k : ℝ) {s : ℝ → ℝ} {v : Angles → ℝ}

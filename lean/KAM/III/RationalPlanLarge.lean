@@ -50,7 +50,7 @@ theorem rational_large_lags_one_arc {U P D : ℕ} {w R C : ℝ}
         ∑ n ∈ Cells.pairs (Cells.mask P U b cls c) ν, F ν b j n‖) ≤
         ∑ n ∈ Cells.cells U, G ν n := by
     refine (sum_le_sum (fun b (_ : b∈Cells.blocks P U) => ?_)).trans
-      (rational_sum_sites_over_blocks cls c (G ν) (hG ν))
+      (rational_sum_sites_over_blocks (P:=P) (U:=U) (ν:=ν) cls c (G ν) (hG ν))
     rw [sum_comm]
     exact (norm_sum_le ..).trans (sum_le_sum (fun n _ => hSite ν n b))
   refine (div_le_div_of_nonneg_right (sum_le_sum (s := Finset.Ico 1 D) (fun ν _ => hRow ν))
@@ -62,7 +62,7 @@ theorem rational_large_lags_one_arc {U P D : ℕ} {w R C : ℝ}
       (card_le_card (fun _ h => (mem_filter.mp h).2))) (Nat.cast_nonneg _)
   refine (div_le_div_of_nonneg_right (sum_le_sum (s:=Cells.cells U) (fun n _ => hCt n))
     (Nat.cast_nonneg _)).trans ?_
-  rw [← sum_div,div_div_eq_div_mul, mul_comm (U:ℝ),← div_div_eq_div_mul]
+  rw [← sum_div,div_div, mul_comm (U:ℝ),← div_div]
   apply rational_large_labels_grid_average lags label center hP (Nat.cast_pos.mpr hU) hD hw hw' _ hC hD' hν hden hnear
   simp [Cells.cells,Int.card_Ico]
 

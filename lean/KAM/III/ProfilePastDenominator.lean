@@ -50,14 +50,18 @@ theorem realization_past_denominator {ω : ℝ} {hw : Irrational ω} (h : Sparse
     omega
   have hIr : i < h.index (j+1) := by
     by_contra! hh
-    have H := Nat.cast_le.mpr (α:=ℝ) (den_mono hw hh)
+    have H : (CF.den hw (h.index (j+1)):ℝ) ≤ (CF.den hw i:ℝ) :=
+      Nat.cast_le.mpr (den_mono hw hh)
+    change (h.U (j+1):ℝ) ≤ _ at H
     exact hXU.not_ge (H.trans ((Nat.cast_le.mpr hi).trans hNF))
   have hOrd := h.ordinary_successor i (by omega) (sparse_ordinary_index h hIl hIr)
   have hlt : (N:ℝ) < (CF.den hw (i+1):ℝ) := Nat.cast_lt.mpr hi'
   have hQi : 0 < (CF.den hw i:ℝ) := Nat.cast_pos.mpr (SparsePairs.den_pos hw _)
   have he := History.PairError_left (CF.pair hw i)
-  refine ⟨i,hIl,hIr,by linarith only [hNF',hX,hlt,hOrd],(Nat.cast_le.mpr hi).trans hNF,?_⟩
-  exact he.le.trans (div_le_div_of_nonneg_left zero_le_one hQi
-    (Nat.cast_le.mpr (CF.pair hw i).hQ))
+  refine ⟨i,hIl,hIr,?_,(Nat.cast_le.mpr hi).trans hNF,?_⟩
+  · change X/4 ≤ (CF.den hw i:ℝ)
+    linarith only [hNF',hX,hlt,hOrd]
+  · exact he.le.trans (div_le_div_of_nonneg_left zero_le_one hQi
+      (Nat.cast_le.mpr (CF.pair hw i).hQ))
 
 end KAM.III.Profile

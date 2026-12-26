@@ -1,5 +1,6 @@
 import KAM.III.ProfileLogEval
 import KAM.III.ProfileVariationDegree
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! Finite profiles with the shift, cost, and degree needed for physical tests. -/
 noncomputable section
@@ -36,9 +37,9 @@ theorem finite_test_profile {T : ℝ} (hT : 0 < T) :
   have hpen' : 2*Real.pi*p.cost ≤ T :=
     (le_div_iff₀ (by positivity : 0 < 2*Real.pi)).mp hp |> fun h => by simpa only [mul_comm] using h
   have hpen : penalty T p.cost = 1-2*Real.pi*p.cost/T := max_eq_left (by
-    have H := (div_le_iff₀ hT).mpr hpen'
+    have H : 2*Real.pi*p.cost/T ≤ 1 := (div_le_iff₀ hT).mpr (by simpa only [one_mul] using hpen')
     linarith)
-  have hPi : 1 < Real.pi := Real.one_lt_pi
+  have hPi : 1 < Real.pi := (by norm_num : (1:ℝ) < 3).trans Real.pi_gt_three
   have hCost : p.cost ≤ T := hp.trans (div_le_self hT.le (by linarith : 1 ≤ 2*Real.pi))
   have hshift : |(b:ℝ)| ≤ 2+T := by
     have hB := Finset.mem_Icc.mp hb
@@ -66,7 +67,7 @@ theorem finite_test_profile {T : ℝ} (hT : 0 < T) :
   have hden : T*mass/(2*Real.pi*W) ≤ T := by
     apply (div_le_iff₀ (by positivity [peak_lower] : 0 < 2*Real.pi*W)).mpr
     apply mul_le_mul_of_nonneg_left _ hT.le
-    have hpπ : 1 ≤ Real.pi := Real.one_lt_pi.le
+    have hpπ : 1 ≤ Real.pi := hPi.le
     have hpW : (6.85:ℝ) ≤ W := peak_lower
     have H := mul_le_mul hpπ hpW (by norm_num : (0:ℝ)≤6.85) Real.pi_pos.le
     linarith only [mass_lt,H]
@@ -125,8 +126,9 @@ theorem test_profile_eventually :
       refine (div_le_div_of_nonneg_left (by positivity) (by positivity : 0 < P^(0.0001:ℝ))
         (le_of_not_ge hsmall)).trans_eq ?_
       unfold M
-      rw [mul_assoc,mul_div_assoc,← Real.rpow_sub hp]
-      norm_num
+      calc
+        _ = (2*Real.pi*B₀)*(P^(0.0000601:ℝ)/P^(0.0001:ℝ)) := by ring
+        _ = _ := by rw [← Real.rpow_sub hp]; norm_num
     have hPrice : (1/2:ℝ) ≤ 1-2*Real.pi*p.cost/T := by
       have hR := Real.rpow_pos_of_pos hp (0.0000399:ℝ)
       have HH := (div_le_iff₀ hR).mpr (show M ≤ (1/2:ℝ)*P^(0.0000399:ℝ) by linarith [hl])
@@ -148,7 +150,7 @@ theorem test_profile_eventually :
     have hErr := mul_le_mul_of_nonneg_left hInv hE
     refine ⟨1,p,?_,?_,?_,hPrice,?_⟩
     · rw [Int.cast_one,abs_one]
-      nlinarith only [hB₀,hPbig,mul_nonneg hB₀ hPbig.le]
+      nlinarith only [hB₀,hPbig,mul_nonneg hB₀ (zero_le_one.trans hPbig)]
     · exact hCost.trans ((mul_le_mul_of_nonneg_left
         (Real.rpow_le_rpow_of_exponent_le hP (by norm_num)) hB₀).trans
         (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (by norm_num)) (by positivity)))

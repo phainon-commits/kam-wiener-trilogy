@@ -9,7 +9,7 @@ variable {ω A : ℝ} {hw : Irrational ω}
 
 theorem eventual_by_cell {P : CellIndex hw A → Prop} (h : ∀ᶠ c in lfilter hw A, P c) :
     ∀ᶠ i in ProfileIndex.scales hw A, ∀ n : ℤ, P ⟨i,n⟩ :=
-  ((Filter.eventually_comap.mp h).mono fun _ hi n => hi _ rfl)
+  ((Filter.eventually_comap.mp h).mono fun _ hi _n => hi _ rfl)
 
 end CellIndex
 
@@ -38,11 +38,18 @@ theorem row_alternates (i : ProfileIndex hw A) (l : ℤ) (hc : ∀ s : Fin 4, Co
       Continuous (fun x => waveR (i.p.tune.L*i.H (switchPairs s).1 (switchPairs s).2 x)*waveR (-(l:ℝ)*i.p.cells.P*x)) :=
     (waveR_smooth.continuous.comp (continuous_const.mul (hc s))).mul
       (waveR_smooth.continuous.comp (continuous_const.mul continuous_id))
-  unfold rowCoeffs switchPairs Profile.unitCoeff
-  simp only [Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two,Matrix.cons_val_three]
-  simp_rw [hWave,Int.cast_neg,Int.cast_mul,neg_mul,← i.lift.lnum]
-  have hInt (s : Fin 4) := (hCont s).intervalIntegrable (0:ℝ) 1
-  simp only [switchPairs,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two,Matrix.cons_val_three] at hInt
+  have hRow (s : Fin 4) : i.rowCoeffs s l =
+      ∫ x in (0:ℝ)..1, waveR (i.p.tune.L*i.H (switchPairs s).1 (switchPairs s).2 x)*
+        waveR (-(l:ℝ)*i.p.cells.P*x) := by
+    unfold rowCoeffs Profile.unitCoeff
+    apply intervalIntegral.integral_congr
+    intro x _
+    rw [hWave,hWave,Int.cast_neg,Int.cast_mul,neg_mul]
+    rw [Int.cast_natCast,i.lift.lnum]
+  simp only [hRow]
+  have hInt (s : Fin 4) :
+      IntervalIntegrable (fun x : ℝ => waveR (i.p.tune.L*i.H (switchPairs s).1 (switchPairs s).2 x)*
+        waveR (-(l:ℝ)*i.p.cells.P*x)) volume 0 1 := (hCont s).intervalIntegrable _ _
   rw [← intervalIntegral.integral_sub (hInt 0) (hInt 1),
     ← intervalIntegral.integral_sub ((hInt 0).sub (hInt 1)) (hInt 2),
     ← intervalIntegral.integral_add (((hInt 0).sub (hInt 1)).sub (hInt 2)) (hInt 3)]
@@ -81,7 +88,7 @@ theorem aligned_exact (i : ProfileIndex hw A) (hC : i.CellSmall)
     exact hY (CellIndex.cellAmp_relative_support hn)
   have hContφ : Continuous (fun y => waveR (φ y)) := waveR_smooth.continuous.comp
     (by unfold φ phase; fun_prop)
-  have hInt (n : ℕ) (hn : n<i.U) : Integrable (fun y => i.cellFamily n y*waveR (φ y)) := by
+  have hInt (n : ℕ) (hn : n < i.U) : Integrable (fun y => i.cellFamily n y*waveR (φ y)) := by
     apply (ha n hn |>.mul hContφ).integrable_of_hasCompactSupport
     apply isCompact_Icc.of_isClosed_subset isClosed_closure
     apply closure_minimal _ isClosed_Icc
@@ -97,13 +104,16 @@ theorem aligned_exact (i : ProfileIndex hw A) (hC : i.CellSmall)
       (waveR_smooth.continuous.comp (continuous_const.mul (hc 2)))).add
       (waveR_smooth.continuous.comp (continuous_const.mul (hc 3)))) |>.mul
       (waveR_smooth.continuous.comp (continuous_const.mul continuous_id))
-  have hEq (n : ℕ) (_ : n<i.U) (t : ℝ) (ht : t ∈ Ioc (0:ℝ) 1) :=
+  have hEq (n : ℕ) (_ : n < i.U) (t : ℝ) (ht : t ∈ Ioc (0:ℝ) 1) :=
     (CellIndex.mk i (n:ℤ)).cell_phase_integrand hC he hsmall hD l ht
   have h := cell_phase_average hU hF i.cellFamily i.cellOffset φ hInt (fun n _ => hSupp n)
     (fun n hn t ht => by simpa only [CellIndex.physicalSample,Int.cast_natCast] using hEq n hn t ht)
   rw [i.row_alternates l hc,h,← integral_smul]
   apply integral_congr_ae
-  exact ae_of_all _ fun y => by rw [alignedAmplitude,averagedCell,smul_mul_assoc]
+  exact ae_of_all _ fun y => by
+    change (i.U:ℝ)⁻¹ • ((∑ n ∈ range i.U, i.cellFamily n y)*waveR (φ y)) =
+      ((i.U:ℝ)⁻¹ • (∑ n ∈ range i.U, i.cellFamily n y))*waveR (φ y)
+    exact (smul_mul_assoc _ _ _).symm
 
 end ProfileIndex
 end KAM.III.History.LoudPhase

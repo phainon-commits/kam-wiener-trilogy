@@ -11,8 +11,8 @@ theorem rational_group_total {P U D : ℕ} (I : Cells.Arc U) {a : ℝ → ℝ}
     (p : ℝ[X]) (B : ℚ → ℝ) (t : ℝ) (Q : Finset ℚ)
     (hP : 1 ≤ (P:ℝ)) (hU : 0 < U) (hU₀ : (P:ℝ)^(0.5:ℝ) ≤ 2*U)
     (hD : 0 < D) (hC : 0 ≤ C) (hw : w ≤ 0.00958)
-    (hn₀ : 0 ≤ n₀) (hn₁ : n₀ ≤ 0.083) (hPdeg : (p.natDegree:ℝ) ≤ (P:ℝ)^(0.12:ℝ))
-    (hBQ : ((rationalPlanCuts P U p).card:ℝ) ≤ C*(P:ℝ)^(0.12:ℝ))
+    (hn₀ : 0 ≤ n₀) (hn₁ : n₀ ≤ 0.083) (hPdeg : (p.natDegree:ℝ) ≤ (P:ℝ)^(0.120:ℝ))
+    (hBQ : ((rationalPlanCuts P U p).card:ℝ) ≤ C*(P:ℝ)^(0.120:ℝ))
     (hQN : (Q.card:ℝ) ≤ C*(P:ℝ)^n₀)
     (hνmax : ∀ ν ∈ Finset.Ico 1 D, (ν:ℝ) ≤ (P:ℝ)^(0.156:ℝ))
     (ha : ∀ x, |a x| ≤ 1) (hχ : ∀ x, |rationalCutoff x| ≤ 1)
@@ -32,8 +32,9 @@ theorem rational_group_total {P U D : ℕ} (I : Cells.Arc U) {a : ℝ → ℝ}
   have hU' : 0 < (U:ℝ) := Nat.cast_pos.mpr hU
   have hgrid : Function.Injective grid :=
     (show StrictMono grid from fun _ _ h => div_lt_div_of_pos_right (Int.cast_lt.mpr h) hU').injective
+  have h120 : (0.120:ℝ)=0.12 := by norm_num
   have hE := exceptionalSlowSites_normalized p B t Q boundary grid (Cells.cells U) hgrid
-    hP hU' hU₀ hC hn₀ hn₁ hQN hPdeg hBQ
+    hP hU' hU₀ hC hn₀ hn₁ hQN (by simpa only [h120] using hPdeg) (by simpa only [h120] using hBQ)
   have he : 0 ≤ 12*C*(P:ℝ)^(-w-0.0002) := by positivity
   rw [add_mul]
   refine rational_pointwise_average_error (D:=D) (Finset.Ico 1 D) (Cells.blocks P U)

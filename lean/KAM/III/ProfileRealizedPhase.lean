@@ -6,7 +6,7 @@ import KAM.III.ProfilePreliminaryAxis
 /-! The observed background force realizes both prescribed displacement phases. -/
 noncomputable section
 namespace KAM.III.Profile
-open KAM.I KAM.I.Strip KAM.II
+open KAM.I KAM.I.Strip KAM.I.Newton KAM.II
 open Wiener (X proj)
 
 theorem realized_profile_phase {ω C Q L ε a A B : ℝ} {P D D₁ M S : ℕ}
@@ -47,7 +47,7 @@ theorem realized_profile_phase {ω C Q L ε a A B : ℝ} {P D D₁ M S : ℕ}
     rw [he]
     refine (abs_add_le _ _).trans (add_le_add (hInit x) ?_)
     rw [abs_mul,div_eq_mul_inv]
-    exact mul_le_mul_of_nonneg_left (smoothSaw_bound ε _) (abs_nonneg _)
+    simpa only [one_div] using mul_le_mul_of_nonneg_left (smoothSaw_bound ε ((D:ℝ)*x)) (abs_nonneg a)
   have hI := integrate_phase_force reg hw hS hG₀p hHSp
     ((add_le_add_right hHm _).trans hFit) hc₁ hc₂ hAxis
     ((mul_le_mul_of_nonneg_left (add_le_add_right hHm _) ((Shell.K_pos 2 reg.positive r).le)).trans hMass)

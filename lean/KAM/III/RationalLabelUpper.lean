@@ -27,7 +27,6 @@ theorem rational_near_label_size_upper {P U ν : ℕ} {T a w R : ℝ} {j : ℤ}
   have H₂ : (U:ℝ)*T/ν*(R/P+R*((ν:ℝ)/U)*(P:ℝ)^(0.0484:ℝ)/T)=
       R*(((U:ℝ)*T/P)/(ν:ℝ))+R*(P:ℝ)^(0.0484:ℝ) := by
     field_simp [hp.ne',hU.ne',hν₀.ne',hT₀.ne']
-    ring
   rw [H₂,two_mul]
   have hP₁ := Real.one_le_rpow hP (by norm_num : (0:ℝ)≤0.0484)
   have hFirst : R*(((U:ℝ)*T/P)/(ν:ℝ)) ≤ R*(P:ℝ)^(0.0484:ℝ) :=

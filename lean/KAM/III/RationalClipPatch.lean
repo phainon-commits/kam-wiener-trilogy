@@ -1,3 +1,4 @@
+import KAM.III.CellFar
 import KAM.III.RationalFineCarrier
 
 noncomputable section
@@ -23,7 +24,7 @@ theorem rational_clip_patch_inside {U : ℕ} (I : Cells.Arc U) (hU : 0 < (U:ℝ)
   have h₂₀ : b ≤ r := h₂.le.trans (min_le_left ..)
   have h₂₁ : b ≤ (U:ℝ)*I.hi s := h₂.le.trans (min_le_right ..)
   have h₃ : I.lo s<I.hi s :=
-    (mul_lt_mul_left₀ hU).mp (h₁.trans_lt (h.trans_le h₂₁))
+    lt_of_mul_lt_mul_left (h₁.trans_lt (h.trans_le h₂₁)) hU.le
   refine ⟨h₀,h₂₀,h₁,h₂₁,h₃,?_⟩
   intro z hz
   have hz₀ : z/(U:ℝ)∈Icc (I.lo s) (I.hi s) :=

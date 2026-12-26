@@ -60,13 +60,15 @@ theorem averaged_budget {U : ℕ} (hU : 0 < U) {C : ℕ → ℝ → ℂ} {M : �
     | empty => simpa using (IteratedBudget.const (E:=ℝ) 2 (0:ℂ))
     | insert n S hn ih =>
       have hn' := mem_range.mp (hs (mem_insert_self n S))
-      have hS : S ⊆ range U := (subset_insert n S).trans hs
+      have hS : S ⊆ range U := (Finset.subset_insert n S).trans hs
       have H := (hC n hn').add (ih hS)
-      simpa only [sum_insert hn,Pi.add_apply,card_insert_of_notMem hn,Nat.cast_add,Nat.cast_one,
-        add_mul,one_mul,add_comm] using H
-  have H' := (H (range U) Subset.rfl).const_smul ((U:ℝ)⁻¹)
+      change IteratedBudget 2 _ (fun x => ∑ n ∈ insert n S, C n x)
+      rw [card_insert_of_notMem hn, Nat.cast_add, Nat.cast_one, add_comm (S.card:ℝ) 1, one_add_mul]
+      simp only [sum_insert hn]
+      exact H
+  have H' := (H (range U) Finset.Subset.rfl).const_smul ((U:ℝ)⁻¹)
   have hp : 0 < (U:ℝ) := Nat.cast_pos.mpr hU
-  have hB : |(U:ℝ)⁻¹|*((#(range U):ℝ)*M)=M := by
+  have hB : |(U:ℝ)⁻¹| * ((#(range U):ℝ)*M)=M := by
     rw [abs_of_pos (inv_pos.mpr hp),card_range,← mul_assoc,inv_mul_cancel₀ hp.ne',one_mul]
   simpa only [Real.norm_eq_abs,hB,averagedCell] using H'
 

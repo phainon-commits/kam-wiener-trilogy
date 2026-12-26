@@ -49,6 +49,7 @@ theorem phase_force_strip_cost {ω : ℝ} {P D S : ℕ} {Q L : ℝ}
       apply Real.exp_le_exp.mpr
       refine (mul_le_mul_of_nonneg_left hI (show 0≤2*Real.pi*(2/(S:ℝ)) by positivity)).trans_eq ?_
       field_simp
+      norm_num
     exact (mul_le_mul hW hnorm (norm_nonneg _) (by positivity)).trans_eq (by unfold M; ring)
   have H := sum_dilated_majorant hP (Strip.mass_nonneg (2/(S:ℝ)) a)
     (fun k hk => by simp [Strip.mass,a,Jet.delta_coeff,phaseDisplacement,hk])

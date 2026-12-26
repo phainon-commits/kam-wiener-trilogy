@@ -24,29 +24,29 @@ theorem mix_support (c : CellIndex hw A) {t : ℝ} (ht : c.physicalMix t≠0) :
       unfold physicalW LiftParameters.inner
       rw [h]
       ring
-    unfold physicalMix at ht
+    dsimp only [physicalMix] at ht
     have h0 : waveR 0=1 := by simpa only [Int.cast_zero] using waveR_integer 0
-    rw [hW,sub_self,mul_zero,h0,one_mul,sub_self] at ht
-    exact ht rfl
+    exact ht (by simp only [hW,sub_self,mul_zero,h0,one_mul])
   · by_contra! h
     have h₀ := h 0 (Or.inl rfl)
     have h₁ := h 1 (Or.inr rfl)
-    unfold physicalMix at ht
-    rw [h₀,h₁,mul_zero,mask_zero,mul_zero,sub_self] at ht
-    exact ht rfl
+    dsimp only [physicalMix] at ht
+    exact ht (by simp only [h₀,h₁,mul_zero,mask_zero,sub_self])
 
 theorem local_mask_agrees (c : CellIndex hw A) (l : ℝ) {t : ℝ} (ht : t ∈ Icc (0.2:ℝ) 0.75) :
     c.localOuterMask l t=c.p.switch*c.p.outerMask smoothShapes (c.physicalW l t) := by
   rw [localOuterMask,c.localW_physical l ht,c.index.lift.switch]
   unfold mOuter LiftParameters.outerMask LiftParameters.anglePath LiftParameters.axes
-  simp [δswitch,smoothShapes,Fin.ext_iff]
+  simp [δswitch,smoothShapes]
 
 theorem leading_inner_agrees (c : CellIndex hw A) {t : ℝ} (ht : t ∈ Icc (0.2:ℝ) 0.75) :
     c.leadingInner t=c.p.switch*c.p.innerMask smoothShapes (c.physicalFast t) := by
   rw [leadingInner,c.localAngles_exact ht,c.index.lift.switch]
   unfold mInner LiftParameters.innerMask LiftParameters.innerY LiftParameters.slowY shapedY
-    LiftParameters.anglePath LiftParameters.axes
-  simp [δswitch,smoothShapes,Fin.ext_iff,ProfileIndex.βY]
+    LiftParameters.anglePath LiftParameters.axes physicalFast physicalSample
+  norm_num [δswitch,smoothShapes,ProfileIndex.βY,
+    show (2:Fin 4) ≠ 0 by decide,show (2:Fin 4) ≠ 1 by decide,
+    show (3:Fin 4) ≠ 0 by decide,show (3:Fin 4) ≠ 1 by decide,show (3:Fin 4) ≠ 2 by decide]
 
 theorem localMix_agrees (c : CellIndex hw A) {t : ℝ} (ht : t ∈ Icc (0.2:ℝ) 0.75) :
     c.cellMix t=c.physicalMix t := by
@@ -61,7 +61,7 @@ theorem localMix_agrees (c : CellIndex hw A) {t : ℝ} (ht : t ∈ Icc (0.2:ℝ)
        c.p.tune.L*(c.p.outer smoothShapes 0 (c.physicalW 1 t)-c.p.outer smoothShapes 0 (c.physicalW 0 t)) := by
     rw [hOuter 0,hOuter 1,innerWavePhase,← hInner]
     ring
-  unfold cellMix physicalMix
+  dsimp only [cellMix,physicalMix]
   rw [hE,c.local_mask_agrees 0 ht,c.local_mask_agrees 1 ht]
 
 theorem phaseError_actual (c : CellIndex hw A) (he : ∀ s, c.index.fastInv s+c.index.fast (c.index.fastInv s)=s)
@@ -83,38 +83,42 @@ theorem phaseError_actual (c : CellIndex hw A) (he : ∀ s, c.index.fastInv s+c.
     rw [h]
   have hT : c.p.tune.U=c.u := c.p.alignU.trans c.u_align
   have ht' : c.p.tune.U*(t/c.u) ∈ Ioo (0.2:ℝ) 0.75 := by
-    rwa [hT,mul_div_cancel_left₀ _ (hT ▸ hU)]
+    rwa [hT,mul_div_cancel₀ _ (hT ▸ hU)]
   have hV := c.localV_agrees ⟨ht.1.le,ht.2.le⟩
   have hRD := c.p.adjustD_cell_exact vInv hv hsmall c.index.slope_pos hD c.index.lift.κeq c.ell c.n (t/c.u) ht'
-    (by rwa [← hV])
+    (hV ▸ hArc.y)
+  dsimp only at hRD
   rw [hq,← hV] at hRD
   have hX : c.p.cells.cellD c.ell c.n (c.localV t)/c.p.cells.D=c.X₀+c.localV t-c.centerW := by
     have H := c.p.cells.cellX₀ c.ell c.n (c.localV t)
     rw [c.u_align] at H
-    unfold X₀ centerW
+    unfold X₀ centerW θ
     linarith only [H]
   rw [hX] at hRD
-  have hZ : c.physicalFast t=c.p.cells.cellLift c.n (c.localV t) := by
-    unfold physicalFast physicalSample CenterData.cellLift
-    rw [add_div,← hT,c.p.fastLift_cell c.n (t/c.p.tune.U) (by rw [hT]; exact ⟨ht'.1.le,ht'.2.le⟩),
-      hT,c.u_align,← hV]
+  have hZ := c.physicalFast_cell ⟨ht.1.le,ht.2.le⟩
+  have hAngles : c.localAngles t=c.p.anglePath (c.physicalFast t) :=
+    c.localAngles_exact ⟨ht.1.le,ht.2.le⟩
   have hRB : c.index.bendAdjust .B (c.localAngles t)=
       c.p.adjustB smoothShapes c.physicalQ (c.p.cells.cellLift c.n (c.localV t)) := by
-    rw [c.localAngles_exact ⟨ht.1.le,ht.2.le⟩,hZ]
-    unfold ProfileIndex.bendAdjust ProfileIndex.bendGain LiftParameters.adjustB physicalQ
-    rw [(c.index.bend_eq _).1]
-    unfold LiftParameters.profileBendB LiftParameters.bendB
-    simp [ProfileIndex.bendFreq,ProfileIndex.bendShift,BendIndex.coord,LiftParameters.anglePath,LiftParameters.axes,
-      ProfileIndex.angleShift,c.u_align]
+    rw [hAngles,hZ]
+    norm_num [ProfileIndex.bendAdjust,ProfileIndex.bendGain,ProfileIndex.bend,ProfileIndex.bendCoeff,
+      LiftParameters.adjustB,LiftParameters.bendB,physicalQ,ProfileIndex.bendFreq,ProfileIndex.bendShift,
+      BendIndex.coord,LiftParameters.anglePath,LiftParameters.axes,ProfileIndex.angleShift,smoothShapes,
+      c.u_align,show (3:Fin 4) ≠ 0 by decide,show (3:Fin 4) ≠ 1 by decide,show (3:Fin 4) ≠ 2 by decide]
   have hOuter : c.p.outerProfile smoothShapes 0 (c.localW 0 t)-
       c.p.outerProfile smoothShapes 0 (c.localAngles t) =
       c.p.outer smoothShapes 0 (c.physicalW 0 t)-c.p.outer smoothShapes 0 (c.physicalFast t)-
       (c.physicalW 0 t-c.physicalFast t) := by
-    rw [c.localW_physical 0 ⟨ht.1.le,ht.2.le⟩,c.localAngles_exact ⟨ht.1.le,ht.2.le⟩,
-      c.p.outerProfile_trace,c.p.outerProfile_trace]
+    rw [c.localW_physical 0 ⟨ht.1.le,ht.2.le⟩,hAngles,
+      c.p.outerProfile_trace 0 (c.physicalW 0 t),c.p.outerProfile_trace 0 (c.physicalFast t)]
     ring
   unfold phaseError localTaylor localOuterPay localDpay LiftParameters.phaseEdgeError
-  rw [hRD,hRB,hOuter,hZ]
+  dsimp only
+  have hW : c.physicalW 0 t=c.p.inner smoothShapes c.physicalQ 0 (c.p.cells.cellLift c.n (c.localV t)) := by
+    unfold physicalW
+    rw [hZ]
+  rw [hRB,hOuter,hW,hZ,hRD]
+  unfold X₀
   ring
 
 end CellIndex

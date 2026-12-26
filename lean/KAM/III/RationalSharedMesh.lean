@@ -41,7 +41,7 @@ theorem rational_scaled_clip_sub {U : ℕ} (I : Cells.Arc U) (s : ℝ)
   let b := max a c
   change _ = ((U:ℝ):ℂ)⁻¹ * (∫ z in a..b, F z)
   have hE : Ioc l r ∩ E = Ioc a b := by
-    rw [show E=Ioc ((U:ℝ)*I.lo s) ((U:ℝ)*I.hi s) from rfl,Ioc_inter_Ioc]
+    rw [show E=Ioc ((U:ℝ)*I.lo s) ((U:ℝ)*I.hi s) from rfl,Set.Ioc_inter_Ioc]
     change Ioc a c=Ioc a b
     rcases le_total a c with h|h
     · rw [show b=c from max_eq_right h]

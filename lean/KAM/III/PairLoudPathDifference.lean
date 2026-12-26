@@ -36,7 +36,7 @@ theorem IteratedBudget.paths_difference {n : ℕ} {f : F → G} {g v : E → F} 
       rw [iteratedFDeriv_add contDiff_const hG',iteratedFDeriv_const_of_ne (by omega : j ≠ 0),zero_add]
       have H := hG.2 j hj' x
       refine H.trans ?_
-      rw [Real.norm_eq_abs,abs_of_nonneg ht.1.le]
+      rw [abs_of_nonneg ht.1.le]
       linarith only [mul_le_of_le_one_left hv.nonneg ht.2,hC]
     have hF := hf.fderiv_general.comp ((contDiff_const.add hg.1).add (hv.1.const_smul t)) hB hD
     exact (hF.clm_apply hv).mono (le_of_eq (by ring))

@@ -10,7 +10,7 @@ open Wiener (X proj)
 
 theorem cluster_inputs_of_column_upper {ω Creg t₀ U : ℝ} {hw : Irrational ω}
     (h : SparsePairs hw) (reg : Shell.Regime ω 2 1 Creg r)
-    (ht₀ : t₀ ≤ 1) (ht₀' : t₀ ≤ Shell.small 2 Creg r) (hU : 0 ≤ U)
+    (ht₀ : t₀ ≤ 1) (ht₀' : t₀ ≤ Shell.small 2 Creg r) (_hU : 0 ≤ U)
     (hColumn : ∀ᶠ j in atTop, ∀ N : ℕ, h.P j ≤ N+1 → N+1 ≤ h.Q j →
       ∀ t : ℝ, 0 < t → t ≤ t₀ →
       let P : ℝ := h.P j

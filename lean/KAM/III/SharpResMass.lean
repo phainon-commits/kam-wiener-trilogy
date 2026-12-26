@@ -44,7 +44,7 @@ theorem Stages.res_mass (a : Stages h j) (reg : Shell.Regime ω 2 1 C r)
     exact (Nat.cast_le.mpr hl').trans (stop_bound hp)
   have hg := all_input_resonant_bound (resonantBand (depth (h.P j)))
     (Shell.realLift (axis ω r 0 f)) (fun x => 1+(eval (D (axis ω r 0 f)) x).re)
-    (lift_deriv hρ hv.mem) (continuous_const.add (hv.deriv.continuous_eval hρ.le).re)
+    (lift_deriv hρ hv.mem) (continuous_const.add (Complex.continuous_re.comp (hv.deriv.continuous_eval hρ.le)))
     (by simpa only [zero_add] using lift_per (axis ω r 0 f) 0)
     hp a.power (by exact_mod_cast hl.ne' : (L:ℤ) ≠ 0) hm
     (fun n hn => (resonance_size _ hn).trans (depth_bounds hp).2)
@@ -52,7 +52,7 @@ theorem Stages.res_mass (a : Stages h j) (reg : Shell.Regime ω 2 1 C r)
     (mul_nonneg (by norm_num) (Bands.D_pos 1).le : 0 ≤ 8*Bands.D 1)
     ceiling_pos.le damping_pos (lift_slope h reg hf he hft ht)
     (fun n _ => by rw [hc]; exact damped_carrier (actual_wave h reg hf he hl _))
-  simp only [hc,Int.cast_natCast,abs_of_nonneg (Nat.cast_nonneg L)] at hg
+  simp only [hc,Int.cast_natCast,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) L)] at hg
   exact hg
 
 end KAM.III.Sharp

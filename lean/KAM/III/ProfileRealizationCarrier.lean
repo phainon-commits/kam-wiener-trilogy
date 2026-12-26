@@ -12,11 +12,12 @@ theorem retained_rows_central {P Q H L : ℕ} (hL : 0 < L)
   intro n hn
   have hn' : |(n:ℝ)| ≤ (H:ℝ) := abs_le.mpr
     ⟨by exact_mod_cast (mem_Icc.mp hn).1,by exact_mod_cast (mem_Icc.mp hn).2⟩
-  rw [central_mem hL]
+  rw [KAM.II.central_mem hL]
   push_cast
   rw [show (Q:ℝ)+(n:ℝ)*P-L=(n:ℝ)*P+((Q:ℝ)-L) by ring]
   exact (abs_add_le _ _).trans (by
-    rw [abs_mul,abs_of_nonneg (Nat.cast_nonneg _),abs_sub_comm (Q:ℝ)]
+    rw [abs_mul,abs_of_nonneg (show 0 ≤ (P:ℝ) from Nat.cast_nonneg P),
+      abs_sub_comm (Q:ℝ)]
     exact (add_le_add (mul_le_mul_of_nonneg_right hn' (Nat.cast_nonneg _)) le_rfl).trans hBand)
 
 theorem carrier_relative_power {Q L x δ : ℝ} (hQ : 0 < Q) (hQ' : Q ≤ L)
@@ -59,7 +60,7 @@ theorem realization_theta_error {ω : ℝ} {hw : Irrational ω} (h : SparsePairs
   refine ⟨by positivity,?_⟩
   have H := div_le_div_of_nonneg_right hθ hpos.le
   refine (mul_le_mul_of_nonneg_left H (by norm_num : (0:ℝ)≤8)).trans ?_
-  rw [mul_div_assoc,div_le_iff₀ hpos]
+  rw [← mul_div_assoc,div_le_iff₀ hpos]
   have hr : 0 ≤ (h.P j:ℝ)^(-0.01:ℝ) := by positivity
   nlinarith only [hr,mul_nonneg hr (show 0≤1-golden-0.3 by linarith only [hg])]
 

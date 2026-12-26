@@ -1,5 +1,6 @@
 import KAM.III.PairQuietReverse
 import KAM.III.PairHistoryBounds
+import KAM.III.PairQuietPrefix
 
 noncomputable section
 namespace KAM.III.History

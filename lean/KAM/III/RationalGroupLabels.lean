@@ -25,11 +25,11 @@ theorem rational_group_n₀_bound {P U D : ℕ} {T R w : ℝ} {g : ℤ×ℤ}
   obtain ⟨_,hDen,hPos⟩ := mem_filter.mp hq
   have hScales := rational_plan_label_dyadic hP q hPos
   have hSigma := (Real.rpow_le_rpow_left_iff hP).1 (hScales.2.2.1.trans (hSize q hq))
-  have hGamma := (rational_plan_gamma hP q hDen).2
+  have hGamma := (rational_plan_gamma (U:=(U:ℝ)) (W:=T) hP q hDen).2
   exact max_le (by norm_num) (by linarith only [hGamma,hSigma,hw])
 
 theorem rational_group_targets_separated {P U k w : ℝ} {Q : Finset ℚ}
-    (hP : 1 ≤ P) (hU : 0 < U) (hkL : P^(-rationalA+w)/4 ≤ |k|*(U/P))
+    (hP : 1 ≤ P) (hU : 0 < U) (hkL : P^(-rationalA+w)/4 ≤ |k| * (U/P))
     (hw : w ≤ 0.00958) (hLate : 8 < P^(0.00059:ℝ))
     (hQ : ∀ q∈Q, (q.den:ℝ) ≤ P^(w+0.00012)) :
     ∀ q∈Q, ∀ r∈Q, q≠r →

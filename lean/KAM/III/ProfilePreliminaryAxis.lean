@@ -30,7 +30,11 @@ theorem preliminary_axis {rot C t a ε : ℝ} {D M : ℕ} (hD : 0 < D) (hε : 0 
     simp only [preliminaryLift,add_sub_cancel_left]
     rw [intervalIntegral.integral_const_mul,smoothSaw_scaled_zero_mean hε hD,mul_zero]
   have hId := genuine_lift hData reg (hF.trans ht') hContinuous hPeriod hEq
-  simp only [normalize,hMean,sub_zero] at hId
+  have hNormalize : History.Loud.normalize (preliminaryLift a ε D) = preliminaryLift a ε D := by
+    funext x
+    change preliminaryLift a ε D (x-displacementMean (preliminaryLift a ε D)) = _
+    rw [hMean,sub_zero]
+  rw [hNormalize] at hId
   have hTail := window_actual_tail hData reg (window hData.irr M) ht ht' F₀ hF
   have hU := preliminary_eps_uniform hData (window hData.irr M)
   intro x

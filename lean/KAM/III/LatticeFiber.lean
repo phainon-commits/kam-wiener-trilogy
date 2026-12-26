@@ -1,9 +1,12 @@
+import KAM.I.Arithmetic
+import KAM.I.Spacing
+import KAM.I.WienerProject
 import KAM.II.ResidueSum
 
 /-! The number of quotient blocks and their internal spacing. -/
 noncomputable section
 namespace KAM.III.Lattice
-open KAM.I KAM.I.Strip KAM.I.Newton KAM.I.Flux
+open KAM.I KAM.I.Strip
 
 open KAM.II
 

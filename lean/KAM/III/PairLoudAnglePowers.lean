@@ -18,7 +18,9 @@ def shiftDEU (i : ProfileIndex hw A) : Angles := slowDEU i.angleShift
 theorem axes_components (i : ProfileIndex hw A) :
     i.p.anglePath 1 = ![(i.p.cells.B:ℝ),(i.p.cells.D:ℝ),(i.p.cells.E:ℝ),i.u] := by
   ext k
-  fin_cases k <;> norm_num [LiftParameters.anglePath,LiftParameters.axes,Fin.ext_iff] <;> rw [i.lift.center] <;> rfl
+  fin_cases k <;> norm_num [LiftParameters.anglePath,LiftParameters.axes,Fin.ext_iff]
+  rw [i.lift.center]
+  rfl
 
 theorem axes_power :
     Scalar (fun i : ProfileIndex hw A => ‖i.p.anglePath 1‖) 1 ∧

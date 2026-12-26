@@ -72,8 +72,9 @@ theorem rational_atom_small_choice {P U L ν : ℕ} {ell w C T K M R H B₀ : �
   have hProf : |p.eval ((n:ℝ)/U)| ≤ (2*C+1)*(P:ℝ)^(0.0484:ℝ) := by
     have H₀ := abs_sub_le (p.eval ((n:ℝ)/U)) (logCurvature u ((n:ℝ)/U)) 0
     rw [sub_zero,sub_zero,abs_sub_comm (p.eval ((n:ℝ)/U))] at H₀
-    exact H₀.trans ((add_le_add
-      ((hApprox.2 _ hnx).trans (pow_order hP.le (by norm_num)))
+    have hErr : (P:ℝ)^(-0.0255:ℝ) ≤ (P:ℝ)^(0.0484:ℝ) :=
+      pow_order hP.le (by norm_num)
+    exact H₀.trans ((add_le_add ((hApprox.2 _ hnx).trans hErr)
       (J.logCurvature_global_bound ((n:ℝ)/U))).trans_eq (by ring))
   have hLow := rational_nonshort_lag_lower hP (Finset.mem_Ico.mp hν).1 hNoShort
   have hHigh := rational_class_lag_upper hP hν

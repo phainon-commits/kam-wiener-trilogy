@@ -178,7 +178,7 @@ theorem momentum_le_inputProduct {n : ℕ} (S : Mask n) (k : Fin n → ℤ)
       let P := S.inputProduct ks
       have hP : 1 ≤ P := inputProduct_pos S ks (fun i => hk i.castSucc)
       have hx : 1 ≤ x := abs_pos.mpr (hk (Fin.last _))
-      have hs : 0 ≤ (S.weight : ℤ) := by positivity
+      have hs : 0 ≤ (S.weight : ℤ) := Int.natCast_nonneg _
       have hle : (S.weight : ℤ)*P ≤ (S.weight : ℤ)*P*x :=
         le_mul_of_one_le_right (mul_nonneg hs (by omega)) hx
       have hle' : x ≤ P*x := le_mul_of_one_le_left (by omega) hP

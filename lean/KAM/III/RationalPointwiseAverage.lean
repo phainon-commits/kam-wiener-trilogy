@@ -16,7 +16,7 @@ theorem rational_pointwise_average_error {ι κ : Type*} {D : ℕ}
         refine sum_le_sum (fun b _ => ?_)
         have H := norm_add_le (G ν b) (F ν b-G ν b)
         rwa [add_comm (G ν b),sub_add_cancel] at H
-      _ ≤ _ := by rw [sum_add_distrib]; exact add_le_add_left (hE ν hν) _
+      _ ≤ _ := by rw [sum_add_distrib]; exact add_le_add_right (hE ν hν) _
   have H := sum_le_sum hF
   rw [sum_add_distrib,sum_const,nsmul_eq_mul] at H
   refine (div_le_div_of_nonneg_right H (Nat.cast_nonneg _)).trans ?_

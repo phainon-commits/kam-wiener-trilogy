@@ -29,7 +29,7 @@ theorem fast_inv_genuine (hA : 1 ≤ A) :
   have hMon : StrictMono (fun x => x+i.fast x) := by
     apply strictMono_of_deriv_pos
     intro x
-    have hh := ((fastChart_contDiff (n:=1) i.p.tune.Ratiopos i.p.tune.Ratiosmall).differentiable
+    have hh : HasDerivAt i.fast (deriv i.fast x) x := ((fastChart_contDiff (n:=1) i.p.tune.Ratiopos i.p.tune.Ratiosmall).differentiable
       (by norm_num) x).hasDerivAt
     rw [((hasDerivAt_id x).add hh).deriv]
     linarith only [(abs_le.mp (hsmall x)).1]
@@ -40,7 +40,9 @@ theorem qFast_periodic (i : ProfileIndex hw A) (he : ∀ s, i.fastInv (s+1)=i.fa
   intro s
   unfold qFast
   rw [he]
-  exact (fastChart_periodic i.p.tune.ratio i.p.tune.b i.p.tune.U).deriv _
+  rw [← deriv_comp_add_const]
+  have h : (fun x => i.fast (x+1)) = i.fast := funext (fastChart_periodic _ _ _)
+  rw [h]
 
 theorem fast_edge_physical (h : Realization hw) (i : ProfileIndex hw A)
     (he : ∀ s, i.fastInv (s+i.fast s)=s) (x : ℝ) :
@@ -51,26 +53,27 @@ theorem fast_edge_physical (h : Realization hw) (i : ProfileIndex hw A)
   have hU : i.p.tune.U=i.u := by rw [i.p.alignU,i.lift.center]; rfl
   have hFreq : (i.p.axes (3:Fin 4):ℝ)=i.u := by
     have H := congrFun i.axes_components (3:Fin 4)
-    simpa only [LiftParameters.anglePath,mul_one,Matrix.cons_val_three] using H
+    change (i.p.axes (3:Fin 4):ℝ)*1=i.u at H
+    rwa [mul_one] at H
   have hz (x : ℝ) : z x=x+i.fast (i.p.tune.U*x)/i.p.tune.U := by
     unfold z
     rw [i.p.fastLift_chart,← i.p.alignU,add_div,mul_div_cancel_left₀ _ i.p.tune.Upos.ne']
   have he' (x : ℝ) : i.fastInv (i.p.tune.U*z x)=i.p.tune.U*x := by
     rw [hz,show i.p.tune.U*(x+i.fast (i.p.tune.U*x)/i.p.tune.U) =
-      i.p.tune.U*x+i.fast (i.p.tune.U*x) by field_simp; ring,he]
+      i.p.tune.U*x+i.fast (i.p.tune.U*x) by field_simp [i.p.tune.Upos.ne']; ring,he]
   have hσ : i.p.shiftU=i.p.tune.U*ω-i.shiftNums 3 := by
     have H := i.angleShift_trace h 3
     rwa [hFreq,← hU] at H
   have hp := fastChart_periodic i.p.tune.ratio i.p.tune.b i.p.tune.U
-  have h₊ := i.p.fast_edge_profile (i.shiftNums 3) hz he' hp x
-  have h₋ := i.p.fast_edge_profile (ω:= -ω) (-i.shiftNums 3) hz he' hp x
+  have hplus := i.p.fast_edge_profile (ω:=ω) (i.shiftNums 3) hz he' hp x
+  have hminus := i.p.fast_edge_profile (ω:= -ω) (-i.shiftNums 3) hz he' hp x
   have hneg : i.p.tune.U*(-ω)-(-i.shiftNums 3:ℤ)= -i.p.shiftU := by push_cast; rw [hσ]; ring
-  rw [← hσ] at h₊
-  rw [hneg] at h₋
-  unfold LiftParameters.edgeProfile at h₊ h₋
-  rw [hU] at h₊ h₋
-  exact ⟨by simpa only [fastEdge,one_mul] using h₊,
-    by simpa only [fastEdge,neg_one_mul,sub_eq_add_neg] using h₋⟩
+  rw [← hσ] at hplus
+  rw [hneg] at hminus
+  unfold LiftParameters.edgeProfile at hplus hminus
+  rw [hU] at hplus hminus
+  exact ⟨by simpa only [fastEdge,one_mul] using hplus,
+    by simpa only [fastEdge,neg_one_mul,sub_eq_add_neg] using hminus⟩
 
 theorem fastSecond_uniform (n : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {ω A : ℝ} {hw : Irrational ω} (h : Realization hw), 1 ≤ A →
@@ -93,7 +96,7 @@ theorem fastSecond_uniform (n : ℕ) :
   have hσ₁ : ‖i.p.shiftU‖ ≤ 1 := by
     rw [Real.norm_eq_abs]
     exact hσ.trans (Real.rpow_le_one_of_one_le_of_nonpos hu (by norm_num))
-  have hf' : IteratedBudget (n+2) (B*i.p.eta) i.fast := by simpa only [Nat.add_assoc] using hf
+  have hf' : IteratedBudget (n+2) (B*i.p.eta) i.fast := by simpa only [Nat.add_assoc, show (1:ℕ)+1=2 by decide, LiftParameters.eta] using hf
   have hZ := hf'.fixed_second hσ₁
   let q : ℝ → ℝ := fun x => e x-x
   have hQ' : IteratedBudget n (B*i.p.eta) q :=

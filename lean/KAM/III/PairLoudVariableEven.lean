@@ -35,8 +35,8 @@ theorem ProfilePower.variable_even {l : Filter ι} {U : ι → ℝ} {f : ι → 
   have H := (((hrp.add hrm).add hlp).add hlm).add hls
   convert H using 1
   funext i x
-  simp only [Pi.add_apply,profileStep,sub_eq_add_neg,ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.neg_apply,map_add]
+  simp only [Pi.add_apply,profileStep,sub_eq_add_neg,add_apply,
+    neg_apply,map_add]
   abel
 
 end KAM.III.History.Loud

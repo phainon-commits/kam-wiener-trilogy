@@ -29,13 +29,13 @@ theorem budget_pos (hp : 0 < P) (hq : 0 < Q) (ht : 0 < t) : 0 < clusterBudget P 
   unfold clusterBudget
   positivity
 
-theorem lambda_peak (P Q N : ℕ) (ht : 0 ≤ t) : clusterLambda P Q N W ≤ lambda P Q N t := by
+theorem lambda_peak (P Q N : ℕ) (ht : 0 ≤ t) : clusterLambda P Q N Profile.W ≤ lambda P Q N t := by
   have hT : 0 ≤ clusterBudget P Q t := by unfold clusterBudget; positivity
   exact max_le_max le_rfl (mul_le_mul_of_nonneg_right (W_le_C hT) (by positivity))
 
 theorem lambda_scale (P Q N : ℕ) (ht : 0 ≤ t) :
     (Q:ℝ)^(2-r) ≤ lambda P Q N t :=
-  (le_mul_of_one_le_left (by positivity) (by linarith [peak_lower] : 1 ≤ W)).trans
+  (le_mul_of_one_le_left (by positivity) (by linarith [peak_lower] : 1 ≤ Profile.W)).trans
     ((le_max_right _ _).trans (lambda_peak P Q N ht))
 
 theorem lambda_low (h : SparsePairs hw) (j N : ℕ) (ht : 0 ≤ t) :

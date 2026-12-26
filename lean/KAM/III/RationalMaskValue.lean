@@ -16,9 +16,8 @@ theorem rational_mask_value_compare {P σ A B E M : ℝ}
     calc
       _ ≤ P^(0.00053:ℝ)*P^(-(0.025:ℝ)) := mul_le_mul_of_nonneg_right hLate (by positivity)
       _ ≤ _ := by rw [← Real.rpow_add hp]; exact pow_order hP (by linarith)
-  have hAbs := abs_sub_abs_le_abs_sub A B
-  have h₀ := (abs_le.mp (hAbs.trans hB)).2
-  have h₁ := (abs_le.mp (hAbs.trans hB)).1
+  have h₀ := (abs_sub_abs_le_abs_sub A B).trans hB
+  have h₁ : |B|-|A| ≤ E := (abs_sub_abs_le_abs_sub B A).trans (by rwa [abs_sub_comm])
   constructor
   · have H : P^σ/4 ≤ |B| := by linarith only [hA,hErr,hE,h₀]
     exact (div_le_div_of_nonneg_left (by positivity) (by norm_num) (by linarith)).trans H

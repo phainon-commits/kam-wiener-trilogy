@@ -24,9 +24,9 @@ theorem cellSignal {u v J B : Seq} {U P C L ρ : ℝ} (hu : Strip.Mem ρ u) (hJ 
     Cells.Signal P (cellPhase u v J B L) (cellSlope u v J B L) (cellCurvature u v J B L) := by
   have hU₀ (x : ℝ) : HasDerivAt (liftJet u 0) (liftJet u 1 x) x := lift_jet_diff hρ hu 0 x
   have hJ₀ (x : ℝ) : HasDerivAt (value J) (evalJet J 1 x) x := by
-    exact evalJet_hasDeriv hρ hJ 0 x
+    simpa only [evalJet, fourierJet_zero, zero_add, value] using evalJet_hasDeriv hρ hJ 0 x
   have hB₀ (x : ℝ) : HasDerivAt (value B) (evalJet B 1 x) x := by
-    exact evalJet_hasDeriv hρ hB 0 x
+    simpa only [evalJet, fourierJet_zero, zero_add, value] using evalJet_hasDeriv hρ hB 0 x
   have h₁ (x : ℝ) : HasDerivAt (liftJet u 1) (liftJet u 2 x) x := ht.dA 0 x
   have hC (x : ℝ) : HasDerivAt (cellSlope u v J B L) (cellCurvature u v J B L x) x := by
     have hA := (h₁ _).comp x (ht.dψ 0 x)
@@ -66,10 +66,10 @@ theorem cellSignal {u v J B : Seq} {U P C L ρ : ℝ} (hu : Strip.Mem ρ u) (hJ 
     have hSlow := (ht.first (liftJet v 0 x)).trans (mul_le_mul_of_nonneg_left hP' hC')
     have hv : |liftJet v 1 x| ≤ 2 := abs_le.mpr ⟨by linarith [(ht.psi x).1],(ht.psi x).2⟩
     have hu : |liftJet u 1 (liftJet v 0 x)| ≤ 2 :=
-      abs_le.mpr ⟨by linarith [(ht.slope (liftJet v 0 x)).1],(ht.slope (liftJet v 0 x)).2⟩
+      abs_le.mpr ⟨by linarith [(show 1/2 ≤ liftJet u 1 (liftJet v 0 x) from (ht.slope (liftJet v 0 x)).1)],(ht.slope (liftJet v 0 x)).2⟩
     have h₁ : |liftJet u 2 (liftJet v 0 x)*(liftJet v 1 x)^2| ≤ C*P^(0.495:ℝ)*4 := by
       rw [abs_mul,abs_pow]
-      exact mul_le_mul hSlow (by norm_num at ⊢; exact pow_le_pow_left₀ (abs_nonneg _) hv 2)
+      exact mul_le_mul hSlow (by simpa only [show (2:ℝ)^2 = 4 by norm_num] using pow_le_pow_left₀ (abs_nonneg _) hv 2)
         (by positivity) (by positivity)
     have h₂ : |liftJet u 1 (liftJet v 0 x)*liftJet v 2 x| ≤ 2*(C*P^(0.495:ℝ)) := by
       rw [abs_mul]
@@ -77,6 +77,7 @@ theorem cellSignal {u v J B : Seq} {U P C L ρ : ℝ} (hu : Strip.Mem ρ u) (hJ 
     unfold cellCurvature
     rw [abs_mul,abs_of_nonneg hL]
     apply le_trans _ hbound
+    rw [mul_assoc]
     apply mul_le_mul_of_nonneg_left _ hL
     refine ((abs_add_le ..).trans (add_le_add ((abs_add_le ..).trans (add_le_add
       ((abs_add_le ..).trans (add_le_add h₁ h₂)) hj')) hb')).trans ?_

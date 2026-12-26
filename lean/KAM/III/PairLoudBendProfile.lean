@@ -46,9 +46,11 @@ theorem bend_power (hA : 1 ≤ A) (k : BendIndex) :
     obtain ⟨C,hC,H⟩ := shape_power_budget 2 n
     exact ⟨C,zero_le_one.trans hC,Eventually.of_forall fun _ => by simpa only [Real.rpow_zero,mul_one] using H⟩
   cases k
-  · simpa only [BendIndex.row,bend,bendCoeff,smul_eq_mul,add_zero] using
+  · change Jets (fun i x => i.bend .B x) fB.height
+    simpa only [bend,bendCoeff,smul_eq_mul,add_zero] using
       h.const_smul pos (scalar_outer_B (hw:=hw) hA)
-  · simpa only [BendIndex.row,bend,bendCoeff,smul_eq_mul,add_zero] using
+  · change Jets (fun i x => i.bend .D x) fD.height
+    simpa only [bend,bendCoeff,smul_eq_mul,add_zero] using
       h.const_smul pos (scalar_outer_D (hw:=hw) hA)
 
 theorem bend_scalar_ranges (h : Realization hw) (k : BendIndex) :
@@ -57,19 +59,19 @@ theorem bend_scalar_ranges (h : Realization hw) (k : BendIndex) :
     Scalar (fun i : ProfileIndex hw A => (i.bendShift k)⁻¹) k.row.shift := by
   have hFreq (i : ProfileIndex hw A) : (i.bendFreq .B=(i.p.cells.B:ℝ)) ∧
       (i.bendFreq .D=(i.p.cells.D:ℝ)) := by
-    simp [bendFreq,BendIndex.coord,LiftParameters.axes,Fin.ext_iff]
+    simp [bendFreq,BendIndex.coord,LiftParameters.axes]
   cases k
   · refine ⟨?_,(timeShift_powers h (A:=A)).1,(timeShift_powers h (A:=A)).2.2.2.2.1⟩
-    simpa only [(hFreq _).1] using (B_power (hw:=hw) (A:=A))
+    simpa only [(hFreq _).1,BendIndex.row,fB] using (B_power (hw:=hw) (A:=A))
   · refine ⟨?_,(timeShift_powers h (A:=A)).2.1,(timeShift_powers h (A:=A)).2.2.2.2.2⟩
-    simpa only [(hFreq _).2] using (D_power (hw:=hw) (A:=A))
+    simpa only [(hFreq _).2,BendIndex.row,fD] using (D_power (hw:=hw) (A:=A))
 
 theorem bend_gain_power (h : Realization hw) (k : BendIndex) :
     Scalar (fun i : ProfileIndex hw A => i.bendGain k) (-2+k.row.freq+k.row.shift-1) := by
   have hs := (timeShift_powers h (A:=A)).2.2.2.1
   have hK := ScalarPower.constant (l:=scales hw A) (U:=u) (-2:ℝ)
   have hG := ((((hK.mul pos hs).mul pos (bend_scalar_ranges h (A:=A) k).1).mul pos
-      (bend_scalar_ranges h (A:=A) k).2.2).mul pos inv_U_pow
+      (bend_scalar_ranges h (A:=A) k).2.2).mul pos inv_U_pow)
   convert hG using 1
   · funext i
     unfold bendGain

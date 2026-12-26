@@ -28,7 +28,7 @@ theorem rational_fine_error_groups_exact {P U ν D : ℕ} (S : Cells.Chunk U) (a
     apply sum_congr rfl
     intro j hj
     have H : b j=g := (mem_filter.mp hj).2
-    simp only [G,H]
+    simp only [G,H,N]
   rw [hEq,sum_filter]
   unfold rationalFinalKernel rationalMaskedChunk
   rw [← sum_sub_distrib]
@@ -38,7 +38,7 @@ theorem rational_fine_error_groups_exact {P U ν D : ℕ} (S : Cells.Chunk U) (a
   by_cases h : K j
   · rw [if_pos h]
     have hη := rational_final_eta_of_regular h
-    exact sum_congr rfl (fun n _ => by simp only [G,rationalFineDifference,hη,sub_mul])
+    exact sum_congr rfl (fun n _ => by simp only [rationalFineDifference,hη,sub_mul,b])
   · rw [if_neg h]
     have hη : rationalFinalEta P U T ell w i ν j=(P:ℝ)^(-(0.27:ℝ)) := if_neg h
     simp only [hη,sub_self,sum_const_zero]

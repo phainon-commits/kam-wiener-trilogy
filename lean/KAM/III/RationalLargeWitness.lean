@@ -62,7 +62,7 @@ theorem rational_large_witness_average {U P D : ℕ} {w R C : ℝ}
     by_cases hf : f ν j n=0
     · simp [F,hf]
     · simp [F,hν,A,hj,hf]
-  have H := rational_large_lags_one_arc cls i lags label center F hP hU hD hw hw' hC hD'
+  have H := rational_large_lags_one_arc (R:=R) cls i lags label center F hP hU hD hw hw' hC hD'
     hν hden hNear' hF hZero (fun ν b n j _ k _ hj hk =>
       hSingle ν (hNonzero ν b j n hj).1 n j k (hNonzero ν b j n hj).2 (hNonzero ν b k n hk).2)
   refine le_trans (le_of_eq ?_) H

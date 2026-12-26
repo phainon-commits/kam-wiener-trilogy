@@ -17,7 +17,7 @@ theorem rational_bright_fine_group_error {P U L ν : ℕ} {ell w C R T K M Kχ t
     (hχD : ∀ x, |deriv rationalCutoff x| ≤ Kχ)
     (hslow : ∀ x, HasDerivAt (Flow.liftJet u 0) (Flow.slopeJet u 0 x) x)
     (hv : Continuous (value v)) (hd : ∀ x, HasDerivAt (value Jd) (gd x) x)
-    (hdc : Continuous gd) (hdB : ∀ x, |gd x| ≤ Flow.jetCost*U^3*KAM.II.High.gamma P t)
+    (hdc : Continuous gd) (hdB : ∀ x, |gd x| ≤ Flow.jetCost*U^3*High.gamma P t)
     (ht : 0 ≤ t) (ht' : t ≤ 1) :
     let V := 2*K+2*Flow.jetCost*‖mode 1‖
     (∑ j ∈ Cells.layout P U bright.arcs, ‖∫ z in (0:ℝ)..1,
@@ -62,7 +62,7 @@ theorem rational_bright_fine_group_error {P U L ν : ℕ} {ell w C R T K M Kχ t
       have hKey := (Finset.mem_filter.mp hj).2
       have H := rational_fine_mesh_patch_actual s J B bright hU' hR hK hT hP hν hε hnear hchoice hI n m
         hKχ hχB hχD hslow hd hdc hdB ht ht'
-      simpa only [hKey] using H
+      simpa only [hKey,F,k,V,a,id_eq] using H
     · intro I hI n m j hj l hl hj₀ hl₀
       have h₀j := (Finset.mem_filter.mp hj).1
       have h₀l := (Finset.mem_filter.mp hl).1

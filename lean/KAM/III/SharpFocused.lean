@@ -45,7 +45,7 @@ theorem penaltyBudget_le {m : ℝ} (hp : 0 < P) (_hq : 0 < Q) (ht : 0 < t)
   have hV := lambda_scale P Q N ht.le
   have hh := mul_le_mul_of_nonneg_right hV (mul_nonneg ha (error_pos hp).le)
   have hv := mul_le_mul_of_nonneg_left (add_le_add hc hh) ht.le
-  have he : t-m = t*(1-m/t) := by field_simp; ring
+  have he : t-m = t*(1-m/t) := by field_simp
   rw [he,penaltyBudget,mul_assoc,mul_left_comm (1-m/t),mul_div_cancel₀ _ h₁.ne']
   linarith only [hv]
 

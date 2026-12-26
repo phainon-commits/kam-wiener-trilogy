@@ -53,7 +53,6 @@ theorem packed_convolution_error {B : ℤ} (hB : 0 < B)
     change |D*coefficient w (j-(a+b)).toNat-coefficient (polynomialMul v u) (j-(a+b)).toNat| ≤ R
     rw [hh,show ∀ x y : ℤ, x-(x+y) = -y from fun x y => by ring,abs_neg]
     exact hR _
-  · simp only [hj,if_neg,mul_zero,sub_zero,abs_zero]
-    exact (abs_nonneg (coefficient residual 0)).trans (hR 0)
+  · simpa [hj] using (abs_nonneg (coefficient residual 0)).trans (hR 0)
 
 end KAM.III.Profile.Certificate

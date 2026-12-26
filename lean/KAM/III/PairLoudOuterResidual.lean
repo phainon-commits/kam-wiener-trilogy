@@ -30,7 +30,8 @@ theorem outerEdgeInput_power (h : Realization hw) (hA : 1 ≤ A) (l k : ℝ)
     (hk : k=1 ∨ k= -1) :
     Jets (fun i : ProfileIndex hw A => i.outerEdgeInput l k) (-2.3555) := by
   have H := (inner_edge_power h hA l k hk).scalar_vector pos (axes_power (hw:=hw) (A:=A)).2.1
-  simpa only [outerEdgeInput,show (-3.018:ℝ)+dExponent= -2.3555 by norm_num [dExponent]] using H
+  change Jets (fun i x => i.innerEdge l k x • i.axesBD) _
+  simpa only [show (-3.018:ℝ)+dExponent= -2.3555 by norm_num [dExponent]] using H
 
 theorem outerResidual_power (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
     Jets (fun i : ProfileIndex hw A => i.outerResidual k l) (-5.019) := by
@@ -38,8 +39,6 @@ theorem outerResidual_power (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
   let vp (i : ProfileIndex hw A) (x : Angles) := i.outerEdgeInput l 1 x
   let vm (i : ProfileIndex hw A) (x : Angles) := i.outerEdgeInput l (-1) x
   let cp (i : ProfileIndex hw A) (x : Angles) := i.innerDisplacement l x • i.axesBD
-  let vplus (i : ProfileIndex hw A) (x : Angles) := cp i x+vp i x
-  let vminus (i : ProfileIndex hw A) (x : Angles) := cp i x+vm i x
   let w (i : ProfileIndex hw A) := i.shiftBD
   have hF := outer_profile_power (hw:=hw) hA k
   have hVp := outerEdgeInput_power h hA l 1 (Or.inl rfl)
@@ -54,7 +53,8 @@ theorem outerResidual_power (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
     -- smooth inverse of the common shift; this preserves all profile powers.
     have hCP := inner_profile_power h hA l
     obtain ⟨s,hs,hs'⟩ := hCP.inverse_profile grow (ν:=axesBD)
-      ((axes_power (hw:=hw) (A:=A)).2.1) (by norm_num [dExponent])
+      ((axes_power (hw:=hw) (A:=A)).2.1.imp fun _ hh =>
+        ⟨hh.1, hh.2.mono fun _ hi => (le_abs_self _).trans hi⟩) (by norm_num [dExponent])
     have hDir := hs.scalar_vector pos (axes_power (hw:=hw) (A:=A)).2.1
     have hA₁ := hV.comp_shift grow hDir (by norm_num [dExponent])
     have hl := hF.variable_remainder grow hA₁ (by norm_num) w'
@@ -84,7 +84,10 @@ theorem outerResidual_power (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
   have hSlope := outer_slope_power h hA k
   have hMinus : Jets (fun i x => i.outerSlope k (i.innerCenter l x-i.shiftBD)) (-0.678) := by
     have H := (hSlope.translate (fun i => -w i)).comp_shift grow hCp (by norm_num)
-    simpa only [innerCenter,w,cp,sub_eq_add_neg] using H
+    apply H.eq_of_fun
+    exact Eventually.of_forall fun i x => congrArg (i.outerSlope k) (by
+      change x+cp i x + -w i = x+cp i x-i.shiftBD
+      rw [sub_eq_add_neg])
   have h1 := (hMinus.smul pos hEven).weaken large (by norm_num : (-0.678:ℝ)+ -4.69 ≤ -5.019)
   have h2 := ((outer_jump_power h hA k l).smul pos (inner_edge_linear_error h hA l 1 (Or.inl rfl))).weaken large
     (by norm_num : (-1.675:ℝ)+ -3.69 ≤ -5.019)
@@ -92,7 +95,8 @@ theorem outerResidual_power (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
     (by norm_num : (-2.019:ℝ)+ -3.018 ≤ -5.019)
   have h4 := (bend_centered_error h hA .D).weaken large (by norm_num : (-5.05:ℝ) ≤ -5.019)
   have h5 := (bend_centered_error h hA .B).weaken large (by norm_num : (-5.05:ℝ) ≤ -5.019)
-  have h6 := (inner_centered_power h hA l).weaken large (by norm_num [innerMask,Row.second,mu,lengthPower,l₀,alpha,e])
+  have h6 := (inner_centered_power h hA l).weaken large
+    (show innerMask.second ≤ (-5.019:ℝ) by norm_num [innerMask,Row.second,mu,lengthPower,l₀,alpha,e])
   have H := ((((((h1.add h2).add h3).add h4).add h5).add h6).add hrp).add hrm
   apply H.eq_of_fun
   filter_upwards [outer_slope_eq (hw:=hw) (A:=A) hA k] with i hsl

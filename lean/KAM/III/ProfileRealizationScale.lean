@@ -74,7 +74,7 @@ theorem carrier_scale {P Q D : ℕ} {b : ℤ} {A : ℝ} (hA : 0 ≤ A)
     · nlinarith only [hL₂,hDpow,hPlus,mul_nonneg hA (show 0 ≤ 2*(Q:ℝ)*x^(-0.7199:ℝ) by positivity)]
     · change |-(n:ℝ)/(L:ℝ)| ≤ _
       rw [abs_div,abs_of_pos hL₀,abs_neg,abs_of_nonneg hn₀]
-      refine (div_le_div₀ hn₀ hN (by positivity : 0<x^(1.72:ℝ)/2) (hQ.trans hL₁)).trans_eq ?_
+      refine (div_le_div₀ (hn₀.trans hN) hN (by positivity : 0<x^(1.72:ℝ)/2) (hQ.trans hL₁)).trans_eq ?_
       calc
         _ = (8*A+2)*(x^(0.7191:ℝ)/x^(1.72:ℝ)) := by ring
         _ = _ := by rw [← Real.rpow_sub hx]; norm_num
@@ -84,12 +84,12 @@ theorem realization_budget_floor {P Q t : ℝ} (hP : 0 < P) (hQ : 0 < Q)
     (onset/8)*P^(-0.15:ℝ) ≤ t := by
   have hT : 0 < clusterBudget P Q t := by unfold clusterBudget; positivity
   have hn : onset < clusterBudget P Q t := lt_of_not_ge (fun H => hC (below_onset hT H))
-  have hQ³ := pow_le_pow_left₀ hQ.le hQ' 3
+  have hQcube := pow_le_pow_left₀ hQ.le hQ' 3
   have he : (2*P^(1.72:ℝ))^3 = 8*P^(5.16:ℝ) := by
     rw [mul_pow,← Real.rpow_natCast (P^(1.72:ℝ)),← Real.rpow_mul hP.le]
     norm_num
-  rw [he] at hQ³
-  have H := hn.le.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hQ³ ht.le)
+  rw [he] at hQcube
+  have H := hn.le.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hQcube ht.le)
     (Real.rpow_nonneg hP.le r))
   unfold clusterBudget at H
   have h : onset ≤ 8*t*P^(0.15:ℝ) := H.trans_eq (by

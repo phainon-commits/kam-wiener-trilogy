@@ -17,6 +17,7 @@ theorem stop_decay (hp : 0 < P) :
   have hh : (P:ℝ)^(1.001:ℝ)/2 ≤ (stop P:ℝ) := by
     have hu := mul_le_mul_of_nonneg_right (depth_bounds hp).1 hp'.le
     rw [div_mul_eq_mul_div,← Real.rpow_add_one hp'.ne'] at hu
+    rw [show (0.001:ℝ)+1 = 1.001 by norm_num] at hu
     rw [stop,Nat.cast_mul]
     exact hu
   have he := Real.rpow_le_rpow_of_nonpos (by positivity) hh (by norm_num [r] : -r ≤ 0)
@@ -57,7 +58,7 @@ theorem lattice_decay (hp : 0 < P) (hl : start P < L)
   have hv := mul_le_mul_of_nonneg_left (stop_bound hp)
     (by positivity : 0 ≤ (P:ℝ)^(0.1002:ℝ)*(P:ℝ)^2)
   have hh : (P:ℝ)^(0.1002:ℝ)*(P:ℝ)^2*(P:ℝ)^(1.001:ℝ) ≤ 4*(Q:ℝ)^2*decay P := by
-    have ht : (P:ℝ)^(1.72*(2:ℕ)) ≤ 4*(Q:ℝ)^2 := by linarith only [hu]
+    have ht : (P:ℝ)^((1.72:ℝ)*((2:ℕ):ℝ)) ≤ 4*(Q:ℝ)^2 := by linarith only [hu]
     apply le_trans _ (mul_le_mul_of_nonneg_right ht (decay_pos hp).le)
     rw [← Real.rpow_two,← Real.rpow_add hp',← Real.rpow_add hp',decay,← Real.rpow_add hp']
     exact Real.rpow_le_rpow_of_exponent_le (Nat.one_le_cast.mpr hp) (by norm_num)

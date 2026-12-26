@@ -19,7 +19,7 @@ theorem eta_small (hA : 1 ≤ A) {ε : ℝ} (hε : 0 < ε) :
   ((eta_power hA).eventually_small grow (by norm_num) hε).mono
     fun _ hi => (le_abs_self _).trans hi
 
-private def HasFastInverse (i : ProfileIndex hw A) :=
+def HasFastInverse (i : ProfileIndex hw A) :=
   ∃ e : ℝ → ℝ, ∀ x, e x+i.fast (e x)=x
 
 def fastInv (i : ProfileIndex hw A) : ℝ → ℝ := by

@@ -48,7 +48,7 @@ theorem clippedTail_power (m : ℕ) : Jets (fun (_ : CellIndex hw A) => clippedT
   intro n
   let g := fun x => clippedTail m x-expTailMoment m 0 0
   have hf : ContDiff ℝ n (clippedTail m) :=
-    ((expTailMoment_smooth m 0).of_le (by simp)).comp (contDiff_id.mul (interior_contDiff ..))
+    (contDiff_infty.mp (expTailMoment_smooth m 0) n).comp (contDiff_id.mul (interior_contDiff ..))
   have hs x (hx : x ≤ -2 ∨ 2 ≤ x) : g x=0 := by
     unfold g clippedTail tailClip
     rw [interior_zero (by norm_num) (by norm_num) hx,mul_zero,sub_self]
@@ -58,7 +58,9 @@ theorem clippedTail_power (m : ℕ) : Jets (fun (_ : CellIndex hw A) => clippedT
     funext x
     simp only [Pi.add_apply,g,sub_add_cancel]
   rw [he] at hF
-  exact ⟨_,by positivity,Eventually.of_forall fun _ => by simpa only [Real.rpow_zero,mul_one] using hF⟩
+  exact ⟨B+‖expTailMoment m 0 0‖,by positivity,Eventually.of_forall fun _ => by
+    rw [Real.rpow_zero,mul_one]
+    exact hF⟩
 
 theorem taylor_moment_difference (hA : 1 ≤ A) :
     Jets (fun (c : CellIndex hw A) t => expTailMoment 3 0 (c.p.tune.b*(c.X+c.localV t))-
@@ -109,9 +111,9 @@ theorem localTaylor_power (hA : 1 ≤ A) :
   have hB := (pull_scalar (ProfileIndex.b_power (hw:=hw) (A:=A))).const_profile (E:=ℝ)
   have hLam := (ratio_power (hw:=hw) hA).const_profile (E:=ℝ)
   have hL := pull_scalar (ProfileIndex.L_power (hw:=hw) (A:=A))
-  have hE := (hA'.rmul pos hB).comp_fixed_scalar large (by norm_num [a,l₀,alpha,mu,dExponent])
+  have hE := (hB.rmul pos hA').comp_fixed_scalar large (by norm_num [a,l₀,alpha,mu,dExponent])
     (expTailMoment_smooth 3 0)
-  have hE₀ := (hX.rmul pos hB).comp_fixed_scalar large (by norm_num [a,l₀,alpha,mu,dExponent])
+  have hE₀ := (hB.rmul pos hX).comp_fixed_scalar large (by norm_num [a,l₀,alpha,mu,dExponent])
     (expTailMoment_smooth 3 0)
   have hEP₁ := ((((hV.rmul pos hS).rmul pos hE).rmul pos (hB.rpow_nat pos 3)).scale pos (-(1/6:ℝ))).const_smul pos hL
   have hEP₂ := (((((hX.rpow_nat pos 4).rmul pos (taylor_moment_difference hA)).rmul pos (hB.rpow_nat pos 3)).scale pos (-(1/6:ℝ))).const_smul pos hL)
@@ -124,12 +126,12 @@ theorem localTaylor_power (hA : 1 ≤ A) :
     ((hX₀.rmul pos hX).weaken large (by push_cast; linarith))).add (hX.rpow_nat pos 2))
   have makeCube {f : CellIndex hw A → ℝ → ℝ} {s : ℝ} (hf : Jets f s) :=
     (((hGap.rmul pos hf).rmul pos (hB.rpow_nat pos 2)).scale pos (1/6:ℝ)).const_smul pos hL
-  have H := (((((hEP₁.weaken large (by norm_num [saving,lengthPower,l₀,alpha,a,mu,dExponent])).add
-    (hEP₂.weaken large (by norm_num [saving,lengthPower,l₀,alpha,a,mu,dExponent]))).add
-    (hEP₃.weaken large (by norm_num [saving,lengthPower,l₀,alpha,a,mu,dExponent,χ]))).add
-    ((makeCube hCub₁).weaken large (by norm_num [saving,lengthPower,l₀,alpha,a,mu,dExponent,χ]))).add
-    ((makeCube hCub₂).weaken large (by norm_num [saving,lengthPower,l₀,alpha,a,mu,dExponent,χ]))).add
-    ((makeCube hCub₃).weaken large (by norm_num [saving,lengthPower,l₀,alpha,a,mu,dExponent,χ]))
+  have H := (((((hEP₁.weaken (b := -saving) large (by norm_num [saving,lengthPower,l₀,alpha,a,mu,dExponent])).add
+    (hEP₂.weaken (b := -saving) large (by norm_num [saving,lengthPower,l₀,alpha,a,mu,dExponent]))).add
+    (hEP₃.weaken (b := -saving) large (by norm_num [saving,lengthPower,l₀,alpha,a,mu,dExponent,χ]))).add
+    ((makeCube hCub₁).weaken (b := -saving) large (by norm_num [saving,lengthPower,l₀,alpha,a,mu,dExponent,χ]))).add
+    ((makeCube hCub₂).weaken (b := -saving) large (by norm_num [saving,lengthPower,l₀,alpha,a,mu,dExponent,χ]))).add
+    ((makeCube hCub₃).weaken (b := -saving) large (by norm_num [saving,lengthPower,l₀,alpha,a,mu,dExponent,χ]))
   apply H.eq_of_fun
   refine Eventually.of_forall fun c t => ?_
   rw [localTaylor,phaseTaylor_factored c.index.slope_pos.ne']

@@ -81,13 +81,15 @@ theorem expTailMoment_succ (m : ℕ) (v : ℝ) :
       (v*((1-t)^(m+1)*Real.exp (v*t))-(m+1)*((1-t)^m*Real.exp (v*t))) t := by
     have h₁ := (((hasDerivAt_id t).const_sub 1).pow (m+1))
     have h₂ := (((hasDerivAt_id t).const_mul v).exp)
-    convert h₁.mul h₂ using 1
-    · rfl
-    · simp only [Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one,id_eq]
-      ring
+    have hd := h₁.mul h₂
+    change HasDerivAt G
+      ((((m+1:ℕ):ℝ)*(1-t)^m * (-1))*Real.exp (v*t)+
+        (1-t)^(m+1)*(Real.exp (v*t)*(v*1))) t at hd
+    rw [Nat.cast_add,Nat.cast_one] at hd
+    convert hd using 1 <;> first | rfl | ring
   have hC₁ : Continuous (fun t : ℝ => v*((1-t)^(m+1)*Real.exp (v*t))) := by fun_prop
   have hC₂ : Continuous (fun t : ℝ => (m+1:ℝ)*((1-t)^m*Real.exp (v*t))) := by fun_prop
-  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hD t)
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (a:=(0:ℝ)) (b:=1) (fun t _ => hD t)
     ((hC₁.sub hC₂).intervalIntegrable _ _)
   rw [intervalIntegral.integral_sub (hC₁.intervalIntegrable _ _) (hC₂.intervalIntegrable _ _),
     intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul] at h
@@ -95,7 +97,7 @@ theorem expTailMoment_succ (m : ℕ) (v : ℝ) :
   have h₁ : G 1=0 := by simp [G]
   rw [h₀,h₁] at h
   unfold expTailMoment
-  simp only [pow_zero,mul_one] at *
+  simp only [pow_zero,mul_one]
   linarith only [h]
 
 theorem taylor3_factor {b x : ℝ} (hb : b ≠ 0) :
@@ -113,7 +115,7 @@ theorem taylor3_factor {b x : ℝ} (hb : b ≠ 0) :
     b*taylorRemainder3 b x = 1+v+v^2/2+v^3/6-Real.exp v := by
       unfold taylorRemainder3 exponentialPrimitive v
       field_simp [hb]
-      <;> ring
+      ring
     _ = -(v^4/6)*expTailMoment 3 0 v := by
       linear_combination (1/6:ℝ)*hP
     _ = b*(-(b^3*x^4/6)*expTailMoment 3 0 (b*x)) := by
@@ -128,7 +130,7 @@ theorem exp_neg_linear_factor {b v : ℝ} (hb : b ≠ 0) :
   norm_num at h1
   have H : z^2*expTailMoment 1 0 z=Real.exp z-1-z := by linear_combination z*h1+h0
   dsimp [z] at H
-  field_simp
+  apply (div_eq_iff hb).mpr
   linear_combination H
 
 end KAM.III.History.LoudPhase
