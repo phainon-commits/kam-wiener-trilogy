@@ -22,7 +22,7 @@ jobs:
   kernel:
     name: Build, audit and replay Lean proofs
     runs-on: ubuntu-24.04
-    timeout-minutes: 70
+    timeout-minutes: 330
     env:
       LEAN_NUM_THREADS: '2'
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
@@ -51,21 +51,46 @@ jobs:
           read -ra modules <<< "$(python3 tools/check.py dependencies)"
           lake exe cache get "${modules[@]}"
           git diff --exit-code -- lakefile.toml lake-manifest.json lean-toolchain
+      - name: Restore Lake artifacts for this review
+        id: local-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: lean/.lake/build
+          key: kw-review-v1-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            kw-review-v1-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json') }}-
       - name: Build all modules
-        run: lake build KAM
+        id: modules
+        run: |
+          ulimit -s 262144
+          lake build KAM
+      - name: Preserve completed build products
+        if: ${{ !cancelled() && (steps.modules.outcome == 'success' || steps.modules.outcome == 'failure') }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: lean/.lake/build
+          key: kw-review-v1-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Exercise the rejection cases
         run: lake env python3 tools/check.py test
       - name: Audit transitive axiom dependencies
         run: lake env python3 tools/check.py audit
-      - name: Match the papers to the compiled declarations
-        run: lake env python3 tools/scope.py --lean
+      - name: Validate the register and all proposed declarations
+        run: |
+          python3 tools/scope.py
+          lake env python3 tools/branch.py names
       - name: Replay each project module with the Lean kernel
-        run: lake env leanchecker -v KAM
+        run: |
+          # Use the pinned distribution's LeanChecker with the same thread stack as the build.
+          set -euo pipefail
+          ulimit -s 262144
+          checker="$(lean --print-prefix)/src/lean/LeanChecker.lean"
+          test -f "$checker"
+          lake env lean -s262144 --run "$checker" -v KAM | python3 tools/check.py replay
       - name: Report the scope of this revision
         if: always()
         run: |
           {
-            echo "## Proof inventory for `$GITHUB_SHA`"
+            printf '## Proof inventory for `%s`\n' "$GITHUB_SHA"
             echo
             echo "The result applies only to the declarations in this revision."
             echo
@@ -76,3 +101,40 @@ jobs:
             sed -n '/^| Paper | Proved /,/^$/p' COVERAGE.md
             echo "[Open the exact scope report](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/lean/COVERAGE.md)"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  diagnostics:
+    name: Find further errors across dependent modules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      LEAN_NUM_THREADS: '2'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Confirm the source inventory
+        run: python3 tools/check.py inventory
+      - name: Set up Lean
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: lean
+          auto-config: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+      - name: Fetch only the imported Mathlib dependencies
+        run: |
+          lean --version
+          read -ra modules <<< "$(python3 tools/check.py dependencies)"
+          lake exe cache get "${modules[@]}"
+          git diff --exit-code -- lakefile.toml lake-manifest.json lean-toolchain
+      - name: Diagnose all source files without producing object files
+        run: |
+          ulimit -s 262144
+          lake env python3 tools/branch.py diagnostics

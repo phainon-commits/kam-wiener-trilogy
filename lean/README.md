@@ -1,31 +1,29 @@
 # Lean verification of the KAM Wiener trilogy
 
-**Work in progress.** The Lean job checks only the modules listed in [KAM.lean](KAM.lean).
-The three papers and their original reproducibility suite have separate checks.
-The [coverage register](COVERAGE.md) indexes 31 statements. See the [handoff](HANDOFF.md) for the build procedure and the distinction between candidate and validated results.
+The [coverage register](COVERAGE.md) maps the 31 theorem, proposition, lemma and corollary environments in the English manuscripts to Lean declarations. It also links to the surrounding sections. The proofs use Lean 4.33.1 and a pinned revision of Mathlib.
 
-## Selected results and scope
+For the validation state of a particular revision, match its commit ID to the [Lean workflow](https://github.com/phainon-commits/kam-wiener-trilogy/actions/workflows/lean.yml). The [handoff](HANDOFF.md) explains the checks and their scope. The manuscript reproduction workflow runs separately.
 
-* [Lift](KAM/I/Lift.lean) and [LiftUnique](KAM/I/LiftUnique.lean) prove uniqueness for an irrational rotation. One solution is strictly increasing. The competing continuous, normalized degree-one solution need not be monotone. [LiftLimit](KAM/I/LiftLimit.lean) constructs a solution given a sequence of exact approximants with summable increments and a common lower slope.
-* [Cubic](KAM/I/Cubic.lean) expands the mixed triple and factors the centered and odd differences in the phase. [CoeffJacobi](KAM/I/CoeffJacobi.lean), [CoeffLabels](KAM/I/CoeffLabels.lean) and [Flux](KAM/I/Flux.lean) give algebraic identities for the linearized equation, square-zero marking and the inverse change of parameter.
-* [CoeffPositive](KAM/I/CoeffPositive.lean) proves common phase and a star lower bound for finite sums of valid trees with positive labels, and restrictions on signed labels. The identification of the full response with the tree sum is a separate obligation.
-* [Diff](KAM/I/Diff.lean), [DiffPolynomial](KAM/I/DiffPolynomial.lean), [DiffSeries](KAM/I/DiffSeries.lean) and [GridSteps](KAM/I/GridSteps.lean) give the finite difference identities, cancellation of arbitrary polynomial candidates, a series remainder estimate and grid choices.
+## Verification branch
 
-* [Envelope](KAM/I/Envelope.lean) proves the exact maximum formula at each radius. [Rates](KAM/I/Rates.lean) proves the big-O and little-o criteria under a two-sided comparison hypothesis, including the obstruction at the endpoint. [GridRadius](KAM/I/GridRadius.lean) gives a conditional assembly theorem. The hypotheses on analytic tests and coefficient estimates must still be supplied.
-* [Wiener](KAM/I/Wiener.lean) models a positive weighted coefficient space by a chart on complex ℓ¹ and defines the real zero-mean subspace.
+The correspondence review is in progress. The branch builds all proof modules, checks the transitive axioms, verifies the [candidate theorem names](proofmap/candidates.json) together with the register and replays the Lean kernel. [Grouped diagnostics](tools/branch.py) run separately to locate downstream errors. They produce no artifacts for the Lake build. The main branch additionally requires a complete register.
 
-* Paper II includes [optimal recovery with arbitrary reconstructions](KAM/II/Recovery.lean), the conditional [prefix reduction](KAM/II/RecoveryInput.lean) and the [class exponent comparison](KAM/II/ClassThreshold.lean).
-* Paper III includes [the eight-domain exponent calculation](KAM/III/LedgerAll.lean). Its inputs use units of 10⁻⁵. The final comparison of reconstruction errors requires additional analytic arguments.
+## Reading the proofs
 
-The nonlinear construction, the full all-order kernel estimates and the two-sided response and recovery theorems remain open in Lean. No completion of a paper is claimed.
+| Paper | Main questions | Lean entry points |
+|---|---|---|
+| I | Which derivatives exist, and how small is the error at a fixed radius? | [Marked coefficients](KAM/I/FormalCoeffPhysical.lean), [threshold and sharpness](KAM/I/CoefficientTheorem.lean), [Taylor error](KAM/I/PaperOne.lean), [best approximation](KAM/I/FitTheorem.lean) |
+| II | How accurately can one reconstruct a lift from a Fourier prefix? | [Leading term](KAM/II/UniformTheorem.lean), [one progression](KAM/II/ArithmeticCommon.lean), [arithmetic bounds](KAM/II/ArithmeticTheorem.lean), [fixed rotation](KAM/II/ArithmeticFixed.lean), [class threshold](KAM/II/ClassTheorem.lean), [finite evaluation](KAM/II/EffectiveRun.lean), [continuity](KAM/II/Continuity.lean) |
+| III | Which frequencies determine the nonlinear gain for paired jumps? | [Central projection and all cutoffs](KAM/III/PaperCentral.lean), [transition and leading constants](KAM/III/PaperCluster.lean), [two histories](KAM/III/PaperCubic.lean) |
 
-The [proof notes](proofmap/) record parts of the analytic and algebraic arguments and remaining hypotheses. The verification branch holds candidates during development. A successful run always refers to the exact revision printed by GitHub Actions.
+The [proof map](proofmap/) explains differences in notation and the organization of the proofs. For the third paper, start with [the progression bound](proofmap/central-iii.md), [the leading constant](proofmap/transition-iii.md) or [the two subsequences](proofmap/histories-iii.md). To review a statement, follow the TeX link in the register and inspect all the named declarations together. Some statements split into several theorem declarations. The two-history result binds the arithmetic data and both risk estimates to a single irrational rotation.
 
 ## Reproduce
 
-From this directory, with Elan and Python 3.10+ installed, run the following in Bash.
+From this directory in a full checkout, with Elan and Python 3.10 or later installed, run these commands in Bash on Linux.
 
 ```bash
+set -euo pipefail
 export LEAN_NUM_THREADS=2
 export MATHLIB_NO_CACHE_ON_UPDATE=1
 python3 tools/check.py inventory
@@ -34,10 +32,14 @@ lake exe cache get "${modules[@]}"
 lake build KAM
 lake env python3 tools/check.py test
 lake env python3 tools/check.py audit
-lake env python3 tools/scope.py --lean
-lake env leanchecker -v KAM
+python3 tools/scope.py
+lake env python3 tools/branch.py names
+ulimit -s 262144
+checker="$(lean --print-prefix)/src/lean/LeanChecker.lean"
+test -f "$checker"
+lake env lean -s262144 --run "$checker" -v KAM | python3 tools/check.py replay
 ```
 
-The toolchain and Mathlib revisions are pinned. Each proof file must occur in the root import list. Warnings fail the build. [Audit.lean](tools/Audit.lean) examines declarations by defining module, including private helpers. It admits only the transitive dependencies `propext`, `Classical.choice` and `Quot.sound` among axioms. Counts include generated declarations. Negative controls run in a temporary directory. The final step replays the project declarations using the bundled Lean kernel.
+[KAM.lean](KAM.lean) imports every proof file. The build treats warnings as errors. [Audit.lean](tools/Audit.lean) checks declarations by their defining module, including private helpers. The permitted transitive axioms are `propext`, `Classical.choice` and `Quot.sound`. The checker in the last command comes from the pinned Lean distribution. The larger stack accommodates the rational certificates. The last pipeline checks both the return status and the exact module list, including the empty root.
 
-Checking dependencies and replaying the kernel leave a mathematical task for reviewers. Each Lean statement and every hypothesis must be compared with the corresponding paper.
+The checks establish the validity of the compiled statements in the specified environment. Comparing their hypotheses, definitions and quantifiers with the mathematics in the papers remains a separate review task. The source index includes prose sections for context. Its presence makes no claim of formal verification for every sentence or displayed calculation.

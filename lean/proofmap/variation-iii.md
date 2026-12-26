@@ -1,0 +1,9 @@
+# Ordered variation of the fine mask
+
+The statement in [FineTheorem.lean](../KAM/III/FineTheorem.lean) applies to every admissible point in the five-dimensional parameter ranges and every physical interval. The ordinate is the original difference of physical slopes at the chord endpoints, with the two actual fast slopes. Any enlargement by a factor at least one and any translation are permitted. For a fixed enlargement the displayed lower bound on the denominator holds eventually.
+
+* [VariationPhysical.lean](../KAM/III/VariationPhysical.lean) proves the exact exponential identity and reduces the estimate to local approximation of the logarithmic slope. The logarithmic tail is bounded by comparing the actual slow prefixes.
+* [VariationAnalytic.lean](../KAM/III/VariationAnalytic.lean) and [VariationPieces.lean](../KAM/III/VariationPieces.lean) use a direct local Taylor approximation on the strip. The proof counts critical points on each interval. Monotonicity is used on each piece with the cutoff clipped outside its effective range.
+* [FineVariation.lean](../KAM/III/FineVariation.lean) supplies the physical slope Lipschitz constant from the slow second moment. The final estimate absorbs the logarithm for every positive exponent. [FineGeometry.lean](../KAM/III/FineGeometry.lean) bounds the chord offset and removes the remaining smallness tests by explicit inequalities.
+* [FineActual.lean](../KAM/III/FineActual.lean) converts the logarithmic expression to the original physical argument. [FineRanges.lean](../KAM/III/FineRanges.lean) checks the required numerical bounds on all eight cases of the ledger.
+* Total variation is the supremum of ordered partition sums. The theorem also bounds each sum directly and specializes to uniform grids. The product estimate iterates for a fixed number of bounded cutoffs.

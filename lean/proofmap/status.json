@@ -1,201 +1,368 @@
 {
   "I/thm:coeff": [
-    "partial",
+    "proved",
     "Coefficient threshold and tails",
     [
-      "KAM.I.Coeff.solve_marked_Jacobi",
-      "KAM.I.Coeff.Packet.positiveTreeSum_ge_star",
-      "KAM.I.Coeff.kernelWeight_multiple",
-      "KAM.I.Grid.star_bound"
+      "KAM.I.Coeff.Laurent.physical_tagged_diagonal",
+      "KAM.I.Coeff.Laurent.realKernelForm_extends",
+      "KAM.I.Jet.coefficient_iff",
+      "KAM.I.Jet.bounded_values_iff",
+      "KAM.I.Jet.coefficient",
+      "KAM.I.Jet.Extends.lower_tail",
+      "KAM.I.Jet.Extends.tail_comparison",
+      "KAM.I.Jet.Extends.compact_iff",
+      "KAM.I.Jet.uniform_rows",
+      "KAM.I.Jet.UniformRows.index_bound",
+      "KAM.I.Jet.coefficient_sharp",
+      "KAM.I.Jet.no_smaller_power"
     ],
-    "Identify the assembled tree sum with the full coefficient and prove the operator bounds, compactness and uniform sharpness."
+    "Sharp threshold for all nonnegative weights and positive degrees. The Fourier diagonal agrees with the formal recursion on every finite input. Both operator tails, compactness and the obstruction to every smaller real power of the reciprocal Diophantine constant are included."
   ],
   "I/thm:radius": [
-    "partial",
+    "proved",
     "Taylor error at each radius",
     [
-      "KAM.I.LiftSolution.unique",
-      "KAM.I.existence_of_shells",
-      "KAM.I.Envelope.Weight.split",
-      "KAM.I.Grid.radius_estimates",
-      "KAM.I.Envelope.Weight.D_zero_iff"
+      "KAM.I.Shell.thm_radius",
+      "KAM.I.Shell.thm_peano",
+      "KAM.I.Shell.thm_peano_higher",
+      "KAM.I.Shell.Response.branch",
+      "KAM.I.Shell.Response.estimate",
+      "KAM.I.Shell.Response.compact",
+      "KAM.I.Shell.Response.peano",
+      "KAM.I.Shell.actual_radius",
+      "KAM.I.Shell.taylor_unique"
     ],
-    "Uniqueness and arithmetic splitting hold. Construct the exact shell solutions, supply the analytic tests and prove compact-direction estimates."
+    "Constructed symmetric rows for the actual solution, positive lower derivative bound, uniqueness among all normalized continuous lifts, a two-sided bound at every small radius, compact-direction small-o and the criterion for an arbitrary uniform Peano polynomial. The extra existence assumption is confined to degree one."
   ],
   "I/thm:best": [
-    "partial",
+    "proved",
     "Best polynomial error",
     [
-      "KAM.I.Grid.DegreeLE.mixed_eq_zero",
-      "KAM.I.Grid.minimax",
-      "KAM.I.Grid.ray_uniform"
+      "KAM.I.Shell.thm_best",
+      "KAM.I.Shell.Regime.closed_ball",
+      "KAM.I.Shell.Regime.actual_best",
+      "KAM.I.Shell.Regime.actual_witness",
+      "KAM.I.Shell.Regime.tests",
+      "KAM.I.Shell.section_formula",
+      "KAM.I.Jet.finite_homogeneous",
+      "KAM.I.Grid.degree_iff_symmetric"
     ],
-    "The finite-difference argument allows arbitrary polynomial competitors. Supply the response estimates for the upper approximant and the real grid."
+    "Simultaneous lower and upper bounds for the actual branch on the full real unit ball rescaled by the radius. Explicit dyadic witness from finite jets, valid for every positive degree. Symmetrization preserves the class of competitors."
   ],
   "I/lem:kernel": [
-    "partial",
+    "proved",
     "Uniform marked coefficient bound",
     [
-      "KAM.I.Coeff.jacobi_factorization",
-      "KAM.I.Coeff.marked_momentum_lower",
-      "KAM.I.Coeff.derivative_exponent_room"
+      "KAM.I.Coeff.Laurent.formal_solution_exists",
+      "KAM.I.Coeff.Laurent.FormalSolution.unique",
+      "KAM.I.Coeff.Laurent.FormalSolution.hasMomentum",
+      "KAM.I.Coeff.Laurent.FormalSolution.marked_rows",
+      "KAM.I.Coeff.Laurent.marked_kernel",
+      "KAM.I.Coeff.Laurent.physicalTail_eq_phi"
     ],
-    "Bound every factor of the marked recursion, including the resonant and mean terms."
+    "Simultaneous uniform and fixed-rotation estimates for the coefficient of the full independent label set. The first constant precedes the rotation and divisor data. The second uses exactly the supremum beginning at the largest input frequency."
   ],
   "I/lem:strip": [
-    "partial",
+    "proved",
     "Strip inverse and derivative bounds",
     [
-      "KAM.I.Strip.Mem.inverse_bound",
-      "KAM.I.Strip.Mem.refined_inverse",
+      "KAM.I.Strip.strip_inverse",
+      "KAM.I.Strip.sup_inverse_open",
+      "KAM.I.Strip.dioph.inverse_bound",
+      "KAM.I.Strip.parseval_open",
+      "KAM.I.Strip.spaced_chords",
       "KAM.I.Strip.Mem.derivative"
     ],
-    "The Wiener estimates require a separate passage from a strip supremum and the arithmetic spacing estimate."
+    "Both orientations and both source norms, including the equal-exponent endpoint. The open-strip source is a Fourier series absolutely convergent on every inner strip. The two-power cost uses an explicit positive constant."
   ],
   "I/lem:step": [
-    "partial",
+    "proved",
     "One correction",
     [
-      "KAM.I.Flux.compatible_of_mean_zero",
-      "KAM.I.Flux.real_step",
-      "KAM.I.Flux.weighted_defects"
+      "KAM.I.Newton.one_correction",
+      "KAM.I.Newton.source_mean_zero",
+      "KAM.I.Newton.solve_balance",
+      "KAM.I.Newton.standard_bounds",
+      "KAM.I.Newton.hol_step",
+      "KAM.I.Newton.hol_step_lines",
+      "KAM.I.Newton.hol_step_parameters",
+      "KAM.I.Newton.step_parameters"
     ],
-    "Complete the analytic derivative, strip and increment estimates."
+    "The normalized correction satisfies both displacement bounds, the derivative and quadratic defect estimates, and preserves reality. Holomorphic selection and joint differentiability in the strip norms are proved with pointwise finite support for the force, including families with no global common cutoff."
   ],
   "I/prop:shells": [
-    "partial",
+    "proved",
     "Existence and shell estimates",
     [
-      "KAM.I.Flux.newton_limit",
-      "KAM.I.existence_of_shells"
+      "KAM.I.Shell.available",
+      "KAM.I.Shell.Regime.at_level",
+      "KAM.I.Shell.Regime.last",
+      "KAM.I.Shell.Regime.change_strip",
+      "KAM.I.Shell.Regime.change_refined",
+      "KAM.I.Shell.Regime.curve",
+      "KAM.I.Shell.Regime.disk",
+      "KAM.I.Shell.Regime.theta",
+      "KAM.I.Shell.Regime.endpoint",
+      "KAM.I.Shell.Regime.upgrade",
+      "KAM.I.Shell.real_branch"
     ],
-    "Construct the iterates, prove uniform positivity and the holomorphic parameter estimates on each finite prefix."
+    "Uniform Newton shells, holomorphy of finite levels, last-band estimates and convergence of the same real lift at the endpoint and every weight with bounded arithmetic kernel. The real branch is increasing and unique among normalized continuous solutions."
   ],
   "I/lem:partition": [
-    "open",
+    "proved",
     "Three index sets",
-    [],
-    "Prove the small-divisor separation estimates for the three classes."
+    [
+      "KAM.I.Strip.partition",
+      "KAM.I.Strip.good_separated",
+      "KAM.I.Strip.determinant_bound",
+      "KAM.I.Strip.low_chord"
+    ],
+    "The partition is fixed before either sign and the width loss. Exact tail supremum, chord and explicit constants. Dirichlet approximation replaces the choice of an annulus-specific convergent."
   ],
   "I/prop:wave": [
-    "open",
+    "proved",
     "Response to one wave",
-    [],
-    "Prove the two localized inversions including their zero-mode corrections."
+    [
+      "KAM.I.Strip.single_wave",
+      "KAM.I.Strip.wave_family",
+      "KAM.I.Strip.carrier_physical",
+      "KAM.I.Strip.Transport.low",
+      "KAM.I.Strip.Band.gain",
+      "KAM.I.Strip.Band.twice",
+      "KAM.I.Strip.adjustment_error",
+      "KAM.I.Strip.Band.mixed",
+      "KAM.I.Newton.Hol.affine_derivative"
+    ],
+    "Uniform in the rotation, scale and active modes. The bound follows from the physical transport identity, the low-row saving, the diagonal estimate and the normalized mixing estimate. A linear packet loss suffices since A is at least two. The finite sum and the analytic derivative are separate theorems."
   ],
   "I/cor:rates": [
-    "partial",
+    "proved",
     "All fractional rates",
     [
-      "KAM.I.Envelope.Weight.response_bigO",
-      "KAM.I.Envelope.Weight.response_littleO",
-      "KAM.I.Envelope.Weight.no_next_littleO"
+      "KAM.I.Shell.thm_radius",
+      "KAM.I.Shell.Response.fraction",
+      "KAM.I.Shell.Response.vanishing",
+      "KAM.I.Shell.Response.next",
+      "KAM.I.Shell.Response.strict",
+      "KAM.I.Jet.coefficient_iff"
     ],
-    "The rate implications are proved for a response comparable to the claimed envelope. Instantiate the comparison for the nonlinear response."
+    "All fractional rates of the actual remainder, including the exact endpoint equivalence to the existence of a bounded homogeneous coefficient of the next degree. The endpoint small-o estimate is impossible."
   ],
   "I/prop:jet": [
-    "open",
+    "proved",
     "Necessity for any jet",
-    [],
-    "Construct the inverse test curves and identify the jet on a dense domain."
+    [
+      "KAM.I.Jet.prop_jet",
+      "KAM.I.Jet.identify_formal",
+      "KAM.I.Jet.extension_unique",
+      "KAM.I.Wiener.tendsto_proj"
+    ],
+    "In the real weighted Fourier chart it suffices to test a smaller class with unit strip width. Every such test pair has the physical lift equation, strict monotonicity, reality and both mean constraints. Extension to all inputs is unique by density."
   ],
   "I/prop:saturation": [
-    "partial",
+    "proved",
     "Saturation at the exponent A+2",
     [
-      "KAM.I.Coeff.chord_power_le",
-      "KAM.I.Coeff.divisor_multiple_le"
+      "KAM.I.CF.saturation",
+      "KAM.I.CF.tailE_eq",
+      "KAM.I.CF.fitE_eq",
+      "KAM.I.CF.regular_recurrence",
+      "KAM.I.CF.first_tail_step",
+      "KAM.I.CF.Pair.best",
+      "KAM.I.CF.bracket"
     ],
-    "Complete both inequalities using the continued fraction blocks."
+    "Regular convergents are defined by the Euclidean algorithm. Intervals with repeated left and right denominators are omitted. Extended nonnegative suprema allow infinity, with real identifications under boundedness."
   ],
   "II/th:uniform": [
-    "partial",
+    "proved",
     "Uniform leading term",
     [
+      "KAM.II.th_uniform",
+      "KAM.II.Window.columnBounds",
+      "KAM.II.Window.large",
+      "KAM.II.Window.large_W",
+      "KAM.II.Window.Far.compare",
+      "KAM.II.Window.Far.terminal",
+      "KAM.II.Window.Far.compare_value",
+      "KAM.II.Window.Far.cutoff_value",
+      "KAM.II.Window.diagonal",
+      "KAM.II.NearPhase.deficit",
+      "KAM.II.ColumnBounds.recovery",
+      "KAM.II.ColumnBounds.relative",
+      "KAM.II.ColumnBounds.cutoff",
       "KAM.II.Recovery.sandwich",
       "KAM.II.Recovery.pair_le",
       "KAM.II.Recovery.J_eq_inf_risk"
     ],
-    "Prove the uniform linearization, tail estimates and finite column reduction."
+    "Uniform constants precede the rotation, N, observation filter and radius. The same actual weighted response satisfies both the full and finite-carrier formulas, the latter with C*=2 and doubled additive constant. Includes the relative comparison."
   ],
   "II/th:proj": [
-    "open",
+    "proved",
     "One residue class",
-    [],
-    "Estimate the retained residue class and its error uniformly."
+    [
+      "KAM.II.th_proj",
+      "KAM.II.th_proj_sparse",
+      "KAM.II.projection_base",
+      "KAM.II.Window.projection_assembly",
+      "KAM.II.Window.base_sparse",
+      "KAM.II.ArithmeticRegime.base"
+    ],
+    "The projection includes the baseline and exactly the range N < L ≤ Q. One pair suffices for the lower bound for every observation filter containing all one-pair data. The unrestricted and all finite positive sparsities share the same constants."
   ],
   "II/th:gcd": [
-    "open",
+    "proved",
     "Arithmetic bounds",
-    [],
-    "Prove the singleton and unrestricted amplitude estimates and reduce to convergents."
+    [
+      "KAM.II.th_gcd",
+      "KAM.II.arithmetic_common",
+      "KAM.II.pure_laws",
+      "KAM.II.Pure.reverse_mass_uniform",
+      "KAM.II.Pick.average",
+      "KAM.II.Pick.row",
+      "KAM.II.ArithmeticRegime.single_bound",
+      "KAM.II.ArithmeticRegime.sparse",
+      "KAM.II.ArithmeticRegime.unrestricted",
+      "KAM.II.ArithmeticRegime.smooth",
+      "KAM.II.gcd_reduction",
+      "KAM.II.GcdReduce.prune",
+      "KAM.II.GcdReduce.curvature_list",
+      "KAM.II.GcdReduce.curvature_envelope",
+      "KAM.II.Fixed.compare_cap"
+    ],
+    "Actual singleton, sparse and unrestricted risks at a common radius, including zero observations and the smooth case. Both convergent lists retain only the last occurrence of each denominator. The first reduction compares envelopes, including the contribution of the linear tail."
   ],
   "II/th:class": [
-    "partial",
+    "proved",
     "The linear law on a class",
     [
+      "KAM.II.th_class",
+      "KAM.II.class_positive",
+      "KAM.II.class_negative",
+      "KAM.II.class_diverges_of_obstruction",
       "KAM.II.ClassTest.cross_iff",
       "KAM.II.ClassTest.threshold",
-      "KAM.II.ClassTest.strict_witness"
+      "KAM.II.ClassTest.strict_witness",
+      "KAM.II.Fixed.class_control",
+      "KAM.II.Jump.class_obstruction",
+      "KAM.II.Jump.isolated_jumps",
+      "KAM.II.Jump.realizes_digits"
     ],
-    "The exponent calculation includes the exact threshold at type two. Supply the recovery implication and the counterexample rotation."
+    "The equivalence quantifies over all rotations admitting a positive Diophantine constant. The positive direction is uniform at a fixed constant. On failure one rotation with constant one supplies a joint sequence with diverging normalized minimax error."
   ],
   "II/lem:newton": [
-    "partial",
+    "proved",
     "Newton estimate",
     [
-      "KAM.I.Flux.real_step",
-      "KAM.I.Strip.Mem.diophantine"
+      "KAM.II.newton_correction",
+      "KAM.II.trace_lagrange_step",
+      "KAM.II.lagrange_inverse_disk",
+      "KAM.II.candidate_mean",
+      "KAM.II.integral_strip_pullback",
+      "KAM.II.inverse_left_axis",
+      "KAM.II.PrefixMajorant.singleCost"
     ],
-    "Prove the precise differentiated and high-weight estimates for Paper II."
+    "The same normalized inverse correction satisfies the coarse, dyadic and quadratic estimates. Its Lagrange series converges in the strip Wiener norm throughout the closed parameter disk of radius two. The zero row is treated explicitly."
   ],
   "II/prop:prefix": [
-    "partial",
+    "proved",
     "Normalized solution and prefixes",
     [
-      "KAM.I.LiftSolution.unique",
-      "KAM.I.existence_of_shells"
+      "KAM.II.common_regime",
+      "KAM.II.prop_prefix",
+      "KAM.II.finite_prefix",
+      "KAM.II.axis_disk",
+      "KAM.II.column_derivative",
+      "KAM.II.column_jacobi_exists",
+      "KAM.II.actual_bound",
+      "KAM.II.actual_limit"
     ],
-    "Construct the required prefixes with all uniform constants."
+    "Uniform normalized solution and endpoint bound on the closed ball, slope on a strip of width 1/(32 L), and the two-inverse Jacobi formula for the directional derivative even on the boundary. Integer prefix solutions converge without requiring the arithmetic tail to vanish."
   ],
   "II/lem:packet": [
-    "open",
+    "proved",
     "Progression bound",
-    [],
-    "Prove the oscillatory packet estimate."
+    [
+      "KAM.II.Packet.phase_residue_bound",
+      "KAM.II.Packet.residue_of_eval"
+    ],
+    "General twice continuously differentiable real phase, period one of the exponential and an arbitrary global second derivative bound. Absolute summability and the claimed estimate hold for every residue. The Wiener version recovers the original coefficients."
   ],
   "II/lem:transfer": [
-    "open",
+    "proved",
     "Transfer to residue classes",
-    [],
-    "Compare the original and projected columns."
+    [
+      "KAM.II.lem_transfer",
+      "KAM.II.Window.transfer_special",
+      "KAM.II.Window.transfer_full",
+      "KAM.II.Transfer.shiftTerm_formula",
+      "KAM.II.Transfer.band_formula",
+      "KAM.II.Transfer.normalized_size",
+      "KAM.II.Transfer.Approximation.estimates",
+      "KAM.II.Transfer.residue_sup",
+      "KAM.II.Transfer.largest"
+    ],
+    "For the complex column recovered from two real directions the actual weighted norm satisfies the coarse and fine inequalities uniformly. The band formulas retain the sign, normalized carrier, zero coefficient convention and exact residue supremum."
   ],
   "II/th:fixed": [
-    "open",
+    "proved",
     "Test for a fixed rotation",
-    [],
-    "Prove the necessity, sufficiency and subcases of the individual test."
+    [
+      "KAM.II.th_fixed",
+      "KAM.II.uniform_estimate",
+      "KAM.II.fixed_estimate",
+      "KAM.II.Fixed.fixed_of_estimate",
+      "KAM.II.Fixed.necessary",
+      "KAM.II.Fixed.sufficient_law",
+      "KAM.II.Fixed.control",
+      "KAM.II.Fixed.smooth_iff",
+      "KAM.II.Fixed.test_strict",
+      "KAM.II.Fixed.smooth_strict"
+    ],
+    "At a fixed rotation either linear law implies the denominator test. In the indicated parameter ranges the test gives both laws. At high regularity it is equivalent to the simplified test. The initial duplicate is immaterial in both tests."
   ],
   "II/th:effective": [
-    "open",
+    "proved",
     "Finite evaluation",
-    [],
-    "Prove truncation, sampling and discretization estimates."
+    [
+      "KAM.II.th_effective_run",
+      "KAM.II.th_effective",
+      "KAM.II.Effective.Arithmetic.Run.first_search",
+      "KAM.II.Effective.Arithmetic.Run.Search.stop_of_hit",
+      "KAM.II.Effective.Arithmetic.Run.execute",
+      "KAM.II.Effective.Arithmetic.Run.answer_independent",
+      "KAM.II.Effective.Arithmetic.found",
+      "KAM.II.Effective.Arithmetic.computed",
+      "KAM.II.Effective.Arithmetic.answer_cost",
+      "KAM.II.Effective.uniform_accuracy"
+    ],
+    "Exact real arithmetic with integer parts and fixed exponents. A counted first-hit search supplies the size of the table program. The strict branch ignores the external tail. At equality it is supplied. Both precision bounds and the dense and sparse operation exponents hold uniformly."
   ],
   "II/prop:cont": [
-    "open",
+    "proved",
     "Continuity and tails",
-    [],
-    "Prove the equivalences, including the uniform endpoint and the image compactness condition."
+    [
+      "KAM.II.prop_cont",
+      "KAM.II.kernel_to_B",
+      "KAM.II.B_to_J",
+      "KAM.II.J_to_kernel",
+      "KAM.II.actual_continuousOn",
+      "KAM.II.compact_rows",
+      "KAM.II.uniform_rows"
+    ],
+    "On each sufficiently small closed ball, kernel decay is equivalent to uniform continuity and relative compactness. It is also equivalent to either normalized error vanishing uniformly for all smaller radii. The mixed real Fourier tests prove necessity independently of the comparison theorem."
   ],
   "III/thm:paper-main": [
     "partial",
     "All cutoffs for the sparse pairs",
     [
-      "KAM.III.Ledger.Point.v_identity",
-      "KAM.III.Ledger.Certificate.bounds"
+      "KAM.III.Pairs.sparse_pairs_exist",
+      "KAM.III.SparsePairs.first_range",
+      "KAM.III.SparsePairs.second_range",
+      "KAM.III.SparsePairs.third_range",
+      "KAM.III.SparsePairs.rho_envelope",
+      "KAM.III.th_paper_main_of_central"
     ],
-    "The exponent ledger supports the drift estimates. The paired construction and the matching upper and lower recovery bounds remain to be proved."
+    "Existence, the three arithmetic ranges, the linear tail and the all-cutoff recovery theorem conditional only on the thin central projection are established. The upper part of that projection is still needed."
   ],
   "III/thm:cluster": [
     "open",
@@ -207,36 +374,90 @@
     "open",
     "Two histories",
     [],
-    "Construct both rotations, including the three-frequency example and its matching upper bound."
+    "Verify the two subsequences for one irrational rotation, including the quiet upper bound, the amplified physical lower bound and the joint risk laws."
   ],
   "III/lem:paper-central": [
-    "open",
+    "partial",
     "Central projection",
-    [],
-    "Prove the projected estimates for the paired denominators."
+    [
+      "KAM.III.low_central",
+      "KAM.III.Bands.displacement_tail",
+      "KAM.III.Bands.two_lift",
+      "KAM.III.central_perturb"
+    ],
+    "The actual low carrier estimate, the true-lift derivatives, force truncation and the full-residue perturbation bound are proved. The higher-carrier oscillatory estimate remains open."
   ],
   "III/fast-reduction-1": [
-    "open",
+    "proved",
     "Fast profiles and corrections",
-    [],
-    "Prove the two-variable reduction with the stated errors."
+    [
+      "KAM.III.High.high_moment",
+      "KAM.III.Relative.good_prefix",
+      "KAM.III.Relative.Good.jets",
+      "KAM.III.Slow.slow_moment",
+      "KAM.III.Flow.stage_late",
+      "KAM.III.Flow.Stage.off_moment",
+      "KAM.III.Lattice.inverse_hybrid",
+      "KAM.III.Flow.chart_split",
+      "KAM.III.Flow.transfer_strip",
+      "KAM.III.Flow.transmitted_strip",
+      "KAM.III.Lattice.torus_diag",
+      "KAM.III.Lattice.partial_x",
+      "KAM.III.Lattice.partial_z",
+      "KAM.III.Flow.transmission",
+      "KAM.III.Flow.Transmission.shiftX",
+      "KAM.III.Flow.near_scaled",
+      "KAM.III.Flow.Entry.orbit_est",
+      "KAM.III.Flow.physical",
+      "KAM.III.Flow.corrections_real",
+      "KAM.III.Flow.Stage.reduction",
+      "KAM.III.Flow.late_stages",
+      "KAM.III.Flow.fast_reduction"
+    ],
+    "Uniform reduction of the true normalized lifts for every sufficiently late pair, retaining the mean. The two-dimensional real Fourier expansion is injectively indexed, with both angular Wiener estimates and both physical derivative bounds. The direct correction satisfies orders zero through three and the full near-orbit estimate, with fixed implicit multipliers absorbed by near_scaled. The complex strip error is at most P^(-2.29)."
   ],
   "III/lem:positive-low-window": [
-    "open",
+    "proved",
     "Positive window at low curvature",
-    [],
-    "Prove positivity and the length bounds."
+    [
+      "KAM.III.lem_positive_low_window",
+      "KAM.III.Positive.low_window",
+      "KAM.III.Positive.constant_amplitude_low",
+      "KAM.III.Positive.upper_model_low_window"
+    ],
+    "The normalized positive window gives an absolutely summable progression for each residue, with unit leading coefficient. Both specified cutoff applications follow with the local support and model bounds of the paper."
   ],
   "III/lem:paper-rotation": [
-    "open",
+    "proved",
     "Rotation estimates",
-    [],
-    "Prove the difference estimates for the fast and slow functions."
+    [
+      "KAM.III.paper_rotation_physical",
+      "KAM.III.paper_rotation",
+      "KAM.III.paper_rotation_one",
+      "KAM.III.paper_log_tail",
+      "KAM.III.rotationPrefix_global",
+      "KAM.III.rotationSegment_transport",
+      "KAM.III.physical_rotation_line",
+      "KAM.III.SparsePairs.slowInverse"
+    ],
+    "For the physical input cutoffs the exact pathwise Jacobi velocity yields a uniform transport bound, then summation gives both derivative orders of the log-slope tail and its curvature rotation at every integer lag. The latter bound is log-free."
   ],
   "III/lem:paper-variation": [
-    "open",
+    "proved",
     "Variation on physical intervals",
-    [],
-    "Prove all variation and drift estimates."
+    [
+      "KAM.III.lem_paper_variation",
+      "KAM.III.product_variation",
+      "KAM.III.grid_variation",
+      "KAM.III.fine_ranges",
+      "KAM.III.fine_geometry_of_cell",
+      "KAM.III.physical_variation",
+      "KAM.III.fine_variation",
+      "KAM.III.paper_variation",
+      "KAM.III.partitionVariation_mul",
+      "KAM.III.exact_fine_mask_argument",
+      "KAM.III.FineGeometry.small_shift"
+    ],
+    "For every positive epsilon, the actual two-endpoint mask has ordered variation bounded by C times P^epsilon times (1+length times the cutoff scale), on all eight cells. Covers any fixed widening and translation, arbitrary partitions, cell grids and products."
   ]
 }

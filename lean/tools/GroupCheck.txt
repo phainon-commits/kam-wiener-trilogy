@@ -1,0 +1,32 @@
+
+open Lean
+
+/- Batch diagnostics can report errors beyond a failing dependency. This process does
+   not supply any object files to the independent Lake build, audit or replay. -/
+run_cmd do
+  let env ← getEnv
+  let opts := (← getOptions).setBool `Elab.async false
+  liftM (m := IO) do
+    let data ← IO.FS.readFile "INPUT_FILE"
+    let files : Array (String × String) ← IO.ofExcept (Json.parse data >>= fromJson?)
+    let mut current := env
+    let mut failures := 0
+    let mut index := 0
+    for (name, src) in files do
+      index := index + 1
+      if index % 80 == 0 then
+        IO.println s!"PROGRESS {index}/{files.size} {name}"
+      let path := name.replace "." "/" ++ ".lean"
+      let (env', msgs) ← Lean.Elab.process ("@[expose] public section\n" ++ src)
+        (current.setMainModule `KAM.Grouped) opts (some path)
+      current := env'
+      if msgs.hasErrors then failures := failures + 1
+      let mut count := 0
+      for msg in msgs.toList do
+        if msg.severity == .information then continue
+        count := count + 1
+        if count ≤ 12 then
+          let s ← msg.toString
+          IO.println s!"SOURCE {path} {msg.pos.line-1} {msg.pos.column} {s.take 2000}"
+    IO.println s!"Grouped diagnostics found errors in {failures} of {index} files"
+    if failures > 0 then throw (IO.userError "Grouped diagnostics failed")

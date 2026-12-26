@@ -1,0 +1,8 @@
+# Paper II finite evaluation
+
+Theorem `th:effective` in [the paper](../../II/modular/effective.tex) corresponds to `KAM.II.th_effective_run` in [EffectiveRun.lean](../KAM/II/EffectiveRun.lean).
+
+- [EffectiveRunScalar.lean](../KAM/II/EffectiveRunScalar.lean) gives the exact scalar instructions and their charges. Both the initial continued-fraction pair and each update retain their intermediate digit for reuse. The register operations implement the quotient and integer parts, the strict test against `8 * (N + 1)`, the width `⌈Q/t⌉₊ + 2`, and the support cap `min N m`.
+- `Search` permits advancement only after a false guard and termination only after a true guard. `Search.stop_of_hit` rules out skipping an eligible denominator. `first_search` exhibits the path to the first hit and identifies its denominator with the mathematical window. With `i` updates, the total prelude charge is `35 + 9*i`, where `i ≤ 8*(N+1)`.
+- `Execution.dispatch` uses the width and support cap derived by the prelude to select the table program. Its total charge is the prelude charge plus 32 times the existing `Cost` budget. The theorem supplies the actual output and `Precision` inequalities for every `N`, including zero. The dense bound is `W^(B*(N+1))`. The sparse bound uses `min N m` and implies `W^(B*(m+1))`.
+- The strict gap branch computes the baseline from the finite scan and admits any dummy value for the unused endpoint slot, as witnessed by `answer_independent`. At equality the pre-existing input bank admits the slot and the accuracy theorem requires that it equal the true `rho`. The bound concerns exact real operations with a reusable table program for each discrete size. It makes no bit-complexity claim.

@@ -24,8 +24,83 @@ The Lean namespace is `KAM.I`. Only named statements below have the indicated co
 * `FluxMeans.lean`, `Flux.compatible_of_mean_zero`, constructs the primitive from continuity, periodicity and the actual zero integral of the force. `Flux.correct_mean` proves the integral for the second inversion has zero mean after subtracting the explicit weighted constant. The denominator is proved positive for positive continuous A, in particular for the product of consecutive strictly positive slopes.
 * `FluxStep.lean`, `Flux.real_step`, combines inverse construction, neighbor estimates, the cancellation formula and recentering. For a normalized real lift of Lipschitz constant at most 2, the displacement bound is 6 times the sup bound on w. Given the solved balance and pointwise Taylor bounds U and V, the residual bound is `2 (B e + 2 M U) + 2 V`, where B bounds the common linearization parameter and M bounds the slope coefficients. In the Taylor control for w the slope is evaluated at the central point, not at the shifted point. Consequently U must include the product of the difference of slopes and the neighbor displacement.
 
-## Boundary of the formalization
+## Analytic construction
 
-The references above do not prove the small-divisor or strip inverse estimates. Missing links include the analytic function spaces and their Fourier realization, solving the first-order differences on those spaces, the analytic composition and derivative bounds on shrinking strips, deriving the quantitative Taylor hypotheses from such bounds, and uniform holomorphic dependence. The real inverse constructed here cannot replace a complex strip inverse without additional work.
+The following independent construction uses actual Fourier coefficients on
+the integers and the weight exp(2πρ|k|). The bounds are for absolutely
+summable weighted coefficients. The norm is only interpreted on this domain.
 
-For the actual existence theorem the analytic iteration must still supply normalized iterates with the indicated majorants, justify their induction at every width, and derive summable increments and a common positive lower secant bound along the dyadic force prefixes. The convergence criteria produce continuous solutions. They do not by themselves imply convergence in a Wiener norm, differentiability of the limit, or any response theorem. The uniqueness theorem needs none of those missing analytic bounds once a strictly increasing normalized solution is available.
+* StripWeight through StripFixed and StripDerivative give the algebra, derivative
+  loss, analytic composition, and inverse by contraction on weighted complex
+  ℓ¹. StripOrthogonal and StripParseval prove the two horizontal line estimate.
+  SmallInverse supplies the arithmetic cost used by NewtonExact.standard_bounds.
+* StripReciprocal and StripFlux invert the actual Jacobi slope product.
+  The inverse has norm at most 2 and absolute mean at least 1/2.
+  NewtonMean proves exact zero obstruction, NewtonFlux solves both differences,
+  and NewtonLocal through NewtonUpdate bound the pointwise defect after inversion
+  and a complex translation back to mean zero. The temporary inverse has
+  unweighted zero mean. The subsequent translation fixes the final gauge.
+* NewtonStep.step uses seven equal losses. Given a cost J for each difference,
+  it needs 40 J² e ≤ σ, consumes width 7σ, and produces defect at most
+  16040 J² e²/σ. The same update obeys displacement at most 120 V² e and
+  derivative displacement at most 120 V² e/σ for every admissible V.
+  NewtonCosts and NewtonSchedule instantiate the coarse scales.
+* NewtonIteration and NewtonSum close the derivative reserve and sum the
+  increments. StripLimit controls the actual coefficient and evaluation
+  limits. NewtonExact.Setup.solve obtains the equation on the closed limiting
+  strip for an entire mean-zero force, with the initial slope reserve and
+  small error in Setup and State. Geometric growth of any second set of
+  costs is allowed. NewtonReal and NewtonDescent prove reality through this
+  construction using Fourier reflection and the actual inverse fixed point.
+
+## Analytic parameters and actual shells
+
+* NewtonHol defines coefficientwise complex differentiability on an open
+  parameter domain and uniform strip bounds. NewtonHolCompose proves the
+  convolution power, exponential and composition theorems by normally
+  convergent series. NewtonHolFixed and NewtonHolReciprocal prove holomorphy
+  for both inverse fixed points by uniform Picard approximation.
+  NewtonHolFlux, NewtonHolStep and NewtonHolLimit.hol_produced give the
+  holomorphic update and exact Newton limit for holomorphic data with
+  uniform entire-force control on width 2. The starting error may vary
+  with the parameter, even nonholomorphically. The bound on each
+  coefficient increment uses the actual shrinking width instead.
+* ShellScale takes β = 1/16 and first elementary loss 1/(224 L). ShellSeed
+  proves the initial defect by the real-height estimate or a complex norm
+  bound. ShellStep adds a band and closes the accumulated slope budget.
+  ShellBands uses actual projections, with cut n retaining |i| ≤ 2^n/2.
+  ShellBranch simultaneously constructs the real and complex branches.
+  The disk radius equals small/2^n for the shell ending at L = 2^n.
+  The real interval has radius small. The final multiplier can be complex
+  of modulus at most 2. ShellHol permits holomorphic curves of both
+  parameters. The results here use the linewise holomorphic formulation.
+* ShellRefine proves the additional geometric cost estimate from the
+  actual arithmetic TwoMajorant. ShellWiener converts strip to polynomial
+  Wiener estimates. ShellConvergence proves convergence in the true
+  weighted ℓ¹ space. ShellSummable gives convergence at r − 2τ.
+  ShellEquation uses the increasing Fourier prefixes and uniform Fourier
+  convergence to pass to the full equation. ShellReal gives the continuous
+  derivative, strict monotonicity, and normalization in the real solution
+  definition used by LiftUnique.
+
+## Actual branch, derivative and fitting
+
+* See [shells.md](shells.md) for the step and shell correspondence,
+  constants and parameter caveat. ShellSmooth proves smoothness of the
+  same small real branch for inputs with every polynomial moment.
+* JacobiDerivative, JacobiKernel, JacobiInverse, JacobiIdentification
+  culminate in Newton.Hol.affine_derivative, which identifies the
+  coefficientwise derivative on exact affine parameter families with
+  Strip.JacobiResponse. JacobiWave.carrier_physical (namespace Strip)
+  proves the frequency identity and shifted-strip energy bounds.
+* JacobiWaveShell through JacobiWaveData connect the real and complex
+  branches to Fit.DiskData. Regime.disk_power uses bounded H directly.
+  Regime.disk_phi takes the single-mode family estimate as the remaining
+  input via Shell.packet. JacobiWaveReal proves Regime.closed_ball
+  for Shell.actual on the full small ball. The default outside the
+  existence set is immaterial to all of these estimates.
+
+ShellPhysical.Regime.packet_available now obtains Shell.packet from
+Strip.wave_family without any additional analytic hypothesis. See the
+last section of [shells.md](shells.md) for the chart, tail transfer,
+rates and precise remaining coefficient sufficiency interface.

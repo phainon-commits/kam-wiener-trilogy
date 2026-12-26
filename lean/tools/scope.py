@@ -108,12 +108,16 @@ def generate(path, annotations):
 
 def check_names(names):
     require(bool(names), "Empty reference set")
-    lean = ["import KAM", "import Lean", "open Lean Elab Command", "run_cmd do",
-            "  let env ← getEnv"]
-    for n in names:
-        lean.extend([f"  unless (env.find? \x60{n}).any (fun c => c.isTheorem) do",
-                     f'    throwError "Missing theorem {n}"'])
-    run = subprocess.run(["lean", "-DwarningAsError=true", "--stdin"], cwd=BASE,
+    lean = ["import KAM", "import Lean", "open Lean Elab Command"]
+    # Keep the generated syntax and the elaboration budget bounded per command.
+    for i in range(0, len(names), 24):
+        batch = ", ".join("\x60" + n for n in names[i:i+24])
+        lean.extend(["run_cmd do", "  let env ← getEnv",
+                     f"  let declarations : Array Name := #[{batch}]",
+                     "  for n in declarations do",
+                     "    unless (env.find? n).any (fun c => c.isTheorem) do",
+                     '      throwError "Missing theorem {n}"'])
+    run = subprocess.run(["lean", "-s262144", "-DwarningAsError=true", "--stdin"], cwd=BASE,
                          input="\n".join(lean) + "\n", capture_output=True, encoding="utf8")
     require(run.returncode == 0, (run.stdout + run.stderr)[-6000:])
     print(f"PASS {len(names)} distinct paper references resolve to Lean theorems")
