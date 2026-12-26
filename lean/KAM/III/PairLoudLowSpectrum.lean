@@ -118,12 +118,15 @@ theorem low_spectra (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
   have hY : slowBD Y = slowBD W+i.p.outerProfile smoothShapes k W • i.axesBD := by
     unfold Y H
     rw [i.p.outerProfile_trace,i.p.anglePath_add]
+    change slowBD (W+i.p.outerProfile smoothShapes k W • i.p.anglePath 1) = _
     funext j
     fin_cases j <;> simp [slowBD,axesBD,Fin.reduceFinMk]
   have hInj := small_profile_injective 0 i.axesBD hO hSm
   have hInv : i.outerPull (s i) (v i) (slowBD Y)=slowBD W := by
     apply hInj
-    rw [hI.2.2.2,i.outerProfile_ignore,hY]
+    dsimp only
+    rw [hI.2.2.2 (slowBD Y), i.outerProfile_ignore k W]
+    exact hY
   have hBtr : traceProfile i.axesBint (fun X : Angles => i.purePulled (s i) (X 0)) (i.H k l x)=
       i.purePulled (s i) ((slowBD Y) 0) := by
     unfold traceProfile Y
@@ -133,7 +136,7 @@ theorem low_spectra (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
     unfold traceProfile Y
     have hEq : (fun j => (i.axesBDint j:ℝ)*i.H k l x) = slowBD (i.p.anglePath (i.H k l x)) := by
       funext j
-      fin_cases j <;> simp [axesBDint,slowBD,LiftParameters.anglePath,LiftParameters.axes,Fin.ext_iff]
+      fin_cases j <;> simp [axesBDint,slowBD,LiftParameters.anglePath,LiftParameters.axes]
     rw [hEq]
   rw [Pi.add_apply,hBtr,hDtr,← i.split_pulled_exact,hInv]
   unfold outerFixed profileSecond

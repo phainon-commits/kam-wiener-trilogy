@@ -104,7 +104,8 @@ theorem force_for_all_switches (h : Realization hw) :
   classical
   choose C hC hHigh using (fun s : Fin 4 => high_spectra (switchPairs s).1 (switchPairs s).2)
   let A := 1+8*∑ s : Fin 4, C s
-  have hA : 1 ≤ A := by dsimp [A]; positivity
+  have hSum : 0 ≤ ∑ s : Fin 4, C s := Finset.sum_nonneg (fun s _ => (hC s).le)
+  have hA : 1 ≤ A := le_add_of_nonneg_right (mul_nonneg (by norm_num) hSum)
   have hA' := zero_lt_one.trans_le hA
   refine ⟨A,hA,Filter.eventually_all.mpr fun s => ?_⟩
   have hC' : C s/A ≤ 1/8 := by

@@ -57,8 +57,12 @@ theorem row_alternates (i : ProfileIndex hw A) (l : ℤ) (hc : ∀ s : Fin 4, Co
     ← intervalIntegral.integral_add (((hInt 0).sub (hInt 1)).sub (hInt 2)) (hInt 3)]
   congr 1
   funext x
-  unfold rowIntegrand alternating switchPairs
-  simp only [Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two,Matrix.cons_val_three]
+  have hs₀ : switchPairs 0 = (0,0) := rfl
+  have hs₁ : switchPairs 1 = (1,0) := rfl
+  have hs₂ : switchPairs 2 = (0,1) := rfl
+  have hs₃ : switchPairs 3 = (1,1) := rfl
+  unfold rowIntegrand alternating
+  simp only [hs₀,hs₁,hs₂,hs₃]
   ring
 
 theorem H_continuous_eventually (h : Realization hw) (hA : 1 ≤ A) :

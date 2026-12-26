@@ -149,6 +149,7 @@ theorem high_spectra (k l : ℝ) :
   change i.fastSecond (v i (i.p.anglePath (i.H k l x)) 3) = _ ∧
     i.outerResidual k l (v i (i.p.anglePath (i.H k l x))) = _
   rw [he]
+  exact ⟨rfl, rfl⟩
 
 end ProfileIndex
 end KAM.III.History.LoudPhase

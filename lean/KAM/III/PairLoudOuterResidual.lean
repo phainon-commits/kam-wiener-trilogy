@@ -105,9 +105,9 @@ theorem outerResidual_power (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
     outerResidual,sub_eq_add_neg,one_mul]
   generalize i.innerCenter l x = Y
   have hh := i.inner_even_eq h l x
-  unfold outerSlopeJump at *
-  rw [hh]
-  ring
+  unfold outerSlopeJump
+  unfold innerEven at hh ⊢
+  linear_combination -hh
 
 end ProfileIndex
 end KAM.III.History.LoudPhase
