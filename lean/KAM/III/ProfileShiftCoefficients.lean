@@ -86,7 +86,7 @@ theorem coefficient_from_good_phase {P Q D : ℕ} (hP : 0 < P) (hD : 0 < D)
     norm_num <;> ring
   have hnorm := norm_sub_norm_le (unitCoeff I j) (unitCoeff F j)
   rw [norm_sub_rev] at hnorm
-  have hId := shiftedIdeal_coefficient hP b n p hζ
+  have hId := shiftedIdeal_coefficient (Q:=Q) hP b n p hζ
   change ‖unitCoeff I j‖ = _ at hId
   change _ ≤ ‖unitCoeff F j‖
   linarith only [hInt,hnorm,hId]

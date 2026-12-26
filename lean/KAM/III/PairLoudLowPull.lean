@@ -40,9 +40,8 @@ theorem Dsecond_power (h : Realization hw) (hA : 1 ≤ A) (k : ℝ) :
   apply (hD.add hE).eq_of_fun
   refine Eventually.of_forall fun i x => ?_
   unfold Dsecond outerSlow outerExtra profileSecond
-  simp only [Pi.add_apply,Pi.sub_apply,shiftBD,slowBD,Matrix.cons_val_one]
-  have he : i.angleShift 1=i.bendShift .D := rfl
-  rw [he]
+  have he : i.shiftBD 1=i.bendShift .D := rfl
+  simp only [Pi.add_apply,Pi.sub_apply,he]
   simp only [nsmul_eq_mul,Nat.cast_ofNat]
   ring
 

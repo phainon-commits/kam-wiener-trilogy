@@ -47,6 +47,7 @@ theorem row_alternates (i : ProfileIndex hw A) (l : ℤ) (hc : ∀ s : Fin 4, Co
     dsimp only
     rw [hWave,hWave,Int.cast_neg,Int.cast_mul,neg_mul]
     rw [Int.cast_natCast,i.lift.lnum]
+    simp only [neg_mul]
   simp only [hRow]
   have hInt (s : Fin 4) :
       IntervalIntegrable (fun x : ℝ => waveR (i.p.tune.L*i.H (switchPairs s).1 (switchPairs s).2 x)*
@@ -56,7 +57,8 @@ theorem row_alternates (i : ProfileIndex hw A) (l : ℤ) (hc : ∀ s : Fin 4, Co
     ← intervalIntegral.integral_add (((hInt 0).sub (hInt 1)).sub (hInt 2)) (hInt 3)]
   congr 1
   funext x
-  unfold rowIntegrand alternating
+  unfold rowIntegrand alternating switchPairs
+  simp only [Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two,Matrix.cons_val_three]
   ring
 
 theorem H_continuous_eventually (h : Realization hw) (hA : 1 ≤ A) :

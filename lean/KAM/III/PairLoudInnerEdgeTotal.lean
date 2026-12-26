@@ -118,7 +118,8 @@ theorem inner_even_power (h : Realization hw) (hA : 1 ≤ A) (l : ℝ) :
   have hFast := ((fast_second_power h hA).coord (3:Fin 4)).weaken large (by norm_num : (-5.018:ℝ) ≤ -4.69)
   have h₁ := (bend_centered_error h hA .D).weaken large (show (-5.05:ℝ) ≤ -4.69 by norm_num)
   have h₂ := (bend_centered_error h hA .B).weaken large (show (-5.05:ℝ) ≤ -4.69 by norm_num)
-  have h₃ := (inner_centered_power h hA l).weaken large (inner_costs.1.le.trans (by norm_num [edge]))
+  have h₃ : Jets (fun i : ProfileIndex hw A => i.innerCentered l) (-4.69) :=
+    (inner_centered_power h hA l).weaken large (inner_costs.1.le.trans (by norm_num [edge]))
   exact (((hFast.sub hJ).add h₁).add h₂).add h₃ |>.eq_of_fun
     (Eventually.of_forall fun i x => (inner_even_eq h i l x).symm)
 

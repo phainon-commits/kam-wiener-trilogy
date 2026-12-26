@@ -101,9 +101,10 @@ theorem loud_mass_eventually (h : Realization hw) (hA : 1 ≤ A) :
   have hN : 2 ≤ i.p.tune.L/(i.p.cells.P:ℝ)*i.p.eta*(0.52-0.43) := by
     have H := (div_le_iff₀ (by norm_num : (0:ℝ) < 0.52-0.43)).mp hScale.2.2.2
     exact H
-  obtain ⟨S,s,hS,hMass⟩ := hRows (F:=i.alignedAmplitude) (rows:=i.rowCoeffs) (by norm_num : (0:ℝ) ≤ 0.43) (by norm_num : (0.43:ℝ) < 0.52)
+  obtain ⟨S,s,hS,hMass⟩ := hRows (F:=i.alignedAmplitude) (rows:=i.rowCoeffs)
+    (U:=i.p.tune.U) (L:=i.p.tune.L) (P:=(i.p.cells.P:ℝ)) (η:=i.p.eta) (by norm_num : (0:ℝ) ≤ 0.43) (by norm_num : (0.43:ℝ) < 0.52)
     (by norm_num : (0.52:ℝ) ≤ 1) (by rw [hu]; exact hU) i.p.tune.Lpos (by exact_mod_cast i.p.cells.Ppos)
-    i.eta_pos hScale.1 hScale.2.1 (by rwa [hu]) hN hAmp.1 hAmp.2.1 hAmp.2.2.1 hAmp.2.2.2
+    i.eta_pos hScale.1 hScale.2.1 (by rw [hu]; exact hScale.2.2.1) hN hAmp.1 hAmp.2.1 hAmp.2.2.1 hAmp.2.2.2
   let J : Finset ℤ := S.image (fun l => l*i.p.cells.P)
   have hP' : (i.p.cells.P:ℤ) ≠ 0 := i.p.cells.Ppos.ne'
   have hP : i.p.cells.P=((blocks i.j).P.curr:ℤ) := by

@@ -97,6 +97,12 @@ theorem inner_eq (i : ProfileIndex hw A) (k : ℝ) (x : Angles) :
   rw [hB,hD,hsB,hsD]
   unfold shapedS
   dsimp only [smoothShapes]
+  have hCube : shapedY i.βY x-chartPower 1 (x 3)/i.p.tune.m =
+      shapedY i.βY x-(1/(i.p.cells.m:ℝ))*chartPower 1 (x 3) := by
+    rw [i.p.alignm]
+    ring
+  rw [hCube]
+  simp only [Pi.add_apply]
   ring
 
 theorem inner_profile_power (h : Realization hw) (hA : 1 ≤ A) (k : ℝ) :

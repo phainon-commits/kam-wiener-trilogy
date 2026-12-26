@@ -139,13 +139,17 @@ theorem rational_fine_mesh_patch_actual {P U L ν : ℕ} {ell w C R T K M Kχ t 
   have hVar' : (∫ z in a₀..b₀, ‖A' z‖) ≤ V := by
     refine hVar.trans (add_le_add le_rfl ?_)
     rw [zero_add]
-    have H := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hRate (norm_nonneg (mode 1)))
-      (sub_nonneg.mpr hab)
-    refine le_trans ?_ ?_
-    · simpa only [mul_assoc] using H
-    dsimp [V]
-    have HH := mul_le_mul_of_nonneg_left hLengthRate (show 0 ≤ 2*Flow.jetCost*‖mode 1‖ by positivity)
-    nlinarith only [HH]
+    have hRate' : ((L:ℝ)/U)*(2*(Flow.jetCost*U^3*High.gamma P t)) ≤
+        2*Flow.jetCost*p^(0.011:ℝ) := by
+      simpa only [mul_assoc] using hRate
+    calc
+      _ ≤ (b₀-a₀)*(‖mode 1‖*(2*Flow.jetCost*p^(0.011:ℝ))) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left hRate' (norm_nonneg (mode 1))) (sub_nonneg.mpr hab)
+      _ = (2*Flow.jetCost*‖mode 1‖)*((b₀-a₀)*p^(0.011:ℝ)) := by ring
+      _ ≤ 2*Flow.jetCost*‖mode 1‖ := by
+        simpa only [mul_one] using
+          mul_le_mul_of_nonneg_left hLengthRate (show 0 ≤ 2*Flow.jetCost*‖mode 1‖ by positivity)
   have hΛ := rational_fine_carrier_lower s hP hν₀ g
   have hΛ' : p^k.loExp/(2*1) ≤ ‖mode 1‖*((L:ℝ)*(ν:ℝ)/U^2) :=
     (div_le_self (by positivity) (by norm_num)).trans hΛ

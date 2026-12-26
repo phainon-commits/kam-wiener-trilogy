@@ -184,6 +184,20 @@ theorem true_phase_backgrounds {ω Creg t₀ : ℝ} {hw : Irrational ω}
       linarith only [hE₀,hEpay]
     refine (mul_le_mul_of_nonneg_left H (by positivity)).trans ?_
     refine (le_trans ?_ H'').trans (mul_le_mul_of_nonneg_right hEphase_le (by positivity))
-    gcongr
+    let J := testInverseConstant*Q
+    let M₁ := (Real.exp (4*Real.pi)*(2*Real.pi)/Q^3)*p.cost
+    let V₀ := Epre*P^(-8:ℝ)+|a|/2+120*J^2*M₁+((1/128:ℝ)/S)*(K₀*P^(-0.1499:ℝ))
+    let V₁ := Epre*P^(-8:ℝ)+B₀*P^(-1.0009:ℝ)/2+120*J^2*M₁+((1/128:ℝ)/S)*(K₀*P^(-0.1499:ℝ))
+    have hV : V₀ ≤ V₁ := by
+      dsimp [V₀,V₁]
+      linarith only [ha']
+    change 2*Real.pi*(L:ℝ)*(Epre*P^(-8:ℝ)+J^2*M₁*(1960*(K₀*P^(-0.1499:ℝ))+120*(S:ℝ)*V₀)) ≤
+      2*Real.pi*(L:ℝ)*(Epre*P^(-8:ℝ)+J^2*M₁*(1960*(K₀*P^(-0.1499:ℝ))+120*(S:ℝ)*V₁))
+    have hV' := mul_le_mul_of_nonneg_left hV (show 0 ≤ 120*(S:ℝ) by positivity)
+    have hS' := add_le_add (le_refl (1960*(K₀*P^(-0.1499:ℝ)))) hV'
+    have hJ' := mul_le_mul_of_nonneg_left hS' (show 0 ≤ J^2*M₁ by
+      unfold M₁
+      positivity [p.cost_nonneg])
+    exact mul_le_mul_of_nonneg_left (add_le_add (le_refl _) hJ') (by positivity)
 
 end KAM.III.Profile

@@ -63,8 +63,10 @@ theorem realized_profile_phase {ω C Q L ε a A B : ℝ} {P D D₁ M S : ℕ}
     have hV₀ : 0 ≤ B+|a|/2+120*J^2*m+((1/128:ℝ)/S)*A := by positivity
     have hF : 1960*A+120*(S:ℝ)*(B+|a|/2+120*J^2*m+((1/128:ℝ)/S)*A) ≤
         1960*A+120*(S:ℝ)*(B+|a|/2+120*J^2*M₁+((1/128:ℝ)/S)*A) :=
-      add_le_add_left (mul_le_mul_of_nonneg_left hV (by positivity)) _
-    exact hI.trans (mul_le_mul hJ hF (by positivity) (by positivity))
+      add_le_add (le_refl (1960*A))
+        (mul_le_mul_of_nonneg_left hV (show 0 ≤ 120*(S:ℝ) by positivity))
+    exact hI.trans (mul_le_mul hJ hF
+      (add_nonneg (by positivity) (mul_nonneg (by positivity) hV₀)) (by positivity))
   have hFlat := column_flat reg hw le_rfl hS hHSp
   change Jet.unpack 0 (column ω r 0 0 H)=flat ω (Jet.unpack r H) at hFlat
   rw [hH,flat_delta_identity hw (phaseDisplacement_zero P L p)] at hFlat

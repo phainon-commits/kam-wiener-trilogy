@@ -106,7 +106,7 @@ theorem low_spectra (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
   refine ⟨B+D,add_nonneg hB₀ hD₀,?_⟩
   filter_upwards [hI,hBF,hDF,hO,hSm,large (hw:=hw) (A:=A)] with i hI ⟨hBF⟩ ⟨hDF⟩ hO hSm hu
   have hf := hBF.add hDF (by norm_num [r])
-  have hE : Wiener.size (Wiener.weight r) hf.seq ≤ (B+D)*i.u^(-0.01:ℝ) := hf.norm.trans (by
+  have hE : KAM.I.Wiener.size (KAM.I.Wiener.weight r) hf.seq ≤ (B+D)*i.u^(-0.01:ℝ) := hf.norm.trans (by
     rw [add_mul]
     exact add_le_add (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hu
       (show fB.second+r*Loud.p≤ -0.01 by norm_num [Row.second,fB,dExponent,Loud.p,a,l₀,alpha,mu,e,r])) hB₀)
@@ -119,7 +119,7 @@ theorem low_spectra (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
     unfold Y H
     rw [i.p.outerProfile_trace,i.p.anglePath_add]
     funext j
-    fin_cases j <;> rfl
+    fin_cases j <;> simp [slowBD,axesBD,Fin.reduceFinMk]
   have hInj := small_profile_injective 0 i.axesBD hO hSm
   have hInv : i.outerPull (s i) (v i) (slowBD Y)=slowBD W := by
     apply hInj
@@ -137,8 +137,13 @@ theorem low_spectra (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
     rw [hEq]
   rw [Pi.add_apply,hBtr,hDtr,← i.split_pulled_exact,hInv]
   unfold outerFixed profileSecond
-  rw [show slowBD W+i.shiftBD=slowBD (W+i.shiftBD) from by funext j; fin_cases j <;> rfl,
-    show slowBD W-i.shiftBD=slowBD (W-i.shiftBD) from by funext j; fin_cases j <;> rfl,
+  have hplus : slowBD W+i.shiftBD=slowBD (W+i.shiftBD) := by
+    funext j
+    fin_cases j <;> simp [slowBD,shiftBD,Fin.reduceFinMk]
+  have hminus : slowBD W-i.shiftBD=slowBD (W-i.shiftBD) := by
+    funext j
+    fin_cases j <;> simp [slowBD,shiftBD,Fin.reduceFinMk]
+  rw [hplus,hminus,
     i.outerProfile_ignore,i.outerProfile_ignore,i.outerProfile_ignore]
 
 end ProfileIndex

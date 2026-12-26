@@ -82,7 +82,7 @@ theorem outerResidual_power (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
   have hrm := hRem vm (fun i => -w i) hVm
   have hEven := inner_even_power h hA l
   have hSlope := outer_slope_power h hA k
-  have hMinus : Jets (fun i x => i.outerSlope k (i.innerCenter l x-i.shiftBD)) (-0.678) := by
+  have hMinus : Jets (fun (i : ProfileIndex hw A) x => i.outerSlope k (i.innerCenter l x-i.shiftBD)) (-0.678) := by
     have H := (hSlope.translate (fun i => -w i)).comp_shift grow hCp (by norm_num)
     apply H.eq_of_fun
     exact Eventually.of_forall fun i x => congrArg (i.outerSlope k) (by

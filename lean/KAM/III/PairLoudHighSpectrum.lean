@@ -83,6 +83,26 @@ theorem high_spectrum_at (i : ProfileIndex hw A) (hA : 1 ≤ A) {K : ℝ} (hK : 
       apply mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right _ (zero_le_one.trans hA)) (by positivity)
       exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) hD
 
+private theorem shifted_coord_budget (s : Angles → ℝ) (ν : Angles)
+    {B : ℝ} {f : ℝ → ℝ} (hs : IteratedBudget 32 1 (fun x => s x • ν))
+    (hf : IteratedBudget 32 B f) :
+    IteratedBudget 32 ((32:ℕ).factorial*(2:ℝ)^32*B)
+      (fun x => f (inverseShift ν s x 3)) := by
+  let V (x : Angles) := s x • ν
+  have hc : ContDiff ℝ (32:ℕ) (id + V) := contDiff_id.add hs.1
+  have hd (j : ℕ) (hj : 1 ≤ j) (hj' : j ≤ 32) (x : Angles) :
+      ‖iteratedFDeriv ℝ j (id + V) x‖ ≤ (2:ℝ) := by
+    simpa only [show (1:ℝ)+1=2 by norm_num] using hs.add_id_deriv j hj hj' x
+  exact (hf.coord (3:Fin 4)).comp hc (show (1:ℝ) ≤ 2 by norm_num) hd
+
+private theorem high_axes_power :
+    Scalar (fun i : ProfileIndex hw A => ‖fun k => (i.p.axes k:ℝ)‖) 1 := by
+  have he (i : ProfileIndex hw A) : i.p.anglePath 1 = fun j => (i.p.axes j:ℝ) := by
+    funext j
+    exact mul_one _
+  simpa only [he] using (axes_power (hw:=hw) (A:=A)).1
+
+set_option maxHeartbeats 1400000 in
 theorem high_spectra (k l : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {ω A : ℝ} {hw : Irrational ω} (h : Realization hw), 1 ≤ A →
     ∃ E : ℝ, 0 ≤ E ∧ ∀ᶠ i : ProfileIndex hw A in scales hw A,
@@ -95,7 +115,8 @@ theorem high_spectra (k l : ℝ) :
   have hP : 0 ≤ profileFourierConstant 4 r := by unfold profileFourierConstant; positivity
   refine ⟨C,by positivity,fun {ω A hw} h hA => ?_⟩
   obtain ⟨s,hs,hS⟩ := combined_inverse h hA k l
-  have hV := hs.scalar_vector pos (axes_power (hw:=hw) (A:=A)).1
+  have hV : Jets (fun (i : ProfileIndex hw A) x => s i x • i.p.anglePath 1) (fD.height+1) :=
+    hs.scalar_vector (v:=fun i => i.p.anglePath 1) pos (axes_power (hw:=hw) (A:=A)).1
   let v (i : ProfileIndex hw A) := inverseShift (i.p.anglePath 1) (s i)
   let F (i : ProfileIndex hw A) (x : Angles) := i.fastSecond (v i x 3)
   let G (i : ProfileIndex hw A) := i.outerResidual k l ∘ v i
@@ -106,31 +127,20 @@ theorem high_spectra (k l : ℝ) :
   have hGp : ∀ᶠ i in scales hw A, LatticePeriodic (G i) := by
     filter_upwards [hS,fast_inv_genuine (hw:=hw) (A:=A) hA] with i hS hInv
     exact i.inverseShift_periodic (i.residual_periodic k l hInv.2.2.1) hS.1 _
-  have hAxes : Scalar (fun i : ProfileIndex hw A => ‖fun k => (i.p.axes k:ℝ)‖) 1 := by
-    have he (i : ProfileIndex hw A) : i.p.anglePath 1 = fun j => (i.p.axes j:ℝ) := by
-      funext j
-      exact mul_one _
-    simpa only [he] using (axes_power (hw:=hw) (A:=A)).1
-  obtain ⟨E,hE,hG'⟩ := hG.fourier_trace (r:=r) (ν:=fun i => i.p.axes) large (by norm_num [r])
-    (by norm_num [r]) zero_le_one hGp hAxes
+  obtain ⟨E,hE,hG'⟩ := ProfilePower.fourier_trace (r:=r) (d:=4) (f:=G)
+    (a:= -5.019) (b:=1) (ν:=fun i => i.p.axes) large (by norm_num [r])
+    (by norm_num [r]) zero_le_one hG hGp (high_axes_power (hw:=hw) (A:=A))
   have hVsmall := eventual_small_budget hV (by norm_num [fD,a,l₀,alpha,mu,dExponent]) 32
   have hFbudget := hF h hA
   have hInv := fast_inv_genuine (hw:=hw) (A:=A) hA
   refine ⟨E,hE,?_⟩
   filter_upwards [hFbudget,hG',hVsmall,hInv,hS,large (hw:=hw) (A:=A)] with i hf hGi hV hInv hi hu
-  let D := (32:ℕ).factorial*(2:ℝ)^32
-  have hvCont : ContDiff ℝ 32 (v i) := by
-    change ContDiff ℝ 32 (fun x => x+s i x • i.p.anglePath 1)
-    exact contDiff_id.add hV.1
-  have hvDeriv (j : ℕ) (hj : 1 ≤ j) (hj' : j ≤ 32) (x : Angles) :
-      ‖iteratedFDeriv ℝ j (v i) x‖ ≤ (2:ℝ) := by
-    simpa only [show (1:ℝ)+1=2 by norm_num] using hV.add_id_deriv j hj hj' x
-  have hComp : IteratedBudget 32 (D*(K/A*i.u^edge)) (F i) := by
-    exact (hf.coord (3:Fin 4)).comp hvCont (show (1:ℝ) ≤ 2 by norm_num) hvDeriv
+  have hComp : IteratedBudget 32 ((32:ℕ).factorial*(2:ℝ)^32*(K/A*i.u^edge)) (F i) :=
+    shifted_coord_budget (s i) (i.p.anglePath 1) hV hf
   have hPer : LatticePeriodic (F i) := i.inverseShift_periodic
     (LatticePeriodic.coord (3:Fin 4) (i.fastSecond_periodic hInv.2.2.1)) hi.1 _
   have hFA : Nonempty (RealSpectrum r (C/A*i.u^target) (traceProfile i.p.axes (F i))) :=
-    high_spectrum_at i hA hK.le hComp hPer hu
+    high_spectrum_at i hA hK.le (F:=F i) hComp hPer hu
   have hGi' : Nonempty (RealSpectrum r (E*i.u^(-0.009:ℝ)) (traceProfile i.p.axes (G i))) := by
     simpa only [show (-5.019:ℝ)+r*1= -0.009 by norm_num [r]] using hGi
   refine ⟨traceProfile i.p.axes (F i),traceProfile i.p.axes (G i),hFA,hGi',fun x => ?_⟩

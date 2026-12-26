@@ -60,7 +60,6 @@ theorem plateau_subset (h : Realization hw) (i : ProfileIndex hw A) (hC : i.Cell
       unfold CellIndex.ell
       rw [hN]
       apply Int.floor_eq_iff.mpr
-      push_cast
       exact ⟨by linarith only [hDN.1],by linarith only [hDN.2]⟩
     have hD : 0 < (c.p.cells.D:ℝ) := by exact_mod_cast c.p.cells.Dpos
     have hm : 0 < (c.p.cells.m:ℝ) := by exact_mod_cast c.p.cells.mpos

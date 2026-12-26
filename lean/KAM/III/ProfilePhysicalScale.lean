@@ -54,7 +54,7 @@ theorem phase_payment_bound {P Q t A E z f : ℝ} (hP : 1 ≤ P)
 
 theorem phase_error_bound {P Q S L A B D E K z J : ℝ}
     (hP : 1 ≤ P) (hQ : P^(1.72:ℝ)/2 ≤ Q) (hQ' : Q ≤ 2*P^(1.72:ℝ))
-    (hL : 0 < L) (hL' : L ≤ 2*Q) (hS : 0 < S)
+    (_hL : 0 < L) (hL' : L ≤ 2*Q) (hS : 0 < S)
     (hS' : S ≤ D*P^(1.0001:ℝ)) (hA : 0 ≤ A) (hB : 0 ≤ B) (hD : 0 ≤ D)
     (hE : 0 ≤ E) (hK : 0 ≤ K) (hz : 0 ≤ z) (hz' : z ≤ A*P^(0.0001:ℝ))
     (hJ : J = testInverseConstant*Q) :

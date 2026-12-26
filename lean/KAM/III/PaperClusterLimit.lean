@@ -79,7 +79,7 @@ theorem thm_cluster_crossover_general (h : SparsePairs hw) :
       _ = (k j*((P j)^(-((1.72:ℝ)-alpha))*(P j)^(1.72:ℝ))) /
           (kStar (P j)*Q j) := by
         field_simp [(kStar_pos (hp j)).ne', (hq j).ne',
-          (Real.rpow_pos_of_pos (hp j) (1.72:ℝ)).ne'] <;> ring
+          (Real.rpow_pos_of_pos (hp j) (1.72:ℝ)).ne']
       _ = k j/Q j := by
         rw [hP]
         field_simp [(kStar_pos (hp j)).ne', (hq j).ne']

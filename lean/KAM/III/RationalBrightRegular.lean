@@ -102,9 +102,13 @@ theorem rational_bright_group_regular {P U L : ℕ} {ell w C T K M R H N₀ : �
     have H := rational_interval_source scale J bright budget hR hP hT hU₂ hRlate
       hν hε hI ⟨hz.1.le,hz.2⟩ hChart hNear hChoice hApprox hab ha₀ hb₀
       hM hM₀ hM₁ hM₂ hMlate hBand₀
-    dsimp only at H
-    have hKey' : rationalLabelGroup P U T (rationalLabel q.1 (rationalLabelIndex q.1 q.2)) = g := hKey
-    simpa only [hKey',sh,n₀,le,ri] using H
+    let Source (key : ℤ×ℤ) : Prop :=
+      Nonempty {d : RationalSignedIntervalData u v P U q.1 z (sh q) L N₀ w
+        (rationalBinExp P key.1)
+        (max 0 (rationalBinExp P key.2+0.01458-w+2*rationalBinExp P key.1))
+        (le q piece) (ri q piece) // d.ledger=rationalPlanLedger P w ell key q.1}
+    have hSource : Source (rationalLabelGroup P U T (rationalLabel q.1 j)) := H
+    exact Eq.mp (congrArg Source hKey) hSource
   exact rational_regular_group_average hP hU hD I ha i z g part rfl law
     (by norm_num) hC₁ hConst hCN hQbound hApprox.1 hBoundary
     (fun _ hν _ hj => rational_groupLabels_mem hν hj) hBand

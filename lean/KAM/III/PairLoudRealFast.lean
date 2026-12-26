@@ -78,7 +78,7 @@ theorem fast_edge_physical (h : Realization hw) (i : ProfileIndex hw A)
     by simpa only [fastEdge,neg_one_mul,sub_eq_add_neg] using hminus⟩
 
 theorem fastSecond_uniform (n : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ {ω A : ℝ} {hw : Irrational ω} (h : Realization hw), 1 ≤ A →
+    ∃ C : ℝ, 0 < C ∧ ∀ {ω A : ℝ} {hw : Irrational ω} (_h : Realization hw), 1 ≤ A →
     ∀ᶠ i : ProfileIndex hw A in scales hw A,
       IteratedBudget n ((C/A)*i.u^edge) i.fastSecond := by
   obtain ⟨B,ε,hB,hε,hF⟩ := fastProfile_uniform (n+1)
