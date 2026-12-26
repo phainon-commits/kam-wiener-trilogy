@@ -104,7 +104,7 @@ private theorem high_axes_power :
 
 set_option maxHeartbeats 1400000 in
 theorem high_spectra (k l : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ {ω A : ℝ} {hw : Irrational ω} (h : Realization hw), 1 ≤ A →
+    ∃ C : ℝ, 0 < C ∧ ∀ {ω A : ℝ} {hw : Irrational ω} (_h : Realization hw), 1 ≤ A →
     ∃ E : ℝ, 0 ≤ E ∧ ∀ᶠ i : ProfileIndex hw A in scales hw A,
       ∃ f g : ℝ → ℝ, Nonempty (RealSpectrum r (C/A*i.u^target) f) ∧
         Nonempty (RealSpectrum r (E*i.u^(-0.009:ℝ)) g) ∧
