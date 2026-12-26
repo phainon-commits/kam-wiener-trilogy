@@ -5,6 +5,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 
 BASE = Path(__file__).resolve().parents[1]
@@ -84,16 +85,30 @@ def negative_tests(root=BASE):
 
 def audit(root=BASE):
     modules, _ = inventory(root)
-    output = lean(["-DwarningAsError=true", "tools/Audit.lean"], cwd=root)
+    output = lean(["-s262144", "-DwarningAsError=true", "tools/Audit.lean"], cwd=root)
     print(output, end="")
     checked = set(re.findall(r"^AUDITED (\S+) [0-9]+", output, re.MULTILINE))
     require(checked == modules, f"Audit module mismatch {modules ^ checked}")
     require(re.search("^PASS ", output, re.MULTILINE), "Missing audit result")
 
 
+def replay_inventory(modules, lines):
+    """Check the verbose output of the pinned LeanChecker in a pipefail pipeline."""
+    seen = set()
+    for line in lines:
+        print(line, end="", flush=True)
+        match = re.fullmatch(r"replaying (\S+)", line.strip())
+        if match:
+            module = match[1]
+            require(module not in seen, f"Repeated replay of {module}")
+            seen.add(module)
+    require(seen == modules, f"Replay module mismatch {sorted(modules ^ seen)}")
+    print(f"PASS replay inventory includes all {len(modules)} modules")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("inventory", "dependencies", "audit", "test"))
+    parser.add_argument("command", choices=("inventory", "dependencies", "audit", "test", "replay"))
     cmd = parser.parse_args().command
     modules, libs = inventory()
     if cmd == "dependencies":
@@ -102,6 +117,8 @@ def main():
         print(json.dumps({"modules": sorted(modules), "mathlib": libs}, indent=2))
     elif cmd == "test":
         negative_tests()
+    elif cmd == "replay":
+        replay_inventory(modules, sys.stdin)
     else:
         audit()
 

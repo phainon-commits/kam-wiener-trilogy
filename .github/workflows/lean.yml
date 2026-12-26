@@ -22,7 +22,7 @@ jobs:
   kernel:
     name: Build, audit and replay Lean proofs
     runs-on: ubuntu-24.04
-    timeout-minutes: 70
+    timeout-minutes: 330
     env:
       LEAN_NUM_THREADS: '2'
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
@@ -52,20 +52,28 @@ jobs:
           lake exe cache get "${modules[@]}"
           git diff --exit-code -- lakefile.toml lake-manifest.json lean-toolchain
       - name: Build all modules
-        run: lake build KAM
+        run: |
+          ulimit -s 262144
+          lake build KAM
       - name: Exercise the rejection cases
         run: lake env python3 tools/check.py test
       - name: Audit transitive axiom dependencies
         run: lake env python3 tools/check.py audit
       - name: Match the papers to the compiled declarations
-        run: lake env python3 tools/scope.py --lean
+        run: lake env python3 tools/scope.py --complete --lean
       - name: Replay each project module with the Lean kernel
-        run: lake env leanchecker -v KAM
+        run: |
+          # Use the pinned distribution's LeanChecker with the same thread stack as the build.
+          set -euo pipefail
+          ulimit -s 262144
+          checker="$(lean --print-prefix)/src/lean/LeanChecker.lean"
+          test -f "$checker"
+          lake env lean -s262144 --run "$checker" -v KAM | python3 tools/check.py replay
       - name: Report the scope of this revision
         if: always()
         run: |
           {
-            echo "## Proof inventory for `$GITHUB_SHA`"
+            printf '## Proof inventory for `%s`\n' "$GITHUB_SHA"
             echo
             echo "The result applies only to the declarations in this revision."
             echo
