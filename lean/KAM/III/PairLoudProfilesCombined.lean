@@ -74,7 +74,7 @@ theorem outer_eq (i : ProfileIndex hw A) (k : ℝ) (x : Angles) :
 theorem outer_profile_power (hA : 1 ≤ A) (k : ℝ) :
     Jets (fun i : ProfileIndex hw A => i.p.outerProfile smoothShapes k) fD.height := by
   have h := ((outer_pure_power (hw:=hw) hA).coord (0:Fin 4)).weaken large
-    (show fB.height ≤ fD.height by norm_num [fB,fD,dExponent,e,mu,Loud.p] <;> linarith)
+    (show fB.height ≤ fD.height by norm_num [fB,fD,dExponent,e,mu,Loud.p]; linarith)
   have H := h.add (outer_slow_power hA k)
   convert H using 1
   funext i x
@@ -90,8 +90,11 @@ theorem inner_eq (i : ProfileIndex hw A) (k : ℝ) (x : Angles) :
   have hU : (i.p.cells.U:ℝ)=i.u := by rw [i.lift.center]; rfl
   have hEq : i.p.profileInnerY smoothShapes x=shapedY i.βY x := rfl
   rw [hU,hEq]
-  simp only [bendFreq,bendShift,BendIndex.coord,LiftParameters.axes,angleShift,Matrix.cons_val_zero,
-    Matrix.cons_val_one,Fin.ext_iff,if_true,if_false,add_sub_cancel_left,Pi.add_apply]
+  have hB : i.bendFreq .B = (i.p.cells.B:ℝ) := rfl
+  have hD : i.bendFreq .D = (i.p.cells.D:ℝ) := rfl
+  have hsB : i.bendShift .B = i.p.shiftB := rfl
+  have hsD : i.bendShift .D = i.p.shiftD := rfl
+  rw [hB,hD,hsB,hsD]
   unfold shapedS
   dsimp only [smoothShapes]
   ring

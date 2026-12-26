@@ -41,9 +41,14 @@ theorem stationary_scales (hA : 1 ≤ A) {ε R₀ M : ℝ} (hε : 0 < ε) :
     rw [show i.p.tune.L/(i.p.cells.P:ℝ)*i.p.eta =
         (i.p.tune.L*i.p.eta)/(i.p.cells.P:ℝ) by ring,le_div_iff₀ hP]
     refine (mul_le_mul_of_nonneg_left hP' (by positivity [loud_slope_constants.1])).trans ?_
-    rw [sub_eq_add_neg,sub_eq_add_neg,Real.rpow_add hu,Real.rpow_add hu,
-      Real.rpow_neg hu.le,Real.rpow_two]
-    exact (le_of_eq (by field_simp; ring)).trans hProd
+    have hPow : i.u^(lengthPower-0.018-2)*i.u^2 = i.u^lengthPower*i.u^(-0.018:ℝ) := by
+      rw [← Real.rpow_two i.u,← Real.rpow_add hu,← Real.rpow_add hu]
+      congr 1
+      ring
+    calc
+      _ = loudSlopeLower/(6*A)*(i.u^(lengthPower-0.018-2)*i.u^2) := by ring
+      _ = (i.u^lengthPower/2)*(loudSlopeLower/(3*A)*i.u^(-0.018:ℝ)) := by rw [hPow]; ring
+      _ ≤ _ := hProd
 
 theorem mass_scale (hA : 1 ≤ A) (i : ProfileIndex hw A) :
     let c := Real.sqrt (loudSlopeLower/(6*A))/(2*(2:ℝ)^delta)
@@ -91,10 +96,10 @@ theorem loud_mass_eventually (h : Realization hw) (hA : 1 ≤ A) :
   let m := (plateauMass/8)*(0.52-0.43)/8*c
   refine ⟨m,by dsimp [m,c]; positivity [plateauMass_pos,loud_slope_constants.1],?_⟩
   filter_upwards [hAmp,stationary_scales (hw:=hw) hA (R₀:=R₀) (M:=2/(0.52-0.43)) hε] with i hAmp hScale
-  have hU : (0:ℝ)<i.u := Nat.cast_pos.mpr ((blocks i.j).U_valid.1.trans_le (blocks i.j).U_valid.2)
+  have hU : (0:ℝ) < i.u := Nat.cast_pos.mpr ((blocks i.j).U_valid.1.trans_le (blocks i.j).U_valid.2)
   have hu : i.p.tune.U=i.u := by rw [i.p.alignU,i.lift.center]; rfl
   have hN : 2 ≤ i.p.tune.L/(i.p.cells.P:ℝ)*i.p.eta*(0.52-0.43) := by
-    have H := (div_le_iff₀ (by norm_num : (0:ℝ)<0.52-0.43)).mp hScale.2.2.2
+    have H := (div_le_iff₀ (by norm_num : (0:ℝ) < 0.52-0.43)).mp hScale.2.2.2
     exact H
   obtain ⟨S,s,hS,hMass⟩ := hRows (F:=i.alignedAmplitude) (rows:=i.rowCoeffs) (by norm_num : (0:ℝ) ≤ 0.43) (by norm_num : (0.43:ℝ) < 0.52)
     (by norm_num : (0.52:ℝ) ≤ 1) (by rw [hu]; exact hU) i.p.tune.Lpos (by exact_mod_cast i.p.cells.Ppos)

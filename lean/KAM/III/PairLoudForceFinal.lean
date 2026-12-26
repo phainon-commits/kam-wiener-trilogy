@@ -35,7 +35,6 @@ theorem H_regular (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
     rw [hz]
     dsimp only
     rw [mul_add,mul_one]
-    change x+1+i.fast (i.p.tune.U*x+i.p.tune.U)/i.p.tune.U = x+i.fast (i.p.tune.U*x)/i.p.tune.U+1
     rw [show i.fast (i.p.tune.U*x+i.p.tune.U) = i.fast (i.p.tune.U*x) from hP]
     ring
   have hQ := i.qFast_periodic hInv.2.2.1
@@ -48,7 +47,7 @@ theorem H_regular (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
   rw [i.combined_trace,i.combined_trace,hzP,i.p.anglePath_add,hAngle,hPer]
   ring
 
-theorem force_after_spectrum (h : Realization hw) (i : ProfileIndex hw A) (k l : ℝ)
+theorem force_after_spectrum (_h : Realization hw) (i : ProfileIndex hw A) (k l : ℝ)
     (hc : ContDiff ℝ 2 (i.H k l)) (hper : ∀ x, i.H k l (x+1)=i.H k l x+1)
     {F : ℝ → ℝ} {M : ℝ} (a : RealSpectrum r M F)
     (hEq : ∀ x, F (i.H k l x)=i.H k l (x+ω)+i.H k l (x-ω)-2*i.H k l x) :

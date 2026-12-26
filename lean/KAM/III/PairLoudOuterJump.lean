@@ -56,8 +56,8 @@ theorem outer_jump_error (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
   apply H.eq_of_fun
   refine Eventually.of_forall fun i x => ?_
   simp only [Pi.add_apply,Pi.sub_apply,outerSlopeJump,innerCenter]
-  rw [show x-i.shiftBD+i.innerDisplacement l x • i.axesBD =
-    x+i.innerDisplacement l x • i.axesBD-i.shiftBD by abel]
+  rw [show x+(-i.shiftBD)+i.innerDisplacement l x • i.axesBD =
+    x+i.innerDisplacement l x • i.axesBD-i.shiftBD by abel, ← sub_eq_add_neg x i.shiftBD]
   rw [add_right_comm x (i.shiftBD)]
   abel
 

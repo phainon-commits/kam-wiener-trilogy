@@ -113,11 +113,12 @@ theorem cellPlateau (c : CellIndex hw A) (hC : c.index.CellSmall)
   · rw [leadingOuter,c.localAngles_exact ht]
     change mOuter (c.p.anglePath z)=δswitch
     unfold mOuter LiftParameters.anglePath LiftParameters.axes
-    simp [Fin.ext_iff,hB,hD]
+    simp [hB,hD]
   · rw [c.leading_inner_agrees ht,c.index.lift.switch]
     change (1/100:ℝ)*c.p.innerMask smoothShapes z=δswitch
-    unfold LiftParameters.innerMask δswitch
-    simp only [smoothShapes,hY',hFast,mul_one]
+    change (1/100:ℝ)*(chartMask (c.p.innerY smoothShapes z)*
+      fastMask ((c.p.cells.U:ℝ)*z))=1/100
+    rw [hY',hFast,mul_one,mul_one]
 
 end CellIndex
 end KAM.III.History.LoudPhase

@@ -24,7 +24,7 @@ theorem high_realization_gap {ω Creg t ε eCol eProfile : ℝ} {hw : Irrational
     (i : Hidden N) (hL : (h.Q j:ℝ) ≤ i.L) (hLQ : (i.L:ℝ) ≤ 2*(h.Q j:ℝ))
     (G : X) (hG : ‖G‖ ≤ t) (hGproj : proj N G=G)
     (p : Phase) (b : ℤ)
-    (hε : 0 ≤ ε) (heCol : 0 ≤ eCol) (heProfile : 0 ≤ eProfile)
+    (hε : 0 ≤ ε) (heCol : 0 ≤ eCol) (_heProfile : 0 ≤ eProfile)
     (hPaid : ‖G‖/t ≤ 2*Real.pi*p.cost/clusterBudget (h.P j) (h.Q j) t+ε)
     (hBudget : C (clusterBudget (h.P j) (h.Q j) t)-eProfile ≤
       (1-2*Real.pi*p.cost/clusterBudget (h.P j) (h.Q j) t)*B b p)

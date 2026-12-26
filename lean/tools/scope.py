@@ -123,6 +123,51 @@ def check_names(names):
     print(f"PASS {len(names)} distinct paper references resolve to Lean theorems")
 
 
+def describe_declarations(names):
+    """Read types from the environment, including implicit section parameters."""
+    require(bool(names), "Empty reference set")
+    lean = ["import KAM", "import Lean", "import Lean.Util.CollectAxioms",
+            "open Lean Elab Command"]
+    for i in range(0, len(names), 8):
+        batch = ", ".join("\x60" + n for n in names[i:i+8])
+        lean.extend(["run_cmd do", "  let env ← getEnv",
+                     f"  let declarations : Array Name := #[{batch}]",
+                     "  for n in declarations do",
+                     '    let some c := env.find? n | throwError "Missing declaration {n}"',
+                     '    let some i := env.getModuleIdxFor? n | throwError "No module for {n}"',
+                     '    let owner := env.header.moduleNames[i.toNat]!',
+                     '    let deps ← collectAxioms n',
+                     '    let ty ← liftTermElabM do',
+                     '      let fmt ← Lean.Meta.ppExpr c.type',
+                     '      pure (toString fmt)',
+                     '    let axiomsUsed := String.intercalate "," (deps.toList.map (fun a => a.toString))',
+                     '    let row := #[n.toString, owner.toString, axiomsUsed, ty]',
+                     '    IO.println ("PAPER_TYPE " ++ (toJson row).compress)'])
+    return "\n".join(lean) + "\n"
+
+
+def validate_descriptions(names, rows):
+    seen = set()
+    for line in rows:
+        if not line.startswith("PAPER_TYPE "):
+            continue
+        n, owner, deps, ty = json.loads(line.removeprefix("PAPER_TYPE "))
+        require(n not in seen and owner.startswith("KAM.") and ty.strip(), n)
+        seen.add(n)
+        require(not deps or set(deps.split(",")) <= {"propext", "Classical.choice", "Quot.sound"}, n)
+        print(line)
+    require(seen == set(names), "Declaration details mismatch")
+    print(f"PASS {len(names)} compiled theorem descriptions")
+
+
+def show_types(names):
+    src = describe_declarations(names)
+    run = subprocess.run(["lean", "-s262144", "-DwarningAsError=true", "--stdin"], cwd=BASE,
+                         input=src, capture_output=True, encoding="utf8")
+    require(run.returncode == 0, (run.stdout + run.stderr)[-6000:])
+    validate_descriptions(names, run.stdout.splitlines())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--papers", type=Path, default=BASE.parent)
@@ -140,6 +185,8 @@ def main():
     print(json.dumps(counts))
     if args.lean or args.complete:
         check_names(names)
+    if args.complete:
+        show_types(names)
     if args.complete and any(c["partial"] or c["open"] for c in counts.values()):
         sys.exit("Incomplete formalization. See COVERAGE.md.")
 

@@ -70,7 +70,8 @@ theorem averaged_budget {U : ℕ} (hU : 0 < U) {C : ℕ → ℝ → ℂ} {M : �
   have hp : 0 < (U:ℝ) := Nat.cast_pos.mpr hU
   have hB : |(U:ℝ)⁻¹| * ((#(range U):ℝ)*M)=M := by
     rw [abs_of_pos (inv_pos.mpr hp),card_range,← mul_assoc,inv_mul_cancel₀ hp.ne',one_mul]
-  simpa only [Real.norm_eq_abs,hB,averagedCell] using H'
+  change IteratedBudget 2 M (fun x => (U:ℝ)⁻¹ • ∑ n ∈ range U, C n x)
+  simpa only [Real.norm_eq_abs,hB] using H'
 
 theorem averaged_lower {U : ℕ} (hU : 0 < U) {C : ℕ → ℝ → ℂ} {x δ ε : ℝ}
     (hδ : δ ∈ Icc (0:ℝ) (1/40)) (S : Finset ℕ) (hS : S ⊆ range U)

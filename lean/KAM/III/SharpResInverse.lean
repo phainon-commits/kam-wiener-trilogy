@@ -47,7 +47,6 @@ theorem Stages.res_inverse (a : Stages h j) {n : ℤ}
   apply le_of_mul_le_mul_left _ (by positivity : 0 < 4*Real.pi^2)
   refine hg.trans_eq ?_
   field_simp
-  <;> ring
 
 theorem price_row {n : ℤ} (hn : n ≠ 0) (hp : 0 < P) (hl : 0 < L)
     {X₀ s₀ : ℝ} (hX : X₀ ≤ (1+s₀)*(Q:ℝ)^2/(4*Real.pi^2*(n:ℝ)^2)) :
@@ -69,6 +68,5 @@ theorem price_row {n : ℤ} (hn : n ≠ 0) (hp : 0 < P) (hl : 0 < L)
     Real.div_rpow (by positivity) (by positivity),Real.mul_rpow (abs_nonneg _) (by positivity),
     Real.rpow_neg (Nat.cast_nonneg P),Real.rpow_neg (Nat.cast_nonneg L)]
   field_simp
-  <;> ring
 
 end KAM.III.Sharp

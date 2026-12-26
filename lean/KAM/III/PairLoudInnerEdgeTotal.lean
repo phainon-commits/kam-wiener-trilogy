@@ -98,7 +98,7 @@ theorem bend_J_power (h : Realization hw) (hA : 1 ≤ A) (k : BendIndex) :
   · unfold Row.first
     ring
 
-theorem inner_even_eq (h : Realization hw) (i : ProfileIndex hw A) (l : ℝ) (x : Angles) :
+theorem inner_even_eq (_h : Realization hw) (i : ProfileIndex hw A) (l : ℝ) (x : Angles) :
     i.innerEven l x = i.fastSecond (x 3)-
       (i.bendJ .D x+i.bendJ .B x)*i.fastLinear (x 3)+
       (i.bendCentered .D x+i.bendJ .D x*i.fastLinear (x 3))+
@@ -116,8 +116,8 @@ theorem inner_even_power (h : Realization hw) (hA : 1 ≤ A) (l : ℝ) :
   have hL := ((fast_linear_power h hA).coord (3:Fin 4))
   have hJ := ((hD.add hB).smul pos hL).weaken large (by norm_num : (-1.675:ℝ)+ -3.018 ≤ -4.69)
   have hFast := ((fast_second_power h hA).coord (3:Fin 4)).weaken large (by norm_num : (-5.018:ℝ) ≤ -4.69)
-  have h₁ := (bend_centered_error h hA .D).weaken large (by norm_num [edge])
-  have h₂ := (bend_centered_error h hA .B).weaken large (by norm_num [edge])
+  have h₁ := (bend_centered_error h hA .D).weaken large (show (-5.05:ℝ) ≤ -4.69 by norm_num)
+  have h₂ := (bend_centered_error h hA .B).weaken large (show (-5.05:ℝ) ≤ -4.69 by norm_num)
   have h₃ := (inner_centered_power h hA l).weaken large (inner_costs.1.le.trans (by norm_num [edge]))
   exact (((hFast.sub hJ).add h₁).add h₂).add h₃ |>.eq_of_fun
     (Eventually.of_forall fun i x => (inner_even_eq h i l x).symm)

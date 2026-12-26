@@ -130,7 +130,7 @@ theorem innerWave_error_power (h : Realization hw) (hA : 1 ≤ A) :
   refine Eventually.of_forall fun c t => ?_
   have he : c.localInner 1 t-c.localInner 0 t=c.leadingInner t/c.p.tune.L := by
     simp only [localInner,ProfileIndex.innerDisplacement,ProfileIndex.inner_eq,ProfileIndex.innerSP,Pi.add_apply,
-      leadingInner,ProfileIndex.profileInnerMask,one_mul,zero_mul,zero_div,zero_add,mInner,δswitch]
+      leadingInner,ProfileIndex.profileInnerMask,one_mul,zero_mul,zero_div,mInner,δswitch]
     rw [c.index.lift.switch]
     ring
   have hEW : c.localW 1 t=c.localW 0 t+(c.leadingInner t/c.p.tune.L) • c.p.anglePath 1 := by

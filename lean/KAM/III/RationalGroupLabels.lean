@@ -37,7 +37,7 @@ theorem rational_group_targets_separated {P U k w : ℝ} {Q : Finset ℚ}
   have hp := zero_lt_one.trans_le hP
   intro q hq r hr hqr
   have H := rational_fine_gap hP (by norm_num : (0:ℝ)<4) rationalA_range.2 hw
-    (hQ q hq) (hQ r hr) hqr hkL hLate
+    (hQ q hq) (hQ r hr) hqr hkL (by simpa only [show (2:ℝ)*4=8 by norm_num] using hLate)
   have hEq : rationalTarget P U k (q:ℝ)-rationalTarget P U k (r:ℝ)=
       (-k*(U/P))*((q:ℝ)-(r:ℝ)) := by unfold rationalTarget; ring
   rw [hEq,abs_mul,abs_mul,abs_neg,abs_of_pos (div_pos hU hp)]

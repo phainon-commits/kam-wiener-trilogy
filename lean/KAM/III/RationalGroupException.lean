@@ -7,6 +7,18 @@ noncomputable section
 namespace KAM.III
 open Classical Finset Set KAM.I.Strip Polynomial
 
+private theorem band_or_boundary_mem_exceptional
+    (p : ℝ[X]) (B : ℚ → ℝ) (t : ℝ) (Q : Finset ℚ) (C : Finset ℝ)
+    (grid : ℤ → ℝ) (S : Finset ℤ) {n : ℤ} {q : ℚ}
+    (hn : n ∈ S) (hq : q ∈ Q) (hCut : grid n ∈ rationalBandGridCuts p (B q) t C) :
+    n ∈ exceptionalSlowSites p B t Q C grid S := by
+  refine Finset.mem_filter.mpr ⟨hn,?_⟩
+  have h : grid n ∈ rationalBandCuts p (B q) t ∪ C := hCut
+  rcases Finset.mem_union.mp h with hband | hC
+  · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨q,hq,hband⟩)
+  · exact Finset.mem_union_left _ hC
+
+set_option maxHeartbeats 800000 in
 theorem rational_group_exception_bound {P U ν : ℕ} (I : Cells.Arc U) {a : ℝ → ℝ}
     {u v Jd : Seq} {L R w T ell : ℝ} (i : Fin 8) (z : ℝ) (g : ℤ×ℤ)
     (p : ℝ[X]) (B : ℚ → ℝ) (t : ℝ) (Q : Finset ℚ)
@@ -43,12 +55,13 @@ theorem rational_group_exception_bound {P U ν : ℕ} (I : Cells.Arc U) {a : ℝ
     exact sum_congr rfl (fun n hn => by simp only [K,hj,hn,true_and])
   have hK b j n (hne : K b j n ≠ 0) : f j n ≠ 0 := by
     intro h
-    exact hne (by simp [K,h])
+    exact hne (by simp only [K,h,ite_self])
   have hBound b j n : ‖K b j n‖ ≤ 1/(U:ℝ) := by
     unfold K
     split
-    · exact rational_final_atom_norm I i z j n (Nat.cast_pos.mpr hU) ha hχ
-    · simp
+    · exact rational_final_atom_norm (P:=P) (ν:=ν) (L:=L) (w:=w) (T:=T) (ell:=ell)
+        (u:=u) (v:=v) (Jd:=Jd) I i z j n (Nat.cast_pos.mpr hU) ha hχ
+    · exact (norm_zero : ‖(0:ℂ)‖=0).trans_le (by positivity)
   have hZero b j n (hn : n ∉ E∪F) : K b j n=0 := by
     unfold K
     split
@@ -57,23 +70,20 @@ theorem rational_group_exception_bound {P U ν : ℕ} (I : Cells.Arc U) {a : ℝ
       have hnCells := Cells.portion_subset P U b (mem_filter.mp (mem_filter.mp hnM).1).1
       have hR : rationalSameRank (U:=U) C ν n := by
         by_contra hbad
-        exact hn (mem_union_right _ (mem_filter.mpr ⟨hnCells,hbad⟩))
+        have hnF : n ∈ F := Finset.mem_filter.mpr ⟨hnCells,hbad⟩
+        exact hn (Finset.mem_union_right E hnF)
       have hCut : grid n ∈ rationalBandGridCuts p (B (rationalLabel ν j)) t C := by
         by_contra hnCut
         exact hnG ⟨hnCut,hR⟩
-      apply False.elim
-      apply hn
-      apply Finset.mem_union_left
-      refine mem_filter.mpr ⟨hnCells,?_⟩
-      rcases mem_union.mp hCut with hband|hC
-      · exact mem_union_right _ (mem_biUnion.mpr ⟨_,hQ j hj,hband⟩)
-      · exact mem_union_left _ hC
+      have hnE : n ∈ E :=
+        band_or_boundary_mem_exceptional p B t Q C grid (Cells.cells U) hnCells (hQ j hj) hCut
+      exact False.elim (hn (Finset.mem_union_left F hnE))
     · rfl
   have hCharge := rational_block_exception_charge (P:=P) (ν:=ν) (slowClass P p U) i
     J (E∪F) hU K hBound hZero (fun b n j _ k _ hj hk => hSingle n j k (hK b j n hj) (hK b k n hk))
   change (∑ b ∈ Cells.blocks P U,
     ‖(∑ j ∈ J, ∑ n ∈ M b, f j n)-(∑ j ∈ J, ∑ n ∈ (M b).filter (good j), f j n)‖) ≤ _
-  simp_rw [hEq]
+  simp only [hEq]
   exact hCharge.trans ((div_le_div_of_nonneg_right (Nat.cast_le.mpr (Finset.card_union_le E F))
     (Nat.cast_nonneg _)).trans_eq (by push_cast; ring))
 

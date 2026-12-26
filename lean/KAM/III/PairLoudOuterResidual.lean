@@ -65,7 +65,7 @@ theorem outerResidual_power (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
     obtain ⟨Q,hQ,hAxis⟩ := (axes_power (hw:=hw) (A:=A)).2.1
     have hp : ∀ᶠ i : ProfileIndex hw A in scales hw A,
         K*i.u^(-2.698:ℝ)*‖i.axesBD‖ ≤ 1/2 := by
-      have hpow : Scalar (fun i => K*Q*i.u^(-2.698+dExponent)) (-2.698+dExponent) :=
+      have hpow : Scalar (fun i : ProfileIndex hw A => K*Q*i.u^(-2.698+dExponent)) (-2.698+dExponent) :=
         ⟨K*Q,mul_nonneg hK hQ,pos.mono fun i hi => abs_of_nonneg (by positivity) |>.le⟩
       have hsm := hpow.eventually_small grow (by norm_num [dExponent]) (by norm_num : (0:ℝ)<1/2)
       filter_upwards [hsm,hAxis,pos (hw:=hw) (A:=A)] with i hsm hax hu

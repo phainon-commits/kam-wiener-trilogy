@@ -14,15 +14,15 @@ theorem axesBD_cast (i : ProfileIndex hw A) : (fun j => (i.axesBDint j:ℝ))=i.a
   funext j
   fin_cases j <;> simp [axesBDint,slowBD]
 
-theorem axesBint_power (h : Realization hw) :
+theorem axesBint_power (_h : Realization hw) :
     Scalar (fun i : ProfileIndex hw A => ‖fun j => (i.axesBint j:ℝ)‖) Loud.p := by
   apply finite_vector_power
   intro j
   have hZ : Scalar (fun _ : ProfileIndex hw A => (0:ℝ)) Loud.p :=
     ⟨0,le_rfl,Eventually.of_forall fun _ => by simp⟩
   fin_cases j
-  · change Scalar (fun i : ProfileIndex hw A => (((i.p.cells.B:ℕ):ℤ):ℝ)) Loud.p
-    simpa only [Int.cast_natCast] using (B_power (hw:=hw) (A:=A))
+  · change Scalar (fun i : ProfileIndex hw A => (i.p.cells.B:ℝ)) Loud.p
+    exact B_power (hw:=hw) (A:=A)
   all_goals
     change Scalar (fun _ : ProfileIndex hw A => ((0:ℤ):ℝ)) Loud.p
     simpa only [Int.cast_zero] using hZ
@@ -73,10 +73,10 @@ theorem slowPulled_ignore (i : ProfileIndex hw A) (k : ℝ) {s : ℝ → ℝ} {v
     (hv : ∀ x, v (slowBD x)=v x) (x : Angles) :
     i.slowPulled k s v (slowBD x)=i.slowPulled k s v x := by
   unfold slowPulled outerPull outerPurePull inverseShift
-  rw [hv,show slowBD x+v x • i.axesBD=slowBD (x+v x • i.axesBD) from by funext j; fin_cases j <;> rfl]
+  rw [hv,show slowBD x+v x • i.axesBD=slowBD (x+v x • i.axesBD) from by funext j; fin_cases j <;> simp [slowBD,axesBD,Fin.reduceFinMk]]
   have hE (y : Angles) : slowBD y+s (y 0) • i.axesBD=slowBD (y+s (y 0) • i.axesBD) := by
     funext j
-    fin_cases j <;> rfl
+    fin_cases j <;> simp [slowBD,axesBD,Fin.reduceFinMk]
   rw [show slowBD (x+v x • i.axesBD) 0=(x+v x • i.axesBD) 0 from rfl,hE,i.Dsecond_ignore]
   rfl
 
@@ -93,9 +93,9 @@ theorem low_spectra (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
     hI.mono fun i h => i.slowPulled_periodic k h.1 h.2.1
   have hAxis : Scalar (fun i : ProfileIndex hw A => ‖fun j => (i.axesBDint j:ℝ)‖) dExponent := by
     simpa only [axesBD_cast] using (axes_power (hw:=hw) (A:=A)).2.1
-  obtain ⟨B,hB₀,hBF⟩ := hB.fourier_trace (ν:=axesBint) large (by norm_num [r]) (by norm_num [r])
+  obtain ⟨B,hB₀,hBF⟩ := hB.fourier_trace (r:=r) (ν:=axesBint) large (by norm_num [r]) (by norm_num [r])
     (by norm_num [Loud.p,dExponent]) hP (axesBint_power (A:=A) h)
-  obtain ⟨D,hD₀,hDF⟩ := hD.fourier_trace (ν:=axesBDint) large (by norm_num [r]) (by norm_num [r])
+  obtain ⟨D,hD₀,hDF⟩ := hD.fourier_trace (r:=r) (ν:=axesBDint) large (by norm_num [r]) (by norm_num [r])
     (by norm_num [dExponent]) hQ hAxis
   obtain ⟨K,hK,hO⟩ := outer_profile_power (hw:=hw) hA k 1
   have hSm : ∀ᶠ i : ProfileIndex hw A in scales hw A, K*i.u^fD.height*‖i.axesBD‖ ≤ 1/2 := by
@@ -106,7 +106,7 @@ theorem low_spectra (h : Realization hw) (hA : 1 ≤ A) (k l : ℝ) :
   refine ⟨B+D,add_nonneg hB₀ hD₀,?_⟩
   filter_upwards [hI,hBF,hDF,hO,hSm,large (hw:=hw) (A:=A)] with i hI ⟨hBF⟩ ⟨hDF⟩ hO hSm hu
   have hf := hBF.add hDF (by norm_num [r])
-  have hE := hf.norm.trans (by
+  have hE : Wiener.size (Wiener.weight r) hf.seq ≤ (B+D)*i.u^(-0.01:ℝ) := hf.norm.trans (by
     rw [add_mul]
     exact add_le_add (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hu
       (show fB.second+r*Loud.p≤ -0.01 by norm_num [Row.second,fB,dExponent,Loud.p,a,l₀,alpha,mu,e,r])) hB₀)

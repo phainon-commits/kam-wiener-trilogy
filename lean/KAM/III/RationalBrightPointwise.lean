@@ -65,7 +65,7 @@ theorem rational_bright_final_group {P U L : ℕ} {ell w C T K M R H N₀ : ℝ}
       (Nat.cast_le.mpr (Finset.mem_Ico.mp hν).2.le).trans
         ((slowLag_bounds hP.le i hε).2.1.trans (pow_order hP.le (slowLag_bounds hP.le i hε).2.2.2.2))
     have hSingle (ν : ℕ) (hν : ν∈Finset.Ico 1 D) (n j l : ℤ) :=
-      rational_bright_atom_single scale J bright hP hT hDom hLarge i hε hν hI z n j l
+      rational_bright_atom_single (a:=a) (Jd:=Jd) scale J bright hP hT hDom hLarge i hε hν hI z n j l
     exact rational_group_total I i z g p B t Q hP.le scale.mesh scale.mesh_lo
       hD (by norm_num) scale.top (le_max_left _ _)
       (rational_group_n₀_bound hP scale.top hG hSize) hApprox.1 hBoundary hQbound hνmax

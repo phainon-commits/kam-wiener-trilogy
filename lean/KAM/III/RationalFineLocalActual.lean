@@ -73,7 +73,8 @@ theorem rational_fine_local_jet_actual {P U L ν : ℕ} {ell w C R T K M : ℝ} 
       (by positivity))
   have hW : (P:ℝ)^(0.4950501:ℝ)/T ≤ B.N*(P:ℝ)^(0.00965-w) := by
     rw [hT,← Real.rpow_sub hp]
-    refine (pow_order hP.le (by linarith only [rationalA_range.2])).trans ?_
+    refine (pow_order hP.le (show (0.4950501:ℝ)-(0.5-rationalA+w) ≤ 0.00965-w by
+      linarith only [rationalA_range.2])).trans ?_
     exact le_mul_of_one_le_left (by positivity) (by linarith only [B.Nheight,hX])
   have hArg := rational_near_argument_small hP.le hU s.mesh_lo (zero_le_one.trans J.positive) hN
     s.start hμ.2 H.shift.2 hs B.argument

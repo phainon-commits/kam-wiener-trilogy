@@ -53,13 +53,22 @@ theorem realized_profile_phase {ω C Q L ε a A B : ℝ} {P D D₁ M S : ℕ}
     ((mul_le_mul_of_nonneg_left (add_le_add_right hHm _) ((Shell.K_pos 2 reg.positive r).le)).trans hMass)
   have hI' : ‖Shell.actual ω r 0 G-Shell.actual ω r 0 G₀-column ω r 0 0 H‖ ≤
       J^2*M₁*(1960*A+120*(S:ℝ)*(B+|a| /2+120*J^2*M₁+((1/128:ℝ)/S)*A)) := by
-    refine hI.trans ?_
-    dsimp only
-    gcongr
+    let m := size (2/S) (Jet.unpack r H)
+    have hm : 0 ≤ m := size_nonneg _ _
+    have hJ : J^2*m ≤ J^2*M₁ := mul_le_mul_of_nonneg_left hM (sq_nonneg _)
+    have hV : B+|a|/2+120*J^2*m+((1/128:ℝ)/S)*A ≤
+        B+|a|/2+120*J^2*M₁+((1/128:ℝ)/S)*A := by
+      have h120 := mul_le_mul_of_nonneg_left hJ (by norm_num : (0:ℝ) ≤ 120)
+      linarith only [h120]
+    have hV₀ : 0 ≤ B+|a|/2+120*J^2*m+((1/128:ℝ)/S)*A := by positivity
+    have hF : 1960*A+120*(S:ℝ)*(B+|a|/2+120*J^2*m+((1/128:ℝ)/S)*A) ≤
+        1960*A+120*(S:ℝ)*(B+|a|/2+120*J^2*M₁+((1/128:ℝ)/S)*A) :=
+      add_le_add_left (mul_le_mul_of_nonneg_left hV (by positivity)) _
+    exact hI.trans (mul_le_mul hJ hF (by positivity) (by positivity))
   have hFlat := column_flat reg hw le_rfl hS hHSp
   change Jet.unpack 0 (column ω r 0 0 H)=flat ω (Jet.unpack r H) at hFlat
   rw [hH,flat_delta_identity hw (phaseDisplacement_zero P L p)] at hFlat
-  refine ⟨G,by rw [G,map_add,hG₀p,hHSp],(norm_add_le _ _).trans (add_le_add_right hHm _),?_⟩
+  refine ⟨G,by change proj S (G₀+H)=G₀+H; rw [map_add,hG₀p,hHSp],(norm_add_le _ _).trans (add_le_add_right hHm _),?_⟩
   intro x
   let R := Shell.actual ω r 0 G-Shell.actual ω r 0 G₀-column ω r 0 0 H
   have hCoeff (v : X) : Strip.Mem 0 (Jet.unpack 0 v) := by

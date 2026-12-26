@@ -85,7 +85,7 @@ theorem retained_profile_score (p : Phase) (b : ℤ) {H : ℕ} (hH : 0 < H) :
       have hh : (∑' n, g n) ≤ ((H:ℝ)^2)⁻¹+(H:ℝ)⁻¹ := harmonic_quadratic hH₀
       have hs : ((H:ℝ)^2)⁻¹ ≤ (H:ℝ)⁻¹ := by
         rw [← inv_pow,pow_two]
-        exact mul_le_mul_of_le_one_right (inv_nonneg.mpr hH₀.le)
+        exact mul_le_of_le_one_right (inv_nonneg.mpr hH₀.le)
           (inv_le_one_of_one_le₀ hH₁)
       rw [div_eq_mul_inv]
       linarith only [hh,hs]

@@ -68,8 +68,6 @@ private theorem bendShift_margin (k : BendIndex) :
 
 theorem bend_centered_error (h : Realization hw) (hA : 1 ≤ A) (k : BendIndex) :
     Jets (fun (i : ProfileIndex hw A) x => i.bendCentered k x+i.bendJ k x*i.fastLinear (x 3)) (-5.05) := by
-  let f (i : ProfileIndex hw A) := i.bendAdjust k
-  let w (i : ProfileIndex hw A) := i.bendStep k
   let vp (i : ProfileIndex hw A) (x : Angles) := i.fastEdge 1 (x 3) • i.p.anglePath 1
   let vm (i : ProfileIndex hw A) (x : Angles) := i.fastEdge (-1) (x 3) • i.p.anglePath 1
   let d := max (-3*k.row.shift) (max (-k.row.shift-2) (k.row.freq-3.018))
@@ -87,7 +85,9 @@ theorem bend_centered_error (h : Realization hw) (hA : 1 ≤ A) (k : BendIndex) 
     (bend_scalar_ranges h (A:=A) k).2.1 (timeShift_powers h (A:=A)).2.2.2.1
     (bendShift_margin k).1 (by norm_num)
     (show max (3*(-k.row.shift)) (max (2*(-2:ℝ)) (-k.row.shift+ -2)) ≤ d by
-      simpa only [d,mul_neg,show (2:ℝ)*(-2)= -4 by norm_num,← sub_eq_add_neg] using (bendShift_margin k).2.2)
+      rw [show 3*(-k.row.shift)= -3*k.row.shift by ring,
+        show (2:ℝ)*(-2)= -4 by norm_num, ← sub_eq_add_neg (-k.row.shift) 2]
+      exact (bendShift_margin k).2.2)
   have hF' := hF.const_smul pos (bend_gain_power h (A:=A) k)
   have hE : -2+k.row.freq+k.row.shift-1+(k.row.height+(-0.018)+d)=correction k.row+d := by unfold correction; ring
   rw [hE] at hF'
@@ -105,11 +105,11 @@ theorem bend_centered_error (h : Realization hw) (hA : 1 ≤ A) (k : BendIndex) 
   simp only [one_smul] at hp ⊢
   simp only [neg_one_smul] at hm
   rw [← hp, ← hm]
-  simp only [Pi.add_apply,smul_eq_mul,← sub_eq_add_neg,one_smul,neg_one_smul,f,w,vp,vm]
+  simp only [Pi.add_apply,smul_eq_mul,← sub_eq_add_neg]
   have hCoords := i.bendStep_coords k
   have hL := i.bend_cancel_exact h k x
   simp only [bendAdjust,Pi.add_apply,Pi.sub_apply,hCoords.1,hCoords.2]
-  linear_combination -hL
+  linear_combination hL
 
 end ProfileIndex
 end KAM.III.History.LoudPhase

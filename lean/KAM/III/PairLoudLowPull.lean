@@ -35,7 +35,7 @@ theorem Dsecond_power (h : Realization hw) (hA : 1 ≤ A) (k : ℝ) :
   have hD : Jets (fun (i : ProfileIndex hw A) (x : Angles) => profileSecond (i.bendShift .D) (i.bend .D) (x 1)) fD.second := by
     simpa only [BendIndex.row,fD,Row.second,sub_eq_add_neg,mul_neg] using H
   have hE := ((outer_extra_power (hw:=hw) hA k).fixed_even grow (shifts_power (A:=A) h).1
-    (by norm_num [dExponent])).weaken large (by
+    (by norm_num [dExponent])).weaken large (show cubic.height+2*(-dExponent) ≤ fD.second by
       norm_num [fD,cubic,Row.second,a,l₀,alpha,mu,e,dExponent])
   apply (hD.add hE).eq_of_fun
   refine Eventually.of_forall fun i x => ?_
@@ -64,7 +64,7 @@ theorem purePulled_power (h : Realization hw) (hA : 1 ≤ A) {s : ProfileIndex h
     (hs : Jets s fB.height) :
     Jets (fun i => i.purePulled (s i)) fB.second := by
   have hF : Scalar (fun i : ProfileIndex hw A => ‖i.bendFreq .B‖) fB.freq := by
-    simpa only [Real.norm_eq_abs] using (bend_scalar_ranges h (A:=A) .B).1.abs
+    simpa only [Real.norm_eq_abs,BendIndex.row] using (bend_scalar_ranges h (A:=A) .B).1.abs
   have hs' := hs.scalar_vector pos hF
   exact (Bsecond_power h hA).comp_shift grow hs' (by norm_num [fB,e,a,mu,l₀,alpha])
 

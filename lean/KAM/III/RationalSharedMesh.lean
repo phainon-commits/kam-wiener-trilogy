@@ -45,7 +45,7 @@ theorem rational_scaled_clip_sub {U : ℕ} (I : Cells.Arc U) (s : ℝ)
     change Ioc a c=Ioc a b
     rcases le_total a c with h|h
     · rw [show b=c from max_eq_right h]
-    · rw [show b=a from max_eq_left h,Ioc_eq_empty (not_lt.mpr h),Ioc_self]
+    · rw [show b=a from max_eq_left h,Set.Ioc_eq_empty (not_lt.mpr h),Set.Ioc_self]
   rw [show (fun z : ℝ => if z/(U:ℝ)∈I.overlap s then ((U:ℝ):ℂ)⁻¹*F z else 0) =
     E.indicator (fun z => ((U:ℝ):ℂ)⁻¹*F z) from by
       funext z

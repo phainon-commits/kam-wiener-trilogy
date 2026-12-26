@@ -64,7 +64,8 @@ theorem rational_remainder_average {U P D : ℕ} {ell w T R C : ℝ}
   have hh : (∑ ν∈S, if sh ν then F ν else G ν) =
       (∑ ν∈S.filter sh,F ν)+(∑ ν∈S.filter (fun ν => ¬sh ν),G ν) := by
     rw [sum_filter,sum_filter,← sum_add_distrib]
-    exact sum_congr rfl (fun ν _ => by by_cases h : sh ν <;> simp [h])
+    exact sum_congr rfl (fun ν _ => by
+      by_cases h : rationalShortLag P ell w i ν <;> simp [sh,h])
   rw [hh,add_div]
   refine (add_le_add hShort ((div_le_div_of_nonneg_right
     (sum_le_sum_of_subset_of_nonneg (filter_subset ..) (fun _ _ _ => sum_nonneg (fun _ _ => norm_nonneg _)))

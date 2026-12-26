@@ -9,7 +9,7 @@ open KAM.I KAM.II
 def phaseInputConstant (A E : ℝ) : ℝ := E+16*Real.pi*A
 
 theorem phase_input_bound {P Q A E z f : ℝ} (hP : 1 ≤ P)
-    (hQ : P^(1.72:ℝ)/2 ≤ Q) (hA : 0 ≤ A) (hE : 0 ≤ E)
+    (hQ : P^(1.72:ℝ)/2 ≤ Q) (_hA : 0 ≤ A) (hE : 0 ≤ E)
     (hz : 0 ≤ z) (hz' : z ≤ A*P^(0.0001:ℝ)) (hf : f ≤ E*P^(-0.1548:ℝ)) :
     f+2*Real.pi*P^r/Q^3*z ≤ phaseInputConstant A E*P^(-0.1499:ℝ) := by
   have hp := zero_lt_one.trans_le hP
@@ -110,7 +110,7 @@ theorem phase_error_bound {P Q S L A B D E K z J : ℝ}
         _ = _ := by rw [← Real.rpow_add hp]; norm_num)
     have h₃ : S*(120*J^2*M) ≤ (240*D*C₁*A)*P^(-0.0008:ℝ) := by
       refine (show S*(120*J^2*M) ≤ D*P^(1.0001:ℝ)*(120*(2*C₁*A*P^(-1.7199:ℝ))) by
-        convert H₃ using 1 <;> ring).trans ?_
+        simpa only [mul_assoc] using H₃).trans ?_
       calc
         _ = (240*D*C₁*A)*(P^(1.0001:ℝ)*P^(-1.7199:ℝ)) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left hExp₃ (by positivity)

@@ -44,6 +44,7 @@ theorem row_alternates (i : ProfileIndex hw A) (l : ℤ) (hc : ∀ s : Fin 4, Co
     unfold rowCoeffs Profile.unitCoeff
     apply intervalIntegral.integral_congr
     intro x _
+    dsimp only
     rw [hWave,hWave,Int.cast_neg,Int.cast_mul,neg_mul]
     rw [Int.cast_natCast,i.lift.lnum]
   simp only [hRow]
@@ -89,14 +90,15 @@ theorem aligned_exact (i : ProfileIndex hw A) (hC : i.CellSmall)
   have hContφ : Continuous (fun y => waveR (φ y)) := waveR_smooth.continuous.comp
     (by unfold φ phase; fun_prop)
   have hInt (n : ℕ) (hn : n < i.U) : Integrable (fun y => i.cellFamily n y*waveR (φ y)) := by
-    apply (ha n hn |>.mul hContφ).integrable_of_hasCompactSupport
-    apply isCompact_Icc.of_isClosed_subset isClosed_closure
-    apply closure_minimal _ isClosed_Icc
-    intro x hx
-    have h : i.cellFamily n x≠0 := by
-      intro h
-      exact hx (by simp [h])
-    exact ⟨(CellIndex.cellAmp_relative_support h).1.le,(CellIndex.cellAmp_relative_support h).2⟩
+    have hSubset : Function.support (fun y => i.cellFamily n y*waveR (φ y)) ⊆
+        Icc (i.cellOffset n) (1+i.cellOffset n) := by
+      intro x hx
+      have h : i.cellFamily n x≠0 := by
+        intro h
+        exact hx (by simp [h])
+      exact ⟨(CellIndex.cellAmp_relative_support h).1.le,(CellIndex.cellAmp_relative_support h).2⟩
+    exact ((ha n hn).mul hContφ).integrable_of_hasCompactSupport
+      (isCompact_Icc.of_isClosed_subset isClosed_closure (closure_minimal hSubset isClosed_Icc))
   have hF : Continuous (i.rowIntegrand l) := by
     unfold rowIntegrand alternating
     exact ((((waveR_smooth.continuous.comp (continuous_const.mul (hc 0))).sub
@@ -107,7 +109,12 @@ theorem aligned_exact (i : ProfileIndex hw A) (hC : i.CellSmall)
   have hEq (n : ℕ) (_ : n < i.U) (t : ℝ) (ht : t ∈ Ioc (0:ℝ) 1) :=
     (CellIndex.mk i (n:ℤ)).cell_phase_integrand hC he hsmall hD l ht
   have h := cell_phase_average hU hF i.cellFamily i.cellOffset φ hInt (fun n _ => hSupp n)
-    (fun n hn t ht => by simpa only [CellIndex.physicalSample,Int.cast_natCast] using hEq n hn t ht)
+    (fun n hn t ht => by
+      have heq := hEq n hn t ht
+      change i.rowIntegrand l (((n:ℝ)+t)/(i.U:ℝ)) =
+        i.cellFamily n (t+i.cellOffset n)*waveR (φ (t+i.cellOffset n))
+      simpa only [CellIndex.physicalSample,CellIndex.u,CellIndex.p,Int.cast_natCast,
+        cellFamily,cellOffset,φ] using heq)
   rw [i.row_alternates l hc,h,← integral_smul]
   apply integral_congr_ae
   exact ae_of_all _ fun y => by

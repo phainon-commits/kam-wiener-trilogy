@@ -80,14 +80,17 @@ theorem exact_axes_bound (i : ProfileIndex hw A) (k : Fin 4) : |(i.p.axes k:ℝ)
   · change |(i.p.cells.B:ℝ)| ≤ i.u
     rw [i.lift.center]
     rw [abs_of_nonneg (Nat.cast_nonneg _)]
+    change ((b.B.curr:ℤ):ℝ) ≤ (b.U.curr:ℝ)
     exact_mod_cast hEB.trans hU
   · change |(i.p.cells.D:ℝ)| ≤ i.u
     rw [i.lift.center]
     rw [abs_of_nonneg (Nat.cast_nonneg _)]
+    change ((b.D.curr:ℤ):ℝ) ≤ (b.U.curr:ℝ)
     exact_mod_cast hED.trans hU
   · change |(i.p.cells.E:ℝ)| ≤ i.u
     rw [i.lift.center]
     rw [abs_of_nonneg (Nat.cast_nonneg _)]
+    change ((b.E.curr:ℤ):ℝ) ≤ (b.U.curr:ℝ)
     exact_mod_cast hU
   · change |i.u| ≤ i.u
     exact (abs_of_nonneg (Nat.cast_nonneg _)).le

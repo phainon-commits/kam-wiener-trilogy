@@ -139,7 +139,7 @@ theorem rational_fine_mesh_patch_actual {P U L ν : ℕ} {ell w C R T K M Kχ t 
   have hVar' : (∫ z in a₀..b₀, ‖A' z‖) ≤ V := by
     refine hVar.trans (add_le_add le_rfl ?_)
     rw [zero_add]
-    have H := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hRate (norm_nonneg _))
+    have H := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hRate (norm_nonneg (mode 1)))
       (sub_nonneg.mpr hab)
     refine le_trans ?_ ?_
     · simpa only [mul_assoc] using H

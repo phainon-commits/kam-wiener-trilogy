@@ -46,11 +46,17 @@ theorem rational_layer_from_bounds {P U L : ℕ} {p : ℝ[X]} {w T ell C R M K C
   have haB : ∀ x, |a x| ≤ 1 := fun x => B.regular.bound (x/U)
   dsimp only
   intro hInsert hErr hDec hDiscard hGroups hPerGroup
-  rw [rational_column_eq_carrier,← B.normalized_weight_identity hU]
-  refine rational_plan_groups B.arcs id p i hU hP hC₀ hC₁ per ha haB hF hv ht hd _ F err _ discard
+  rw [rational_column_eq_carrier]
+  conv_lhs =>
+    arg 3
+    rw [← B.normalized_weight_identity hU]
+  refine rational_plan_groups (ell:=ell) (C:=R) (w:=w) B.arcs id p i hU hP hC₀ hC₁
+    per ha haB hF hv ht hd (rationalPlanGroups P U (slowLag P ell i) T R w) F err
+    (fun g ν k z => rationalFinalGroup (Jc k) a u v Jd P ν L R w T ell i z g) discard
     hD (fun ν _ k _ => ?_) hInsert hErr (fun z hz ν hν k hk => ?_) hDiscard hGroups hPerGroup
   · exact (rational_final_kernel_field (Jc k) i J hU ha haB hF hv hd hχ).integrate _ _
-  · rw [rational_final_group_sum (Jc k) a u v Jd L R w T ell i z hν]
+  · change ‖rationalFinalKernel (Jc k) a u v Jd P ν L R w T ell i z‖ ≤ _
+    rw [rational_final_group_sum (Jc k) a u v Jd L R w T ell i z hν]
     exact (norm_add_le _ _).trans (by linarith only [hDec z hz ν hν k hk])
 
 end KAM.III

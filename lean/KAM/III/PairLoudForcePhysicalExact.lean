@@ -107,12 +107,14 @@ theorem actual_force_eq (h : Realization hw) (i : ProfileIndex hw A)
     fin_cases j
     · have hh := congrFun hY 0
       change Y 0=i.innerCenter l X 0 at hh
-      simpa only [slowBD,Matrix.cons_val_zero,LiftParameters.shiftProfile,Pi.add_apply,
-        Pi.smul_apply,outerEdgeInput,shiftBD,axesBD,hh]
+      change Y 0+i.angleShift 0+i.innerEdge l 1 X • i.p.anglePath 1 0 =
+        i.innerCenter l X 0+i.angleShift 0+i.innerEdge l 1 X • i.p.anglePath 1 0
+      rw [hh]
     · have hh := congrFun hY 1
       change Y 1=i.innerCenter l X 1 at hh
-      simpa only [slowBD,Matrix.cons_val_one,LiftParameters.shiftProfile,Pi.add_apply,
-        Pi.smul_apply,outerEdgeInput,shiftBD,axesBD,hh]
+      change Y 1+i.angleShift 1+i.innerEdge l 1 X • i.p.anglePath 1 1 =
+        i.innerCenter l X 1+i.angleShift 1+i.innerEdge l 1 X • i.p.anglePath 1 1
+      rw [hh]
     · rfl
     · rfl
   have hM₁ : S (i.p.shiftProfile (fun _ => i.innerEdge l (-1) X) (-i.angleShift) Y)=
@@ -124,12 +126,14 @@ theorem actual_force_eq (h : Realization hw) (i : ProfileIndex hw A)
     fin_cases j
     · have hh := congrFun hY 0
       change Y 0=i.innerCenter l X 0 at hh
-      simpa only [slowBD,Matrix.cons_val_zero,LiftParameters.shiftProfile,Pi.add_apply,Pi.sub_apply,
-        Pi.neg_apply,Pi.smul_apply,outerEdgeInput,shiftBD,axesBD,hh,sub_eq_add_neg]
+      change Y 0+(-i.angleShift 0)+i.innerEdge l (-1) X • i.p.anglePath 1 0 =
+        i.innerCenter l X 0-i.angleShift 0+i.innerEdge l (-1) X • i.p.anglePath 1 0
+      rw [hh,sub_eq_add_neg]
     · have hh := congrFun hY 1
       change Y 1=i.innerCenter l X 1 at hh
-      simpa only [slowBD,Matrix.cons_val_one,LiftParameters.shiftProfile,Pi.add_apply,Pi.sub_apply,
-        Pi.neg_apply,Pi.smul_apply,outerEdgeInput,shiftBD,axesBD,hh,sub_eq_add_neg]
+      change Y 1+(-i.angleShift 1)+i.innerEdge l (-1) X • i.p.anglePath 1 1 =
+        i.innerCenter l X 1-i.angleShift 1+i.innerEdge l (-1) X • i.p.anglePath 1 1
+      rw [hh,sub_eq_add_neg]
     · rfl
     · rfl
   have hS (s : ℝ) : S (Y+s • i.shiftBD)=S (i.innerCenter l X+s • i.shiftBD) := by

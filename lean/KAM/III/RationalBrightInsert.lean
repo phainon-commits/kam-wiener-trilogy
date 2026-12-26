@@ -80,8 +80,8 @@ theorem rational_bright_insert {P U L ν : ℕ} {ω t ell w C T K M R Kχ G : �
     actual.data.slow ht hd htc hdc htB hdB hχB hχD
   have H₂ := rational_bright_transport scale J bright i cls hK hR hP hν hT hDom hLarge
     hF hv htc₀ hdc₀ actual.transmitted hχB
-  have H₃ := rational_bright_initial_insert scale J bright i cls hK hR hKχ hP hν hU' hN
-    actual.data.slow hzd hd continuous_const hdc (fun _ => by simp) hdB hχB hχD
+  have H₃ := rational_bright_initial_insert (Jt:=0) (gt:=fun _ => 0) scale J bright i cls hK hR hKχ hP hν hU' hN
+    actual.data.slow hzd hd continuous_const hdc (fun _ => by rw [abs_zero]; positivity) hdB hχB hχD
   have H₃' : (∑ b∈V, ‖∫ z in (0:ℝ)..1, (mask 0 η₁ b z-raw 0 b z)‖) ≤ c₁*q := by
     refine le_trans (le_of_eq (sum_congr rfl (fun b hb => ?_))) H₃
     rw [intervalIntegral.integral_sub (hmask hz η₁ b hb) (hraw hz b hb),
@@ -108,6 +108,6 @@ theorem rational_bright_insert {P U L ν : ℕ} {ω t ell w C T K M R Kχ G : �
   have H := mul_le_mul_of_nonneg_left (pow_order hP.le (show -w-0.034 ≤ -w-0.00012 by linarith)) hE
   calc
     _ = E*q+G₀*(P:ℝ)^(-w-0.00012) := by dsimp [E,c₁,c₂,c₃,rationalEarlyCost,B]; ring
-    _ ≤ _ := by rw [add_mul]; exact add_le_add_right H _
+    _ ≤ _ := by rw [add_mul]; exact add_le_add_left H _
 
 end KAM.III

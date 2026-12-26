@@ -58,7 +58,7 @@ theorem P_power : Powers (fun c : CellIndex hw A => (c.p.cells.P:ℝ)) 2 := by
   rw [abs_of_pos hp,c.index.lift.center,(blocks c.index.j).loudCenters_P,Real.rpow_two]
   exact (blocks c.index.j).P_le_twice_square
 
-theorem round_power (hA : 1 ≤ A) :
+theorem round_power (_hA : 1 ≤ A) :
     Powers (fun c : CellIndex hw A => (c.p.tune.K₃*(1+c.p.tune.κ)-1/c.p.tune.m)*
       ((c.n-c.p.cells.center c.ell:ℤ):ℝ)^3) (2-3*dExponent-l₀-mu) := by
   have hR : Powers (fun c : CellIndex hw A => c.p.tune.Lstar-c.p.tune.L) 2 := by

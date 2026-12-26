@@ -60,7 +60,9 @@ theorem ProfilePower.comp_fixed_scalar {ι : Type*} {l : Filter ι} {U : ι → 
     exact abs_le.mp h
   have hDj (k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ j) :
       ‖iteratedFDeriv ℝ k (g i) x‖ ≤ D^k := by
-    refine ((hi.2 k (hk'.trans hj) x).trans (le_max_right _ _)).trans ?_
+    have hKD : ‖iteratedFDeriv ℝ k (g i) x‖ ≤ D :=
+      (hi.2 k (hk'.trans hj) x).trans (le_max_right 1 B)
+    refine hKD.trans ?_
     simpa using pow_le_pow_right₀ hD hk
   have hFj (k : ℕ) (hk : k ≤ j) :
       ‖iteratedFDeriv ℝ k f (g i x)‖ ≤ M :=

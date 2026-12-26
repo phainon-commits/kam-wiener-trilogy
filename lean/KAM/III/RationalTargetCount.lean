@@ -27,7 +27,10 @@ theorem rational_dyadic_target_count {P U T a w C k : ℝ} {S : Finset ℚ} {g :
     change rationalLabelSize P U T q < 2*P^σ at H
     rw [rational_target_size hp hU hT]
     refine (mul_le_mul ((div_le_iff₀ hT).2 hk) H.le (hSize q hq).le (by norm_num)).trans ?_
-    nlinarith only [mul_le_mul_of_nonneg_right hC (Real.rpow_nonneg hp.le σ)]
+    have hC' : (40:ℝ) ≤ 16*C := by linarith only [hC]
+    calc
+      20*(2*P^σ) = 40*P^σ := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right hC' (Real.rpow_nonneg hp.le σ)
   have hDen (q : ℚ) (hq : q∈S) : (q.den:ℝ) ≤ Q := by
     have H := (rational_plan_label_dyadic hP q (hSize q hq)).2.1.le
     rw [hGroup q hq] at H

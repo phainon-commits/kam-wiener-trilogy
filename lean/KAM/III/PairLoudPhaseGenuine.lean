@@ -110,7 +110,7 @@ theorem phaseError_actual (c : CellIndex hw A) (he : ∀ s, c.index.fastInv s+c.
       c.p.outer smoothShapes 0 (c.physicalW 0 t)-c.p.outer smoothShapes 0 (c.physicalFast t)-
       (c.physicalW 0 t-c.physicalFast t) := by
     rw [c.localW_physical 0 ⟨ht.1.le,ht.2.le⟩,hAngles,
-      c.p.outerProfile_trace 0 (c.physicalW 0 t),c.p.outerProfile_trace 0 (c.physicalFast t)]
+      c.p.outerProfile_trace smoothShapes 0 (c.physicalW 0 t),c.p.outerProfile_trace smoothShapes 0 (c.physicalFast t)]
     ring
   unfold phaseError localTaylor localOuterPay localDpay LiftParameters.phaseEdgeError
   dsimp only

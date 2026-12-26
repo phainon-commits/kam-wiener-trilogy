@@ -22,6 +22,7 @@ def names():
         scope.require(ns and all(scope.LEAN_NAME.fullmatch(n) for n in ns), k)
         refs.update(ns)
     scope.check_names(sorted(refs))
+    scope.show_types(sorted(refs))
     print(f"Review includes {len(rows)} paper statements, {len(review)} awaiting correspondence review")
 
 
@@ -86,6 +87,11 @@ def grouped(run):
                 visit(dep)
         # Keep line numbers for diagnostics. The frontend emits no object files.
         body = "\n".join("" if check.IMPORT.fullmatch(line) else line for line in s.splitlines())
+        if m == "KAM":
+            # The root has only imports. Its entire dependency set precedes
+            # this final probe. A blank input has no command for the frontend.
+            scope.require(not body.strip(), "Unexpected root declaration")
+            body = "namespace KAM\nend KAM\n"
         order.append([m, body])
 
     for m in ["KAM.III.PaperCentral", "KAM.III.PaperCubic", "KAM.III.PaperCluster", "KAM"]:

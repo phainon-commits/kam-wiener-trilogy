@@ -8,7 +8,7 @@ open Classical Finset
 theorem rational_fine_group_patch_charge {ι : Type*} {P U ν : ℕ} {A B M : ℝ}
     (T : Finset ι) (I : ι → Cells.Arc U) (cls : ℤ → Fin 8) (c : Fin 8)
     (J : Finset ℤ) (K : Finset ℕ) (k : Ledger.Point) (hk : Ledger.Domain k)
-    (hP : 1 ≤ (P:ℝ)) (hU : 0 < U) (hA : 0 ≤ A) (hB : 0 ≤ B) (hM : 0 ≤ M)
+    (hP : 1 ≤ (P:ℝ)) (hU : 0 < U) (_hA : 0 ≤ A) (hB : 0 ≤ B) (hM : 0 ≤ M)
     (hArc : (T.card:ℝ) ≤ A*(P:ℝ)^(0.00193:ℝ))
     (hCount : (K.card:ℝ) ≤ M*(P:ℝ)^(k.grid/100000))
     (f : ι → ℕ → ℤ → ℤ → ℕ → ℂ)

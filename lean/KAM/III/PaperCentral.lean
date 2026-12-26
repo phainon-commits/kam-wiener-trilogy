@@ -54,7 +54,7 @@ theorem lem_paper_central_all (h : SparsePairs hw) :
   have hPower : 0 ≤ p^(-c₀) := Real.rpow_nonneg hp.le _
   by_cases hj : J ≤ j
   · exact (hJ j hj L hPL hL G hproj hG).trans
-      (add_le_add_left (mul_le_mul_of_nonneg_right
+      (add_le_add_right (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right hCE (zero_le_one.trans hWindow)) hPower) 1)
   · let u := axis ω r 0 G
     have hu : Strip.Mem 0 u :=

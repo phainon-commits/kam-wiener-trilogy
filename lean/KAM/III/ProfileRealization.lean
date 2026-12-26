@@ -140,7 +140,7 @@ theorem high_profile_realization_eventually {ω Creg t₀ : ℝ} {hw : Irrationa
     hSlope.trans ((mul_le_mul_of_nonneg_left hGmass (Shell.K_pos 2 reg.positive r).le).trans_eq (by ring))
   have hCb' : 4*Real.pi^2*(1962*Shell.conversion 0*(testInverseConstant*Q)^2*Real.exp (4*Real.pi)*
       (L:ℝ)^(-r)*size ((1/32:ℝ)/L) (D (axis ω r 0 G))) ≤ Q^(2-r)*(Cb*P^(-0.1499:ℝ)) := by
-    have hNL := Real.rpow_le_rpow_of_nonpos hq hL (by norm_num [r])
+    have hNL := Real.rpow_le_rpow_of_nonpos hq hL (by norm_num [r] : -r ≤ 0)
     have H := mul_le_mul hNL hSbound (size_nonneg _ _) (Real.rpow_nonneg hq.le _)
     calc
       _ ≤ 4*Real.pi^2*(1962*Shell.conversion 0*(testInverseConstant*Q)^2*Real.exp (4*Real.pi)*

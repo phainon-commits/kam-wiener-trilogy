@@ -75,7 +75,7 @@ theorem coefficient_from_good_phase {P Q D : ℕ} (hP : 0 < P) (hD : 0 < D)
       (hI.mul (wave_continuous _)).intervalIntegrable _ _
     rw [← intervalIntegral.integral_sub hFInt hIInt]
     simp_rw [← sub_mul]
-    have h := intervalIntegral.norm_integral_le_integral_norm (a:=(0:ℝ)) (b:=1)
+    have h := intervalIntegral.norm_integral_le_integral_norm (μ:=volume) (a:=(0:ℝ)) (b:=1)
       (f := fun x => (F x-I x)*wave (-j) x) zero_le_one
     refine h.trans ((intervalIntegral.integral_mono_on zero_le_one
       (hSrc.norm.intervalIntegrable _ _) (intervalIntegrable_const.add (hBadInt.const_mul 2))

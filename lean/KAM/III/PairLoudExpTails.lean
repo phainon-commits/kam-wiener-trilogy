@@ -86,7 +86,8 @@ theorem expTailMoment_succ (m : ℕ) (v : ℝ) :
       ((((m+1:ℕ):ℝ)*(1-t)^m * (-1))*Real.exp (v*t)+
         (1-t)^(m+1)*(Real.exp (v*t)*(v*1))) t at hd
     rw [Nat.cast_add,Nat.cast_one] at hd
-    convert hd using 1 <;> first | rfl | ring
+    convert hd using 1
+    ring
   have hC₁ : Continuous (fun t : ℝ => v*((1-t)^(m+1)*Real.exp (v*t))) := by fun_prop
   have hC₂ : Continuous (fun t : ℝ => (m+1:ℝ)*((1-t)^m*Real.exp (v*t))) := by fun_prop
   have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (a:=(0:ℝ)) (b:=1) (fun t _ => hD t)

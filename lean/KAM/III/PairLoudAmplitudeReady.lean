@@ -39,7 +39,8 @@ theorem plateau_subset (h : Realization hw) (i : ProfileIndex hw A) (hC : i.Cell
     have hUeq : i.p.cells.U=(i.U:ℤ) := by rw [i.lift.center]; rfl
     have hJ := (hF j hj).2.1
     rw [hUeq] at hJ
-    exact Int.toNat_lt_toNat (by omega) hJ
+    have hUpos : (0:ℤ) < (i.U:ℤ) := (hF j hj).1.trans_lt hJ
+    simpa only [Int.toNat_natCast] using (Int.toNat_lt_toNat hUpos).mpr hJ
   have hCard : S.card=T.card := card_image_of_injOn fun j hj k hk H => by
     have hJ := (hF j hj).1
     have hK := (hF k hk).1

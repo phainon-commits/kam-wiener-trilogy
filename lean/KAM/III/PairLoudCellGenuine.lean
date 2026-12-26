@@ -53,7 +53,10 @@ theorem cellSmall_eventually (h : Realization hw) (hA : 1 ≤ A) :
     rw [← div_eq_mul_inv,div_le_iff₀ hp] at hh
     linarith only [hh]
   · rw [i.lift.center]
-    exact hD₁.trans hd
+    exact hD₁.trans (by
+      change (6:ℝ)^(-dExponent)*i.u^dExponent ≤ _
+      rw [Real.rpow_neg (by norm_num : (0:ℝ) ≤ 6),mul_comm,← div_eq_mul_inv]
+      exact hd)
 
 end ProfileIndex
 
@@ -73,7 +76,7 @@ theorem physicalFast_scaled (c : CellIndex hw A) (t : ℝ) :
   have hp : c.u≠0 := hU ▸ c.p.tune.Upos.ne'
   simp only [physicalFast,c.p.fastLift_chart,c.u_align,hU,physicalSample,mul_div_cancel₀ _ hp]
   have hf (x : ℝ) : fastChart c.p.tune.ratio c.p.tune.b c.u x=c.index.fast x := by
-    rw [← hU] <;> rfl
+    rw [← hU]
   rw [hf]
   have h := (fastChart_periodic c.p.tune.ratio c.p.tune.b c.p.tune.U).int_mul c.n t
   simp only [mul_one] at h
@@ -96,7 +99,7 @@ theorem localW_physical (c : CellIndex hw A) (l : ℝ) {t : ℝ} (ht : t ∈ Icc
     c.localW l t=c.p.anglePath (c.physicalW l t) := by
   unfold localW localInner physicalW ProfileIndex.innerDisplacement physicalQ
   rw [c.localAngles_exact ht]
-  rw [c.p.innerProfile_trace (fun y => 1+c.index.qFast y) l (c.physicalFast t)]
+  rw [c.p.innerProfile_trace smoothShapes (fun y => 1+c.index.qFast y) l (c.physicalFast t)]
   exact (c.p.anglePath_add _ _).symm
 
 theorem physicalW_shift (c : CellIndex hw A) (h : c.index.CellSmall) {l : ℝ}
@@ -105,7 +108,7 @@ theorem physicalW_shift (c : CellIndex hw A) (h : c.index.CellSmall) {l : ℝ}
   have he : c.physicalW l t-c.physicalFast t=
       c.index.innerDisplacement l (c.p.anglePath (c.physicalFast t)) := by
     unfold physicalW physicalQ ProfileIndex.innerDisplacement
-    rw [c.p.innerProfile_trace (fun y => 1+c.index.qFast y) l (c.physicalFast t)]
+    rw [c.p.innerProfile_trace smoothShapes (fun y => 1+c.index.qFast y) l (c.physicalFast t)]
     ring
   rw [he]
   rcases hl with rfl|rfl

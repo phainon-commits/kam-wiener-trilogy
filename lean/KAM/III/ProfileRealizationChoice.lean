@@ -144,8 +144,8 @@ theorem test_profile_eventually :
       Real.rpow_le_rpow_of_exponent_le hP (by norm_num)
     have hL : 2*Real.pi*p.cost/T*B 1 p ≤ 12*M*P^(-0.00003:ℝ) := by
       have H₁ := mul_le_mul_of_nonneg_left hExp hM
-      have H := mul_le_mul (hLoss.trans H₁) ((B_le_mass _ _).trans mass_lt.le)
-        (B_nonneg _ _) (by positivity : 0 ≤ M*P^(-0.00003:ℝ))
+      have H := mul_le_mul (hLoss.trans H₁) ((B_le_mass 1 p).trans mass_lt.le)
+        (B_nonneg 1 p) (by positivity : 0 ≤ M*P^(-0.00003:ℝ))
       exact H.trans_eq (by ring)
     have hErr := mul_le_mul_of_nonneg_left hInv hE
     refine ⟨1,p,?_,?_,?_,hPrice,?_⟩

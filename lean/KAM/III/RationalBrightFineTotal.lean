@@ -55,6 +55,9 @@ theorem rational_bright_fine_total {P U L ν : ℕ} {ell w C R T K M Kχ t G : �
       ∑ g ∈ Q, ∫ z in (0:ℝ)..1, F b g z := by
     rw [intervalIntegral.integral_congr (fun z _ => rational_fine_error_groups_exact (Jc b) a u v Jd L R w T ell i z hν)]
     exact intervalIntegral.integral_finsetSum (fun g _ => hInt b g)
+  change (∑ b ∈ Cells.layout P U bright.arcs, ‖∫ z in (0:ℝ)..1,
+    (rationalMaskedChunk (Jc b) a u v 0 Jd L P ν R w rationalCutoff (fun _ => (P:ℝ)^(-(0.27:ℝ))) z-
+      rationalFinalKernel (Jc b) a u v Jd P ν L R w T ell i z)‖) ≤ _
   simp_rw [hEq]
   refine (sum_le_sum (fun b (_ : b∈Cells.layout P U bright.arcs) => norm_sum_le Q
     (fun g => ∫ z in (0:ℝ)..1, F b g z))).trans ?_

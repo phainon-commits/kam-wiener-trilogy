@@ -72,7 +72,7 @@ theorem carrier_scale {P Q D : ℕ} {b : ℤ} {A : ℝ} (hA : 0 ≤ A)
       linarith only [hN',hdB,hOne]
     refine ⟨hL₁,?_,?_⟩
     · nlinarith only [hL₂,hDpow,hPlus,mul_nonneg hA (show 0 ≤ 2*(Q:ℝ)*x^(-0.7199:ℝ) by positivity)]
-    · change |-(n:ℝ)/(L:ℝ)| ≤ _
+    · change |-(n:ℝ)/(L:ℝ)| ≤ (8*A+2)*x^(-1.0009:ℝ)
       rw [abs_div,abs_of_pos hL₀,abs_neg,abs_of_nonneg hn₀]
       refine (div_le_div₀ (hn₀.trans hN) hN (by positivity : 0<x^(1.72:ℝ)/2) (hQ.trans hL₁)).trans_eq ?_
       calc
@@ -91,7 +91,6 @@ theorem realization_budget_floor {P Q t : ℝ} (hP : 0 < P) (hQ : 0 < Q)
   rw [he] at hQcube
   have H := hn.le.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hQcube ht.le)
     (Real.rpow_nonneg hP.le r))
-  unfold clusterBudget at H
   have h : onset ≤ 8*t*P^(0.15:ℝ) := H.trans_eq (by
     calc
       _ = (8*t)*(P^(5.16:ℝ)/P^r) := by ring

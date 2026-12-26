@@ -87,10 +87,11 @@ theorem rational_bright_group_regular {P U L : ℕ} {ell w C T K M R H N₀ : �
     have hb₀ : ri q piece ≤ 1 := by
       apply (div_le_iff₀ hU).2
       have H := max_le hEnds.2.1 (rational_pieceLast_bound part q.1 piece)
-      have H' : ((max (part.lo piece) (rationalPieceLast part q.1 piece):ℤ):ℝ) ≤ (r:ℝ) := Int.cast_le.mpr (H.trans hEnds.2.2)
-      dsimp [r] at H'
-      push_cast at H'
-      linarith
+      have hr : r ≤ (U:ℤ) := by
+        dsimp [r]
+        omega
+      rw [one_mul]
+      exact_mod_cast H.trans (hEnds.2.2.trans hr)
     have hBand₀ : ∀ y∈Icc (le q piece) (ri q piece),
         |p.eval y-rationalTarget P U k ((rationalLabel q.1 j):ℝ)| ≤ t := by
       intro y hy
@@ -101,7 +102,9 @@ theorem rational_bright_group_regular {P U L : ℕ} {ell w C T K M R H N₀ : �
     have H := rational_interval_source scale J bright budget hR hP hT hU₂ hRlate
       hν hε hI ⟨hz.1.le,hz.2⟩ hChart hNear hChoice hApprox hab ha₀ hb₀
       hM hM₀ hM₁ hM₂ hMlate hBand₀
-    simpa only [hKey,sh,n₀,j,le,ri] using H
+    dsimp only at H
+    have hKey' : rationalLabelGroup P U T (rationalLabel q.1 (rationalLabelIndex q.1 q.2)) = g := hKey
+    simpa only [hKey',sh,n₀,le,ri] using H
   exact rational_regular_group_average hP hU hD I ha i z g part rfl law
     (by norm_num) hC₁ hConst hCN hQbound hApprox.1 hBoundary
     (fun _ hν _ hj => rational_groupLabels_mem hν hj) hBand

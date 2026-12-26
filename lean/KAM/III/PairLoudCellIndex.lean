@@ -110,12 +110,12 @@ theorem Drow_scaled :
 theorem X_power (hA : 1 ≤ A) : Powers (X : CellIndex hw A → ℝ) (-dExponent) := by
   have hc := (pull_scalar (ProfileIndex.scalar_c (hw:=hw) hA)).mul pos θ_power
   have hc' := hc.weaken large (show -e+0≤ -dExponent by norm_num [e,mu,dExponent])
-  rw [show (X : CellIndex hw A → ℝ) = (fun c => c.Drow/c.p.cells.D+c.p.cells.c*c.θ)
+  rw [show (X : CellIndex hw A → ℝ) = (fun c => c.Drow/(c.p.cells.D:ℝ)+c.p.cells.c*c.θ)
     from funext X_actual]
   exact scalar_add Drow_scaled hc'
 
 theorem X₀_power : Powers (X₀ : CellIndex hw A → ℝ) (-dExponent) := by
-  rw [show (X₀ : CellIndex hw A → ℝ) = (fun c => c.Drow/c.p.cells.D+c.centerW)
+  rw [show (X₀ : CellIndex hw A → ℝ) = (fun c => c.Drow/(c.p.cells.D:ℝ)+c.centerW)
     from funext X₀_actual]
   exact scalar_add Drow_scaled (centerW_power.weaken large (by norm_num [mu,dExponent]))
 

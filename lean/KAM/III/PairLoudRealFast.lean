@@ -31,7 +31,9 @@ theorem fast_inv_genuine (hA : 1 ≤ A) :
     intro x
     have hh : HasDerivAt i.fast (deriv i.fast x) x := ((fastChart_contDiff (n:=1) i.p.tune.Ratiopos i.p.tune.Ratiosmall).differentiable
       (by norm_num) x).hasDerivAt
-    rw [((hasDerivAt_id x).add hh).deriv]
+    have hD : HasDerivAt (fun y => y+i.fast y) (1+deriv i.fast x) x := by
+      simpa only [Pi.add_def,id_eq] using! (hasDerivAt_id x).add hh
+    rw [hD.deriv]
     linarith only [(abs_le.mp (hsmall x)).1]
   exact ⟨he,fun s => hMon.injective (he _),hper,hsmall⟩
 
@@ -60,7 +62,7 @@ theorem fast_edge_physical (h : Realization hw) (i : ProfileIndex hw A)
     rw [i.p.fastLift_chart,← i.p.alignU,add_div,mul_div_cancel_left₀ _ i.p.tune.Upos.ne']
   have he' (x : ℝ) : i.fastInv (i.p.tune.U*z x)=i.p.tune.U*x := by
     rw [hz,show i.p.tune.U*(x+i.fast (i.p.tune.U*x)/i.p.tune.U) =
-      i.p.tune.U*x+i.fast (i.p.tune.U*x) by field_simp [i.p.tune.Upos.ne']; ring,he]
+      i.p.tune.U*x+i.fast (i.p.tune.U*x) by field_simp [i.p.tune.Upos.ne'],he]
   have hσ : i.p.shiftU=i.p.tune.U*ω-i.shiftNums 3 := by
     have H := i.angleShift_trace h 3
     rwa [hFreq,← hU] at H
@@ -110,8 +112,8 @@ theorem fastSecond_uniform (n : ℕ) :
     simpa only [show id+q=e by funext x; dsimp [q]; ring,show (1:ℝ)+1=2 by norm_num] using H
   have hc : ContDiff ℝ n e := by
     have H := contDiff_id.add hQ'.1
-    rwa [show id+q=e by funext x; dsimp [q]; ring] at H
-  have H := (hZ.comp hc (by norm_num) hE).const_smul i.u⁻¹
+    rwa [show (fun x => id x+q x)=e by funext x; dsimp [q]; ring] at H
+  have H := (hZ.comp hc (show (1:ℝ) ≤ 2 by norm_num) hE).const_smul i.u⁻¹
   have heF : i.fastSecond = fun x => i.u⁻¹ • (profileSecond i.p.shiftU i.fast) (e x) := by
     funext x
     unfold fastSecond fastEdge profileSecond
@@ -120,9 +122,9 @@ theorem fastSecond_uniform (n : ℕ) :
     ring
   rw [heF]
   apply H.mono
-  rw [Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hu'),Real.norm_eq_abs]
+  simp only [Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hu')]
   have hσ₂ := pow_le_pow_left₀ (abs_nonneg _) hσ 2
-  have hη₂ := i.lift.etaUpper
+  have hη₂ : i.p.eta ≤ 2*loudSlopeUpper/A*i.u^(-0.018:ℝ) := i.lift.etaUpper
   have hConst : 0 ≤ i.u⁻¹*(n.factorial*(2:ℝ)^n*(2*binomBudget n*shiftCost n 1*B)) := by
     positivity [binomBudget_nonneg n,shiftCost_nonneg n zero_le_one]
   have hb := mul_le_mul hη₂ hσ₂ (sq_nonneg _) (by positivity [loud_slope_constants.2])

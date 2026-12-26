@@ -107,8 +107,10 @@ theorem localAngles_exact (c : CellIndex hw A) {t : ℝ} (ht : t ∈ Icc (0.2:�
   have ht' : c.p.tune.U*(t/c.u) ∈ Icc (0.2:ℝ) 0.75 := by
     rwa [hU,mul_div_cancel₀ _ (hU ▸ c.p.tune.Upos.ne')]
   rw [← hU] at ht'
+  have hv := c.localV_agrees ht
+  rw [hU] at hv
   rw [add_div,← hU,c.p.fastLift_cell c.n (t/c.p.tune.U) ht',c.p.anglePath_add,hU,
-    ← c.localV_agrees ht]
+    ← hv]
   rfl
 
 end CellIndex

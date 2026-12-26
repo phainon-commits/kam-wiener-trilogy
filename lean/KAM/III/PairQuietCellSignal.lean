@@ -24,9 +24,15 @@ theorem cellSignal {u v J B : Seq} {U P C L ρ : ℝ} (hu : Strip.Mem ρ u) (hJ 
     Cells.Signal P (cellPhase u v J B L) (cellSlope u v J B L) (cellCurvature u v J B L) := by
   have hU₀ (x : ℝ) : HasDerivAt (liftJet u 0) (liftJet u 1 x) x := lift_jet_diff hρ hu 0 x
   have hJ₀ (x : ℝ) : HasDerivAt (value J) (evalJet J 1 x) x := by
-    simpa only [evalJet, fourierJet_zero, zero_add, value] using evalJet_hasDeriv hρ hJ 0 x
+    have he : evalJet J 0 = value J := funext fun y => by
+      simp only [evalJet, fourierJet_zero, value]
+    rw [← he]
+    exact evalJet_hasDeriv hρ hJ 0 x
   have hB₀ (x : ℝ) : HasDerivAt (value B) (evalJet B 1 x) x := by
-    simpa only [evalJet, fourierJet_zero, zero_add, value] using evalJet_hasDeriv hρ hB 0 x
+    have he : evalJet B 0 = value B := funext fun y => by
+      simp only [evalJet, fourierJet_zero, value]
+    rw [← he]
+    exact evalJet_hasDeriv hρ hB 0 x
   have h₁ (x : ℝ) : HasDerivAt (liftJet u 1) (liftJet u 2 x) x := ht.dA 0 x
   have hC (x : ℝ) : HasDerivAt (cellSlope u v J B L) (cellCurvature u v J B L x) x := by
     have hA := (h₁ _).comp x (ht.dψ 0 x)

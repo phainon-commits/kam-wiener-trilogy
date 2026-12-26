@@ -67,7 +67,6 @@ theorem cell_phase_integrand (c : CellIndex hw A) (hC : c.index.CellSmall)
       c.index.slope_pos hB
       hT' c.index.lift.height (hv ▸ hArc.y) hArc.theta (hv ▸ hArc.w) (hv ▸ hArc.fast) hArc.cube
     obtain ⟨Z,hZ⟩ := hR
-    dsimp only at hZ
     rw [← hv,c.common_shift_eq] at hZ
     have hx : (c.n:ℝ)/c.p.cells.U+t/c.u=c.physicalSample t := by
       rw [physicalSample,c.u_align,add_div]

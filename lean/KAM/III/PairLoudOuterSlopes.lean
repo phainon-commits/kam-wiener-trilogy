@@ -43,14 +43,14 @@ theorem outer_extra_power (hA : 1 ≤ A) (k : ℝ) :
 theorem outer_slope_bend_power (h : Realization hw) (hA : 1 ≤ A) (j : BendIndex) :
     Jets (fun i : ProfileIndex hw A => i.outerSlopeBend j) (j.row.height+j.row.freq) := by
   have H := ((bend_power hA j).derivative.coord j.coord).const_smul pos (bend_scalar_ranges h (A:=A) j).1
-  change Jets (fun i x => i.bendFreq j*deriv (i.bend j) (x j.coord)) _
+  change Jets (fun (i : ProfileIndex hw A) (x : Angles) => i.bendFreq j*deriv (i.bend j) (x j.coord)) _
   simpa only [smul_eq_mul,add_comm] using H
 
 theorem outer_slope_height_power (h : Realization hw) :
     Jets (outerSlopeHeight : ProfileIndex hw A → Angles → ℝ) (pureHeight.height+Loud.p) := by
   have H := ((outer_heightB_power (hw:=hw) (A:=A)).derivative.coord (0:Fin 4)).const_smul pos
     (bend_scalar_ranges h (A:=A) .B).1
-  change Jets (fun i x => i.bendFreq .B*deriv i.outerHeightB (x 0)) _
+  change Jets (fun (i : ProfileIndex hw A) (x : Angles) => i.bendFreq .B*deriv i.outerHeightB (x 0)) _
   simpa only [smul_eq_mul,add_comm,fB,BendIndex.row] using H
 
 theorem outer_slope_extra_power (hA : 1 ≤ A) (k : ℝ) :
@@ -97,7 +97,13 @@ theorem outer_slope_eq (hA : 1 ≤ A) (k : ℝ) :
   rw [hd]
   simp only [outerSlope,outerSlopeBend,outerSlopeHeight,outerSlopeExtra,add_apply,
     ContinuousLinearMap.comp_apply,J,ContinuousLinearMap.proj_apply,fderiv_real_direction]
-  rfl
+  have hB : i.axesBD 0=i.bendFreq .B := by
+    change (i.p.axes 0:ℝ)*1 = (i.p.axes 0:ℝ)
+    exact mul_one _
+  have hD : i.axesBD 1=i.bendFreq .D := by
+    change (i.p.axes 1:ℝ)*1 = (i.p.axes 1:ℝ)
+    exact mul_one _
+  simp only [hB,hD,BendIndex.coord]
 
 end ProfileIndex
 end KAM.III.History.LoudPhase

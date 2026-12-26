@@ -147,14 +147,15 @@ theorem true_phase_backgrounds {ω Creg t₀ : ℝ} {hw : Irrational ω}
     have HF := phase_payment_bound hP hq ht hR hF₀ hTfloor (A:=‖F₀‖) (z:=0) (by simp)
     exact (div_le_one₀ ht).mp (HF.trans (by simpa [Epay] using hPaySmall.trans (by norm_num : (1/2:ℝ)≤1)))
   have hInit (x : ℝ) : |Shell.realLift (axis ω r 0 G₀) x-preliminaryLift a ε D x| ≤ Epre*P^(-8:ℝ) := by
-    have H := preliminary_axis hD (Real.rpow_pos_of_pos hp _) h.data reg ht (ht₁.trans ht₀') hF₀fit hFE x
+    have H := preliminary_axis (M:=M) hD (Real.rpow_pos_of_pos hp (-0.00002:ℝ)) h.data reg ht (ht₁.trans ht₀') hF₀fit hFE x
     exact H.trans ((mul_le_mul_of_nonneg_left hTail (by positivity [(Window.stripFactor_pos h.data).le])).trans_eq
       (by unfold Epre; ring))
   have hMass := phase_input_bound hP hQ hA.le hR p.cost_nonneg hz hG₀
   have hFit := hMass.trans hjSmall.le
   have hMass' := mul_le_mul_of_nonneg_left hMass (Shell.K_pos 2 reg.positive r).le
   obtain ⟨hc₁,hc₂⟩ := test_prefix_cost h j S hS₀ hSQ
-  obtain ⟨G,hGS,hG,hPhase⟩ := realized_profile_phase reg hw hP₀ hq hL hS₀ hDS hMS hErr p hD₁
+  obtain ⟨G,hGS,hG,hPhase⟩ := realized_profile_phase (A:=K₀*P^(-0.1499:ℝ))
+    (B:=Epre*P^(-8:ℝ)) reg hw hP₀ hq hL hS₀ hDS hMS hErr p hD₁
     hM₀ (by positivity) hInit hFit (by simpa only [K₀,mul_assoc] using hMass') hc₁ hc₂
   have hPaid := phase_payment_bound hP hq ht hR hG₀ hTfloor hG
   have hGfit : ‖G‖ ≤ t := (div_le_one₀ ht).mp (hPaid.trans (by linarith only [hprice,hPaySmall]))
@@ -178,8 +179,11 @@ theorem true_phase_backgrounds {ω Creg t₀ : ℝ} {hw : Irrational ω}
       rw [mul_sub,show (2*Real.pi*(L:ℝ))*(p.val (P*x)/(2*Real.pi*(L:ℝ)))=p.val (P*x) by
         rw [mul_comm,div_mul_cancel₀ _ (by positivity : (2*Real.pi*(L:ℝ))≠0)]]
     rw [← hPhaseEq,abs_mul,abs_of_nonneg (by positivity : 0≤2*Real.pi*(L:ℝ))]
+    have hEphase_le : Ephase ≤ E := by
+      change Ephase ≤ E₀+Epay+Ephase
+      linarith only [hE₀,hEpay]
     refine (mul_le_mul_of_nonneg_left H (by positivity)).trans ?_
-    refine (le_trans ?_ H'').trans (mul_le_mul_of_nonneg_right (by unfold E; linarith) (by positivity))
+    refine (le_trans ?_ H'').trans (mul_le_mul_of_nonneg_right hEphase_le (by positivity))
     gcongr
 
 end KAM.III.Profile

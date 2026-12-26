@@ -125,15 +125,15 @@ theorem thm_cluster_crossover_general (h : SparsePairs hw) :
     have hnR := hR.mul (hnorm (fun _ => W) W tendsto_const_nhds hW)
     rw [one_mul] at hnJ hnR
     have hl := hnJ.div hnR (zero_lt_one.trans_le hW).ne'
-    refine hl.congr' ?_
-    filter_upwards [ht] with j htj
+    refine hl.congr (fun j => ?_)
+    change (a*J j/(t j*Λ (fun i => C (T i)) j)*(Λ (fun i => C (T i)) j / D j)) /
+      (a*R j/Λ (fun _ => W) j*(Λ (fun _ => W) j / D j)) = J j/(t j*R j)
     have ha : a ≠ 0 := by unfold a; positivity
     have hd : D j ≠ 0 := (Real.rpow_pos_of_pos (hq j) _).ne'
     have hf : Λ (fun i => C (T i)) j ≠ 0 := (clusterLambda_pos (hp j) (hq j) _ _).ne'
     have hg : Λ (fun _ => W) j ≠ 0 := (clusterLambda_pos (hp j) (hq j) _ _).ne'
-    by_cases hr : R j = 0
-    · simp [hr]
-    · field_simp [ha, hd, hf, hg, hr, htj.1.ne'] <;> ring
+    rw [← div_div (a*J j) (t j), div_mul_div_cancel₀ hf, div_mul_div_cancel₀ hg,
+      div_div_div_cancel_right₀ hd, div_div, mul_left_comm (t j) a (R j), mul_div_mul_left _ _ ha]
   constructor
   · intro T₁ hT₁ hT
     have hmem : ∀ᶠ j in atTop, T j ∈ Ici 0 := ht.mono fun j htj => by
