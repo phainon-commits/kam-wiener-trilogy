@@ -4,6 +4,8 @@ The [coverage register](COVERAGE.md) maps the 31 theorem, proposition, lemma and
 
 For the validation state of a particular revision, match its commit ID to the [Lean workflow](https://github.com/phainon-commits/kam-wiener-trilogy/actions/workflows/lean.yml). The [handoff](HANDOFF.md) explains the checks and their scope. The manuscript reproduction workflow runs separately.
 
+The [paired-jump supplement](SUPPLEMENT.md) adds six labelled statements. Its [declaration index](proofmap/supplement.json) is checked with the same compiled theorem and axiom checks as the trilogy.
+
 ## Reading the proofs
 
 | Paper | Main questions | Lean entry points |

@@ -168,6 +168,38 @@ def show_types(names):
     validate_descriptions(names, run.stdout.splitlines())
 
 
+def supplement_names(data):
+    """Check the paired-jump labels and their main conclusions separately from the trilogy."""
+    required = {
+        "full": ("theorem_full", "theorem_full_equivalents", "physical_ratio_certified",
+                 "dominant_delay_bounds", "dominant_delay_physical"),
+        "bands": ("theorem_bands", "theorem_bands_single", "theorem_initial_multiples",
+                  "table_limits", "prescribed_single"),
+        "few": ("theorem_few", "variational_chain", "Zsharp_attained", "Zsharp_strictMono",
+                "Zsharp_tendsto_K", "Zsharp_one_eq_Zd_one", "Zsharp_uses_budget",
+                "eventual_strict_gain"),
+        "logclaim": ("corollary_logclaim", "original_logarithmic_threshold",
+                     "original_logarithmic_obstruction", "original_log_transition",
+                     "original_growing_limits", "masked_rotation_exists"),
+        "extractlemma": ("extractlemma", "band_physical_coefficient", "band_physical_zero_degree"),
+        "jetlemma": ("jetlemma", "pair_increment_ready", "jetScale_global"),
+    }
+    group = data["declarations"]
+    require(set(group) == set(required), "Incomplete or unexpected supplement label")
+    require(re.fullmatch("[a-f0-9]{64}", data["manuscript_sha256"]), "Manuscript hash")
+    names = set()
+    for key, conclusions in required.items():
+        refs = group[key]
+        require(refs and refs[0] == "KAM.Supplement." + conclusions[0], key)
+        require(len(refs) == len(set(refs)), "Duplicate reference in " + key)
+        require(all("KAM.Supplement." + n in refs for n in conclusions),
+                "Missing supplementary conclusion in " + key)
+        for n in refs:
+            require(re.fullmatch(r"KAM\.(?:Supplement|III)\.(?:[\w']+\.)*[\w']+", n), n)
+            names.add(n)
+    return sorted(names)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--papers", type=Path, default=BASE.parent)
@@ -183,6 +215,10 @@ def main():
     else:
         require(report == path.read_text(encoding="utf8"), "Stale COVERAGE.md")
     print(json.dumps(counts))
+    supplement = supplement_names(json.loads(
+        (BASE / "proofmap/supplement.json").read_text(encoding="utf8")))
+    print(f"Supplement: six statement labels and {len(supplement)} theorem references")
+    names = sorted(set(names).union(supplement))
     if args.lean or args.complete:
         check_names(names)
     if args.complete:
